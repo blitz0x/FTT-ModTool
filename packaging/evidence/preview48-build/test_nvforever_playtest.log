@@ -1,0 +1,14 @@
+test_additional_mod_not_silently_activated (test_nvforever_playtest.DirectTests.test_additional_mod_not_silently_activated) ... ok
+test_foreign_home (test_nvforever_playtest.DirectTests.test_foreign_home) ... ok
+test_full_publish_launch_update (test_nvforever_playtest.DirectTests.test_full_publish_launch_update) ... ok
+test_full_resource_install_and_cleanup (test_nvforever_playtest.DirectTests.test_full_resource_install_and_cleanup) ... ok
+test_game_root_protection (test_nvforever_playtest.DirectTests.test_game_root_protection) ... ok
+test_modified_plugin (test_nvforever_playtest.DirectTests.test_modified_plugin) ... ok
+test_native_gui (test_nvforever_playtest.DirectTests.test_native_gui) ... ok
+test_process_guard_and_missing_exe (test_nvforever_playtest.DirectTests.test_process_guard_and_missing_exe) ... ok
+test_project_home_stability (test_nvforever_playtest.DirectTests.test_project_home_stability) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.896s
+
+OK

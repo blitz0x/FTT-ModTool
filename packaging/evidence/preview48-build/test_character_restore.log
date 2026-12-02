@@ -1,0 +1,9 @@
+test_legacy_notice_and_warning_changes (test_character_restore.RestoreTests.test_legacy_notice_and_warning_changes) ... ok
+test_legacy_omission_rebuilt (test_character_restore.RestoreTests.test_legacy_omission_rebuilt) ... ok
+test_ongoing_restore_and_reinclude (test_character_restore.RestoreTests.test_ongoing_restore_and_reinclude) ... ok
+test_rebuild_missing_global_fit (test_character_restore.RestoreTests.test_rebuild_missing_global_fit) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.820s
+
+OK

@@ -513,6 +513,8 @@ def build_mod_files(w:World,m:Master,plugin):
         from export_selection import selected
         w,warnings=selected(w,m)
     w.validate();plugin=Path(plugin)
+    from portable_release import plugin_name_ok
+    plugin_name_ok(plugin.name)
     from ftt.projects.project_characters import active_drafts
     active=active_drafts(w)
     if len(active)!=len(w.project_characters):
@@ -563,10 +565,12 @@ def export_archive(w:World,m:Master,path):
     plugin_name=project_edid(w)+('.esp' if project_has_gates(w) or w.other_worlds or w.project_characters or w.record_registry or __import__("location_environment").has_assignments(w) or __import__("narrative").populated(w) or __import__("original_scenery").edits(w) else '.esm')
     if plugin_name.lower() in {'falloutnv.esm','deadmoney.esm','honesthearts.esm','oldworldblues.esm','lonesomeroad.esm','gunrunnersarsenal.esm','caravanpack.esm','classicpack.esm','mercenarypack.esm','tribalpack.esm'}:
         raise ValueError('Choose an Editor ID that does not match an official game master')
+    # Reject Windows device names before staging any plugin on any platform.
+    from portable_release import plugin_name_ok, manifest, verify_archive
+    plugin_name_ok(plugin_name)
     with tempfile.TemporaryDirectory(prefix='.nvfmt-',dir=path.parent) as stage:
         plugin=Path(stage)/plugin_name
         report,assets=build_mod_files(w,m,plugin)
-        from portable_release import manifest, verify_archive
         from mo2_resources import digest
         package_manifest=manifest(plugin,assets)
         archive=Path(stage)/'package.zip'

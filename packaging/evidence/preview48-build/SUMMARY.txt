@@ -1,0 +1,5 @@
+Preview.48: Linux source tests (Python 3.13.5).
+Mandatory source gates: core 11/11, portable release 7/7.
+Additional modules: MO2 resources 10/10, direct playtest 9/9, character restore 4/4.
+Total 41/41. Source smoke passed. AST validation: 455 Python files.
+Windows reserved-name validation now runs before staging. Native Windows/PyInstaller builds not executed here. Existing preview.47 packaging changes retained.

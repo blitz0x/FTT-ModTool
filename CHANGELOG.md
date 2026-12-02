@@ -1,3 +1,7 @@
+# 0.9.6-preview.48 — Windows reserved-name build gate fix
+
+Validate generated plugin names before creating staging files, including the portable archive and full-mod file builder. Windows previously rejected the reserved device name CON.esm before the portable-release regression could receive its expected validation error. Mandatory source and packaged tests remain enabled; new regression checks reject reserved names before staging or plugin export and preserve existing archives. No project format changes.
+
 # 0.9.6-preview.47 — Native build packaging correction
 
 Explicitly bundle `unittest.mock`, used by the dynamically imported portable-release regression module. Run the same two gate modules from source before freezing, preserve complete per-gate logs, and upload separate failure-log artifacts on GitHub Actions. All packaged gates remain mandatory. The reported Windows run compiled the executable but failed while loading the portable-release test; the screenshot omits the original exception, so the missing hidden import is a likely cause, not a confirmed native diagnosis. No project format or editor behavior changes. Native rebuild required.
