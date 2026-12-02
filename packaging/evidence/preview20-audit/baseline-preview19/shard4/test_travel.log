@@ -1,0 +1,10 @@
+test_edit_stable_export_and_reload (test_travel.TravelTests.test_edit_stable_export_and_reload) ... ok
+test_gui_workflow (test_travel.TravelTests.test_gui_workflow) ... ok
+test_invalid_is_atomic (test_travel.TravelTests.test_invalid_is_atomic) ... ok
+test_moderate_project (test_travel.TravelTests.test_moderate_project) ... ok
+test_project_only_search_filters (test_travel.TravelTests.test_project_only_search_filters) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.576s
+
+OK

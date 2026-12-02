@@ -1,0 +1,135 @@
+test_resume_is_coalesced_cancelled_and_visibility_guarded (test_preview13_ui.DeferredLocationTests.test_resume_is_coalesced_cancelled_and_visibility_guarded) ... ok
+test_confirmation_keyboard_uses_focused_button (test_preview13_ui.UIAudit.test_confirmation_keyboard_uses_focused_button) ... ok
+test_oversize_dialog_scroll_and_keyboard_reveal (test_preview13_ui.UIAudit.test_oversize_dialog_scroll_and_keyboard_reveal) ... ok
+test_tree_rows_follow_large_font (test_preview13_ui.UIAudit.test_tree_rows_follow_large_font) ... ok
+test_archive_variants_and_loose_override (test_meshes.MeshTests.test_archive_variants_and_loose_override) ... ok
+test_character_only_helper_filter (test_meshes.MeshTests.test_character_only_helper_filter) ... ok
+test_gui_mesh_and_gizmo (test_meshes.MeshTests.test_gui_mesh_and_gizmo) ... ok
+test_invalid_files (test_meshes.MeshTests.test_invalid_files) ... ok
+test_shapes_and_transforms (test_meshes.MeshTests.test_shapes_and_transforms) ... ok
+test_world_transform (test_meshes.MeshTests.test_world_transform) ... ok
+test_classic_and_heading_styles (test_dark_ui.DarkUITests.test_classic_and_heading_styles) ... ok
+test_confirmation_and_input (test_dark_ui.DarkUITests.test_confirmation_and_input) ... ok
+test_custom_color_and_reset (test_dark_ui.DarkUITests.test_custom_color_and_reset) ... ok
+test_file_picker (test_dark_ui.DarkUITests.test_file_picker) ... ok
+test_hair_swatches_and_cancel (test_dark_ui.DarkUITests.test_hair_swatches_and_cancel) ... ok
+test_tooltip_lifecycle (test_dark_ui.DarkUITests.test_tooltip_lifecycle) ... ok
+test_command_search_and_dispatch (test_design_ui.DesignTests.test_command_search_and_dispatch) ... ok
+test_context_help_and_palette_reuse (test_design_ui.DesignTests.test_context_help_and_palette_reuse) ... ok
+test_menu_and_navigation_routes (test_design_ui.DesignTests.test_menu_and_navigation_routes) ... ok
+test_navigation_visible_at_minimum_size (test_design_ui.DesignTests.test_navigation_visible_at_minimum_size) ... ok
+test_pbr_library_route_and_asset_shortcuts (test_design_ui.DesignTests.test_pbr_library_route_and_asset_shortcuts) ... ok
+test_sky_access_from_globals (test_design_ui.DesignTests.test_sky_access_from_globals) ... ok
+test_world_builder_has_no_secondary_shortcut_row (test_design_ui.DesignTests.test_world_builder_has_no_secondary_shortcut_row) ... ok
+test_owner_scope_does_not_grab_sibling (test_window_policy.WindowTests.test_owner_scope_does_not_grab_sibling) ... ok
+test_resize_and_modal_lifetime (test_window_policy.WindowTests.test_resize_and_modal_lifetime) ... ok
+test_decimated_paint (test_viewport_regression.ViewportRegression.test_decimated_paint) ... ok
+test_monitor_coordinates (test_viewport_regression.ViewportRegression.test_monitor_coordinates) ... ok
+test_new_project_real_brush_and_software_night (test_viewport_regression.ViewportRegression.test_new_project_real_brush_and_software_night) ... ok
+test_night_independent (test_viewport_regression.ViewportRegression.test_night_independent) ... ok
+test_all_controls_unobscured_at_common_window_sizes (test_world_toolbar.WorldToolbarTests.test_all_controls_unobscured_at_common_window_sizes) ... FAIL
+test_tool_sizes_and_context (test_world_toolbar.WorldToolbarTests.test_tool_sizes_and_context) ... ok
+test_top_button_and_compact_scene_menu (test_world_toolbar.WorldToolbarTests.test_top_button_and_compact_scene_menu) ... FAIL
+test_view_toggles_and_diagnostics (test_world_toolbar.WorldToolbarTests.test_view_toggles_and_diagnostics) ... ok
+test_npc_drawer (test_tool_drawers.DrawerTests.test_npc_drawer) ... ok
+test_terrain_toggle_and_shortcuts (test_tool_drawers.DrawerTests.test_terrain_toggle_and_shortcuts) ... ok
+test_new_npc_shared_location_context (test_tool_drawers.OriginalDrawerTests.test_new_npc_shared_location_context) ... ok
+test_original_connections_creation_from_travel (test_tool_drawers.OriginalDrawerTests.test_original_connections_creation_from_travel) ... ok
+test_original_drawers (test_tool_drawers.OriginalDrawerTests.test_original_drawers) ... ok
+test_shared_original_placement_and_facing (test_tool_drawers.OriginalDrawerTests.test_shared_original_placement_and_facing) ... ok
+test_all_controls_unobscured_at_common_sizes (test_interior_toolbar.InteriorToolbarLayout.test_all_controls_unobscured_at_common_sizes) ... FAIL
+test_shared_camera_and_wireframe (test_interior_toolbar.InteriorToolbarLayout.test_shared_camera_and_wireframe) ... ok
+test_sidebar_order_matches_requested_layout (test_interior_toolbar.InteriorToolbarLayout.test_sidebar_order_matches_requested_layout) ... ok
+test_snap_status_does_not_change_viewport_geometry (test_interior_toolbar.InteriorToolbarLayout.test_snap_status_does_not_change_viewport_geometry) ... ok
+test_browser_layout_and_open (test_original_workspace.Integration.test_browser_layout_and_open) ... ok
+test_metadata_add_no_full_snapshot_or_write (test_original_workspace.Integration.test_metadata_add_no_full_snapshot_or_write) ... ok
+test_reuse_encoded_world (test_original_workspace.Integration.test_reuse_encoded_world) ... ok
+test_tabs_npc_placement_and_undo (test_original_workspace.Integration.test_tabs_npc_placement_and_undo) ... ok
+test_equal_width_shared_controls_and_menu (test_shared_toolbar_layout.SharedToolbarLayout.test_equal_width_shared_controls_and_menu) ... FAIL
+test_original_arrival_focus_is_read_only (test_shared_toolbar_layout.SharedToolbarLayout.test_original_arrival_focus_is_read_only) ... ok
+test_editor_tools_and_context (test_hotkeys.HotkeyGUI.test_editor_tools_and_context) ... ok
+test_typing_tooltips_and_drag (test_hotkeys.HotkeyGUI.test_typing_tooltips_and_drag) ... ok
+test_viewport_focus_return_without_stealing_text (test_hotkeys.HotkeyGUI.test_viewport_focus_return_without_stealing_text) ... ok
+test_windows_numlock_scene_dispatch (test_hotkeys.HotkeyGUI.test_windows_numlock_scene_dispatch) ... ok
+test_platform_modifier_masks (test_hotkeys.HotkeyMapTests.test_platform_modifier_masks) ... ok
+test_unique_and_shared (test_hotkeys.HotkeyMapTests.test_unique_and_shared) ... ok
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+test_declined_original_close_retains_tab (test_location_tabs.OriginalTabs.test_declined_original_close_retains_tab) ... ok
+test_original_restore_after_master_load (test_location_tabs.OriginalTabs.test_original_restore_after_master_load) ... ok
+test_actual_session_restart (test_location_tabs.Tabs.test_actual_session_restart) ... ok
+test_close_inactive_and_active (test_location_tabs.Tabs.test_close_inactive_and_active) ... FAIL
+test_cross_world_does_not_add_unrequested_exterior (test_location_tabs.Tabs.test_cross_world_does_not_add_unrequested_exterior) ... ok
+test_overflow_retains_tabs (test_location_tabs.Tabs.test_overflow_retains_tabs) ... ok
+test_per_project_restore_and_no_project_write (test_location_tabs.Tabs.test_per_project_restore_and_no_project_write) ... ok
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+test_browser_layout_and_open (test_original_workspace.Integration.test_browser_layout_and_open) ... ok
+test_metadata_add_no_full_snapshot_or_write (test_original_workspace.Integration.test_metadata_add_no_full_snapshot_or_write) ... ok
+test_reuse_encoded_world (test_original_workspace.Integration.test_reuse_encoded_world) ... ok
+test_tabs_npc_placement_and_undo (test_original_workspace.Integration.test_tabs_npc_placement_and_undo) ... ok
+test_remaster_does_not_grab (test_modeless_workspaces.ModelessWorkspaces.test_remaster_does_not_grab) ... ok
+test_stale_generation_and_context_switch (test_modeless_workspaces.ModelessWorkspaces.test_stale_generation_and_context_switch) ... ok
+test_travel_interior_explorer_navigation_coexist (test_modeless_workspaces.ModelessWorkspaces.test_travel_interior_explorer_navigation_coexist) ... ok
+test_floor_material_on_opaque_static_but_not_furniture_or_roof (test_interior_floor_coverage.FloorCoverage.test_floor_material_on_opaque_static_but_not_furniture_or_roof) ... ok
+test_local_overhead_recovers_other_level_without_spawn_hint (test_interior_floor_coverage.FloorCoverage.test_local_overhead_recovers_other_level_without_spawn_hint) ... ok
+test_obstacle_and_hole_retained (test_interior_floor_coverage.FloorCoverage.test_obstacle_and_hole_retained) ... ok
+test_open_top_arrival_hint (test_interior_floor_coverage.FloorCoverage.test_open_top_arrival_hint) ... ok
+test_recessed_small_room_and_main_floor (test_interior_floor_coverage.FloorCoverage.test_recessed_small_room_and_main_floor) ... ok
+test_seed_native_output_and_existing_draft_preserved (test_interior_floor_coverage.FloorCoverage.test_seed_native_output_and_existing_draft_preserved) ... ok
+test_uncovered_arrival_diagnostic (test_interior_floor_coverage.FloorCoverage.test_uncovered_arrival_diagnostic) ... ok
+
+======================================================================
+FAIL: test_all_controls_unobscured_at_common_window_sizes (test_world_toolbar.WorldToolbarTests.test_all_controls_unobscured_at_common_window_sizes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt13tests/test_world_toolbar.py", line 61, in test_all_controls_unobscured_at_common_window_sizes
+    self.assertLess(a.canvas.winfo_rooty()-a.focus_view.center.winfo_rooty(),420 if size=='1100x650' else 290 if size=='1500x850' else 190)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 309 not less than 290
+
+======================================================================
+FAIL: test_top_button_and_compact_scene_menu (test_world_toolbar.WorldToolbarTests.test_top_button_and_compact_scene_menu)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt13tests/test_world_toolbar.py", line 69, in test_top_button_and_compact_scene_menu
+    self.assertTrue(menu.winfo_ismapped());a.geometry('1920x1080');a.update();self.assertFalse(menu.winfo_ismapped())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 is not true
+
+======================================================================
+FAIL: test_all_controls_unobscured_at_common_sizes (test_interior_toolbar.InteriorToolbarLayout.test_all_controls_unobscured_at_common_sizes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt13tests/test_interior_toolbar.py", line 40, in test_all_controls_unobscured_at_common_sizes
+    if size=='1920x1080':self.assertLessEqual(flow.winfo_height(),145)
+                         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 263 not less than or equal to 145
+
+======================================================================
+FAIL: test_equal_width_shared_controls_and_menu (test_shared_toolbar_layout.SharedToolbarLayout.test_equal_width_shared_controls_and_menu)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt13tests/test_shared_toolbar_layout.py", line 26, in test_equal_width_shared_controls_and_menu
+    else:self.assertEqual(positions,expected,loc)
+         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'Gam[175 chars](4, 48), 'Move (2)': (131, 48), 'Rotate (3)': [292 chars]135)} != {'Gam[175 chars](4, 49), 'Move (2)': (131, 49), 'Rotate (3)': [292 chars]138)}
+Diff is 1755 characters long. Set self.maxDiff to None to see it. : (0, 0)
+
+======================================================================
+FAIL: test_close_inactive_and_active (test_location_tabs.Tabs.test_close_inactive_and_active)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt13tests/test_location_tabs.py", line 16, in test_close_inactive_and_active
+    before=a.world.interiors[:]; self.assertIn((0,0),w.tab_close_buttons)
+                                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (0, 0) not found in {(0, 1): <tkinter.ttk.Button object .!frame6.!frame.!frame5.!button2>}
+
+----------------------------------------------------------------------
+Ran 84 tests in 42.154s
+
+FAILED (failures=5)

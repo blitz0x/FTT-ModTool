@@ -1,0 +1,10 @@
+test_atomic_bad_stage_or_skill (test_dialogue_branches.BranchTests.test_atomic_bad_stage_or_skill) ... ok
+test_native_export (test_dialogue_branches.BranchTests.test_native_export) ... ok
+test_stage_after_parent_action (test_dialogue_branches.BranchTests.test_stage_after_parent_action) ... ok
+test_ui_branch_preview_zoom (test_dialogue_branches.BranchTests.test_ui_branch_preview_zoom) ... ok
+test_walkthrough (test_dialogue_branches.BranchTests.test_walkthrough) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.912s
+
+OK

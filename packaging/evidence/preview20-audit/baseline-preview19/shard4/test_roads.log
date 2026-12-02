@@ -1,0 +1,11 @@
+test_curve_preserves_endpoints (test_roads.RoadTests.test_curve_preserves_endpoints) ... ok
+test_grade_only_and_export (test_roads.RoadTests.test_grade_only_and_export) ... ok
+test_grade_paint_and_shoulder (test_roads.RoadTests.test_grade_paint_and_shoulder) ... ok
+test_gui_draft_apply_undo_recover (test_roads.RoadTests.test_gui_draft_apply_undo_recover) ... ok
+test_invalid_paths_and_layer_cap (test_roads.RoadTests.test_invalid_paths_and_layer_cap) ... ok
+test_paint_only_and_base_erase (test_roads.RoadTests.test_paint_only_and_base_erase) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.773s
+
+OK

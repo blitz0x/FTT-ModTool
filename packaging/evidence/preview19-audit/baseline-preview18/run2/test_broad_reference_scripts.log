@@ -1,0 +1,14 @@
+test_attached_actor_export (test_broad_reference_scripts.BroadReferenceTests.test_attached_actor_export) ... ok
+test_dlc_reference (test_broad_reference_scripts.BroadReferenceTests.test_dlc_reference) ... ok
+test_incompatible_actor (test_broad_reference_scripts.BroadReferenceTests.test_incompatible_actor) ... ok
+test_invalid_original (test_broad_reference_scripts.BroadReferenceTests.test_invalid_original) ... ok
+test_later_override_excluded (test_broad_reference_scripts.BroadReferenceTests.test_later_override_excluded) ... ok
+test_missing_master_and_native_source_rejected (test_broad_reference_scripts.BroadReferenceTests.test_missing_master_and_native_source_rejected) ... ok
+test_npc_persistent (test_broad_reference_scripts.BroadReferenceTests.test_npc_persistent) ... ok
+test_original_export (test_broad_reference_scripts.BroadReferenceTests.test_original_export) ... ok
+test_picker (test_broad_reference_scripts.BroadReferenceTests.test_picker) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.355s
+
+OK

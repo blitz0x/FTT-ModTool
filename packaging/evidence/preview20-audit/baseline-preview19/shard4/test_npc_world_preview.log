@@ -1,0 +1,24 @@
+test_clothing_change_preserves_appearance (test_project_npc_characters.IndependentNPCs.test_clothing_change_preserves_appearance) ... ok
+test_home_browser_and_workshop (test_project_npc_characters.IndependentNPCs.test_home_browser_and_workshop) ... ok
+test_independent_appearance_and_export (test_project_npc_characters.IndependentNPCs.test_independent_appearance_and_export) ... ok
+test_template_change_blocked_and_partial_export (test_project_npc_characters.IndependentNPCs.test_template_change_blocked_and_partial_export) ... ok
+test_assembly_appearance_and_missing_asset (test_npc_world_preview.WorldActorTests.test_assembly_appearance_and_missing_asset) ... ok
+test_live_world_and_interior_cache_toggle_selection (test_npc_world_preview.WorldActorTests.test_live_world_and_interior_cache_toggle_selection) ... ok
+test_original_location_draft_model (test_npc_world_preview.WorldActorTests.test_original_location_draft_model) ... FAIL
+test_shared_assets_excludes_private_bundles (test_npc_world_preview.WorldActorTests.test_shared_assets_excludes_private_bundles) ... ok
+test_transform_and_cut (test_npc_world_preview.WorldActorTests.test_transform_and_cut) ... ok
+test_visibility_priority_and_distance (test_npc_world_preview.WorldActorTests.test_visibility_priority_and_distance) ... ok
+
+======================================================================
+FAIL: test_original_location_draft_model (test_npc_world_preview.WorldActorTests.test_original_location_draft_model)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt20/FTT_ModTool_0.9.6-preview.19/TestSuite.zip/test_npc_world_preview.py", line 76, in test_original_location_draft_model
+    self.assertTrue(any(o.get('npc_preview') for _,o in ed.pick_scene));a.locations.npcs.show_models.set(False);ed.draw();self.assertIsNone(ed.actor_model_hit);self.assertFalse(any(o.get('npc_preview') for _,o in ed.pick_scene));self.assertFalse(errors,errors)
+                                                                                                                          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: (669.898599360549, -129.95064729633623, 946.8412354957686, 613.9404554943742, -94.6423370953695) is not None
+
+----------------------------------------------------------------------
+Ran 10 tests in 11.430s
+
+FAILED (failures=1)

@@ -1,0 +1,9 @@
+test_bulk_atomic (test_record_management.ManagementTests.test_bulk_atomic) ... ok
+test_comparison (test_record_management.ManagementTests.test_comparison) ... ok
+test_gui_compare_and_pin (test_record_management.ManagementTests.test_gui_compare_and_pin) ... ok
+test_source_conflicts (test_record_management.ManagementTests.test_source_conflicts) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.959s
+
+OK

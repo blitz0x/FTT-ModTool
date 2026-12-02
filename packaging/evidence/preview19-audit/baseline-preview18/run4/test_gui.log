@@ -1,0 +1,8 @@
+test_corrupt_settings_and_failed_master (test_gui.GuiRegression.test_corrupt_settings_and_failed_master) ... ok
+test_load_master_and_dispatch_events (test_gui.GuiRegression.test_load_master_and_dispatch_events) ... ok
+test_remember_master_across_restarts (test_gui.GuiRegression.test_remember_master_across_restarts) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 15.888s
+
+OK

@@ -1,0 +1,11 @@
+test_editor_tools_and_context (test_hotkeys.HotkeyGUI.test_editor_tools_and_context) ... ok
+test_typing_tooltips_and_drag (test_hotkeys.HotkeyGUI.test_typing_tooltips_and_drag) ... ok
+test_viewport_focus_return_without_stealing_text (test_hotkeys.HotkeyGUI.test_viewport_focus_return_without_stealing_text) ... ok
+test_windows_numlock_scene_dispatch (test_hotkeys.HotkeyGUI.test_windows_numlock_scene_dispatch) ... ok
+test_platform_modifier_masks (test_hotkeys.HotkeyMapTests.test_platform_modifier_masks) ... ok
+test_unique_and_shared (test_hotkeys.HotkeyMapTests.test_unique_and_shared) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.894s
+
+OK

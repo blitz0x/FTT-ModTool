@@ -1,0 +1,79 @@
+{
+  "version": "0.9.6-preview.10",
+  "scope": "Storage transaction only, synthetic data; not end-to-end UI, validation, NVForever, or real asset benchmark",
+  "worlds": 6,
+  "cells_per_world": 256,
+  "height_vertices_per_world": 263169,
+  "embedded_asset_bytes": 25165824,
+  "container_bytes": 29990912,
+  "runs": 7,
+  "samples_ms": [
+    3.746,
+    3.416,
+    3.331,
+    3.259,
+    3.35,
+    3.309,
+    3.224
+  ],
+  "median_ms": 3.331,
+  "max_ms": 3.746,
+  "stats": [
+    {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1,
+      "metadata_reads": 1,
+      "sections_encoded": 1
+    },
+    {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1,
+      "metadata_reads": 1,
+      "sections_encoded": 1
+    },
+    {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1,
+      "metadata_reads": 1,
+      "sections_encoded": 1
+    },
+    {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1,
+      "metadata_reads": 1,
+      "sections_encoded": 1
+    },
+    {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1,
+      "metadata_reads": 1,
+      "sections_encoded": 1
+    },
+    {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1,
+      "metadata_reads": 1,
+      "sections_encoded": 1
+    },
+    {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1,
+      "metadata_reads": 1,
+      "sections_encoded": 1
+    }
+  ]
+}

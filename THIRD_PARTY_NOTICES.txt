@@ -1,0 +1,16 @@
+FTT ModTool — Third-party materials notice
+
+The Community License applies only to original FTT ModTool materials for
+which the Licensor can grant rights. It does not replace any third-party
+licenses, copyright notices, or independently granted rights.
+
+The application uses externally installed Python/Tk, Pillow and NumPy.
+Optional AI features may install additional Python packages and download
+model weights under separate terms. Refer to the installed distributions'
+license files and model repository terms. Fallout: New Vegas assets and
+NVForever are separately governed; their names identify compatibility,
+not an endorsement. No rights in game resources are granted here.
+
+This notice is not a completed third-party provenance or license audit.
+Distributors must include the applicable upstream notices and license texts
+for any third-party materials they actually redistribute.

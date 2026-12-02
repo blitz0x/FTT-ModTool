@@ -1,0 +1,11 @@
+test_chain_and_export (test_door_network.NetworkTests.test_chain_and_export) ... ok
+test_dlc_remapped_teleports (test_door_network.NetworkTests.test_dlc_remapped_teleports) ... ok
+test_legacy_unchanged_and_adoption (test_door_network.NetworkTests.test_legacy_unchanged_and_adoption) ... ok
+test_moderate_chain (test_door_network.NetworkTests.test_moderate_chain) ... ok
+test_replacement_and_delete (test_door_network.NetworkTests.test_replacement_and_delete) ... ok
+test_ui_pair_graph_and_focus (test_door_network.NetworkTests.test_ui_pair_graph_and_focus) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.594s
+
+OK

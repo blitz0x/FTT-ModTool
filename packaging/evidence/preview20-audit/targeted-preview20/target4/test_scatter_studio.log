@@ -1,0 +1,21 @@
+test_compact_layout (test_scatter_studio.ScatterStudioTests.test_compact_layout) ... ok
+test_filters (test_scatter_studio.ScatterStudioTests.test_filters) ... ok
+test_popup_transaction_and_shortcut (test_scatter_studio.ScatterStudioTests.test_popup_transaction_and_shortcut) ... ok
+test_all_controls_unobscured_at_common_window_sizes (test_world_toolbar.WorldToolbarTests.test_all_controls_unobscured_at_common_window_sizes) ... ok
+test_tool_sizes_and_context (test_world_toolbar.WorldToolbarTests.test_tool_sizes_and_context) ... ok
+test_top_button_and_compact_scene_menu (test_world_toolbar.WorldToolbarTests.test_top_button_and_compact_scene_menu) ... FAIL
+test_view_toggles_and_diagnostics (test_world_toolbar.WorldToolbarTests.test_view_toggles_and_diagnostics) ... ok
+
+======================================================================
+FAIL: test_top_button_and_compact_scene_menu (test_world_toolbar.WorldToolbarTests.test_top_button_and_compact_scene_menu)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt20fix/FTT_ModTool_0.9.6-preview.20/TestSuite.zip/test_world_toolbar.py", line 69, in test_top_button_and_compact_scene_menu
+    self.assertTrue(menu.winfo_ismapped());a.geometry('1920x1080');a.update();self.assertFalse(menu.winfo_ismapped())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 is not true
+
+----------------------------------------------------------------------
+Ran 7 tests in 9.462s
+
+FAILED (failures=1)

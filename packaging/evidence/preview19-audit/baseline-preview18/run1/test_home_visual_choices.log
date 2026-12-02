@@ -1,0 +1,9 @@
+test_filter (test_home_visual_choices.HomeVisualChoices.test_filter) ... ok
+test_new_door_model_can_change_without_moving (test_home_visual_choices.HomeVisualChoices.test_new_door_model_can_change_without_moving) ... ok
+test_replace_existing_indoor_door_and_export (test_home_visual_choices.HomeVisualChoices.test_replace_existing_indoor_door_and_export) ... ok
+test_tile_preview_no_commit (test_home_visual_choices.HomeVisualChoices.test_tile_preview_no_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 7.708s
+
+OK

@@ -1,0 +1,10 @@
+test_combat_preservation (test_record_behavior.BehaviorTests.test_combat_preservation) ... ok
+test_dlc_target (test_record_behavior.BehaviorTests.test_dlc_target) ... ok
+test_full_project (test_record_behavior.BehaviorTests.test_full_project) ... ok
+test_gui (test_record_behavior.BehaviorTests.test_gui) ... ok
+test_type_specific (test_record_behavior.BehaviorTests.test_type_specific) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.784s
+
+OK

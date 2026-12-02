@@ -1,0 +1,10 @@
+test_cells_and_shoreline (test_water.WaterTests.test_cells_and_shoreline) ... ok
+test_dlc_water (test_water.WaterTests.test_dlc_water) ... ok
+test_export_and_persistence (test_water.WaterTests.test_export_and_persistence) ... ok
+test_gl_water_occlusion (test_water.WaterTests.test_gl_water_occlusion) ... ok
+test_gui_stroke_undo_restore (test_water.WaterTests.test_gui_stroke_undo_restore) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.384s
+
+OK

@@ -1,0 +1,10 @@
+test_deleted_location_stays_blocked (test_npc_dlc_locations.NpcDlcExport.test_deleted_location_stays_blocked) ... ok
+test_dlc_interior_new_and_winning_base_interior (test_npc_dlc_locations.NpcDlcExport.test_dlc_interior_new_and_winning_base_interior) ... ok
+test_lonesome_road_winning_world_cell_npc_scenery_multiworld (test_npc_dlc_locations.NpcDlcExport.test_lonesome_road_winning_world_cell_npc_scenery_multiworld) ... ok
+test_npc_only_pins_dlc_without_scenery (test_npc_dlc_locations.NpcDlcExport.test_npc_only_pins_dlc_without_scenery) ... ok
+test_project_first_and_optional_other_locations (test_npc_dlc_locations.ProjectPlacementUI.test_project_first_and_optional_other_locations) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.909s
+
+OK

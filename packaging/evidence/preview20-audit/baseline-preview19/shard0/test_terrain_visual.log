@@ -1,0 +1,11 @@
+test_async_load_and_toggle (test_terrain_visual.TerrainVisual.test_async_load_and_toggle) ... ok
+test_gl_blends_diffuse_and_pick (test_terrain_visual.TerrainVisual.test_gl_blends_diffuse_and_pick) ... ok
+test_measured_texture_repeat_and_cell_seams (test_terrain_visual.TerrainVisual.test_measured_texture_repeat_and_cell_seams) ... ok
+test_resolve_ltex (test_terrain_visual.TerrainVisual.test_resolve_ltex) ... ok
+test_unlit_texture_preview_and_filter (test_terrain_visual.TerrainVisual.test_unlit_texture_preview_and_filter) ... ok
+test_uv_and_alpha_and_cache (test_terrain_visual.TerrainVisual.test_uv_and_alpha_and_cache) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.232s
+
+OK

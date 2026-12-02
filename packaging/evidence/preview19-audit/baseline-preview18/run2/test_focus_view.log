@@ -1,0 +1,18 @@
+test_close_jobs (test_focus_view.FocusViewTests.test_close_jobs) ... ok
+test_fullscreen_restore (test_focus_view.FocusViewTests.test_fullscreen_restore) ... FAIL
+test_hover_busy (test_focus_view.FocusViewTests.test_hover_busy) ... ok
+test_overlay_pin (test_focus_view.FocusViewTests.test_overlay_pin) ... ok
+
+======================================================================
+FAIL: test_fullscreen_restore (test_focus_view.FocusViewTests.test_fullscreen_restore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/TestSuite.zip/test_focus_view.py", line 14, in test_fullscreen_restore
+    a,v=self.a,self.v;original=list(v.pan.panes());sashes=[v.pan.sashpos(i) for i in range(2)];self.assertGreaterEqual(a.shell.fullscreen_button.winfo_width(),a.shell.fullscreen_button.winfo_reqwidth());root=list(a.pack_slaves());center=list(v.center.pack_slaves());size=(a.canvas.winfo_width(),a.canvas.winfo_height());a.right_tabs.select(a.paint_panel);a.tool.set('Paint');a.canvas.event_generate('<F11>');self.pump();self.assertTrue(v.active);self.assertEqual(list(v.pan.panes()),[str(v.center)]);self.assertGreater(a.canvas.winfo_width(),size[0]);self.assertGreater(a.canvas.winfo_height(),size[1]);self.assertTrue(v.tools.winfo_ismapped());self.assertTrue(v.brush.winfo_ismapped());self.assertEqual(a.tool.get(),'Paint');a.canvas.event_generate('<F2>');self.pump();self.assertFalse(v.tools.winfo_ismapped());a.canvas.event_generate('<F2>');self.pump();self.assertTrue(v.tools.winfo_ismapped());v.more.set(True);v.apply_tools();self.pump();self.assertEqual([w for w in v.center.pack_slaves() if w is not v.controls],center);a.canvas.event_generate('<F11>');self.pump();self.assertFalse(v.active);self.assertEqual(list(v.pan.panes()),original);self.assertEqual([v.pan.sashpos(i) for i in range(2)],sashes);self.assertEqual(list(a.pack_slaves()),root);self.assertEqual(list(v.center.pack_slaves()),center);self.assertEqual(a.right_tabs.select(),str(a.paint_panel));self.assertEqual(self.errors,[])
+                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 not greater than or equal to 44
+
+----------------------------------------------------------------------
+Ran 4 tests in 6.768s
+
+FAILED (failures=1)

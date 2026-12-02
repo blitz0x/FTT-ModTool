@@ -1,0 +1,8 @@
+test_geometry_only_matches_body_frame_without_texture_reads (test_fast_character_save.SaveGeometryTests.test_geometry_only_matches_body_frame_without_texture_reads) ... ok
+test_preview_still_loads_textures (test_fast_character_save.SaveGeometryTests.test_preview_still_loads_textures) ... ok
+test_character_history_no_world_compression_and_mixed_undo (test_fast_character_save.SaveHistoryTests.test_character_history_no_world_compression_and_mixed_undo) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.435s
+
+OK

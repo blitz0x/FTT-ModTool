@@ -1,0 +1,11 @@
+test_brush_blend_and_erase (test_landscape.LandscapeTests.test_brush_blend_and_erase) ... ok
+test_export_and_reject_unknown (test_landscape.LandscapeTests.test_export_and_reject_unknown) ... ok
+test_gui_history_and_recovery (test_landscape.LandscapeTests.test_gui_history_and_recovery) ... ok
+test_layer_cap_and_validation (test_landscape.LandscapeTests.test_layer_cap_and_validation) ... ok
+test_shared_edges_and_alpha (test_landscape.LandscapeTests.test_shared_edges_and_alpha) ... ok
+test_view_color_cache (test_landscape.LandscapeTests.test_view_color_cache) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.839s
+
+OK

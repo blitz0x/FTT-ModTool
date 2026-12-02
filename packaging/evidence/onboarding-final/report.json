@@ -1,0 +1,30 @@
+{
+  "version": "0.9.6-preview.14",
+  "utc": "2026-12-02T11:38:54.429838+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_startup_onboarding"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_startup_onboarding",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.776,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_startup_onboarding.log"
+    }
+  ],
+  "summary": {
+    "modules": 1,
+    "tests_reported": 5,
+    "skipped": 0,
+    "nonpassing_modules": []
+  }
+}

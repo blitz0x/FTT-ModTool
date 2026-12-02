@@ -1,0 +1,10 @@
+test_ambiguous_sex_path (test_shared_outfits.GlobalFitTests.test_ambiguous_sex_path) ... ok
+test_fit_and_preview (test_shared_outfits.GlobalFitTests.test_fit_and_preview) ... ok
+test_missing_and_canceled (test_shared_outfits.GlobalFitTests.test_missing_and_canceled) ... ok
+test_stale_fits_and_publishing_cleanup (test_shared_outfits.GlobalFitTests.test_stale_fits_and_publishing_cleanup) ... ok
+test_ui_batch (test_shared_outfits.GlobalFitTests.test_ui_batch) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.300s
+
+OK

@@ -1,0 +1,9 @@
+test_body_edit_compatible (test_native_facegen.NativeTests.test_body_edit_compatible) ... ok
+test_dialog_apply_and_save (test_native_facegen.NativeTests.test_dialog_apply_and_save) ... ok
+test_incompatible_head_and_source_rejected (test_native_facegen.NativeTests.test_incompatible_head_and_source_rejected) ... ok
+test_preview_export_isolation_and_roundtrip (test_native_facegen.NativeTests.test_preview_export_isolation_and_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.864s
+
+OK

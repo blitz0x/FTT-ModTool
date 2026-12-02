@@ -1,0 +1,10 @@
+test_axes_new_exterior_and_interior (test_construction_parity.NewScene.test_axes_new_exterior_and_interior) ... ok
+test_edge_ghost_commit_and_alt_move (test_construction_parity.NewScene.test_edge_ghost_commit_and_alt_move) ... ok
+test_original_axes_and_shared_edge_settings (test_construction_parity.OriginalScene.test_original_axes_and_shared_edge_settings) ... ok
+test_reference_rotation_and_reset (test_construction_parity.SharedMath.test_reference_rotation_and_reset) ... ok
+test_terrain_absolute_edge_checks_and_world_limits (test_construction_parity.SharedMath.test_terrain_absolute_edge_checks_and_world_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.354s
+
+OK

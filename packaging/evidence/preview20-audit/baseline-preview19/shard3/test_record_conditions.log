@@ -1,0 +1,12 @@
+test_codec_and_validation (test_record_conditions.ConditionsTests.test_codec_and_validation) ... ok
+test_dlc_reference (test_record_conditions.ConditionsTests.test_dlc_reference) ... ok
+test_effect_conditions_reorder_and_preserve (test_record_conditions.ConditionsTests.test_effect_conditions_reorder_and_preserve) ... ok
+test_gui_effect (test_record_conditions.ConditionsTests.test_gui_effect) ... ok
+test_gui_recipe (test_record_conditions.ConditionsTests.test_gui_recipe) ... ok
+test_recipe_project_reference_and_skill (test_record_conditions.ConditionsTests.test_recipe_project_reference_and_skill) ... ok
+test_unknown_recipe_preserved (test_record_conditions.ConditionsTests.test_unknown_recipe_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.234s
+
+OK

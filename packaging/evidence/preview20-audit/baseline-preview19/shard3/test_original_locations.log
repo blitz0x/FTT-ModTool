@@ -1,0 +1,20 @@
+test_inclusion_is_project_metadata_only (test_original_locations.IncludedOriginalAreas.test_inclusion_is_project_metadata_only) ... ok
+test_interior_with_gate_and_npc (test_original_locations.OriginalExport.test_interior_with_gate_and_npc) ... ok
+test_invalid_and_atomic (test_original_locations.OriginalExport.test_invalid_and_atomic) ... ok
+test_mojave_and_roundtrip (test_original_locations.OriginalExport.test_mojave_and_roundtrip) ... ok
+test_home_and_browse (test_original_locations.OriginalUI.test_home_and_browse) ... FAIL
+test_visual_placement_draft_and_save (test_original_locations.OriginalVisual.test_visual_placement_draft_and_save) ... ok
+
+======================================================================
+FAIL: test_home_and_browse (test_original_locations.OriginalUI.test_home_and_browse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt20/FTT_ModTool_0.9.6-preview.19/TestSuite.zip/test_original_locations.py", line 28, in test_home_and_browse
+    a=self.a;e=a.workflows.explorer('Contents');a.update();a.world.route=dict(cell=0x103,door=0x102,x=100,y=200,z=10,angle=30);e.refresh();key='original:cell:259';self.assertTrue(e.tree.exists(key));e.tree.selection_set(key);a.update();self.assertTrue(e.remove_btn.instate(['disabled']));view=e.open();a.update();self.assertEqual(view.cid,0x103);self.assertIs(view.winfo_toplevel(),a);self.assertTrue(view.winfo_ismapped());self.assertFalse(a.canvas.winfo_ismapped());a.select_workflow('Home');e=a.workflows.explorer('Contents');dlg=e.browse_original(0x103);a.update();self.assertEqual(dlg.selected(),0x103);self.assertEqual(dlg.changes.get_children(),('gate:0:0',));dlg.search.set('no such location');a.update();self.assertFalse(dlg.tree.get_children());dlg.search.set('TestInterior');a.update();self.assertEqual(dlg.tree.get_children(),('259',));dlg.destroy();a.world.route=None;e.refresh();self.assertFalse(e.tree.exists(key));self.assertFalse(self.errors)
+                                                                                                                                                                                                                                            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.680s
+
+FAILED (failures=1)

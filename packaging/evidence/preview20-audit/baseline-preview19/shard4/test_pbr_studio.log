@@ -1,0 +1,10 @@
+test_default_preview_and_spin_cleanup (test_pbr_studio.StudioTests.test_default_preview_and_spin_cleanup) ... ok
+test_generator_and_live_preview (test_pbr_studio.StudioTests.test_generator_and_live_preview) ... ok
+test_library_and_pack (test_pbr_studio.StudioTests.test_library_and_pack) ... ok
+test_project_payload_and_independence (test_pbr_studio.StudioTests.test_project_payload_and_independence) ... ok
+test_ui_live_library (test_pbr_studio.StudioTests.test_ui_live_library) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 21.203s
+
+OK

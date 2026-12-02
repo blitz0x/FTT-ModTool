@@ -1,0 +1,11 @@
+test_mini_dlc_save_publish_and_verify (test_preview_certification.IntegratedPublication.test_mini_dlc_save_publish_and_verify) ... ok
+test_editor_autosave_and_manual_save_recreate_deleted_recovery (test_preview_certification.RecoveryTests.test_editor_autosave_and_manual_save_recreate_deleted_recovery) ... ok
+test_named_project_open_reports_recovery_failure (test_preview_certification.RecoveryTests.test_named_project_open_reports_recovery_failure) ... ok
+test_recreate_deleted_file_with_unchanged_binary_assets (test_preview_certification.RecoveryTests.test_recreate_deleted_file_with_unchanged_binary_assets) ... ok
+test_skips_and_callback_warnings_are_not_passes (test_preview_certification.SetupAndGateTests.test_skips_and_callback_warnings_are_not_passes) ... ok
+test_storage_probe_and_protected_game_data (test_preview_certification.SetupAndGateTests.test_storage_probe_and_protected_game_data) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.529s
+
+OK

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.build-venv/
+build-rc/
+dist-rc/
+.pytest_cache/
+
+# Visual Studio / local build and test state
+.vs/
+.vscode/
+*.vsidx
+*.suo
+*.user
+.venv/
+ReleaseChecks/

@@ -1,0 +1,13 @@
+test_toggle_and_clearance (test_preview_physics.PhysicsGUI.test_toggle_and_clearance) ... ok
+test_walk_collision_and_fly_bypass (test_preview_physics.PhysicsGUI.test_walk_collision_and_fly_bypass) ... ok
+test_cache_tracks_transforms_and_negative_coordinates (test_preview_physics.PhysicsTests.test_cache_tracks_transforms_and_negative_coordinates) ... ok
+test_gravity_and_no_floor_recovery (test_preview_physics.PhysicsTests.test_gravity_and_no_floor_recovery) ... ok
+test_high_step_and_floor_above (test_preview_physics.PhysicsTests.test_high_step_and_floor_above) ... ok
+test_stairs_and_ceiling (test_preview_physics.PhysicsTests.test_stairs_and_ceiling) ... ok
+test_terrain_and_clearance (test_preview_physics.PhysicsTests.test_terrain_and_clearance) ... ok
+test_wall_and_sliding_sprint (test_preview_physics.PhysicsTests.test_wall_and_sliding_sprint) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 6.325s
+
+OK

@@ -1,0 +1,54 @@
+{
+  "version": "0.9.6-preview.19",
+  "utc": "2026-12-02T13:00:43.988708+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_edit_priority",
+    "test_focus_view",
+    "test_gpu"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_edit_priority",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 13.389,
+      "tests": 11,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_edit_priority.log"
+    },
+    {
+      "module": "test_focus_view",
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 6.178,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_focus_view.log"
+    },
+    {
+      "module": "test_gpu",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.095,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_gpu.log"
+    }
+  ],
+  "summary": {
+    "modules": 3,
+    "tests_reported": 21,
+    "skipped": 0,
+    "nonpassing_modules": [
+      "test_focus_view"
+    ]
+  }
+}

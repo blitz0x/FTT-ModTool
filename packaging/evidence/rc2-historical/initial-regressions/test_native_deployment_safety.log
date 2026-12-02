@@ -1,0 +1,11 @@
+test_build_status_detects_edits (test_native_deployment_safety.DeploymentTests.test_build_status_detects_edits) ... ok
+test_disable_and_launch_preserve_saves_and_build (test_native_deployment_safety.DeploymentTests.test_disable_and_launch_preserve_saves_and_build) ... ok
+test_disable_refuses_foreign_and_pending_recovery (test_native_deployment_safety.DeploymentTests.test_disable_refuses_foreign_and_pending_recovery) ... ok
+test_disable_rollback_on_write_error (test_native_deployment_safety.DeploymentTests.test_disable_rollback_on_write_error) ... ok
+test_first_publish_failure_leaves_no_deployed_files (test_native_deployment_safety.DeploymentTests.test_first_publish_failure_leaves_no_deployed_files) ... ok
+test_update_rolls_back_plugin_assets_and_lists (test_native_deployment_safety.DeploymentTests.test_update_rolls_back_plugin_assets_and_lists) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.192s
+
+OK

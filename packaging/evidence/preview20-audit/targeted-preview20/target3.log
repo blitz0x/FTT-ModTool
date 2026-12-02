@@ -1,0 +1,4 @@
+test_preview20_toolbar: passed (1 tests, 8.0s)
+test_npc_placement: passed (11 tests, 11.3s)
+test_workflows: passed (16 tests, 24.9s)
+Report: /tmp/ftt20fix/evidence/target3/report.json

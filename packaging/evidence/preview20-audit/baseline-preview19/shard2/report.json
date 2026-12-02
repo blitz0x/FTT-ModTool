@@ -1,0 +1,384 @@
+{
+  "version": "0.9.6-preview.19",
+  "utc": "2026-12-02T13:15:23.448671+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_location_creation",
+    "test_native_interior_doors",
+    "test_npc_factions",
+    "test_npc_services",
+    "test_obj_import",
+    "test_original_landscape",
+    "test_original_preview_edit",
+    "test_outfit_auto_fit",
+    "test_outfit_skin_texture",
+    "test_paint_turntable",
+    "test_pbr_release_calibration",
+    "test_picker_visual",
+    "test_prefabs",
+    "test_preview_physics",
+    "test_project_delete_preview18",
+    "test_project_optimize",
+    "test_quest_polish",
+    "test_record_behavior",
+    "test_record_environment",
+    "test_record_objects",
+    "test_reference_groups",
+    "test_reference_shading",
+    "test_responsiveness",
+    "test_saved_roads",
+    "test_sculpt",
+    "test_shared_outfits",
+    "test_storage_stats",
+    "test_texture_only",
+    "test_tool_latency_cutaway",
+    "test_travel_npc_parity",
+    "test_visual_gameplay",
+    "test_window_policy",
+    "test_world_gates"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_location_creation",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 16.364,
+      "tests": 10,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_location_creation.log"
+    },
+    {
+      "module": "test_native_interior_doors",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.379,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_native_interior_doors.log"
+    },
+    {
+      "module": "test_npc_factions",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 5.499,
+      "tests": 11,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_npc_factions.log"
+    },
+    {
+      "module": "test_npc_services",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 16.343,
+      "tests": 12,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_npc_services.log"
+    },
+    {
+      "module": "test_obj_import",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 5.578,
+      "tests": 7,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_obj_import.log"
+    },
+    {
+      "module": "test_original_landscape",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 10.402,
+      "tests": 23,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_original_landscape.log"
+    },
+    {
+      "module": "test_original_preview_edit",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 32.874,
+      "tests": 19,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_original_preview_edit.log"
+    },
+    {
+      "module": "test_outfit_auto_fit",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.938,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_outfit_auto_fit.log"
+    },
+    {
+      "module": "test_outfit_skin_texture",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.523,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_outfit_skin_texture.log"
+    },
+    {
+      "module": "test_paint_turntable",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.591,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_paint_turntable.log"
+    },
+    {
+      "module": "test_pbr_release_calibration",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 14.685,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_pbr_release_calibration.log"
+    },
+    {
+      "module": "test_picker_visual",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 17.591,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_picker_visual.log"
+    },
+    {
+      "module": "test_prefabs",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 6.007,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_prefabs.log"
+    },
+    {
+      "module": "test_preview_physics",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 8.591,
+      "tests": 8,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_preview_physics.log"
+    },
+    {
+      "module": "test_project_delete_preview18",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 6.59,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_project_delete_preview18.log"
+    },
+    {
+      "module": "test_project_optimize",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 10.326,
+      "tests": 8,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_project_optimize.log"
+    },
+    {
+      "module": "test_quest_polish",
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 6.561,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_quest_polish.log"
+    },
+    {
+      "module": "test_record_behavior",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.997,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_record_behavior.log"
+    },
+    {
+      "module": "test_record_environment",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 5.6,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_record_environment.log"
+    },
+    {
+      "module": "test_record_objects",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 6.899,
+      "tests": 16,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_record_objects.log"
+    },
+    {
+      "module": "test_reference_groups",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 39.326,
+      "tests": 17,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_reference_groups.log"
+    },
+    {
+      "module": "test_reference_shading",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 32.193,
+      "tests": 16,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_reference_shading.log"
+    },
+    {
+      "module": "test_responsiveness",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 5.703,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_responsiveness.log"
+    },
+    {
+      "module": "test_saved_roads",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 5.58,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_saved_roads.log"
+    },
+    {
+      "module": "test_sculpt",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.316,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_sculpt.log"
+    },
+    {
+      "module": "test_shared_outfits",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.179,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_shared_outfits.log"
+    },
+    {
+      "module": "test_storage_stats",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 11.284,
+      "tests": 8,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_storage_stats.log"
+    },
+    {
+      "module": "test_texture_only",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.771,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_texture_only.log"
+    },
+    {
+      "module": "test_tool_latency_cutaway",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 24.497,
+      "tests": 18,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_tool_latency_cutaway.log"
+    },
+    {
+      "module": "test_travel_npc_parity",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 9.868,
+      "tests": 9,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_travel_npc_parity.log"
+    },
+    {
+      "module": "test_visual_gameplay",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.091,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_visual_gameplay.log"
+    },
+    {
+      "module": "test_window_policy",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.742,
+      "tests": 2,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_window_policy.log"
+    },
+    {
+      "module": "test_world_gates",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.049,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_world_gates.log"
+    }
+  ],
+  "summary": {
+    "modules": 33,
+    "tests_reported": 264,
+    "skipped": 0,
+    "nonpassing_modules": [
+      "test_quest_polish"
+    ]
+  }
+}

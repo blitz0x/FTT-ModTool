@@ -1,0 +1,11 @@
+test_bad_partition_retains_geometry (test_dismember_preview.DismemberPreviewTests.test_bad_partition_retains_geometry) ... ok
+test_names (test_dismember_preview.DismemberPreviewTests.test_names) ... ok
+test_ordinary_torso_sections_stay (test_dismember_preview.DismemberPreviewTests.test_ordinary_torso_sections_stay) ... ok
+test_overlap_preserves_visible_triangles (test_dismember_preview.DismemberPreviewTests.test_overlap_preserves_visible_triangles) ... ok
+test_real_cap_texture_path_filters_shape_not_other_material (test_dismember_preview.DismemberPreviewTests.test_real_cap_texture_path_filters_shape_not_other_material) ... ok
+test_visibility_and_cap_ids_in_mixed_mesh (test_dismember_preview.DismemberPreviewTests.test_visibility_and_cap_ids_in_mixed_mesh) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.007s
+
+OK

@@ -1,0 +1,78 @@
+{
+  "version": "0.9.6-preview.20",
+  "utc": "2026-12-02T13:15:59.743927+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_focus_view",
+    "test_focus_parity",
+    "test_nvforever_console",
+    "test_workflows",
+    "test_world_toolbar"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_focus_view",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 13.873,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_focus_view.log"
+    },
+    {
+      "module": "test_focus_parity",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 22.494,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_focus_parity.log"
+    },
+    {
+      "module": "test_nvforever_console",
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 28.756,
+      "tests": 7,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_nvforever_console.log"
+    },
+    {
+      "module": "test_workflows",
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 23.164,
+      "tests": 16,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_workflows.log"
+    },
+    {
+      "module": "test_world_toolbar",
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 8.116,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_world_toolbar.log"
+    }
+  ],
+  "summary": {
+    "modules": 5,
+    "tests_reported": 34,
+    "skipped": 0,
+    "nonpassing_modules": [
+      "test_nvforever_console",
+      "test_workflows",
+      "test_world_toolbar"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+test_independent_overlapping_rooms_and_exterior (test_interior_nav_export.NativeInteriorTests.test_independent_overlapping_rooms_and_exterior) ... ok
+test_multiworld_remap_and_persistence (test_interior_nav_export.NativeInteriorTests.test_multiworld_remap_and_persistence) ... ok
+test_ramp_and_step_gap (test_interior_nav_export.NativeInteriorTests.test_ramp_and_step_gap) ... ok
+test_selective_export_and_archive (test_interior_nav_export.NativeInteriorTests.test_selective_export_and_archive) ... ok
+test_stacked_and_blocked (test_interior_nav_export.NativeInteriorTests.test_stacked_and_blocked) ... ok
+test_stale_missing_and_opt_in (test_interior_nav_export.NativeInteriorTests.test_stale_missing_and_opt_in) ... ok
+test_ui_toggle_and_undo (test_interior_nav_export.NativeInteriorTests.test_ui_toggle_and_undo) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.867s
+
+OK

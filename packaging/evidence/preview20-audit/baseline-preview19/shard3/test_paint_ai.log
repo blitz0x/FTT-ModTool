@@ -1,0 +1,16 @@
+test_empty_cancel_stale_and_persistence (test_paint_ai.AIEditTests.test_empty_cancel_stale_and_persistence) ... ok
+test_exact_mask_and_undo (test_paint_ai.AIEditTests.test_exact_mask_and_undo) ... ok
+test_offline_mask_contract (test_paint_ai.AIEditTests.test_offline_mask_contract) ... ok
+test_worker_native_mask_and_flux_dispatch (test_paint_ai.AIEditTests.test_worker_native_mask_and_flux_dispatch) ... Using Standard, 768px generation; final DDS size is independent.
+Local generation complete.
+Using Standard, 1024px generation; final DDS size is independent.
+Local generation complete.
+Using Standard, 1024px generation; final DDS size is independent.
+Local generation complete.
+ok
+test_high_res_workflow (test_paint_ai.AIGuiTests.test_high_res_workflow) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 13.198s
+
+OK

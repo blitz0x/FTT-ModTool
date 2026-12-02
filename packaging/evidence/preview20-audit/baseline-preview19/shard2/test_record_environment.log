@@ -1,0 +1,10 @@
+test_colors_and_preservation (test_record_environment.EnvironmentTests.test_colors_and_preservation) ... ok
+test_dlc (test_record_environment.EnvironmentTests.test_dlc) ... ok
+test_full_project (test_record_environment.EnvironmentTests.test_full_project) ... ok
+test_gui (test_record_environment.EnvironmentTests.test_gui) ... ok
+test_protected_layout (test_record_environment.EnvironmentTests.test_protected_layout) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.666s
+
+OK

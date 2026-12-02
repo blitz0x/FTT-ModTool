@@ -1,0 +1,6 @@
+test_focus_view: passed (4 tests, 13.9s)
+test_focus_parity: passed (3 tests, 22.5s)
+test_nvforever_console: failed (7 tests, 28.8s)
+test_workflows: failed (16 tests, 23.2s)
+test_world_toolbar: failed (4 tests, 8.1s)
+Report: /tmp/ftt20fix/evidence/target1/report.json

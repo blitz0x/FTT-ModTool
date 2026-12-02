@@ -1,0 +1,18 @@
+test_import_with_box (test_collision.CollisionTests.test_import_with_box) ... ok
+test_invalid_and_existing (test_collision.CollisionTests.test_invalid_and_existing) ... ok
+test_native_blocks_and_geometry (test_collision.CollisionTests.test_native_blocks_and_geometry) ... ok
+test_planar_and_offset (test_collision.CollisionTests.test_planar_and_offset) ... ok
+test_project_save_publish (test_collision.CollisionTests.test_project_save_publish) ... ok
+test_studio_overlay_and_undo (test_collision.CollisionTests.test_studio_overlay_and_undo) ... ok
+test_geometry (test_obj_import.ObjTests.test_geometry) ... ok
+test_project_roundtrip (test_obj_import.ObjTests.test_project_roundtrip) ... ok
+test_reject (test_obj_import.ObjTests.test_reject) ... ok
+test_bad_inputs (test_asset_workshop.WorkshopTests.test_bad_inputs) ... ok
+test_copy_and_block_sizes (test_asset_workshop.WorkshopTests.test_copy_and_block_sizes) ... ok
+test_preview_and_export (test_asset_workshop.WorkshopTests.test_preview_and_export) ... ok
+test_ui (test_asset_workshop.WorkshopTests.test_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.321s
+
+OK

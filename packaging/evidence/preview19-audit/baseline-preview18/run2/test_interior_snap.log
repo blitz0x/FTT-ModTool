@@ -1,0 +1,11 @@
+test_four_edges (test_interior_snap.SnapMath.test_four_edges) ... ok
+test_grid_and_off (test_interior_snap.SnapMath.test_grid_and_off) ... ok
+test_grid_priority_missing_and_diagonal (test_interior_snap.SnapMath.test_grid_priority_missing_and_diagonal) ... ok
+test_offset_model_rotated_scaled (test_interior_snap.SnapMath.test_offset_model_rotated_scaled) ... ok
+test_out_of_range_self_and_other_level (test_interior_snap.SnapMath.test_out_of_range_self_and_other_level) ... ok
+test_placement_drag_undo_preferences (test_interior_snap.SnapUI.test_placement_drag_undo_preferences) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.859s
+
+OK

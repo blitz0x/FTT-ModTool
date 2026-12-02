@@ -1,0 +1,8 @@
+test_gui (test_gameplay_events.EventTests.test_gui) ... ok
+test_invalid (test_gameplay_events.EventTests.test_invalid) ... ok
+test_roundtrip_and_export (test_gameplay_events.EventTests.test_roundtrip_and_export) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.344s
+
+OK

@@ -1,0 +1,12 @@
+test_cross_reference_and_stable_identity (test_record_dependencies.DependencyTests.test_cross_reference_and_stable_identity) ... ok
+test_cross_reference_from_opaque_record_preserves_bytes (test_record_dependencies.DependencyTests.test_cross_reference_from_opaque_record_preserves_bytes) ... ok
+test_gui_cross_reference_and_summary (test_record_dependencies.DependencyTests.test_gui_cross_reference_and_summary) ... ok
+test_mixed_dlc_override_and_embedded_refs (test_record_dependencies.DependencyTests.test_mixed_dlc_override_and_embedded_refs) ... ok
+test_no_unused_masters_and_legacy (test_record_dependencies.DependencyTests.test_no_unused_masters_and_legacy) ... ok
+test_transitive_dependency (test_record_dependencies.DependencyTests.test_transitive_dependency) ... ok
+test_wrong_type_and_missing_external (test_record_dependencies.DependencyTests.test_wrong_type_and_missing_external) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.087s
+
+OK

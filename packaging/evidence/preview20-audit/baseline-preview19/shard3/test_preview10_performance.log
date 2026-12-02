@@ -1,0 +1,12 @@
+test_changed_asset_and_external_conflict (test_preview10_performance.IncrementalPerformanceTests.test_changed_asset_and_external_conflict) ... ok
+test_named_save_does_not_encode_unchanged_terrain_or_assets (test_preview10_performance.IncrementalPerformanceTests.test_named_save_does_not_encode_unchanged_terrain_or_assets) ... ok
+test_recovery_reads_only_changed_metadata (test_preview10_performance.IncrementalPerformanceTests.test_recovery_reads_only_changed_metadata) ... ok
+test_switch_and_edit_uses_disk_slot_not_current_slot (test_preview10_performance.IncrementalPerformanceTests.test_switch_and_edit_uses_disk_slot_not_current_slot) ... ok
+test_worker_uses_full_baseline_for_background_and_manual_save (test_preview10_performance.IncrementalPerformanceTests.test_worker_uses_full_baseline_for_background_and_manual_save) ... ok
+test_existing_eviction_policy (test_preview10_performance.MeshBudgetTests.test_existing_eviction_policy) ... ok
+test_replacement_eviction_and_clear (test_preview10_performance.MeshBudgetTests.test_replacement_eviction_and_clear) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.358s
+
+OK

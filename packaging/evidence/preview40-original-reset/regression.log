@@ -1,0 +1,45 @@
+test_clean_reset_and_export (test_original_exterior_reset.ResetData.test_clean_reset_and_export) ... ok
+test_dependencies_preserve_content (test_original_exterior_reset.ResetData.test_dependencies_preserve_content) ... ok
+test_interior_not_reset (test_original_exterior_reset.ResetData.test_interior_not_reset) ... ok
+test_remove_cancel_undo_redo (test_original_exterior_reset.ResetUI.test_remove_cancel_undo_redo) ... ok
+test_inclusion_is_project_metadata_only (test_original_locations.IncludedOriginalAreas.test_inclusion_is_project_metadata_only) ... ok
+test_interior_with_gate_and_npc (test_original_locations.OriginalExport.test_interior_with_gate_and_npc) ... ok
+test_invalid_and_atomic (test_original_locations.OriginalExport.test_invalid_and_atomic) ... ok
+test_mojave_and_roundtrip (test_original_locations.OriginalExport.test_mojave_and_roundtrip) ... ok
+test_home_and_browse (test_original_locations.OriginalUI.test_home_and_browse) ... ok
+test_visual_placement_draft_and_save (test_original_locations.OriginalVisual.test_visual_placement_draft_and_save) ... ok
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+test_cancel (test_project_content_removal.RemovalTests.test_cancel) ... ok
+test_native_export_after_removal (test_project_content_removal.RemovalTests.test_native_export_after_removal) ... ok
+test_npc_dependency_and_remove (test_project_content_removal.RemovalTests.test_npc_dependency_and_remove) ... ok
+test_remote_interior_and_exterior (test_project_content_removal.RemovalTests.test_remote_interior_and_exterior) ... ok
+test_remove_interior_and_undo (test_project_content_removal.RemovalTests.test_remove_interior_and_undo) ... ok
+test_remove_primary_keeps_project (test_project_content_removal.RemovalTests.test_remove_primary_keeps_project) ... ok
+test_export_interior_exterior_and_multiworld (test_original_scenery.SceneryExport.test_export_interior_exterior_and_multiworld) ... ok
+test_invalid_cross_cell_atomic (test_original_scenery.SceneryExport.test_invalid_cross_cell_atomic) ... ok
+test_preserve_winning_world_and_cell (test_original_scenery.SceneryExport.test_preserve_winning_world_and_cell) ... ok
+test_transform_and_disable_only_safe_ref (test_original_scenery.SceneryExport.test_transform_and_disable_only_safe_ref) ... ok
+test_place_transform_undo_navigation (test_original_scenery.SceneryUI.test_place_transform_undo_navigation) ... ok
+test_browser_layout_and_open (test_original_workspace.Integration.test_browser_layout_and_open) ... ok
+test_metadata_add_no_full_snapshot_or_write (test_original_workspace.Integration.test_metadata_add_no_full_snapshot_or_write) ... ok
+test_reuse_encoded_world (test_original_workspace.Integration.test_reuse_encoded_world) ... ok
+test_tabs_npc_placement_and_undo (test_original_workspace.Integration.test_tabs_npc_placement_and_undo) ... ok
+test_original_cancel (test_player_home_original.PlayerHome.test_original_cancel) ... ok
+test_original_wizard_and_native_export (test_player_home_original.PlayerHome.test_original_wizard_and_native_export) ... ok
+test_combined_contents_actions (test_home_explorer.HomeExplorerTests.test_combined_contents_actions) ... ok
+test_embedded_actions_and_layout (test_home_explorer.HomeExplorerTests.test_embedded_actions_and_layout) ... ok
+test_live_contents_and_navigation_no_disk_write (test_home_explorer.HomeExplorerTests.test_live_contents_and_navigation_no_disk_write) ... ok
+test_project_maintenance_moved_to_file_menu (test_home_explorer.HomeExplorerTests.test_project_maintenance_moved_to_file_menu) ... ok
+test_refresh_after_undo_and_project_change (test_home_explorer.HomeExplorerTests.test_refresh_after_undo_and_project_change) ... ok
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 16.343s
+
+OK

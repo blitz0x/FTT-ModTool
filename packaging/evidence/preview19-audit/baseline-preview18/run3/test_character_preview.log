@@ -1,0 +1,15 @@
+test_assembly_comparison_and_reset (test_character_preview.CharacterPreviewTests.test_assembly_comparison_and_reset) ... ok
+test_face_body_texture_workspaces (test_character_preview.CharacterPreviewTests.test_face_body_texture_workspaces) ... ok
+test_material_palette_is_modeless_and_persistent (test_character_preview.CharacterPreviewTests.test_material_palette_is_modeless_and_persistent) ... ok
+test_missing_outfit_falls_back_to_body (test_character_preview.CharacterPreviewTests.test_missing_outfit_falls_back_to_body) ... ok
+test_opengl_before_after_pixels (test_character_preview.CharacterPreviewTests.test_opengl_before_after_pixels) ... ok
+test_paint_head_mapping_and_private_texture (test_character_preview.CharacterPreviewTests.test_paint_head_mapping_and_private_texture) ... ok
+test_pan_in_screen_plane (test_character_preview.CharacterPreviewTests.test_pan_in_screen_plane) ... ok
+test_search_and_outfit (test_character_preview.CharacterPreviewTests.test_search_and_outfit) ... ok
+test_selected_texture_can_open_2d_painter (test_character_preview.CharacterPreviewTests.test_selected_texture_can_open_2d_painter) ... ok
+test_ui_search_compare_and_camera (test_character_preview.CharacterPreviewTests.test_ui_search_compare_and_camera) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 9.832s
+
+OK

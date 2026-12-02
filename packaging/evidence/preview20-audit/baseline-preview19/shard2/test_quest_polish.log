@@ -1,0 +1,17 @@
+test_multi_step_guidance (test_quest_polish.QuestPolishTests.test_multi_step_guidance) ... ok
+test_template_card_applies_and_retains_edits_on_cancel (test_quest_polish.QuestPolishTests.test_template_card_applies_and_retains_edits_on_cancel) ... ok
+test_validation_and_resize (test_quest_polish.QuestPolishTests.test_validation_and_resize) ... FAIL
+
+======================================================================
+FAIL: test_validation_and_resize (test_quest_polish.QuestPolishTests.test_validation_and_resize)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt20/FTT_ModTool_0.9.6-preview.19/TestSuite.zip/test_quest_polish.py", line 18, in test_validation_and_resize
+    w=self.w;w.fields['name'].set('Supplies');w.choose_starter('Scavenger / collection');w.item_ids['task_item']=0x999;w.fields['task_count'].set('oops');w.next_page();self.assertEqual(w.page,0);self.assertIn('whole number',w.status.get());w.fields['task_count'].set('3');w.next_page();self.assertEqual(w.page,1);self.assertEqual(float(w.progress['value']),2);w.geometry('670x540');self.a.update();self.assertFalse(w.summary_panel.winfo_manager());w.geometry('980x760');self.a.update();self.assertTrue(w.summary_panel.winfo_manager());w.next_page();w.next_page();w.fields['xp'].set('no');w.next_page();self.assertEqual(w.page,3);self.assertIn('Experience reward',w.status.get());w.fields['xp'].set('100');w.next_page();self.assertEqual(w.page,4);self.assertIn('Validation passed',w.review_text.get('1.0','end'))
+                                                                                                                                                                                                                                                                                                                                                                                                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pack' is not false
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.657s
+
+FAILED (failures=1)

@@ -1,0 +1,21 @@
+test_binary_project_export_matches_original (test_project_characters.ProjectCharacterTests.test_binary_project_export_matches_original) ... ok
+test_race_unknown_and_malformed_fields_block_with_details (test_project_characters.ProjectCharacterTests.test_race_unknown_and_malformed_fields_block_with_details) ... ok
+test_shape_bake_and_round_trip (test_project_characters.ProjectCharacterTests.test_shape_bake_and_round_trip) ... ok
+test_shape_only_export_standalone (test_project_characters.ProjectCharacterTests.test_shape_only_export_standalone) ... ok
+test_source_change_blocks_archive (test_project_characters.ProjectCharacterTests.test_source_change_blocks_archive) ... ok
+test_transformed_writer (test_project_characters.ProjectCharacterTests.test_transformed_writer) ... ok
+test_two_npcs_and_shared_conflict (test_project_characters.ProjectCharacterTests.test_two_npcs_and_shared_conflict) ... ok
+test_ui_save_and_reload (test_project_characters.ProjectCharacterTests.test_ui_save_and_reload) ... ok
+test_unavailable_shape_blocks_export_but_saves_draft (test_project_characters.ProjectCharacterTests.test_unavailable_shape_blocks_export_but_saves_draft) ... ok
+test_character_browse_direct_and_independent (test_workflows.WorkflowTests.test_character_browse_direct_and_independent) ... ok
+test_character_deploy_reuses_owned_target (test_workflows.WorkflowTests.test_character_deploy_reuses_owned_target) ... ok
+test_character_only_archive_excludes_world (test_workflows.WorkflowTests.test_character_only_archive_excludes_world) ... ok
+test_home_has_single_game_setup_button (test_workflows.WorkflowTests.test_home_has_single_game_setup_button) ... ok
+test_home_project_flow (test_workflows.WorkflowTests.test_home_project_flow) ... ok
+test_resume_saved_from_main_window (test_workflows.WorkflowTests.test_resume_saved_from_main_window) ... ok
+test_startup_and_switch_preserves_world (test_workflows.WorkflowTests.test_startup_and_switch_preserves_world) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 21.233s
+
+OK

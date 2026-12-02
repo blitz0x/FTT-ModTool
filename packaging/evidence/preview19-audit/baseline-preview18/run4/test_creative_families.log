@@ -1,0 +1,13 @@
+test_architecture_validation (test_creative_families.FamilyTests.test_architecture_validation) ... ok
+test_family_dispatch (test_creative_families.FamilyTests.test_family_dispatch) ... ok
+test_family_install_isolated (test_creative_families.FamilyTests.test_family_install_isolated) ... ok
+test_flux_generation_contract (test_creative_families.FamilyTests.test_flux_generation_contract) ... Using Low VRAM, 768px generation; final DDS size is independent.
+Local generation complete.
+ok
+test_gui_switching (test_creative_families.FamilyTests.test_gui_switching) ... ok
+test_profiles (test_creative_families.FamilyTests.test_profiles) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.781s
+
+OK

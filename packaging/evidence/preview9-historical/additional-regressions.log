@@ -1,0 +1,56 @@
+test_all_opcodes_multiple_references (test_quest_actions.QuestActions.test_all_opcodes_multiple_references) ... ok
+test_cross_quest_start (test_quest_actions.QuestActions.test_cross_quest_start) ... ok
+test_dlc_multiworld_actual_export (test_quest_actions.QuestActions.test_dlc_multiworld_actual_export) ... ok
+test_legacy_cache_ignored_and_recompile (test_quest_actions.QuestActions.test_legacy_cache_ignored_and_recompile) ... ok
+test_manual_source_validation (test_quest_actions.QuestActions.test_manual_source_validation) ... ok
+test_native_bytes_and_publish (test_quest_actions.QuestActions.test_native_bytes_and_publish) ... ok
+test_ui (test_quest_actions.QuestActions.test_ui) ... ok
+test_validate_action_targets (test_quest_actions.QuestActions.test_validate_action_targets) ... ok
+test_bad_trigger (test_gameplay_actor_triggers.ActorTriggerTests.test_bad_trigger) ... ok
+test_combat_example (test_gameplay_actor_triggers.ActorTriggerTests.test_combat_example) ... ok
+test_npc_attachment_without_quest (test_gameplay_actor_triggers.ActorTriggerTests.test_npc_attachment_without_quest) ... ok
+test_player_triggers (test_gameplay_actor_triggers.ActorTriggerTests.test_player_triggers) ... ok
+test_generic_vs_unrelated_quest (test_voice_eligibility.VoiceEligibilityTests.test_generic_vs_unrelated_quest) ... ok
+test_or_groups_and_target_conditions (test_voice_eligibility.VoiceEligibilityTests.test_or_groups_and_target_conditions) ... ok
+test_original_actor_and_identity_race_sex_class (test_voice_eligibility.VoiceEligibilityTests.test_original_actor_and_identity_race_sex_class) ... ok
+test_preserve_hidden_saved_take (test_voice_eligibility.VoiceEligibilityTests.test_preserve_hidden_saved_take) ... ok
+test_quest_membership_and_actual_clone_faction (test_voice_eligibility.VoiceEligibilityTests.test_quest_membership_and_actual_clone_faction) ... ok
+test_voice_list_and_stage_conditions (test_voice_eligibility.VoiceEligibilityTests.test_voice_list_and_stage_conditions) ... ok
+test_all_calls (test_native_gameplay_calls.NativeGameplayCalls.test_all_calls) ... ok
+test_gui_probe (test_native_gameplay_calls.NativeGameplayCalls.test_gui_probe) ... ok
+test_invalid_calls_rollback (test_native_gameplay_calls.NativeGameplayCalls.test_invalid_calls_rollback) ... ok
+test_probe (test_native_gameplay_calls.NativeGameplayCalls.test_probe) ... ok
+test_real_plugin (test_native_gameplay_calls.NativeGameplayCalls.test_real_plugin) ... ok
+test_registered_item_master_and_dependency (test_native_gameplay_calls.NativeGameplayCalls.test_registered_item_master_and_dependency) ... ok
+test_catalogue (test_gameplay_studio.GameplayTests.test_catalogue) ... ok
+test_create_export_roundtrip (test_gameplay_studio.GameplayTests.test_create_export_roundtrip) ... ok
+test_gui (test_gameplay_studio.GameplayTests.test_gui) ... ok
+test_home_contents_scripts (test_gameplay_studio.GameplayTests.test_home_contents_scripts) ... ok
+test_accessibility_actions (test_narrative.NarrativeTests.test_accessibility_actions) ... ok
+test_existing_actor (test_narrative.NarrativeTests.test_existing_actor) ... ok
+test_export (test_narrative.NarrativeTests.test_export) ... ok
+test_interior_placement (test_narrative.NarrativeTests.test_interior_placement) ... ok
+test_reject_missing_speaker_and_atomic (test_narrative.NarrativeTests.test_reject_missing_speaker_and_atomic) ... ok
+test_switch_and_save (test_narrative.NarrativeTests.test_switch_and_save) ... ok
+test_ui_workflow (test_narrative.NarrativeTests.test_ui_workflow) ... ok
+test_block_placement (test_export_selection.SelectionTests.test_block_placement) ... ok
+test_block_speaker (test_export_selection.SelectionTests.test_block_speaker) ... ok
+test_interiors_and_connections (test_export_selection.SelectionTests.test_interiors_and_connections) ... ok
+test_mo2_resource_cleanup (test_export_selection.SelectionTests.test_mo2_resource_cleanup) ... ok
+test_original_area_block (test_export_selection.SelectionTests.test_original_area_block) ... ok
+test_primary_and_secondary_stable (test_export_selection.SelectionTests.test_primary_and_secondary_stable) ... ok
+test_primary_only_excluded_no_world (test_export_selection.SelectionTests.test_primary_only_excluded_no_world) ... ok
+test_quest_and_npc_excluded (test_export_selection.SelectionTests.test_quest_and_npc_excluded) ... ok
+test_save_switch (test_export_selection.SelectionTests.test_save_switch) ... ok
+test_shared_body_assets_filtered (test_export_selection.SelectionTests.test_shared_body_assets_filtered) ... ok
+test_ui_undo (test_export_selection.SelectionTests.test_ui_undo) ... ok
+test_export (test_object_events.ObjectEventTests.test_export) ... ok
+test_graph (test_object_events.ObjectEventTests.test_graph) ... ok
+test_multiworld_and_dlc_dependency (test_object_events.ObjectEventTests.test_multiworld_and_dlc_dependency) ... ok
+test_npc_graph (test_object_events.ObjectEventTests.test_npc_graph) ... ok
+test_reject_inherited_and_missing (test_object_events.ObjectEventTests.test_reject_inherited_and_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 6.778s
+
+OK

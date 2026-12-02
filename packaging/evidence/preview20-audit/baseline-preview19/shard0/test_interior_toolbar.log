@@ -1,0 +1,9 @@
+test_all_controls_unobscured_at_common_sizes (test_interior_toolbar.InteriorToolbarLayout.test_all_controls_unobscured_at_common_sizes) ... ok
+test_shared_camera_and_wireframe (test_interior_toolbar.InteriorToolbarLayout.test_shared_camera_and_wireframe) ... ok
+test_sidebar_order_matches_requested_layout (test_interior_toolbar.InteriorToolbarLayout.test_sidebar_order_matches_requested_layout) ... ok
+test_snap_status_does_not_change_viewport_geometry (test_interior_toolbar.InteriorToolbarLayout.test_snap_status_does_not_change_viewport_geometry) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 6.321s
+
+OK

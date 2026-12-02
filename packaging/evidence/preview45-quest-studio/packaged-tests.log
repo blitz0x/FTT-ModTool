@@ -1,0 +1,21 @@
+test_basic_commit_and_overview (test_quest_studio.QuestStudioTests.test_basic_commit_and_overview) ... ok
+test_branch_cancel_returns_and_selected_template (test_quest_studio.QuestStudioTests.test_branch_cancel_returns_and_selected_template) ... ok
+test_catalog_search_and_cancel (test_quest_studio.QuestStudioTests.test_catalog_search_and_cancel) ... ok
+test_compact_layout_and_editor_handoff (test_quest_studio.QuestStudioTests.test_compact_layout_and_editor_handoff) ... FAIL
+test_sequence_selected_and_cancel (test_quest_studio.QuestStudioTests.test_sequence_selected_and_cancel) ... ok
+
+======================================================================
+FAIL: test_compact_layout_and_editor_handoff (test_quest_studio.QuestStudioTests.test_compact_layout_and_editor_handoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt45/FTT_ModTool_0.9.6-preview.44/TestSuite.zip/test_quest_studio.py", line 30, in test_compact_layout_and_editor_handoff
+    g=self.g;set_size(g,'680x480');self.a.update();self.assertTrue(g.launch_button.winfo_viewable());self.assertGreater(g.launch_button.winfo_width(),60);self.assertLessEqual(g.launch_button.winfo_rooty()+g.launch_button.winfo_height(),g.winfo_rooty()+g.winfo_height());self.assertGreater(g.tree.winfo_width(),170)
+             ~~~~~~~~^^^^^^^^^^^^^
+  File "/tmp/ftt45/FTT_ModTool_0.9.6-preview.44/TestSuite.zip/window_size_fixture.py", line 17, in set_size
+    raise AssertionError(f'Window manager did not apply requested width {expected}: {window.winfo_width()}')
+AssertionError: Window manager did not apply requested width 680: 880
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.075s
+
+FAILED (failures=1)

@@ -1,0 +1,21 @@
+test_approximate_local_hair_placement (test_hair_studio.HairTests.test_approximate_local_hair_placement) ... ok
+test_blended_hair_pixels (test_hair_studio.HairTests.test_blended_hair_pixels) ... ok
+test_contextual_candidate_and_inspection (test_hair_studio.HairTests.test_contextual_candidate_and_inspection) ... ok
+test_fixed_color_and_texture_isolation (test_hair_studio.HairTests.test_fixed_color_and_texture_isolation) ... ok
+test_preview_and_ui (test_hair_studio.HairTests.test_preview_and_ui) ... ok
+test_rear_scalp_clearance_preview_only (test_hair_studio.HairTests.test_rear_scalp_clearance_preview_only) ... ok
+test_selection_color_export_and_project (test_hair_studio.HairTests.test_selection_color_export_and_project) ... ok
+test_binary_project_export_matches_original (test_project_characters.ProjectCharacterTests.test_binary_project_export_matches_original) ... ok
+test_race_unknown_and_malformed_fields_block_with_details (test_project_characters.ProjectCharacterTests.test_race_unknown_and_malformed_fields_block_with_details) ... ok
+test_shape_bake_and_round_trip (test_project_characters.ProjectCharacterTests.test_shape_bake_and_round_trip) ... ok
+test_shape_only_export_standalone (test_project_characters.ProjectCharacterTests.test_shape_only_export_standalone) ... ok
+test_source_change_blocks_archive (test_project_characters.ProjectCharacterTests.test_source_change_blocks_archive) ... ok
+test_transformed_writer (test_project_characters.ProjectCharacterTests.test_transformed_writer) ... ok
+test_two_npcs_and_shared_conflict (test_project_characters.ProjectCharacterTests.test_two_npcs_and_shared_conflict) ... ok
+test_ui_save_and_reload (test_project_characters.ProjectCharacterTests.test_ui_save_and_reload) ... ok
+test_unavailable_shape_blocks_export_but_saves_draft (test_project_characters.ProjectCharacterTests.test_unavailable_shape_blocks_export_but_saves_draft) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 5.496s
+
+OK

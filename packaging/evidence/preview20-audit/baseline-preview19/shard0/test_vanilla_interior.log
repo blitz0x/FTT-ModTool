@@ -1,0 +1,8 @@
+test_gui_draft_cancel_save_export_and_undo (test_vanilla_interior.VanillaInteriorTests.test_gui_draft_cancel_save_export_and_undo) ... ok
+test_pick_surface_and_plane (test_vanilla_interior.VanillaInteriorTests.test_pick_surface_and_plane) ... ok
+test_scene_reads_only_requested_cell (test_vanilla_interior.VanillaInteriorTests.test_scene_reads_only_requested_cell) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.135s
+
+OK

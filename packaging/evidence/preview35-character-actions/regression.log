@@ -1,0 +1,15 @@
+..........................F............
+======================================================================
+FAIL: test_gui_correction_brush_and_save (test_outfit_fit.OutfitFitTests.test_gui_correction_brush_and_save)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt35tests/test_outfit_fit.py", line 95, in test_gui_correction_brush_and_save
+    self.assertTrue(found);w.release_left(1,SimpleNamespace(x=x+12,y=y));self.assertTrue(w.character.outfit_corrections);self.assertEqual(w.character.shape_values,{});self.assertEqual(w.models[1].camera,cam)
+                                                                                                                                                                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Camer[44 chars]0, z=50.0, width=651, height=584, extent=100.0, exaggeration=1) != Camer[44 chars]0, z=50.0, width=652, height=584, extent=100.0, exaggeration=1)
+
+----------------------------------------------------------------------
+Ran 39 tests in 11.856s
+
+FAILED (failures=1)
+EXIT:1

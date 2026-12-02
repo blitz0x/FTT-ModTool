@@ -1,0 +1,8 @@
+test_game_folder_applied_after_successful_index (test_game_setup.SetupTests.test_game_folder_applied_after_successful_index) ... ok
+test_paths_and_discovery (test_game_setup.SetupTests.test_paths_and_discovery) ... ok
+test_shared_setup_cancel_and_apply (test_game_setup.SetupTests.test_shared_setup_cancel_and_apply) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.406s
+
+OK

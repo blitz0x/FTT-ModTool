@@ -1,0 +1,10 @@
+test_comparison_raw_and_isolation (test_hair_preview_fit.PreviewFitTests.test_comparison_raw_and_isolation) ... ok
+test_different_styles_have_independent_defaults_and_manual_overrides (test_hair_preview_fit.PreviewFitTests.test_different_styles_have_independent_defaults_and_manual_overrides) ... ok
+test_local_attachment_calibration_and_saved_override (test_hair_preview_fit.PreviewFitTests.test_local_attachment_calibration_and_saved_override) ... ok
+test_scales_about_skull_and_offsets (test_hair_preview_fit.PreviewFitTests.test_scales_about_skull_and_offsets) ... ok
+test_validation (test_hair_preview_fit.PreviewFitTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.225s
+
+OK

@@ -1,0 +1,28 @@
+test_dlc_assignment_and_archive (test_record_integration.IntegrationTests.test_dlc_assignment_and_archive) ... ok
+test_gui_assignment_usage_navigation (test_record_integration.IntegrationTests.test_gui_assignment_usage_navigation) ... ok
+test_single_and_multiworld_assignment (test_record_integration.IntegrationTests.test_single_and_multiworld_assignment) ... ok
+test_usage_and_legacy (test_record_integration.IntegrationTests.test_usage_and_legacy) ... ok
+test_bounded_height_and_texture_export (test_original_landscape.LandscapeTests.test_bounded_height_and_texture_export) ... ok
+test_gui_save_undo_preview (test_original_landscape.LandscapeTests.test_gui_save_undo_preview) ... ok
+test_invalid_slope_is_atomic (test_original_landscape.LandscapeTests.test_invalid_slope_is_atomic) ... ok
+test_official_and_project_mixed (test_original_landscape.OfficialEnvironmentTests.test_official_and_project_mixed) ... ok
+test_official_only_no_registry_dlc_and_archive (test_original_landscape.OfficialEnvironmentTests.test_official_only_no_registry_dlc_and_archive) ... ok
+test_readiness_warns_original_height (test_original_landscape.OfficialEnvironmentTests.test_readiness_warns_original_height) ... ok
+test_gui_original_assign_and_undo (test_original_landscape.OriginalEnvironmentTests.test_gui_original_assign_and_undo) ... ok
+test_original_environment_export_and_usage (test_original_landscape.OriginalEnvironmentTests.test_original_environment_export_and_usage) ... ok
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 8.326s
+
+OK

@@ -1,0 +1,8 @@
+test_retry_missing_draft (test_preview17_nav.Preview17.test_retry_missing_draft) ... ok
+test_scale_validation (test_preview17_nav.Preview17.test_scale_validation) ... ok
+test_summary (test_preview17_nav.Preview17.test_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.109s
+
+OK

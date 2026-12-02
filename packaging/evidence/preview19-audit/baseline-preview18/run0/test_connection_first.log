@@ -1,0 +1,9 @@
+test_create_using_picker_and_cancel (test_connection_first.ConnectionFirstTests.test_create_using_picker_and_cancel) ... ok
+test_larger_project_deduplicates_and_filters_destination (test_connection_first.ConnectionFirstTests.test_larger_project_deduplicates_and_filters_destination) ... ok
+test_small_window_all_controls_fit (test_connection_first.ConnectionFirstTests.test_small_window_all_controls_fit) ... ok
+test_two_doors_one_saved_connection_and_filter (test_connection_first.ConnectionFirstTests.test_two_doors_one_saved_connection_and_filter) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 6.615s
+
+OK

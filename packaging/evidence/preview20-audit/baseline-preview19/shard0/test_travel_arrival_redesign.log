@@ -1,0 +1,9 @@
+test_home_edit_undo_export_and_original_location (test_travel_arrival_redesign.HomeArrivalTests.test_home_edit_undo_export_and_original_location) ... ok
+test_home_validation_rollback_and_reset (test_travel_arrival_redesign.HomeArrivalTests.test_home_validation_rollback_and_reset) ... ok
+test_inline_move_aim_draft_and_cross_save (test_travel_arrival_redesign.InlineArrivalTests.test_inline_move_aim_draft_and_cross_save) ... ok
+test_world_gate_both_manual_poses_export (test_travel_arrival_redesign.InlineArrivalTests.test_world_gate_both_manual_poses_export) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 9.009s
+
+OK

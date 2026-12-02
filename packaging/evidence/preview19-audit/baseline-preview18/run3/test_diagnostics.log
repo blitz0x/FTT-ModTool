@@ -1,0 +1,17 @@
+test_abrupt_exit (test_diagnostics.DiagnosticsTests.test_abrupt_exit) ... Diagnostics: /tmp/tmpkov9zbb3
+Abnormal or unconfirmed exit. See /tmp/tmpkov9zbb3
+ok
+test_fatal_fault_trace_and_supervisor (test_diagnostics.DiagnosticsTests.test_fatal_fault_trace_and_supervisor) ... Diagnostics: /tmp/tmp9e2fn04r
+Abnormal or unconfirmed exit. See /tmp/tmp9e2fn04r
+ok
+test_normal_exit (test_diagnostics.DiagnosticsTests.test_normal_exit) ... Diagnostics: /tmp/tmpdwmrtxmq
+ok
+test_normal_runtime_and_sample (test_diagnostics.DiagnosticsTests.test_normal_runtime_and_sample) ... ValueError: callback test
+ok
+test_startup_exception_logged (test_diagnostics.DiagnosticsTests.test_startup_exception_logged) ... ok
+test_watchdog_writes_thread_snapshot (test_diagnostics.DiagnosticsTests.test_watchdog_writes_thread_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.305s
+
+OK

@@ -1,0 +1,9 @@
+test_blocked_nearest_and_missing (test_native_interior_doors.NativeInteriorDoorTests.test_blocked_nearest_and_missing) ... ok
+test_cross_world_selective_and_reopen (test_native_interior_doors.NativeInteriorDoorTests.test_cross_world_selective_and_reopen) ... ok
+test_mixed_exterior_interior (test_native_interior_doors.NativeInteriorDoorTests.test_mixed_exterior_interior) ... ok
+test_two_interior_doors_and_optout (test_native_interior_doors.NativeInteriorDoorTests.test_two_interior_doors_and_optout) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.264s
+
+OK

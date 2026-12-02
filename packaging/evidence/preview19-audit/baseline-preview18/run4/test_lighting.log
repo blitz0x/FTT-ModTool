@@ -1,0 +1,10 @@
+test_lighting_color_falloff_and_reset (test_lighting.LightGLTests.test_lighting_color_falloff_and_reset) ... ok
+test_editor_light_ghost_and_placement (test_lighting.LightTests.test_editor_light_ghost_and_placement) ... ok
+test_light_index_and_dlc_export (test_lighting.LightTests.test_light_index_and_dlc_export) ... ok
+test_lights_in_both_gl_editors_and_game_preview (test_lighting.LightTests.test_lights_in_both_gl_editors_and_game_preview) ... ok
+test_limits_and_preview_only (test_lighting.LightTests.test_limits_and_preview_only) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.162s
+
+OK

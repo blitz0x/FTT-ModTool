@@ -1,0 +1,17 @@
+.E........
+======================================================================
+ERROR: test_guarded_poll_and_export (test_quest_combat.CombatTests.test_guarded_poll_and_export)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt25tests/test_quest_combat.py", line 20, in test_guarded_poll_and_export
+    update(self.w.narrative,self.enemy,'OnLoad',parse_source('If GetDead == 0\nEndIf',self.w.narrative,attached=True))
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt25/FTT_ModTool_0.9.6-preview.24/ftt/narrative/quest_actions.py", line 267, in parse_source
+    except ValueError as exc:raise ValueError(f'Line {lineno}: {exc}') from None
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Line 1: Choose an explicit placed target for GetDead.
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.676s
+
+FAILED (errors=1)

@@ -1,0 +1,11 @@
+test_filter_selects_stable_exterior_slot_and_inline_transform (test_world_builder_parity.WorldBuilderParity.test_filter_selects_stable_exterior_slot_and_inline_transform) ... ok
+test_interior_library_and_scrub (test_world_builder_parity.WorldBuilderParity.test_interior_library_and_scrub) ... ok
+test_original_exterior_tools_are_shared_and_guarded (test_world_builder_parity.WorldBuilderParity.test_original_exterior_tools_are_shared_and_guarded) ... ok
+test_original_filter_duplicate_and_camera (test_world_builder_parity.WorldBuilderParity.test_original_filter_duplicate_and_camera) ... ok
+test_original_view_selector_and_tab_restore (test_world_builder_parity.WorldBuilderParity.test_original_view_selector_and_tab_restore) ... ok
+test_placement_controls_in_both_original_locations (test_world_builder_parity.WorldBuilderParity.test_placement_controls_in_both_original_locations) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 8.929s
+
+OK

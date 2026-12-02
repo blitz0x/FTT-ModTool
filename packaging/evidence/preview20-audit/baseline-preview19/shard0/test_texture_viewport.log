@@ -1,0 +1,22 @@
+test_8k_same_size_creative (test_texture_viewport.TextureViewportTests.test_8k_same_size_creative) ... ok
+test_8k_same_size_neural (test_texture_viewport.TextureViewportTests.test_8k_same_size_neural) ... ok
+test_archive_source_ignores_loose_override (test_texture_viewport.TextureViewportTests.test_archive_source_ignores_loose_override) ... ok
+test_dialog_can_preview_from_original_texture (test_texture_viewport.TextureViewportTests.test_dialog_can_preview_from_original_texture) ... ok
+test_dialog_viewports_and_same_size (test_texture_viewport.TextureViewportTests.test_dialog_viewports_and_same_size) ... FAIL
+test_fit_and_resize (test_texture_viewport.TextureViewportTests.test_fit_and_resize) ... ok
+test_linked_uv_and_overview (test_texture_viewport.TextureViewportTests.test_linked_uv_and_overview) ... ok
+test_zoom_at_pointer_and_pan (test_texture_viewport.TextureViewportTests.test_zoom_at_pointer_and_pan) ... ok
+
+======================================================================
+FAIL: test_dialog_viewports_and_same_size (test_texture_viewport.TextureViewportTests.test_dialog_viewports_and_same_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt20/FTT_ModTool_0.9.6-preview.19/TestSuite.zip/test_texture_viewport.py", line 99, in test_dialog_viewports_and_same_size
+    d.geometry('1450x1150');root.update();d.draw();self.assertGreater(d.photos[0].height(),first)
+                                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 605 not greater than 605
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.767s
+
+FAILED (failures=1)

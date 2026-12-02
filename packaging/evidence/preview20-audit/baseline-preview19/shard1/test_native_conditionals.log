@@ -1,0 +1,11 @@
+test_dlc_remapping_and_atomic_failure (test_native_conditionals.NativeConditionals.test_dlc_remapping_and_atomic_failure) ... ok
+test_exact_fixture_and_publish (test_native_conditionals.NativeConditionals.test_exact_fixture_and_publish) ... ok
+test_invalid_scripts (test_native_conditionals.NativeConditionals.test_invalid_scripts) ... ok
+test_nested_counts_and_precedence (test_native_conditionals.NativeConditionals.test_nested_counts_and_precedence) ... ok
+test_quest_rename_and_save_reopen (test_native_conditionals.NativeConditionals.test_quest_rename_and_save_reopen) ... ok
+test_ui_advanced_source (test_native_conditionals.NativeConditionals.test_ui_advanced_source) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.251s
+
+OK

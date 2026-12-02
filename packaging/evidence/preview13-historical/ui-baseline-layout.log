@@ -1,0 +1,19 @@
+test_all_controls_unobscured_at_common_window_sizes (test_world_toolbar.WorldToolbarTests.test_all_controls_unobscured_at_common_window_sizes) ... ok
+test_top_button_and_compact_scene_menu (test_world_toolbar.WorldToolbarTests.test_top_button_and_compact_scene_menu) ... FAIL
+test_all_controls_unobscured_at_common_sizes (test_interior_toolbar.InteriorToolbarLayout.test_all_controls_unobscured_at_common_sizes) ... ok
+test_equal_width_shared_controls_and_menu (test_shared_toolbar_layout.SharedToolbarLayout.test_equal_width_shared_controls_and_menu) ... ok
+test_close_inactive_and_active (test_location_tabs.Tabs.test_close_inactive_and_active) ... ok
+
+======================================================================
+FAIL: test_top_button_and_compact_scene_menu (test_world_toolbar.WorldToolbarTests.test_top_button_and_compact_scene_menu)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt12tests/test_world_toolbar.py", line 69, in test_top_button_and_compact_scene_menu
+    self.assertTrue(menu.winfo_ismapped());a.geometry('1920x1080');a.update();self.assertFalse(menu.winfo_ismapped())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 is not true
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.359s
+
+FAILED (failures=1)

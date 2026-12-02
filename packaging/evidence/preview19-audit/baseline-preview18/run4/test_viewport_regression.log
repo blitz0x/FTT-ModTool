@@ -1,0 +1,9 @@
+test_decimated_paint (test_viewport_regression.ViewportRegression.test_decimated_paint) ... ok
+test_monitor_coordinates (test_viewport_regression.ViewportRegression.test_monitor_coordinates) ... ok
+test_new_project_real_brush_and_software_night (test_viewport_regression.ViewportRegression.test_new_project_real_brush_and_software_night) ... ok
+test_night_independent (test_viewport_regression.ViewportRegression.test_night_independent) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.651s
+
+OK

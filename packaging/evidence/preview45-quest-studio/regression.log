@@ -1,0 +1,46 @@
+test_basic_commit_and_overview (test_quest_studio.QuestStudioTests.test_basic_commit_and_overview) ... ok
+test_branch_cancel_returns_and_selected_template (test_quest_studio.QuestStudioTests.test_branch_cancel_returns_and_selected_template) ... ok
+test_catalog_search_and_cancel (test_quest_studio.QuestStudioTests.test_catalog_search_and_cancel) ... ok
+test_sequence_selected_and_cancel (test_quest_studio.QuestStudioTests.test_sequence_selected_and_cancel) ... ok
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+test_create_interior_resume_and_deleted (test_guided_workflows.GuidedTests.test_create_interior_resume_and_deleted) ... ok
+test_direct_actions_and_optional_tutorial (test_guided_workflows.GuidedTests.test_direct_actions_and_optional_tutorial) ... ok
+test_guide_cancelled_create_and_existing_selection (test_guided_workflows.GuidedTests.test_guide_cancelled_create_and_existing_selection) ... ok
+test_merchant_creation_saved_and_role_reopen (test_guided_workflows.GuidedTests.test_merchant_creation_saved_and_role_reopen) ... ok
+test_merchant_role_and_cancel (test_guided_workflows.GuidedTests.test_merchant_role_and_cancel) ... ok
+test_quest_wizard_live_progress_and_save (test_guided_workflows.GuidedTests.test_quest_wizard_live_progress_and_save) ... ok
+test_scope_switch_and_no_implicit_exterior (test_guided_workflows.GuidedTests.test_scope_switch_and_no_implicit_exterior) ... ok
+test_tutorial_stays_open_when_another_creation_action_runs (test_guided_workflows.GuidedTests.test_tutorial_stays_open_when_another_creation_action_runs) ... ok
+test_cancel_review_and_return (test_quest_starters.StarterTests.test_cancel_review_and_return) ... ok
+test_review_create_export (test_quest_starters.StarterTests.test_review_create_export) ... ok
+test_templates (test_quest_starters.StarterTests.test_templates) ... ok
+test_multi_step_guidance (test_quest_polish.QuestPolishTests.test_multi_step_guidance) ... ok
+test_template_card_applies_and_retains_edits_on_cancel (test_quest_polish.QuestPolishTests.test_template_card_applies_and_retains_edits_on_cancel) ... ok
+test_validation_and_resize (test_quest_polish.QuestPolishTests.test_validation_and_resize) ... ok
+test_every_template_validates_saves_and_exports (test_quest_journeys.JourneyTests.test_every_template_validates_saves_and_exports) ... ok
+test_template_ui (test_quest_journeys.JourneyTests.test_template_ui) ... ok
+test_unassigned_dependencies_are_not_silently_filled (test_quest_journeys.JourneyTests.test_unassigned_dependencies_are_not_silently_filled) ... ok
+test_all_templates_export (test_quest_branch_templates.BranchTemplateTests.test_all_templates_export) ... ok
+test_invalid_assignment_and_duplicate_choices (test_quest_branch_templates.BranchTemplateTests.test_invalid_assignment_and_duplicate_choices) ... ok
+test_ui_review_and_create (test_quest_branch_templates.BranchTemplateTests.test_ui_review_and_create) ... ok
+test_bad_assignments_leave_project_unchanged (test_quest_combat.CombatTests.test_bad_assignments_leave_project_unchanged) ... ok
+test_guarded_poll_and_export (test_quest_combat.CombatTests.test_guarded_poll_and_export) ... ok
+test_ui_defeat_task (test_quest_combat.CombatTests.test_ui_defeat_task) ... ok
+test_basic_roundtrip_and_commit (test_wizard_drafts.DraftTests.test_basic_roundtrip_and_commit) ... ok
+test_branch_and_scope (test_wizard_drafts.DraftTests.test_branch_and_scope) ... ok
+test_sequence_preserves_unfinished_task_and_destinations (test_wizard_drafts.DraftTests.test_sequence_preserves_unfinished_task_and_destinations) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 26.101s
+
+OK

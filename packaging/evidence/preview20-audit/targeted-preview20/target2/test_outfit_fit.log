@@ -1,0 +1,23 @@
+test_correction_only_export_preview_and_restore (test_outfit_fit.OutfitFitTests.test_correction_only_export_preview_and_restore) ... ok
+test_face_only_leaves_outfits (test_outfit_fit.OutfitFitTests.test_face_only_leaves_outfits) ... ok
+test_fitted_copy_and_preview_parity (test_outfit_fit.OutfitFitTests.test_fitted_copy_and_preview_parity) ... ok
+test_gui_auto_correction_apply_undo_and_cancel (test_outfit_fit.OutfitFitTests.test_gui_auto_correction_apply_undo_and_cancel) ... ok
+test_gui_correction_brush_and_save (test_outfit_fit.OutfitFitTests.test_gui_correction_brush_and_save) ... FAIL
+test_invalid_or_unavailable_correction (test_outfit_fit.OutfitFitTests.test_invalid_or_unavailable_correction) ... ok
+test_merge_relocates_inventory (test_outfit_fit.OutfitFitTests.test_merge_relocates_inventory) ... ok
+test_missing_outfit_blocks_saved_export (test_outfit_fit.OutfitFitTests.test_missing_outfit_blocks_saved_export) ... ok
+test_stable_armor_id_and_direct_publish (test_outfit_fit.OutfitFitTests.test_stable_armor_id_and_direct_publish) ... ok
+
+======================================================================
+FAIL: test_gui_correction_brush_and_save (test_outfit_fit.OutfitFitTests.test_gui_correction_brush_and_save)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt20fix/FTT_ModTool_0.9.6-preview.20/TestSuite.zip/test_outfit_fit.py", line 95, in test_gui_correction_brush_and_save
+    self.assertTrue(found);w.release_left(1,SimpleNamespace(x=x+12,y=y));self.assertTrue(w.character.outfit_corrections);self.assertEqual(w.character.shape_values,{});self.assertEqual(w.models[1].camera,cam)
+                                                                                                                                                                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Camer[44 chars]0, z=50.0, width=651, height=584, extent=100.0, exaggeration=1) != Camer[44 chars]0, z=50.0, width=652, height=584, extent=100.0, exaggeration=1)
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.804s
+
+FAILED (failures=1)

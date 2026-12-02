@@ -1,0 +1,9 @@
+test_ambiguous_and_missing_uv_fallback (test_character_camera.CameraFacingTests.test_ambiguous_and_missing_uv_fallback) ... ok
+test_current_pose_not_body_or_hair (test_character_camera.CameraFacingTests.test_current_pose_not_body_or_hair) ... ok
+test_front_and_side_use_camera_projection (test_character_camera.CameraFacingTests.test_front_and_side_use_camera_projection) ... ok
+test_rotated_head_and_flipped_uv (test_character_camera.CameraFacingTests.test_rotated_head_and_flipped_uv) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

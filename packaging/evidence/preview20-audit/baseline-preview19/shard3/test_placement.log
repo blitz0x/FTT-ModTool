@@ -1,0 +1,11 @@
+test_blend_and_depth_write (test_placement.GhostGLTest.test_blend_and_depth_write) ... ok
+test_exterior_ghost_and_commit (test_placement.PlacementTests.test_exterior_ghost_and_commit) ... ok
+test_exterior_ground_move_setting_and_alt (test_placement.PlacementTests.test_exterior_ground_move_setting_and_alt) ... ok
+test_interior_ghost_scrub_and_undo (test_placement.PlacementTests.test_interior_ghost_scrub_and_undo) ... ok
+test_scrub_modifiers (test_placement.PlacementTests.test_scrub_modifiers) ... ok
+test_windows_numlock_preserves_exterior_snap (test_placement.PlacementTests.test_windows_numlock_preserves_exterior_snap) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 11.009s
+
+OK

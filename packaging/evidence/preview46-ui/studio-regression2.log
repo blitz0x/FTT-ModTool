@@ -1,0 +1,17 @@
+test_export_menu_actions (test_preview44_character_ui.CharacterWorkspacePolishTests.test_export_menu_actions) ... ok
+test_preview_modes_and_camera (test_preview44_character_ui.CharacterWorkspacePolishTests.test_preview_modes_and_camera) ... ok
+test_basic_commit_and_overview (test_quest_studio.QuestStudioTests.test_basic_commit_and_overview) ... ok
+test_branch_cancel_returns_and_selected_template (test_quest_studio.QuestStudioTests.test_branch_cancel_returns_and_selected_template) ... ok
+test_catalog_search_and_cancel (test_quest_studio.QuestStudioTests.test_catalog_search_and_cancel) ... ok
+test_compact_layout_and_editor_handoff (test_quest_studio.QuestStudioTests.test_compact_layout_and_editor_handoff) ... ok
+test_sequence_selected_and_cancel (test_quest_studio.QuestStudioTests.test_sequence_selected_and_cancel) ... ok
+test_actual_workflow_export_and_undo (test_player_home.PlayerHome.test_actual_workflow_export_and_undo) ... ok
+test_atomic_bad_door (test_player_home.PlayerHome.test_atomic_bad_door) ... ok
+test_no_exterior_cancel (test_player_home.PlayerHome.test_no_exterior_cancel) ... ok
+test_optional_fields_and_preview_bindings (test_home_wizard_polish.HomeWizardPolish.test_optional_fields_and_preview_bindings) ... ok
+test_progress_and_revalidation (test_home_wizard_polish.HomeWizardPolish.test_progress_and_revalidation) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 15.375s
+
+OK

@@ -1,0 +1,11 @@
+test_export_error_is_reported (test_project_readiness.ReadinessTests.test_export_error_is_reported) ... ok
+test_guided_rewards_and_checklist (test_project_readiness.ReadinessTests.test_guided_rewards_and_checklist) ... ok
+test_missing_master_and_structure (test_project_readiness.ReadinessTests.test_missing_master_and_structure) ... ok
+test_rehearsal_uses_full_archive_without_mutating_project (test_project_readiness.ReadinessTests.test_rehearsal_uses_full_archive_without_mutating_project) ... ok
+test_ui_refresh_and_navigation (test_project_readiness.ReadinessTests.test_ui_refresh_and_navigation) ... ok
+test_unplaced_and_graph_warnings (test_project_readiness.ReadinessTests.test_unplaced_and_graph_warnings) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.507s
+
+OK

@@ -1,0 +1,12 @@
+test_migration_preserves_original_and_identity (test_project_store.StoreTests.test_migration_preserves_original_and_identity) ... ok
+test_noncanonical_text_is_lossless (test_project_store.StoreTests.test_noncanonical_text_is_lossless) ... ok
+test_recovery_and_reclaim (test_project_store.StoreTests.test_recovery_and_reclaim) ... ok
+test_recovery_external_replacement_rejected (test_project_store.StoreTests.test_recovery_external_replacement_rejected) ... ok
+test_refuse_non_ftt (test_project_store.StoreTests.test_refuse_non_ftt) ... ok
+test_rollback_conflict_and_corruption (test_project_store.StoreTests.test_rollback_conflict_and_corruption) ... ok
+test_roundtrip_dedup_and_incremental (test_project_store.StoreTests.test_roundtrip_dedup_and_incremental) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.358s
+
+OK

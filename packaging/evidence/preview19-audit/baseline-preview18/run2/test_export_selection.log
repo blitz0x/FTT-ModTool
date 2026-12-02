@@ -1,0 +1,23 @@
+test_accessibility_actions (test_narrative.NarrativeTests.test_accessibility_actions) ... ok
+test_existing_actor (test_narrative.NarrativeTests.test_existing_actor) ... ok
+test_export (test_narrative.NarrativeTests.test_export) ... ok
+test_interior_placement (test_narrative.NarrativeTests.test_interior_placement) ... ok
+test_reject_missing_speaker_and_atomic (test_narrative.NarrativeTests.test_reject_missing_speaker_and_atomic) ... ok
+test_switch_and_save (test_narrative.NarrativeTests.test_switch_and_save) ... ok
+test_ui_workflow (test_narrative.NarrativeTests.test_ui_workflow) ... ok
+test_block_placement (test_export_selection.SelectionTests.test_block_placement) ... ok
+test_block_speaker (test_export_selection.SelectionTests.test_block_speaker) ... ok
+test_interiors_and_connections (test_export_selection.SelectionTests.test_interiors_and_connections) ... ok
+test_mo2_resource_cleanup (test_export_selection.SelectionTests.test_mo2_resource_cleanup) ... ok
+test_original_area_block (test_export_selection.SelectionTests.test_original_area_block) ... ok
+test_primary_and_secondary_stable (test_export_selection.SelectionTests.test_primary_and_secondary_stable) ... ok
+test_primary_only_excluded_no_world (test_export_selection.SelectionTests.test_primary_only_excluded_no_world) ... ok
+test_quest_and_npc_excluded (test_export_selection.SelectionTests.test_quest_and_npc_excluded) ... ok
+test_save_switch (test_export_selection.SelectionTests.test_save_switch) ... ok
+test_shared_body_assets_filtered (test_export_selection.SelectionTests.test_shared_body_assets_filtered) ... ok
+test_ui_undo (test_export_selection.SelectionTests.test_ui_undo) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 4.101s
+
+OK

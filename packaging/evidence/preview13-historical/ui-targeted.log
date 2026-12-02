@@ -1,0 +1,41 @@
+test_resume_is_coalesced_cancelled_and_visibility_guarded (test_preview13_ui.DeferredLocationTests.test_resume_is_coalesced_cancelled_and_visibility_guarded) ... ok
+test_confirmation_keyboard_uses_focused_button (test_preview13_ui.UIAudit.test_confirmation_keyboard_uses_focused_button) ... ok
+test_oversize_dialog_scroll_and_keyboard_reveal (test_preview13_ui.UIAudit.test_oversize_dialog_scroll_and_keyboard_reveal) ... ok
+test_tree_rows_follow_large_font (test_preview13_ui.UIAudit.test_tree_rows_follow_large_font) ... ok
+test_classic_and_heading_styles (test_dark_ui.DarkUITests.test_classic_and_heading_styles) ... ok
+test_confirmation_and_input (test_dark_ui.DarkUITests.test_confirmation_and_input) ... ok
+test_custom_color_and_reset (test_dark_ui.DarkUITests.test_custom_color_and_reset) ... ok
+test_file_picker (test_dark_ui.DarkUITests.test_file_picker) ... ok
+test_hair_swatches_and_cancel (test_dark_ui.DarkUITests.test_hair_swatches_and_cancel) ... ok
+test_tooltip_lifecycle (test_dark_ui.DarkUITests.test_tooltip_lifecycle) ... ok
+test_archive_variants_and_loose_override (test_meshes.MeshTests.test_archive_variants_and_loose_override) ... ok
+test_character_only_helper_filter (test_meshes.MeshTests.test_character_only_helper_filter) ... ok
+test_gui_mesh_and_gizmo (test_meshes.MeshTests.test_gui_mesh_and_gizmo) ... ok
+test_invalid_files (test_meshes.MeshTests.test_invalid_files) ... ok
+test_shapes_and_transforms (test_meshes.MeshTests.test_shapes_and_transforms) ... ok
+test_world_transform (test_meshes.MeshTests.test_world_transform) ... ok
+test_command_search_and_dispatch (test_design_ui.DesignTests.test_command_search_and_dispatch) ... ok
+test_context_help_and_palette_reuse (test_design_ui.DesignTests.test_context_help_and_palette_reuse) ... ok
+test_menu_and_navigation_routes (test_design_ui.DesignTests.test_menu_and_navigation_routes) ... ok
+test_navigation_visible_at_minimum_size (test_design_ui.DesignTests.test_navigation_visible_at_minimum_size) ... ok
+test_pbr_library_route_and_asset_shortcuts (test_design_ui.DesignTests.test_pbr_library_route_and_asset_shortcuts) ... ok
+test_sky_access_from_globals (test_design_ui.DesignTests.test_sky_access_from_globals) ... ok
+test_world_builder_has_no_secondary_shortcut_row (test_design_ui.DesignTests.test_world_builder_has_no_secondary_shortcut_row) ... ok
+test_owner_scope_does_not_grab_sibling (test_window_policy.WindowTests.test_owner_scope_does_not_grab_sibling) ... ok
+test_resize_and_modal_lifetime (test_window_policy.WindowTests.test_resize_and_modal_lifetime) ... ok
+test_decimated_paint (test_viewport_regression.ViewportRegression.test_decimated_paint) ... ok
+test_monitor_coordinates (test_viewport_regression.ViewportRegression.test_monitor_coordinates) ... ok
+test_new_project_real_brush_and_software_night (test_viewport_regression.ViewportRegression.test_new_project_real_brush_and_software_night) ... ok
+test_night_independent (test_viewport_regression.ViewportRegression.test_night_independent) ... ok
+test_floor_material_on_opaque_static_but_not_furniture_or_roof (test_interior_floor_coverage.FloorCoverage.test_floor_material_on_opaque_static_but_not_furniture_or_roof) ... ok
+test_local_overhead_recovers_other_level_without_spawn_hint (test_interior_floor_coverage.FloorCoverage.test_local_overhead_recovers_other_level_without_spawn_hint) ... ok
+test_obstacle_and_hole_retained (test_interior_floor_coverage.FloorCoverage.test_obstacle_and_hole_retained) ... ok
+test_open_top_arrival_hint (test_interior_floor_coverage.FloorCoverage.test_open_top_arrival_hint) ... ok
+test_recessed_small_room_and_main_floor (test_interior_floor_coverage.FloorCoverage.test_recessed_small_room_and_main_floor) ... ok
+test_seed_native_output_and_existing_draft_preserved (test_interior_floor_coverage.FloorCoverage.test_seed_native_output_and_existing_draft_preserved) ... ok
+test_uncovered_arrival_diagnostic (test_interior_floor_coverage.FloorCoverage.test_uncovered_arrival_diagnostic) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 9.790s
+
+OK

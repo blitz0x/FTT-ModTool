@@ -1,0 +1,16 @@
+test_diagonal_zoom_and_alias (test_camera_movement.MovementMath.test_diagonal_zoom_and_alias) ... ok
+test_direction_yaw_and_top (test_camera_movement.MovementMath.test_direction_yaw_and_top) ... ok
+test_motion_smoothing_and_vertical (test_camera_movement.MovementMath.test_motion_smoothing_and_vertical) ... ok
+test_speed_preference_validation (test_camera_movement.MovementMath.test_speed_preference_validation) ... ok
+test_both_workspaces_and_presets (test_camera_movement.MovementUI.test_both_workspaces_and_presets) ... ok
+test_busy_map_and_text_focus (test_camera_movement.MovementUI.test_busy_map_and_text_focus) ... ok
+test_continuous_timer_and_key_release (test_camera_movement.MovementUI.test_continuous_timer_and_key_release) ... ok
+test_destruction_cancels_timer (test_camera_movement.MovementUI.test_destruction_cancels_timer) ... ok
+test_shift_boost_and_camera_drag (test_camera_movement.MovementUI.test_shift_boost_and_camera_drag) ... ok
+test_speed_scales_actual_tick (test_camera_movement.MovementUI.test_speed_scales_actual_tick) ... ok
+test_speed_settings_apply_cancel_and_reload (test_camera_movement.MovementUI.test_speed_settings_apply_cancel_and_reload) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 14.712s
+
+OK

@@ -1,0 +1,9 @@
+test_body_and_sparse_fallback (test_face_calibration.FaceCalibrationTests.test_body_and_sparse_fallback) ... ok
+test_calibrated_export_matches_preview (test_face_calibration.FaceCalibrationTests.test_calibrated_export_matches_preview) ... ok
+test_neck_inclusive_reference (test_face_calibration.FaceCalibrationTests.test_neck_inclusive_reference) ... ok
+test_paired_eyelid_landmark_anchors_region (test_face_calibration.FaceCalibrationTests.test_paired_eyelid_landmark_anchors_region) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.261s
+
+OK

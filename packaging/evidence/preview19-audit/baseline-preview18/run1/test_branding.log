@@ -1,0 +1,17 @@
+test_export_author_and_legacy_adoption (test_branding.BrandingTests.test_export_author_and_legacy_adoption) ... ok
+test_home_and_startup_brand (test_branding.BrandingTests.test_home_and_startup_brand) ... FAIL
+test_only_new_vegas_supported_and_settings_preserved (test_branding.BrandingTests.test_only_new_vegas_supported_and_settings_preserved) ... ok
+
+======================================================================
+FAIL: test_home_and_startup_brand (test_branding.BrandingTests.test_home_and_startup_brand)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/TestSuite.zip/test_branding.py", line 40, in test_home_and_startup_brand
+    self.assertTrue(any(CURRENT_GAME.label in x for x in labels))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.478s
+
+FAILED (failures=1)

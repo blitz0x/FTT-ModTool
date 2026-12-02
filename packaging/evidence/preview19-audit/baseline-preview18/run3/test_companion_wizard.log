@@ -1,0 +1,14 @@
+test_create_edit_export (test_companion_wizard.CompanionWizardTests.test_create_edit_export) ... ok
+test_custom_inventory_and_cancel (test_companion_wizard.CompanionWizardTests.test_custom_inventory_and_cancel) ... ok
+test_page_order (test_companion_wizard.CompanionWizardTests.test_page_order) ... ok
+test_generic_export (test_npc_design.NPCDesignTests.test_generic_export) ... ok
+test_invalid_designs (test_npc_design.NPCDesignTests.test_invalid_designs) ... ok
+test_template_clothing (test_npc_design.NPCDesignTests.test_template_clothing) ... ok
+test_template_gender_change_preserves_custom_clothing (test_npc_design.NPCDesignTests.test_template_gender_change_preserves_custom_clothing) ... ok
+test_template_identity_and_name (test_npc_design.NPCDesignTests.test_template_identity_and_name) ... ok
+test_ui_create (test_npc_design.NPCDesignTests.test_ui_create) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 6.946s
+
+OK

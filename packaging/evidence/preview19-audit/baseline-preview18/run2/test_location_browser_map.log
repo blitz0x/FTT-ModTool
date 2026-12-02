@@ -1,0 +1,16 @@
+test_mojave_scene_and_mixed_export (test_world_gates.GateTests.test_mojave_scene_and_mixed_export) ... ok
+test_overlapping_and_conflicting_gates_rejected (test_world_gates.GateTests.test_overlapping_and_conflicting_gates_rejected) ... ok
+test_shared_cell_distinct_teleports_and_save (test_world_gates.GateTests.test_shared_cell_distinct_teleports_and_save) ... ok
+test_ui_create_select_and_undo (test_world_gates.GateTests.test_ui_create_select_and_undo) ... ok
+test_add_interior_and_home_remove_undo (test_location_browser_map.LocationBrowserMap.test_add_interior_and_home_remove_undo) ... ok
+test_explicit_add_remove_from_home (test_location_browser_map.LocationBrowserMap.test_explicit_add_remove_from_home) ... ok
+test_home_modified_landmark_name (test_location_browser_map.LocationBrowserMap.test_home_modified_landmark_name) ... ok
+test_major_landmarks (test_location_browser_map.LocationBrowserMap.test_major_landmarks) ... ok
+test_named_search_map_and_raw_cells (test_location_browser_map.LocationBrowserMap.test_named_search_map_and_raw_cells) ... ok
+test_parse_markers_by_absolute_position (test_location_browser_map.LocationBrowserMap.test_parse_markers_by_absolute_position) ... ok
+test_preview_only_and_read_only_3d (test_location_browser_map.LocationBrowserMap.test_preview_only_and_read_only_3d) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 9.246s
+
+OK

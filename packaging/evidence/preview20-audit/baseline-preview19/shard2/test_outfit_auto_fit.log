@@ -1,0 +1,9 @@
+test_cancel_and_invalid_path (test_outfit_auto_fit.AutoFitTests.test_cancel_and_invalid_path) ... ok
+test_improvement_and_exact_field_parity (test_outfit_auto_fit.AutoFitTests.test_improvement_and_exact_field_parity) ... ok
+test_no_skin_no_change (test_outfit_auto_fit.AutoFitTests.test_no_skin_no_change) ... ok
+test_skip_clean_or_embedded_skin_or_limit (test_outfit_auto_fit.AutoFitTests.test_skip_clean_or_embedded_skin_or_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK

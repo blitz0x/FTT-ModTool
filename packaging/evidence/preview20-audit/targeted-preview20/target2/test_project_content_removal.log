@@ -1,0 +1,15 @@
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+test_cancel (test_project_content_removal.RemovalTests.test_cancel) ... ok
+test_native_export_after_removal (test_project_content_removal.RemovalTests.test_native_export_after_removal) ... ok
+test_npc_dependency_and_remove (test_project_content_removal.RemovalTests.test_npc_dependency_and_remove) ... ok
+test_remote_interior_and_exterior (test_project_content_removal.RemovalTests.test_remote_interior_and_exterior) ... ok
+test_remove_interior_and_undo (test_project_content_removal.RemovalTests.test_remove_interior_and_undo) ... ok
+test_remove_primary_keeps_project (test_project_content_removal.RemovalTests.test_remove_primary_keeps_project) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 14.978s
+
+OK

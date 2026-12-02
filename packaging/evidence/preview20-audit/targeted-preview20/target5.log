@@ -1,0 +1,5 @@
+test_focus_view: passed (4 tests, 8.5s)
+test_preview20_toolbar: passed (1 tests, 6.0s)
+test_world_toolbar: passed (4 tests, 7.1s)
+test_scatter_studio: passed (7 tests, 11.1s)
+Report: /tmp/ftt20fix/evidence/target5/report.json

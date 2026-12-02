@@ -1,0 +1,11 @@
+test_cross_view_source_and_high_res_export (test_clone_heal.TransferGuiTests.test_cross_view_source_and_high_res_export) ... ok
+test_clipping_and_alpha (test_clone_heal.TransferTests.test_clipping_and_alpha) ... ok
+test_clone_frozen_source_and_history (test_clone_heal.TransferTests.test_clone_frozen_source_and_history) ... ok
+test_heal_retains_destination_tone_and_source_detail (test_clone_heal.TransferTests.test_heal_retains_destination_tone_and_source_detail) ... ok
+test_mask_guard (test_clone_heal.TransferTests.test_mask_guard) ... ok
+test_replay_matches_incremental_with_overlap (test_clone_heal.TransferTests.test_replay_matches_incremental_with_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.572s
+
+OK

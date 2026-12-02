@@ -1,0 +1,10 @@
+test_normal_save_regenerates_missing_assets (test_character_rebuild.RebuildUI.test_normal_save_regenerates_missing_assets) ... ok
+test_workshop_play_stop_and_edit (test_native_animation.AnimationTests.test_workshop_play_stop_and_edit) ... Animation sample skipped (meshes/characters/_male/mtwalkforward.kf, 0.078s): synthetic stretched edge
+Animation sample skipped (meshes/characters/_male/mtwalkforward.kf, 0.115s): persistent invalid sample
+Animation sample skipped (meshes/characters/_male/mtwalkforward.kf, 0.050s): persistent invalid sample
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.922s
+
+OK

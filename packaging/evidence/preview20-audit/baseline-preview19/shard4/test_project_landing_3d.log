@@ -1,0 +1,14 @@
+test_create_using_picker_and_cancel (test_connection_first.ConnectionFirstTests.test_create_using_picker_and_cancel) ... ok
+test_larger_project_deduplicates_and_filters_destination (test_connection_first.ConnectionFirstTests.test_larger_project_deduplicates_and_filters_destination) ... ok
+test_small_window_all_controls_fit (test_connection_first.ConnectionFirstTests.test_small_window_all_controls_fit) ... ok
+test_two_doors_one_saved_connection_and_filter (test_connection_first.ConnectionFirstTests.test_two_doors_one_saved_connection_and_filter) ... ok
+test_camera_speed_by_location (test_project_landing_3d.Landing3DTests.test_camera_speed_by_location) ... ok
+test_cancel_and_reset_with_reversed_automatic (test_project_landing_3d.Landing3DTests.test_cancel_and_reset_with_reversed_automatic) ... ok
+test_dual_views_keep_independent_cameras_and_drafts (test_project_landing_3d.Landing3DTests.test_dual_views_keep_independent_cameras_and_drafts) ... ok
+test_exterior_floor_and_export (test_project_landing_3d.Landing3DTests.test_exterior_floor_and_export) ... ok
+test_unmodified_automatic_and_bounds (test_project_landing_3d.Landing3DTests.test_unmodified_automatic_and_bounds) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 21.808s
+
+OK

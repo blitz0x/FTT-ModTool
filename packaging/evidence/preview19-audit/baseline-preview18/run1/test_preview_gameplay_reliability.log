@@ -1,0 +1,11 @@
+test_explicit_stage_and_custom_actions (test_preview_gameplay_reliability.PreviewGameplayTests.test_explicit_stage_and_custom_actions) ... ok
+test_handover_order_and_stage_guard_in_both_paths (test_preview_gameplay_reliability.PreviewGameplayTests.test_handover_order_and_stage_guard_in_both_paths) ... ok
+test_merchant_runtime_case_has_no_restock_promise (test_preview_gameplay_reliability.PreviewGameplayTests.test_merchant_runtime_case_has_no_restock_promise) ... ok
+test_preview_cannot_release (test_preview_gameplay_reliability.PreviewGameplayTests.test_preview_cannot_release) ... ok
+test_recording_review_and_runtime_case (test_preview_gameplay_reliability.PreviewGameplayTests.test_recording_review_and_runtime_case) ... ok
+test_repeating_reward_warning_and_guard (test_preview_gameplay_reliability.PreviewGameplayTests.test_repeating_reward_warning_and_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.398s
+
+OK

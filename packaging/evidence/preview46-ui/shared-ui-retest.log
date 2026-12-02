@@ -1,0 +1,40 @@
+test_confirmation_alignment_and_safe_default (test_preview46_ui.SharedUITests.test_confirmation_alignment_and_safe_default) ... ok
+test_focus_colors (test_preview46_ui.SharedUITests.test_focus_colors) ... ok
+test_keyboard_focus_reveals_offscreen_entry (test_preview46_ui.SharedUITests.test_keyboard_focus_reveals_offscreen_entry) ... FAIL
+test_list_wheel_remains_native (test_preview46_ui.SharedUITests.test_list_wheel_remains_native) ... FAIL
+test_nested_panel_owns_its_wheel (test_preview46_ui.SharedUITests.test_nested_panel_owns_its_wheel) ... ok
+test_classic_and_heading_styles (test_dark_ui.DarkUITests.test_classic_and_heading_styles) ... ok
+test_confirmation_and_input (test_dark_ui.DarkUITests.test_confirmation_and_input) ... ok
+test_custom_color_and_reset (test_dark_ui.DarkUITests.test_custom_color_and_reset) ... ok
+test_file_picker (test_dark_ui.DarkUITests.test_file_picker) ... ok
+test_hair_swatches_and_cancel (test_dark_ui.DarkUITests.test_hair_swatches_and_cancel) ... ok
+test_tooltip_lifecycle (test_dark_ui.DarkUITests.test_tooltip_lifecycle) ... ok
+test_resume_is_coalesced_cancelled_and_visibility_guarded (test_preview13_ui.DeferredLocationTests.test_resume_is_coalesced_cancelled_and_visibility_guarded) ... ok
+test_confirmation_keyboard_uses_focused_button (test_preview13_ui.UIAudit.test_confirmation_keyboard_uses_focused_button) ... ok
+test_oversize_dialog_scroll_and_keyboard_reveal (test_preview13_ui.UIAudit.test_oversize_dialog_scroll_and_keyboard_reveal) ... ok
+test_tree_rows_follow_large_font (test_preview13_ui.UIAudit.test_tree_rows_follow_large_font) ... ok
+test_owner_scope_does_not_grab_sibling (test_window_policy.WindowTests.test_owner_scope_does_not_grab_sibling) ... ok
+test_resize_and_modal_lifetime (test_window_policy.WindowTests.test_resize_and_modal_lifetime) ... ok
+
+======================================================================
+FAIL: test_keyboard_focus_reveals_offscreen_entry (test_preview46_ui.SharedUITests.test_keyboard_focus_reveals_offscreen_entry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt46/FTT_ModTool_0.9.6-preview.45/TestSuite.zip/test_preview46_ui.py", line 21, in test_keyboard_focus_reveals_offscreen_entry
+    self.assertLess(p.canvas.yview()[1],1)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1.0 not less than 1
+
+======================================================================
+FAIL: test_list_wheel_remains_native (test_preview46_ui.SharedUITests.test_list_wheel_remains_native)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt46/FTT_ModTool_0.9.6-preview.45/TestSuite.zip/test_preview46_ui.py", line 29, in test_list_wheel_remains_native
+    p.content.event_generate('<Button-5>');self.root.update();self.assertGreater(p.canvas.yview()[0],0)
+                                                              ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0 not greater than 0
+
+----------------------------------------------------------------------
+Ran 17 tests in 5.384s
+
+FAILED (failures=2)

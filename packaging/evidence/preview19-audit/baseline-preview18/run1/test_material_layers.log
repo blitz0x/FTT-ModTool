@@ -1,0 +1,10 @@
+test_editor_reopens_without_library_and_edits_saved_mask (test_material_layers.MaterialLayersTests.test_editor_reopens_without_library_and_edits_saved_mask) ... ok
+test_mask_is_lossless_and_editable (test_material_layers.MaterialLayersTests.test_mask_is_lossless_and_editable) ... ok
+test_persistent_stack (test_material_layers.MaterialLayersTests.test_persistent_stack) ... ok
+test_reject_bad_data (test_material_layers.MaterialLayersTests.test_reject_bad_data) ... ok
+test_reorder_opacity_and_remove (test_material_layers.MaterialLayersTests.test_reorder_opacity_and_remove) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.619s
+
+OK

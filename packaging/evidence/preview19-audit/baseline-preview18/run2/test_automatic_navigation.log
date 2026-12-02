@@ -1,0 +1,13 @@
+test_default_and_archive_preserves_project (test_automatic_navigation.AutomaticNavigationTests.test_default_and_archive_preserves_project) ... ok
+test_multiworld_migration_and_save (test_automatic_navigation.AutomaticNavigationTests.test_multiworld_migration_and_save) ... ok
+test_original_home_door_late_finalization_and_navi (test_automatic_navigation.AutomaticNavigationTests.test_original_home_door_late_finalization_and_navi) ... ok
+test_stale_blocks_without_replacing_output_and_exclusion (test_automatic_navigation.AutomaticNavigationTests.test_stale_blocks_without_replacing_output_and_exclusion) ... ok
+test_blocked_nearest_and_missing (test_native_interior_doors.NativeInteriorDoorTests.test_blocked_nearest_and_missing) ... ok
+test_cross_world_selective_and_reopen (test_native_interior_doors.NativeInteriorDoorTests.test_cross_world_selective_and_reopen) ... ok
+test_mixed_exterior_interior (test_native_interior_doors.NativeInteriorDoorTests.test_mixed_exterior_interior) ... ok
+test_two_interior_doors_and_optout (test_native_interior_doors.NativeInteriorDoorTests.test_two_interior_doors_and_optout) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.553s
+
+OK

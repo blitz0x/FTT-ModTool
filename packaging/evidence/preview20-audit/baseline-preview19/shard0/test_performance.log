@@ -1,0 +1,11 @@
+test_gpu_buffers_reused_and_pick (test_performance.PerformanceTests.test_gpu_buffers_reused_and_pick) ... ok
+test_maximize_and_coalesced_redraw (test_performance.PerformanceTests.test_maximize_and_coalesced_redraw) ... ok
+test_padded_region_reuse (test_performance.PerformanceTests.test_padded_region_reuse) ... ok
+test_paint_redraw_coalesces_and_release_flushes (test_performance.PerformanceTests.test_paint_redraw_coalesces_and_release_flushes) ... ok
+test_sparse_terrain_layers_share_full_lighting (test_performance.PerformanceTests.test_sparse_terrain_layers_share_full_lighting) ... ok
+test_terrain_cache_reuses_mesh_and_invalidates (test_performance.PerformanceTests.test_terrain_cache_reuses_mesh_and_invalidates) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.321s
+
+OK

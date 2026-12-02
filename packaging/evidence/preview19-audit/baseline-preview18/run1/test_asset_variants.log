@@ -1,0 +1,13 @@
+test_removal_and_mo2 (test_asset_variants.VariantTests.test_removal_and_mo2) ... ok
+test_roundtrip_and_multiple_worlds (test_asset_variants.VariantTests.test_roundtrip_and_multiple_worlds) ... ok
+test_two_variants_and_missing_source (test_asset_variants.VariantTests.test_two_variants_and_missing_source) ... ok
+test_ui_create_edit_and_undo (test_asset_variants.VariantTests.test_ui_create_edit_and_undo) ... ok
+test_bad_inputs (test_asset_workshop.WorkshopTests.test_bad_inputs) ... ok
+test_copy_and_block_sizes (test_asset_workshop.WorkshopTests.test_copy_and_block_sizes) ... ok
+test_preview_and_export (test_asset_workshop.WorkshopTests.test_preview_and_export) ... ok
+test_ui (test_asset_workshop.WorkshopTests.test_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.831s
+
+OK

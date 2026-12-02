@@ -1,0 +1,11 @@
+test_cross_world_gate_and_remote_transform (test_preview_transition_edit.TransitionEdit.test_cross_world_gate_and_remote_transform) ... ok
+test_explicit_inclusion_not_on_travel (test_preview_transition_edit.TransitionEdit.test_explicit_inclusion_not_on_travel) ... ok
+test_exterior_cell_after_gate (test_preview_transition_edit.TransitionEdit.test_exterior_cell_after_gate) ... ok
+test_included_original_after_door_edit_undo_redo (test_preview_transition_edit.TransitionEdit.test_included_original_after_door_edit_undo_redo) ... ok
+test_snap_numeric_preferences_and_alt_on_both_sides (test_preview_transition_edit.TransitionEdit.test_snap_numeric_preferences_and_alt_on_both_sides) ... ok
+test_stale_remote_transform_and_invalid_link_edit_rejected (test_preview_transition_edit.TransitionEdit.test_stale_remote_transform_and_invalid_link_edit_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 12.984s
+
+OK

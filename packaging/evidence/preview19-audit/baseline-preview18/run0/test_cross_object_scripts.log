@@ -1,0 +1,12 @@
+test_background_compilation (test_cross_object_scripts.CrossObjectTests.test_background_compilation) ... ok
+test_copy_is_independent (test_cross_object_scripts.CrossObjectTests.test_copy_is_independent) ... ok
+test_delete_and_slot_reuse (test_cross_object_scripts.CrossObjectTests.test_delete_and_slot_reuse) ... ok
+test_export_and_identity (test_cross_object_scripts.CrossObjectTests.test_export_and_identity) ... ok
+test_graph_picker (test_cross_object_scripts.CrossObjectTests.test_graph_picker) ... ok
+test_multiple_worlds_and_interior (test_cross_object_scripts.CrossObjectTests.test_multiple_worlds_and_interior) ... ok
+test_picker_assigns_identity_and_blocks_deletion (test_cross_object_scripts.CrossObjectTests.test_picker_assigns_identity_and_blocks_deletion) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.267s
+
+OK

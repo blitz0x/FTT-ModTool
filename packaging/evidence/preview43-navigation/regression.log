@@ -1,0 +1,29 @@
+...........FF............................................................................................
+======================================================================
+FAIL: test_exterior_tabs_and_cancel_clear (test_preview43_navigation_ui.NavigationPolish.test_exterior_tabs_and_cancel_clear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt43tests/test_preview43_navigation_ui.py", line 40, in test_exterior_tabs_and_cancel_clear
+    win=NavigationEditor(self.app);self.verify_layout(win,'850x670','Generate travel coverage')
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt43tests/test_preview43_navigation_ui.py", line 30, in verify_layout
+    self.assertFalse(any(w.winfo_ismapped() for w in advanced.winfo_children()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_interior_tabs_and_empty_draft_guidance (test_preview43_navigation_ui.NavigationPolish.test_interior_tabs_and_empty_draft_guidance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt43tests/test_preview43_navigation_ui.py", line 50, in test_interior_tabs_and_empty_draft_guidance
+    win=InteriorNavigationEditor(self.app,cell['slot']);self.verify_layout(win,'820x540','Generate interior')
+                                                        ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt43tests/test_preview43_navigation_ui.py", line 30, in verify_layout
+    self.assertFalse(any(w.winfo_ismapped() for w in advanced.winfo_children()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 105 tests in 14.848s
+
+FAILED (failures=2)

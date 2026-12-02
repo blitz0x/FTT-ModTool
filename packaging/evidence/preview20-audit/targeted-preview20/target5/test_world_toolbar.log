@@ -1,0 +1,9 @@
+test_all_controls_unobscured_at_common_window_sizes (test_world_toolbar.WorldToolbarTests.test_all_controls_unobscured_at_common_window_sizes) ... ok
+test_tool_sizes_and_context (test_world_toolbar.WorldToolbarTests.test_tool_sizes_and_context) ... ok
+test_top_button_and_compact_scene_menu (test_world_toolbar.WorldToolbarTests.test_top_button_and_compact_scene_menu) ... ok
+test_view_toggles_and_diagnostics (test_world_toolbar.WorldToolbarTests.test_view_toggles_and_diagnostics) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.978s
+
+OK

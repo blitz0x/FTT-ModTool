@@ -1,0 +1,22 @@
+test_game_root_and_data_detection (test_startup_onboarding.OnboardingTests.test_game_root_and_data_detection) ... ok
+test_lock_rejects_second_process_and_releases (test_startup_onboarding.OnboardingTests.test_lock_rejects_second_process_and_releases) ... ok
+test_missing_dlc_is_review_not_disconnected (test_startup_onboarding.OnboardingTests.test_missing_dlc_is_review_not_disconnected) ... ok
+test_recent_menu_and_recovery_keep_existing_home (test_startup_onboarding.OnboardingTests.test_recent_menu_and_recovery_keep_existing_home) ... FAIL
+test_recent_order_limit_and_invalid_preferences (test_startup_onboarding.OnboardingTests.test_recent_order_limit_and_invalid_preferences) ... ok
+
+======================================================================
+FAIL: test_recent_menu_and_recovery_keep_existing_home (test_startup_onboarding.OnboardingTests.test_recent_menu_and_recovery_keep_existing_home)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt14/FTT_ModTool_0.9.6-preview.13/TestSuite.zip/test_startup_onboarding.py", line 52, in test_recent_menu_and_recovery_keep_existing_home
+    self.assertEqual(w.home_open_button.cget('text'),'Open / recent…')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Project library…' != 'Open / recent…'
+- Project library…
++ Open / recent…
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.128s
+
+FAILED (failures=1)

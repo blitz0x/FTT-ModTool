@@ -1,0 +1,13 @@
+test_faction_dependency (test_transfer_dependencies.NarrativeDependencies.test_faction_dependency) ... ok
+test_gameplay_record_calls (test_transfer_dependencies.NarrativeDependencies.test_gameplay_record_calls) ... ok
+test_npc_custom_inventory (test_transfer_dependencies.NarrativeDependencies.test_npc_custom_inventory) ... ok
+test_appearance_bundle (test_transfer_dependencies.QuestTransfer.test_appearance_bundle) ... ok
+test_guided_quest_and_visit (test_transfer_dependencies.QuestTransfer.test_guided_quest_and_visit) ... ok
+test_record_alone (test_transfer_dependencies.RecordTransfer.test_record_alone) ... ok
+test_transitive_container (test_transfer_dependencies.RecordTransfer.test_transitive_container) ... ok
+test_model_resources (test_transfer_dependencies.VariantTransfer.test_model_resources) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.384s
+
+OK

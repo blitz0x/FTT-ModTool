@@ -1,0 +1,54 @@
+{
+  "version": "0.9.6-preview.19",
+  "utc": "2026-12-02T12:59:35.867423+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_multiworld_masters",
+    "test_native_nav_map",
+    "test_world_toolbar"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_multiworld_masters",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.249,
+      "tests": 8,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_multiworld_masters.log"
+    },
+    {
+      "module": "test_native_nav_map",
+      "status": "skipped-tests",
+      "returncode": 0,
+      "seconds": 2.023,
+      "tests": 6,
+      "skips": 1,
+      "callback_warnings": 0,
+      "log": "test_native_nav_map.log"
+    },
+    {
+      "module": "test_world_toolbar",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.425,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_world_toolbar.log"
+    }
+  ],
+  "summary": {
+    "modules": 3,
+    "tests_reported": 18,
+    "skipped": 1,
+    "nonpassing_modules": [
+      "test_native_nav_map"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+test_candidate_connections (test_native_nav_evidence.EvidenceTests.test_candidate_connections) ... ok
+test_candidate_grid (test_native_nav_evidence.EvidenceTests.test_candidate_grid) ... ok
+test_empty (test_native_nav_evidence.EvidenceTests.test_empty) ... ok
+test_matched_evidence_and_readonly (test_native_nav_evidence.EvidenceTests.test_matched_evidence_and_readonly) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK

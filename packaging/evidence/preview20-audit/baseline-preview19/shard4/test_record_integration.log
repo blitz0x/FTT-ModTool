@@ -1,0 +1,11 @@
+test_dlc_assignment_and_archive (test_record_integration.IntegrationTests.test_dlc_assignment_and_archive) ... ok
+test_gui_assignment_usage_navigation (test_record_integration.IntegrationTests.test_gui_assignment_usage_navigation) ... ok
+test_single_and_multiworld_assignment (test_record_integration.IntegrationTests.test_single_and_multiworld_assignment) ... ok
+test_usage_and_legacy (test_record_integration.IntegrationTests.test_usage_and_legacy) ... ok
+test_gui_project_items_first_and_save (test_record_integration.NPCRegistryIntegrationTests.test_gui_project_items_first_and_save) ... ok
+test_npc_project_inventory_export_and_guard (test_record_integration.NPCRegistryIntegrationTests.test_npc_project_inventory_export_and_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.570s
+
+OK

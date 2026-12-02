@@ -1,0 +1,11 @@
+test_generic_vs_unrelated_quest (test_voice_eligibility.VoiceEligibilityTests.test_generic_vs_unrelated_quest) ... ok
+test_or_groups_and_target_conditions (test_voice_eligibility.VoiceEligibilityTests.test_or_groups_and_target_conditions) ... ok
+test_original_actor_and_identity_race_sex_class (test_voice_eligibility.VoiceEligibilityTests.test_original_actor_and_identity_race_sex_class) ... ok
+test_preserve_hidden_saved_take (test_voice_eligibility.VoiceEligibilityTests.test_preserve_hidden_saved_take) ... ok
+test_quest_membership_and_actual_clone_faction (test_voice_eligibility.VoiceEligibilityTests.test_quest_membership_and_actual_clone_faction) ... ok
+test_voice_list_and_stage_conditions (test_voice_eligibility.VoiceEligibilityTests.test_voice_list_and_stage_conditions) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.081s
+
+OK

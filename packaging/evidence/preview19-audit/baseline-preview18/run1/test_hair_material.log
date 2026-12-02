@@ -1,0 +1,12 @@
+test_alpha_mask (test_hair_material.HairMaterialTests.test_alpha_mask) ... ok
+test_dxt5_opacity (test_hair_material.HairMaterialTests.test_dxt5_opacity) ... ok
+test_fallback_only_for_hair_with_alpha (test_hair_material.HairMaterialTests.test_fallback_only_for_hair_with_alpha) ... ok
+test_inherited_alpha (test_hair_material.HairMaterialTests.test_inherited_alpha) ... ok
+test_opengl_transparent_card (test_hair_material.HairMaterialTests.test_opengl_transparent_card) ... ok
+test_preserve_authored_alpha (test_hair_material.HairMaterialTests.test_preserve_authored_alpha) ... ok
+test_vertex_opacity_read_and_apply (test_hair_material.HairMaterialTests.test_vertex_opacity_read_and_apply) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.689s
+
+OK

@@ -1,0 +1,10 @@
+test_actual_workflow_export_and_undo (test_player_home.PlayerHome.test_actual_workflow_export_and_undo) ... ok
+test_atomic_bad_door (test_player_home.PlayerHome.test_atomic_bad_door) ... ok
+test_no_exterior_cancel (test_player_home.PlayerHome.test_no_exterior_cancel) ... ok
+test_optional_fields_and_preview_bindings (test_home_wizard_polish.HomeWizardPolish.test_optional_fields_and_preview_bindings) ... ok
+test_progress_and_revalidation (test_home_wizard_polish.HomeWizardPolish.test_progress_and_revalidation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 11.804s
+
+OK

@@ -1,0 +1,11 @@
+test_cancel_and_stale_recording (test_sound_studio.SoundStudioTests.test_cancel_and_stale_recording) ... ok
+test_inline_voice_and_studio (test_sound_studio.SoundStudioTests.test_inline_voice_and_studio) ... ok
+test_role_and_topic_update_guard (test_sound_studio.SoundStudioTests.test_role_and_topic_update_guard) ... ok
+test_buffer_order_and_limit (test_sound_studio.VoiceCaptureTests.test_buffer_order_and_limit) ... ok
+test_native_capture_mock (test_sound_studio.VoiceCaptureTests.test_native_capture_mock) ... ok
+test_pcm (test_sound_studio.VoiceCaptureTests.test_pcm) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.223s
+
+OK

@@ -1,0 +1,14 @@
+test_group_boundary_atomic_and_rotation (test_interior_group_parity.CreatedInteriorGroup.test_group_boundary_atomic_and_rotation) ... ok
+test_group_transform_undo_and_duplicate (test_interior_group_parity.CreatedInteriorGroup.test_group_transform_undo_and_duplicate) ... ok
+test_real_key_right_drag (test_interior_group_parity.CreatedInteriorGroup.test_real_key_right_drag) ... ok
+test_single_geck_and_ctrl_click (test_interior_group_parity.CreatedInteriorGroup.test_single_geck_and_ctrl_click) ... ok
+test_tab_selection_restore (test_interior_group_parity.CreatedInteriorGroup.test_tab_selection_restore) ... ok
+test_mixed_protected_and_boundary (test_interior_group_parity.OriginalGroup.test_mixed_protected_and_boundary) ... ok
+test_original_exterior (test_interior_group_parity.OriginalGroup.test_original_exterior) ... ok
+test_original_interior (test_interior_group_parity.OriginalGroup.test_original_interior) ... ok
+test_original_tab_selection_restore (test_interior_group_parity.OriginalGroup.test_original_tab_selection_restore) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 12.635s
+
+OK

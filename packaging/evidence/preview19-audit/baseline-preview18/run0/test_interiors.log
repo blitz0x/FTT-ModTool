@@ -1,0 +1,10 @@
+test_cell_and_link (test_interiors.Interiors.test_cell_and_link) ... ok
+test_dlc (test_interiors.Interiors.test_dlc) ... ok
+test_existing_route_combined (test_interiors.Interiors.test_existing_route_combined) ... ok
+test_gui (test_interiors.Interiors.test_gui) ... ok
+test_invalid (test_interiors.Interiors.test_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.804s
+
+OK

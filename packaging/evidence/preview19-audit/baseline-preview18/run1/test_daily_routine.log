@@ -1,0 +1,9 @@
+test_native_export_and_navigation_coverage (test_daily_routine.DailyExport.test_native_export_and_navigation_coverage) ... ok
+test_presets_and_overnight (test_daily_routine.DailyPlan.test_presets_and_overnight) ... ok
+test_service_hours_and_destinations (test_daily_routine.DailyPlan.test_service_hours_and_destinations) ... ok
+test_guided_draft_preview_save_and_cancel (test_daily_routine.DailyUI.test_guided_draft_preview_save_and_cancel) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.584s
+
+OK

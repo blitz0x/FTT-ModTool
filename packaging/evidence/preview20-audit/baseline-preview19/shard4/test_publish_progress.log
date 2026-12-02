@@ -1,0 +1,8 @@
+test_cancellation_state_and_elapsed (test_publish_progress.ProgressUITests.test_cancellation_state_and_elapsed) ... ok
+test_center_uses_main_app_not_small_owner (test_publish_progress.ProgressUITests.test_center_uses_main_app_not_small_owner) ... ok
+test_failed_worker_restores_previous_grab_and_close_handler (test_publish_progress.ProgressUITests.test_failed_worker_restores_previous_grab_and_close_handler) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.695s
+
+OK

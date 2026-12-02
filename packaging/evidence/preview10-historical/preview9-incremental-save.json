@@ -1,0 +1,65 @@
+{
+  "version": "0.9.6-preview.9",
+  "scope": "Storage transaction only, synthetic data; not end-to-end UI, validation, NVForever, or real asset benchmark",
+  "worlds": 6,
+  "cells_per_world": 256,
+  "height_vertices_per_world": 263169,
+  "embedded_asset_bytes": 25165824,
+  "container_bytes": 29990912,
+  "runs": 7,
+  "samples_ms": [
+    251.064,
+    195.716,
+    198.338,
+    218.13,
+    229.395,
+    225.746,
+    204.309
+  ],
+  "median_ms": 218.13,
+  "max_ms": 251.064,
+  "stats": [
+    {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1
+    },
+    {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1
+    },
+    {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1
+    },
+    {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1
+    },
+    {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1
+    },
+    {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1
+    },
+    {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+test_cross_world_and_exclusions (test_interior_nav_doors.InteriorDoorNavigation.test_cross_world_and_exclusions) ... ok
+test_disconnected_door_regions_and_teleport (test_interior_nav_doors.InteriorDoorNavigation.test_disconnected_door_regions_and_teleport) ... ok
+test_generated_entrance (test_interior_nav_doors.InteriorDoorNavigation.test_generated_entrance) ... ok
+test_layers_blocked_height (test_interior_nav_doors.InteriorDoorNavigation.test_layers_blocked_height) ... ok
+test_stale_missing_cancel_and_snapshot_isolation (test_interior_nav_doors.InteriorDoorNavigation.test_stale_missing_cancel_and_snapshot_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.043s
+
+OK

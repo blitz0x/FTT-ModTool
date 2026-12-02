@@ -1,0 +1,11 @@
+test_dlc_master_slots_and_conflicts (test_records.RecordTests.test_dlc_master_slots_and_conflicts) ... ok
+test_gui_recovery (test_records.RecordTests.test_gui_recovery) ... ok
+test_identity_and_winning (test_records.RecordTests.test_identity_and_winning) ... ok
+test_override_and_duplicate_preserve_unknown (test_records.RecordTests.test_override_and_duplicate_preserve_unknown) ... ok
+test_profile (test_records.RecordTests.test_profile) ... ok
+test_reject_changed_and_unsafe (test_records.RecordTests.test_reject_changed_and_unsafe) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.139s
+
+OK

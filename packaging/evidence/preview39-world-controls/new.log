@@ -1,0 +1,41 @@
+EF.F............F
+======================================================================
+ERROR: test_camera_unlock_relock_and_top (test_preview39_world_controls.CameraAndBounds.test_camera_unlock_relock_and_top)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt39tests/test_preview39_world_controls.py", line 15, in test_camera_unlock_relock_and_top
+    self.assertAlmostEqual(c.pick(World(size=1,relief=0),400,300,(0,0))[0],2048)
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_oriented_bounds_and_handle_length (test_preview39_world_controls.CameraAndBounds.test_oriented_bounds_and_handle_length)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt39tests/test_preview39_world_controls.py", line 22, in test_oriented_bounds_and_handle_length
+    self.assertEqual(len(pts),8);self.assertAlmostEqual(max(p[0] for p in pts),10);self.assertAlmostEqual(min(p[0] for p in pts),8);self.assertEqual(max(p[2] for p in pts),36)
+                                 ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 12.0 != 10 within 7 places (2.0 difference)
+
+======================================================================
+FAIL: test_real_move_undo_redo_from_canvas_and_list (test_preview39_world_controls.ExteriorControls.test_real_move_undo_redo_from_canvas_and_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt39tests/test_preview39_world_controls.py", line 37, in test_real_move_undo_redo_from_canvas_and_list
+    self.key(a.objects,'<Control-y>');self.assertEqual(a.world.objects[0]['offset'],new)
+                                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 10 != 90.0
+
+======================================================================
+FAIL: test_original_shortcuts (test_preview39_world_controls.OriginalControls.test_original_shortcuts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt39tests/test_preview39_world_controls.py", line 55, in test_original_shortcuts
+    s.objects.focus_force();a.update();s.objects.event_generate('<Control-y>');a.update();self.assertEqual(s.target()['angle'],75.);self.assertFalse(self.errors)
+                                                                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0 != 75.0
+
+----------------------------------------------------------------------
+Ran 17 tests in 8.754s
+
+FAILED (failures=3, errors=1)

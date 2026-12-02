@@ -1,0 +1,20 @@
+test_arrival_faces_door (test_map_markers.MapMarkers.test_arrival_faces_door) ... ok
+test_invalid_and_atomic (test_map_markers.MapMarkers.test_invalid_and_atomic) ... ok
+test_multiverse_and_exclusion (test_map_markers.MapMarkers.test_multiverse_and_exclusion) ... ok
+test_native_and_save (test_map_markers.MapMarkers.test_native_and_save) ... ok
+test_original_anchor (test_map_markers.MapMarkers.test_original_anchor) ... ok
+test_arrival_faces_door (test_map_markers.MarkerLifecycle.test_arrival_faces_door) ... ok
+test_automatic_navigation_coverage (test_map_markers.MarkerLifecycle.test_automatic_navigation_coverage) ... ok
+test_copy_and_remove_exterior (test_map_markers.MarkerLifecycle.test_copy_and_remove_exterior) ... ok
+test_invalid_and_atomic (test_map_markers.MarkerLifecycle.test_invalid_and_atomic) ... ok
+test_multiverse_and_exclusion (test_map_markers.MarkerLifecycle.test_multiverse_and_exclusion) ... ok
+test_native_and_save (test_map_markers.MarkerLifecycle.test_native_and_save) ... ok
+test_original_anchor (test_map_markers.MarkerLifecycle.test_original_anchor) ... ok
+test_original_archive (test_map_markers.MarkerLifecycle.test_original_archive) ... ok
+test_original_wizard_marker (test_map_markers.MarkerWizard.test_original_wizard_marker) ... ok
+test_wizard_and_manager (test_map_markers.MarkerWizard.test_wizard_and_manager) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 3.403s
+
+OK

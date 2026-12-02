@@ -1,0 +1,65 @@
+sInterior native view failed; using readback
+Traceback (most recent call last):
+  File "/tmp/ftt39/FTT_ModTool_0.9.6-preview.38/vanilla_interior_ui.py", line 175, in switch_native
+    self.direct=DirectView(self.canvas,self.app.renderer,self.schedule)
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1228, in _execute_mock_call
+    raise effect
+RuntimeError: init failure
+..Interior native view failed; using readback
+Traceback (most recent call last):
+  File "/tmp/ftt39/FTT_ModTool_0.9.6-preview.38/vanilla_interior_ui.py", line 586, in draw
+    try:self.direct.present(cam.width,cam.height)
+        ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt39tests/test_native_interior.py", line 16, in present
+    if self.fail:raise RuntimeError('test native failure')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: test native failure
+.Interior native view failed; using readback
+Traceback (most recent call last):
+  File "/tmp/ftt39/FTT_ModTool_0.9.6-preview.38/vanilla_interior_ui.py", line 586, in draw
+    try:self.direct.present(cam.width,cam.height)
+        ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt39tests/test_native_interior.py", line 16, in present
+    if self.fail:raise RuntimeError('test native failure')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: test native failure
+Interior readback fallback failed
+Traceback (most recent call last):
+  File "/tmp/ftt39/FTT_ModTool_0.9.6-preview.38/vanilla_interior_ui.py", line 586, in draw
+    try:self.direct.present(cam.width,cam.height)
+        ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt39tests/test_native_interior.py", line 16, in present
+    if self.fail:raise RuntimeError('test native failure')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: test native failure
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/ftt39/FTT_ModTool_0.9.6-preview.38/vanilla_interior_ui.py", line 589, in draw
+    try:self.readback(renderer)
+        ~~~~~~~~~~~~~^^^^^^^^^^
+  File "/tmp/ftt39/FTT_ModTool_0.9.6-preview.38/vanilla_interior_ui.py", line 599, in readback
+    c=self.canvas;cam=self.camera;data=renderer.image(cam.width,cam.height)
+                                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1228, in _execute_mock_call
+    raise effect
+RuntimeError: readback failed
+..
+----------------------------------------------------------------------
+Ran 6 tests in 3.710s
+
+OK (skipped=1)

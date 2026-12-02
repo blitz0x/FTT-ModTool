@@ -1,0 +1,14 @@
+test_combined_contents_actions (test_home_explorer.HomeExplorerTests.test_combined_contents_actions) ... ok
+test_embedded_actions_and_layout (test_home_explorer.HomeExplorerTests.test_embedded_actions_and_layout) ... ok
+test_live_contents_and_navigation_no_disk_write (test_home_explorer.HomeExplorerTests.test_live_contents_and_navigation_no_disk_write) ... ok
+test_project_maintenance_moved_to_file_menu (test_home_explorer.HomeExplorerTests.test_project_maintenance_moved_to_file_menu) ... ok
+test_refresh_after_undo_and_project_change (test_home_explorer.HomeExplorerTests.test_refresh_after_undo_and_project_change) ... ok
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 13.843s
+
+OK

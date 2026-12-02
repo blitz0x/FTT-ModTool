@@ -1,0 +1,9 @@
+test_compact_layout_and_sections (test_character_release_polish.CharacterReleasePolishTests.test_compact_layout_and_sections) ... ok
+test_first_use_scope_and_preview_clarity (test_character_release_polish.CharacterReleasePolishTests.test_first_use_scope_and_preview_clarity) ... ok
+test_loading_and_pending_slider_action_state (test_character_release_polish.CharacterReleasePolishTests.test_loading_and_pending_slider_action_state) ... ok
+test_one_editor_and_pending_paint_guard (test_character_release_polish.CharacterReleasePolishTests.test_one_editor_and_pending_paint_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 9.006s
+
+OK

@@ -1,0 +1,395 @@
+{
+  "version": "0.9.6-preview.19",
+  "utc": "2026-12-02T13:15:21.402604+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_interior_toolbar",
+    "test_modeless_workspaces",
+    "test_npc_design",
+    "test_npc_record_links",
+    "test_nvforever_console",
+    "test_original_focus_preview",
+    "test_original_npcs",
+    "test_original_workspace",
+    "test_outfit_inspection",
+    "test_paint_presets",
+    "test_pbr_materials",
+    "test_performance",
+    "test_portable_content_preview11",
+    "test_preview17_nav",
+    "test_project_asset_contents",
+    "test_project_loading",
+    "test_quest_actions",
+    "test_rc_world_reliability",
+    "test_record_defaults",
+    "test_record_lists",
+    "test_record_schema",
+    "test_reference_scene",
+    "test_remaster_preferences",
+    "test_room_kit_fit",
+    "test_scene_history_performance",
+    "test_shape_regions",
+    "test_sky_import",
+    "test_terrain_visual",
+    "test_texture_viewport",
+    "test_travel_arrival_redesign",
+    "test_vanilla_interior",
+    "test_weathering",
+    "test_world_builder_parity",
+    "test_world_sidebars"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_interior_toolbar",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 7.897,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_interior_toolbar.log"
+    },
+    {
+      "module": "test_modeless_workspaces",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 8.114,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_modeless_workspaces.log"
+    },
+    {
+      "module": "test_npc_design",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 7.843,
+      "tests": 17,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_npc_design.log"
+    },
+    {
+      "module": "test_npc_record_links",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 10.677,
+      "tests": 11,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_npc_record_links.log"
+    },
+    {
+      "module": "test_nvforever_console",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 20.087,
+      "tests": 7,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_nvforever_console.log"
+    },
+    {
+      "module": "test_original_focus_preview",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 37.871,
+      "tests": 15,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_original_focus_preview.log"
+    },
+    {
+      "module": "test_original_npcs",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 9.537,
+      "tests": 19,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_original_npcs.log"
+    },
+    {
+      "module": "test_original_workspace",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 17.104,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_original_workspace.log"
+    },
+    {
+      "module": "test_outfit_inspection",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.975,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_outfit_inspection.log"
+    },
+    {
+      "module": "test_paint_presets",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 12.147,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_paint_presets.log"
+    },
+    {
+      "module": "test_pbr_materials",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 9.145,
+      "tests": 15,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_pbr_materials.log"
+    },
+    {
+      "module": "test_performance",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 7.843,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_performance.log"
+    },
+    {
+      "module": "test_portable_content_preview11",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 9.002,
+      "tests": 9,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_portable_content_preview11.log"
+    },
+    {
+      "module": "test_preview17_nav",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.953,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_preview17_nav.log"
+    },
+    {
+      "module": "test_project_asset_contents",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 17.823,
+      "tests": 8,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_project_asset_contents.log"
+    },
+    {
+      "module": "test_project_loading",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 11.596,
+      "tests": 7,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_project_loading.log"
+    },
+    {
+      "module": "test_quest_actions",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.901,
+      "tests": 8,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_quest_actions.log"
+    },
+    {
+      "module": "test_rc_world_reliability",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.098,
+      "tests": 9,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_rc_world_reliability.log"
+    },
+    {
+      "module": "test_record_defaults",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 5.899,
+      "tests": 7,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_record_defaults.log"
+    },
+    {
+      "module": "test_record_lists",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 7.573,
+      "tests": 16,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_record_lists.log"
+    },
+    {
+      "module": "test_record_schema",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 5.219,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_record_schema.log"
+    },
+    {
+      "module": "test_reference_scene",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 19.705,
+      "tests": 11,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_reference_scene.log"
+    },
+    {
+      "module": "test_remaster_preferences",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 5.489,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_remaster_preferences.log"
+    },
+    {
+      "module": "test_room_kit_fit",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.207,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_room_kit_fit.log"
+    },
+    {
+      "module": "test_scene_history_performance",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 9.294,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_scene_history_performance.log"
+    },
+    {
+      "module": "test_shape_regions",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.253,
+      "tests": 7,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_shape_regions.log"
+    },
+    {
+      "module": "test_sky_import",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 8.538,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_sky_import.log"
+    },
+    {
+      "module": "test_terrain_visual",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 6.294,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_terrain_visual.log"
+    },
+    {
+      "module": "test_texture_viewport",
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 4.513,
+      "tests": 8,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_texture_viewport.log"
+    },
+    {
+      "module": "test_travel_arrival_redesign",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 11.37,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_travel_arrival_redesign.log"
+    },
+    {
+      "module": "test_vanilla_interior",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.876,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_vanilla_interior.log"
+    },
+    {
+      "module": "test_weathering",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.825,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_weathering.log"
+    },
+    {
+      "module": "test_world_builder_parity",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 10.575,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_world_builder_parity.log"
+    },
+    {
+      "module": "test_world_sidebars",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 8.2,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_world_sidebars.log"
+    }
+  ],
+  "summary": {
+    "modules": 34,
+    "tests_reported": 259,
+    "skipped": 0,
+    "nonpassing_modules": [
+      "test_texture_viewport"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+test_cycle_and_protected (test_record_actors.ActorRecordTests.test_cycle_and_protected) ... ok
+test_dlc_refs (test_record_actors.ActorRecordTests.test_dlc_refs) ... ok
+test_fields (test_record_actors.ActorRecordTests.test_fields) ... ok
+test_full_project (test_record_actors.ActorRecordTests.test_full_project) ... ok
+test_gui_relations (test_record_actors.ActorRecordTests.test_gui_relations) ... ok
+test_race_and_class (test_record_actors.ActorRecordTests.test_race_and_class) ... ok
+test_catalog_save_publish_and_rename (test_actor_placement.PlacementTests.test_catalog_save_publish_and_rename) ... ok
+test_dlc_relocation (test_actor_placement.PlacementTests.test_dlc_relocation) ... ok
+test_marker_and_registry_refresh (test_actor_placement.PlacementTests.test_marker_and_registry_refresh) ... ok
+test_mixed_custom_objects_and_archive (test_actor_placement.PlacementTests.test_mixed_custom_objects_and_archive) ... ok
+test_multiworld_and_deletion (test_actor_placement.PlacementTests.test_multiworld_and_deletion) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.773s
+
+OK

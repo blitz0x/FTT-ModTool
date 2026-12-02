@@ -1,0 +1,8 @@
+test_generated_objects_match_preview (test_generated_gate_render.GeneratedGateRender.test_generated_objects_match_preview) ... ok
+test_gl_and_native_scene (test_generated_gate_render.GeneratedGateRender.test_gl_and_native_scene) ... ok
+test_software_render (test_generated_gate_render.GeneratedGateRender.test_software_render) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.097s
+
+OK

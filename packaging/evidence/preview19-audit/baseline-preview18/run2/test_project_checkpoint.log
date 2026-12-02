@@ -1,0 +1,11 @@
+test_cancel_and_failed_readback (test_project_checkpoint.Checkpoints.test_cancel_and_failed_readback) ... ok
+test_existing_and_stale_rejected (test_project_checkpoint.Checkpoints.test_existing_and_stale_rejected) ... ok
+test_independent_copy (test_project_checkpoint.Checkpoints.test_independent_copy) ... ok
+test_previous_recovery_ui_does_not_save_current (test_project_checkpoint.Checkpoints.test_previous_recovery_ui_does_not_save_current) ... ok
+test_recovery_to_project (test_project_checkpoint.Checkpoints.test_recovery_to_project) ... ok
+test_target_race_no_overwrite (test_project_checkpoint.Checkpoints.test_target_race_no_overwrite) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.923s
+
+OK

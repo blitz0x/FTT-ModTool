@@ -1,0 +1,1 @@
+49 unittest executions passed using Linux/Xvfb and synthetic fixtures. Command: python -m unittest test_preview17_nav test_player_home_original test_automatic_navigation test_auto_interior_nav test_home_visual_choices test_home_wizard_polish test_interior_floor_coverage test_interior_nav_export test_nav_doors. No installed Fallout/NVForever runtime certification.

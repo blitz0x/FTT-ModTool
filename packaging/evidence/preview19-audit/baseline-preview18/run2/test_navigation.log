@@ -1,0 +1,12 @@
+test_connectivity (test_navigation.NavTests.test_connectivity) ... ok
+test_dlc_remapping (test_navigation.NavTests.test_dlc_remapping) ... ok
+test_generation_and_obstacles (test_navigation.NavTests.test_generation_and_obstacles) ... ok
+test_gui (test_navigation.NavTests.test_gui) ... ok
+test_invalid (test_navigation.NavTests.test_invalid) ... ok
+test_islands (test_navigation.NavTests.test_islands) ... ok
+test_plugin_and_disabled_export (test_navigation.NavTests.test_plugin_and_disabled_export) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.354s
+
+OK

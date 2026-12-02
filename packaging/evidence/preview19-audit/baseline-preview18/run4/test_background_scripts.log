@@ -1,0 +1,9 @@
+test_gui_legacy_and_delete (test_background_scripts.BackgroundScripts.test_gui_legacy_and_delete) ... ok
+test_home_removal_and_undo (test_background_scripts.BackgroundScripts.test_home_removal_and_undo) ... ok
+test_legacy_identity_and_export (test_background_scripts.BackgroundScripts.test_legacy_identity_and_export) ... ok
+test_readiness_classification (test_background_scripts.BackgroundScripts.test_readiness_classification) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.157s
+
+OK

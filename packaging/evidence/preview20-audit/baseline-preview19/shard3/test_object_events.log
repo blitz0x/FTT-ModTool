@@ -1,0 +1,10 @@
+test_export (test_object_events.ObjectEventTests.test_export) ... ok
+test_graph (test_object_events.ObjectEventTests.test_graph) ... ok
+test_multiworld_and_dlc_dependency (test_object_events.ObjectEventTests.test_multiworld_and_dlc_dependency) ... ok
+test_npc_graph (test_object_events.ObjectEventTests.test_npc_graph) ... ok
+test_reject_inherited_and_missing (test_object_events.ObjectEventTests.test_reject_inherited_and_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.506s
+
+OK

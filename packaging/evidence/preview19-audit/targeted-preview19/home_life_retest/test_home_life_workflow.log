@@ -1,0 +1,8 @@
+test_click_and_focus (test_home_life_workflow.HomeClick.test_click_and_focus) ... ok
+test_daily_presets (test_home_life_workflow.HomeClick.test_daily_presets) ... ok
+test_draft_and_native_export (test_home_life_workflow.LifeJourney.test_draft_and_native_export) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.400s
+
+OK

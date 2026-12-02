@@ -1,0 +1,10 @@
+test_export_opt_in_and_audit (test_native_nav_grid.NativeGridTests.test_export_opt_in_and_audit) ... ok
+test_header_and_touch (test_native_nav_grid.NativeGridTests.test_header_and_touch) ... ok
+test_malformed (test_native_nav_grid.NativeGridTests.test_malformed) ... ok
+test_multiworld_grid_and_roundtrip (test_native_nav_grid.NativeGridTests.test_multiworld_grid_and_roundtrip) ... ok
+test_row_major (test_native_nav_grid.NativeGridTests.test_row_major) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.937s
+
+OK

@@ -1,0 +1,14 @@
+F...
+======================================================================
+FAIL: test_all_controls_unobscured_at_common_sizes (test_interior_toolbar.InteriorToolbarLayout.test_all_controls_unobscured_at_common_sizes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt39tests/test_interior_toolbar.py", line 39, in test_all_controls_unobscured_at_common_sizes
+    self.assertGreater(d.canvas.winfo_height(),100)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 80 not greater than 100
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.668s
+
+FAILED (failures=1)

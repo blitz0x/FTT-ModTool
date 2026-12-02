@@ -1,0 +1,11 @@
+test_floor_seam_and_height (test_room_kit_fit.KitFit.test_floor_seam_and_height) ... ok
+test_no_far_or_tilted_fit (test_room_kit_fit.KitFit.test_no_far_or_tilted_fit) ... ok
+test_preview_uses_all_transformed_items (test_room_kit_fit.KitFit.test_preview_uses_all_transformed_items) ... ok
+test_rigid_assembly (test_room_kit_fit.KitFit.test_rigid_assembly) ... ok
+test_wall_floor_and_ceiling (test_room_kit_fit.KitFit.test_wall_floor_and_ceiling) ... ok
+test_default_fit_alt_and_undo (test_room_kit_fit.KitUI.test_default_fit_alt_and_undo) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.114s
+
+OK

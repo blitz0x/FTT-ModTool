@@ -1,0 +1,8 @@
+test_animated_gif_and_current_material (test_paint_turntable.TurntableTests.test_animated_gif_and_current_material) ... ok
+test_axis_basis_and_direction (test_paint_turntable.TurntableTests.test_axis_basis_and_direction) ... ok
+test_requires_renderer (test_paint_turntable.TurntableTests.test_requires_renderer) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.665s
+
+OK

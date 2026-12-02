@@ -1,0 +1,20 @@
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+test_blank_identity_roundtrip_and_export (test_project_start.NamedProjectTests.test_blank_identity_roundtrip_and_export) ... ok
+test_named_ui_and_task_flow (test_project_start.NamedProjectTests.test_named_ui_and_task_flow) ... ok
+test_paths_and_default (test_project_start.NamedProjectTests.test_paths_and_default) ... ok
+test_undo_first_exterior (test_project_start.NamedProjectTests.test_undo_first_exterior) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 3.630s
+
+OK

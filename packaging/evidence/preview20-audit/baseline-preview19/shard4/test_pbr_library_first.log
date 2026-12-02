@@ -1,0 +1,9 @@
+test_adjustment_and_weathered_preservation (test_pbr_library_first.LibraryFirst.test_adjustment_and_weathered_preservation) ... ok
+test_asset_adjustment_dialog (test_pbr_library_first.LibraryFirst.test_asset_adjustment_dialog) ... ok
+test_height_bc4_full_mips (test_pbr_library_first.LibraryFirst.test_height_bc4_full_mips) ... ok
+test_height_only_library_and_project (test_pbr_library_first.LibraryFirst.test_height_only_library_and_project) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 6.709s
+
+OK

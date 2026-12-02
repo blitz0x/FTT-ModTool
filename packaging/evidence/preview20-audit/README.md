@@ -1,0 +1,7 @@
+# Preview.20 audit continuation
+
+The 167 modules not exercised in preview.18 were run on unmodified preview.19 in five isolated Xvfb/Openbox shards. 157 passed and 10 failed (1,144 reported test executions including imported test classes and failing tests). All 386 inherited modules have therefore been exercised across two baselines, not one clean certification run. Preview.20 adds one toolbar regression module.
+
+Targeted results retain every attempt. The latest fixture explicitly restores a maximized root window before requesting compact sizes, checking the applied width. The NPC placement fixture positions the camera at the intended click target before asserting the marker and saved transform. The Home branding fixture expects the canonical colon in Fallout: New Vegas. Production fixes: main toolbar wrap, original-location removal eligibility, original NPC proxy visibility, and missing Data path fallback.
+
+Remaining issues: outfit correction brush changes a camera viewport dimension by one pixel; quest summary-panel resize assertion; texture viewport resize assertion (requested 1150 height exceeded the 1080 test screen). The outfit-playtest module imports the outfit-fit tests; its failure was in the same brush assertion. These are not waived. Retain prior skips and nonpassing modules for final certification. NVForever CLI output-bound test passed on rerun. Native Windows/Linux packages and real NVForever reference projects are not tested here.

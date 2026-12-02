@@ -1,0 +1,24 @@
+test_browser_layout_and_open (test_original_workspace.Integration.test_browser_layout_and_open) ... ok
+test_metadata_add_no_full_snapshot_or_write (test_original_workspace.Integration.test_metadata_add_no_full_snapshot_or_write) ... ok
+test_reuse_encoded_world (test_original_workspace.Integration.test_reuse_encoded_world) ... ok
+test_tabs_npc_placement_and_undo (test_original_workspace.Integration.test_tabs_npc_placement_and_undo) ... ok
+test_added_transform_negative_coordinates_and_stale_guard (test_original_preview_edit.OriginalPreviewTransactions.test_added_transform_negative_coordinates_and_stale_guard) ... ok
+test_exterior_boundary_rejected (test_original_preview_edit.OriginalPreviewTransactions.test_exterior_boundary_rejected) ... ok
+test_original_protected_and_restore (test_original_preview_edit.OriginalPreviewTransactions.test_original_protected_and_restore) ... ok
+test_edge_outline (test_original_preview_edit.OriginalPreviewUI.test_edge_outline) ... ok
+test_preview_transform_undo_redo (test_original_preview_edit.OriginalPreviewUI.test_preview_transform_undo_redo) ... ok
+test_export_interior_exterior_and_multiworld (test_original_scenery.SceneryExport.test_export_interior_exterior_and_multiworld) ... ok
+test_invalid_cross_cell_atomic (test_original_scenery.SceneryExport.test_invalid_cross_cell_atomic) ... ok
+test_preserve_winning_world_and_cell (test_original_scenery.SceneryExport.test_preserve_winning_world_and_cell) ... ok
+test_transform_and_disable_only_safe_ref (test_original_scenery.SceneryExport.test_transform_and_disable_only_safe_ref) ... ok
+test_filter_selects_stable_exterior_slot_and_inline_transform (test_world_builder_parity.WorldBuilderParity.test_filter_selects_stable_exterior_slot_and_inline_transform) ... ok
+test_interior_library_and_scrub (test_world_builder_parity.WorldBuilderParity.test_interior_library_and_scrub) ... ok
+test_original_exterior_tools_are_shared_and_guarded (test_world_builder_parity.WorldBuilderParity.test_original_exterior_tools_are_shared_and_guarded) ... ok
+test_original_filter_duplicate_and_camera (test_world_builder_parity.WorldBuilderParity.test_original_filter_duplicate_and_camera) ... ok
+test_original_view_selector_and_tab_restore (test_world_builder_parity.WorldBuilderParity.test_original_view_selector_and_tab_restore) ... ok
+test_placement_controls_in_both_original_locations (test_world_builder_parity.WorldBuilderParity.test_placement_controls_in_both_original_locations) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 29.996s
+
+OK

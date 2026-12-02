@@ -1,0 +1,8 @@
+test_zoom_aware_capture_and_grid_fallback (test_interior_tools.InteriorSnapRegression.test_zoom_aware_capture_and_grid_fallback) ... ok
+test_ghost_coordinates_and_placement (test_interior_tools.InteriorToolbarRegression.test_ghost_coordinates_and_placement) ... ok
+test_toolbar_axis_rotate_scale_and_undo (test_interior_tools.InteriorToolbarRegression.test_toolbar_axis_rotate_scale_and_undo) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.098s
+
+OK

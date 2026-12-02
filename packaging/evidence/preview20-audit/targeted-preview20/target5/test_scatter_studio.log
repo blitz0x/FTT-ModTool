@@ -1,0 +1,12 @@
+test_compact_layout (test_scatter_studio.ScatterStudioTests.test_compact_layout) ... ok
+test_filters (test_scatter_studio.ScatterStudioTests.test_filters) ... ok
+test_popup_transaction_and_shortcut (test_scatter_studio.ScatterStudioTests.test_popup_transaction_and_shortcut) ... ok
+test_all_controls_unobscured_at_common_window_sizes (test_world_toolbar.WorldToolbarTests.test_all_controls_unobscured_at_common_window_sizes) ... ok
+test_tool_sizes_and_context (test_world_toolbar.WorldToolbarTests.test_tool_sizes_and_context) ... ok
+test_top_button_and_compact_scene_menu (test_world_toolbar.WorldToolbarTests.test_top_button_and_compact_scene_menu) ... ok
+test_view_toggles_and_diagnostics (test_world_toolbar.WorldToolbarTests.test_view_toggles_and_diagnostics) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 9.965s
+
+OK

@@ -1,0 +1,12 @@
+test_archive_and_runtime_case (test_native_nav_publish.NativePublishTests.test_archive_and_runtime_case) ... ok
+test_corrupted_map (test_native_nav_publish.NativePublishTests.test_corrupted_map) ... ok
+test_cross_world_doors_and_master (test_native_nav_publish.NativePublishTests.test_cross_world_doors_and_master) ... ok
+test_disabled_then_enabled (test_native_nav_publish.NativePublishTests.test_disabled_then_enabled) ... ok
+test_dlc_identity (test_native_nav_publish.NativePublishTests.test_dlc_identity) ... ok
+test_master_header_detected (test_native_nav_publish.NativePublishTests.test_master_header_detected) ... ok
+test_multiworld_selection_and_reopen (test_native_nav_publish.NativePublishTests.test_multiworld_selection_and_reopen) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.683s
+
+OK

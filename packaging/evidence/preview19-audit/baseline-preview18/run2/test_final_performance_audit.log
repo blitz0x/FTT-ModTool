@@ -1,0 +1,11 @@
+test_cancel_read_only_verification_discards_result (test_final_performance_audit.CheckWorkerTests.test_cancel_read_only_verification_discards_result) ... ok
+test_detached_verification_and_responsive_ui (test_final_performance_audit.CheckWorkerTests.test_detached_verification_and_responsive_ui) ... ok
+test_home_installed_check_runs_off_main_thread (test_final_performance_audit.CheckWorkerTests.test_home_installed_check_runs_off_main_thread) ... ok
+test_launch_cancel_before_process (test_final_performance_audit.CheckWorkerTests.test_launch_cancel_before_process) ... ok
+test_background_poll_throttles_idle_refresh (test_final_performance_audit.IdleRosterTests.test_background_poll_throttles_idle_refresh) ... ok
+test_unchanged_narrative_does_not_clone_on_each_refresh (test_final_performance_audit.IdleRosterTests.test_unchanged_narrative_does_not_clone_on_each_refresh) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.007s
+
+OK

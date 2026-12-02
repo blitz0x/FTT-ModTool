@@ -1,0 +1,10 @@
+test_editor_select_fill_switch_apply (test_material_paint_tools.MaterialPaintToolsTests.test_editor_select_fill_switch_apply) ... ok
+test_face_island_and_occlusion (test_material_paint_tools.MaterialPaintToolsTests.test_face_island_and_occlusion) ... ok
+test_fill_erase_and_undo (test_material_paint_tools.MaterialPaintToolsTests.test_fill_erase_and_undo) ... ok
+test_stencil_and_resolution (test_material_paint_tools.MaterialPaintToolsTests.test_stencil_and_resolution) ... ok
+test_wrapped_uv (test_material_paint_tools.MaterialPaintToolsTests.test_wrapped_uv) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.015s
+
+OK

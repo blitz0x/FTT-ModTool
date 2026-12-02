@@ -1,0 +1,6 @@
+test_all_native_tactics (test_wheel_tactics.TacticsTests.test_all_native_tactics) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.289s
+
+OK

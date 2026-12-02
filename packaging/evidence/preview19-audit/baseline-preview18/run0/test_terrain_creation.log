@@ -1,0 +1,7 @@
+test_create_select_persist_export (test_terrain_creation.TerrainCreation.test_create_select_persist_export) ... ok
+test_resolved_materials_preferred (test_terrain_creation.TerrainCreation.test_resolved_materials_preferred) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.197s
+
+OK

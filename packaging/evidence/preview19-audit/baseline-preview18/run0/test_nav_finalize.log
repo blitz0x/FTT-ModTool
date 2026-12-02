@@ -1,0 +1,14 @@
+test_audit_geometry_and_export_report (test_nav_finalize.FinalizationTests.test_audit_geometry_and_export_report) ... ok
+test_bad_indices (test_nav_finalize.FinalizationTests.test_bad_indices) ... ok
+test_bad_record_count (test_nav_finalize.FinalizationTests.test_bad_record_count) ... ok
+test_bad_triangle (test_nav_finalize.FinalizationTests.test_bad_triangle) ... ok
+test_cancel (test_nav_finalize.FinalizationTests.test_cancel) ... ok
+test_master_evidence (test_nav_finalize.FinalizationTests.test_master_evidence) ... ok
+test_missing_both_sides (test_nav_finalize.FinalizationTests.test_missing_both_sides) ... ok
+test_missing_destination (test_nav_finalize.FinalizationTests.test_missing_destination) ... ok
+test_ui (test_nav_finalize.FinalizationTests.test_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.121s
+
+OK

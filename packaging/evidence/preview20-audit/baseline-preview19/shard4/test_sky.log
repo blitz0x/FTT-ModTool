@@ -1,0 +1,11 @@
+test_dds_and_zip (test_sky.SkyTests.test_dds_and_zip) ... ok
+test_gui (test_sky.SkyTests.test_gui) ... ok
+test_interpolation (test_sky.SkyTests.test_interpolation) ... ok
+test_invalid_export_leaves_original (test_sky.SkyTests.test_invalid_export_leaves_original) ... ok
+test_texture_determinism (test_sky.SkyTests.test_texture_determinism) ... ok
+test_weather_override (test_sky.SkyTests.test_weather_override) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 7.297s
+
+OK

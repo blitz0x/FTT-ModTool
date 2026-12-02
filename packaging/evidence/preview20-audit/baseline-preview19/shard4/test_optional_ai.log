@@ -1,0 +1,9 @@
+test_no_download_for_discovery (test_optional_ai.OptionalAITests.test_no_download_for_discovery) ... ok
+test_report_detected_devices_and_disk (test_optional_ai.OptionalAITests.test_report_detected_devices_and_disk) ... ok
+test_standard_ui_and_optional_sections (test_optional_ai.OptionalAITests.test_standard_ui_and_optional_sections) ... ok
+test_unknown_hardware_is_not_unsupported (test_optional_ai.OptionalAITests.test_unknown_hardware_is_not_unsupported) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.893s
+
+OK

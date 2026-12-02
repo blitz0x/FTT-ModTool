@@ -1,0 +1,12 @@
+test_bad_type_and_empty_name (test_contextual_creation.ContextTests.test_bad_type_and_empty_name) ... ok
+test_cancel_and_stale_guard (test_contextual_creation.ContextTests.test_cancel_and_stale_guard) ... ok
+test_candidate_and_native_export (test_contextual_creation.ContextTests.test_candidate_and_native_export) ... ok
+test_environment_create_apply (test_contextual_creation.ContextTests.test_environment_create_apply) ... ok
+test_inventory_and_merchant_preserve_draft (test_contextual_creation.ContextTests.test_inventory_and_merchant_preserve_draft) ... ok
+test_quest_reward_picker (test_contextual_creation.ContextTests.test_quest_reward_picker) ... ok
+test_visual_gameplay_create_reward (test_contextual_creation.ContextTests.test_visual_gameplay_create_reward) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 7.247s
+
+OK

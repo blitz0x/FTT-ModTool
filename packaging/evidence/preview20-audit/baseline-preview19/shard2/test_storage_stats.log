@@ -1,0 +1,13 @@
+test_cached_measurement_and_legacy (test_storage_stats.StorageStatsTests.test_cached_measurement_and_legacy) ... ok
+test_exact_partition_no_payload_reads_or_writes (test_storage_stats.StorageStatsTests.test_exact_partition_no_payload_reads_or_writes) ... ok
+test_free_pages_and_compaction (test_storage_stats.StorageStatsTests.test_free_pages_and_compaction) ... ok
+test_home_card_layout_and_refresh (test_storage_stats.StorageStatsTests.test_home_card_layout_and_refresh) ... ok
+test_home_refresh_independent_of_editor_poll_and_recovery (test_storage_stats.StorageStatsTests.test_home_refresh_independent_of_editor_poll_and_recovery) ... ok
+test_published_size_only_owned_files (test_storage_stats.StorageStatsTests.test_published_size_only_owned_files) ... ok
+test_real_startup_restores_named_project_statistics (test_storage_stats.StorageStatsTests.test_real_startup_restores_named_project_statistics) ... ok
+test_recovery_container_partition (test_storage_stats.StorageStatsTests.test_recovery_container_partition) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 9.110s
+
+OK

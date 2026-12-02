@@ -1,0 +1,27 @@
+test_compact_history (test_interior_navigation.InteriorNavigation.test_compact_history) ... ok
+test_explicit_support (test_interior_navigation.InteriorNavigation.test_explicit_support) ... ok
+test_gap_and_manual (test_interior_navigation.InteriorNavigation.test_gap_and_manual) ... ok
+test_missing_cancel_invalid (test_interior_navigation.InteriorNavigation.test_missing_cancel_invalid) ... ok
+test_obstruction (test_interior_navigation.InteriorNavigation.test_obstruction) ... ok
+test_persistence_and_export_unchanged (test_interior_navigation.InteriorNavigation.test_persistence_and_export_unchanged) ... ok
+test_ramp (test_interior_navigation.InteriorNavigation.test_ramp) ... ok
+test_stacked_floors (test_interior_navigation.InteriorNavigation.test_stacked_floors) ... ok
+test_step_connection (test_interior_navigation.InteriorNavigation.test_step_connection) ... ok
+test_combined_room_low_floor_not_roof (test_interior_navigation.StructuralKitNavigation.test_combined_room_low_floor_not_roof) ... ok
+test_empty_and_blocked_diagnostics (test_interior_navigation.StructuralKitNavigation.test_empty_and_blocked_diagnostics) ... ok
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.623s
+
+OK

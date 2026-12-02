@@ -1,0 +1,11 @@
+test_npc_drawer (test_tool_drawers.DrawerTests.test_npc_drawer) ... ok
+test_terrain_toggle_and_shortcuts (test_tool_drawers.DrawerTests.test_terrain_toggle_and_shortcuts) ... ok
+test_new_npc_shared_location_context (test_tool_drawers.OriginalDrawerTests.test_new_npc_shared_location_context) ... ok
+test_original_connections_creation_from_travel (test_tool_drawers.OriginalDrawerTests.test_original_connections_creation_from_travel) ... ok
+test_original_drawers (test_tool_drawers.OriginalDrawerTests.test_original_drawers) ... ok
+test_shared_original_placement_and_facing (test_tool_drawers.OriginalDrawerTests.test_shared_original_placement_and_facing) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 18.000s
+
+OK

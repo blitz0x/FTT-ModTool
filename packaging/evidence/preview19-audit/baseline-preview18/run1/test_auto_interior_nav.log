@@ -1,0 +1,9 @@
+test_creation_undo_save_export (test_auto_interior_nav.AutoNavigation.test_creation_undo_save_export) ... ok
+test_local_doors (test_auto_interior_nav.AutoNavigation.test_local_doors) ... ok
+test_missing_model_and_empty (test_auto_interior_nav.AutoNavigation.test_missing_model_and_empty) ... ok
+test_seed_export_and_preserve (test_auto_interior_nav.AutoNavigation.test_seed_export_and_preserve) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.203s
+
+OK

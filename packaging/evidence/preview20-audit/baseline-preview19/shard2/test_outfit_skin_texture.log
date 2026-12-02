@@ -1,0 +1,8 @@
+test_conflicting_slots_are_not_guessed (test_outfit_skin_texture.OutfitSkinTests.test_conflicting_slots_are_not_guessed) ... ok
+test_exact_and_standard_skin_paths_with_garment_untouched (test_outfit_skin_texture.OutfitSkinTests.test_exact_and_standard_skin_paths_with_garment_untouched) ... ok
+test_real_loaded_outfit_diffuse_path (test_outfit_skin_texture.OutfitSkinTests.test_real_loaded_outfit_diffuse_path) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.122s
+
+OK

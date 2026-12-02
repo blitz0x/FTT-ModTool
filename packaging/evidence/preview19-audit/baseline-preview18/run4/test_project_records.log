@@ -1,0 +1,21 @@
+test_numeric_ammo_and_opaque_data (test_project_records.AmmoSchemaTests.test_numeric_ammo_and_opaque_data) ... ok
+test_new_project_has_no_records (test_project_records.RegistryTests.test_new_project_has_no_records) ... ok
+test_override_and_conflict (test_project_records.RegistryTests.test_override_and_conflict) ... ok
+test_project_global_export_and_reopen (test_project_records.RegistryTests.test_project_global_export_and_reopen) ... ok
+test_shared_objects_update_and_delete_guard (test_project_records.RegistryTests.test_shared_objects_update_and_delete_guard) ... ok
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.759s
+
+OK

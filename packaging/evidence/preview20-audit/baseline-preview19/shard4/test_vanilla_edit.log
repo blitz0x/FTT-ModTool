@@ -1,0 +1,10 @@
+test_gl_clip_and_reset (test_vanilla_edit.Cutaway.test_gl_clip_and_reset) ... ok
+test_room_mesh_cut_and_surface_pick (test_vanilla_edit.Cutaway.test_room_mesh_cut_and_surface_pick) ... ok
+test_drag_reset_cancel_apply (test_vanilla_edit.MoveRoom.test_drag_reset_cancel_apply) ... ok
+test_export_transform_only_and_save_reload (test_vanilla_edit.MoveRoom.test_export_transform_only_and_save_reload) ... ok
+test_invalid_target_rejected (test_vanilla_edit.MoveRoom.test_invalid_target_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.195s
+
+OK

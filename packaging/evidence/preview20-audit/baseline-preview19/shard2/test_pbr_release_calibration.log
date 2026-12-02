@@ -1,0 +1,10 @@
+test_native_check_and_listing (test_pbr_release_calibration.NativeTests.test_native_check_and_listing) ... ok
+test_draft_calibration_preserves_existing_maps (test_pbr_release_calibration.StudioCalibrationTests.test_draft_calibration_preserves_existing_maps) ... ok
+test_existing_defaults_preserved (test_pbr_release_calibration.WeatheredTests.test_existing_defaults_preserved) ... ok
+test_mixed_colors (test_pbr_release_calibration.WeatheredTests.test_mixed_colors) ... ok
+test_source_inference_optional (test_pbr_release_calibration.WeatheredTests.test_source_inference_optional) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 12.056s
+
+OK

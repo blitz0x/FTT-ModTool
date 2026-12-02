@@ -1,0 +1,55 @@
+{
+  "version": "0.9.6-preview.20",
+  "utc": "2026-12-02T13:20:03.137296+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_scatter_studio",
+    "test_nvforever_console",
+    "test_quest_polish"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_scatter_studio",
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 12.215,
+      "tests": 7,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_scatter_studio.log"
+    },
+    {
+      "module": "test_nvforever_console",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 13.072,
+      "tests": 7,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_nvforever_console.log"
+    },
+    {
+      "module": "test_quest_polish",
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 5.228,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_quest_polish.log"
+    }
+  ],
+  "summary": {
+    "modules": 3,
+    "tests_reported": 17,
+    "skipped": 0,
+    "nonpassing_modules": [
+      "test_scatter_studio",
+      "test_quest_polish"
+    ]
+  }
+}

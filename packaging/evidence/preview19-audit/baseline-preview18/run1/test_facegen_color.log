@@ -1,0 +1,9 @@
+test_color_dialog_apply_save (test_facegen_color.ColorTests.test_color_dialog_apply_save) ... ok
+test_color_only_export_restore_and_geometry_independent (test_facegen_color.ColorTests.test_color_only_export_restore_and_geometry_independent) ... ok
+test_comparison_never_applies_unverified_egt (test_facegen_color.ColorTests.test_comparison_never_applies_unverified_egt) ... ok
+test_planar_signed_and_alpha (test_facegen_color.ColorTests.test_planar_signed_and_alpha) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.105s
+
+OK

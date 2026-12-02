@@ -1,0 +1,10 @@
+test_each_placed_end_exports_preview_exactly (test_landing_and_hitme.LandingAndIndexTests.test_each_placed_end_exports_preview_exactly) ... ok
+test_hitme_collision_does_not_replace_good_row (test_landing_and_hitme.LandingAndIndexTests.test_hitme_collision_does_not_replace_good_row) ... ok
+test_hitme_is_inspectable_but_not_exportable (test_landing_and_hitme.LandingAndIndexTests.test_hitme_is_inspectable_but_not_exportable) ... ok
+test_live_preview_reversal_and_editor_marker (test_landing_and_hitme.LandingAndIndexTests.test_live_preview_reversal_and_editor_marker) ... ok
+test_vanilla_both_sides_and_legacy_generated (test_landing_and_hitme.LandingAndIndexTests.test_vanilla_both_sides_and_legacy_generated) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.313s
+
+OK

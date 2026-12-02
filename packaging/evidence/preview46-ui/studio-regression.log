@@ -1,0 +1,12 @@
+test_actions_and_setup (test_preview36_home.HomePolish.test_actions_and_setup) ... ok
+test_companion_identity_and_compact_review (test_wizard_steps.WizardStepTests.test_companion_identity_and_compact_review) ... ok
+test_home_states_and_reset (test_wizard_steps.WizardStepTests.test_home_states_and_reset) ... ok
+test_npc_advanced_and_back (test_wizard_steps.WizardStepTests.test_npc_advanced_and_back) ... ok
+test_shared_rail (test_wizard_steps.WizardStepTests.test_shared_rail) ... ok
+test_exterior_tabs_and_cancel_clear (test_preview43_navigation_ui.NavigationPolish.test_exterior_tabs_and_cancel_clear) ... ok
+test_interior_tabs_and_empty_draft_guidance (test_preview43_navigation_ui.NavigationPolish.test_interior_tabs_and_empty_draft_guidance) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 6.131s
+
+OK

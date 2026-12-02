@@ -1,0 +1,9 @@
+test_focus_interior_door (test_picker_visual.PickerRegression.test_focus_interior_door) ... ok
+test_native_repaint_deferred (test_picker_visual.PickerRegression.test_native_repaint_deferred) ... ok
+test_picker_preview_repeat_and_accept (test_picker_visual.PickerRegression.test_picker_preview_repeat_and_accept) ... ok
+test_record_texture (test_picker_visual.PickerRegression.test_record_texture) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 11.306s
+
+OK

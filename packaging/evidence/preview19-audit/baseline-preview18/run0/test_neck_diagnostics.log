@@ -1,0 +1,11 @@
+test_aligned_and_deformed (test_neck_diagnostics.NeckTests.test_aligned_and_deformed) ... ok
+test_ambiguous_outfit (test_neck_diagnostics.NeckTests.test_ambiguous_outfit) ... ok
+test_bad_coordinates (test_neck_diagnostics.NeckTests.test_bad_coordinates) ... ok
+test_capped_or_missing (test_neck_diagnostics.NeckTests.test_capped_or_missing) ... ok
+test_sloping_rim_guard (test_neck_diagnostics.NeckTests.test_sloping_rim_guard) ... ok
+test_weld_split (test_neck_diagnostics.NeckTests.test_weld_split) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.007s
+
+OK

@@ -1,0 +1,9 @@
+test_forms (test_reference_script.ReferenceScriptTests.test_forms) ... ok
+test_gui (test_reference_script.ReferenceScriptTests.test_gui) ... ok
+test_object_actions_roundtrip_export (test_reference_script.ReferenceScriptTests.test_object_actions_roundtrip_export) ... ok
+test_scope_and_arguments (test_reference_script.ReferenceScriptTests.test_scope_and_arguments) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.774s
+
+OK

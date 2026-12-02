@@ -1,0 +1,9 @@
+test_collision_and_game_guard (test_regular_install.RegularInstallTests.test_collision_and_game_guard) ... ok
+test_install_update_disable (test_regular_install.RegularInstallTests.test_install_update_disable) ... ok
+test_override (test_regular_install.RegularInstallTests.test_override) ... ok
+test_rollback_normal_update (test_regular_install.RegularInstallTests.test_rollback_normal_update) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.230s
+
+OK

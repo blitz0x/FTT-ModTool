@@ -1,0 +1,9 @@
+test_no_reward_final_item (test_quest_sequence.SequenceTests.test_no_reward_final_item) ... ok
+test_sequence_export (test_quest_sequence.SequenceTests.test_sequence_export) ... ok
+test_ui (test_quest_sequence.SequenceTests.test_ui) ... ok
+test_visit_sequence (test_quest_sequence.SequenceTests.test_visit_sequence) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.859s
+
+OK

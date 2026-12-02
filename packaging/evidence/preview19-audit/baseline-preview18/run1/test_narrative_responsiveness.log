@@ -1,0 +1,10 @@
+test_clothing_browse_cache_is_per_index_and_gender (test_narrative_responsiveness.CatalogTests.test_clothing_browse_cache_is_per_index_and_gender) ... ok
+test_validation_never_scans_all_armor_or_trusts_ui_cache (test_narrative_responsiveness.CatalogTests.test_validation_never_scans_all_armor_or_trusts_ui_cache) ... ok
+test_npc_change_still_refreshes_world (test_narrative_responsiveness.WizardTests.test_npc_change_still_refreshes_world) ... ok
+test_quest_commit_and_undo_dont_redraw_world (test_narrative_responsiveness.WizardTests.test_quest_commit_and_undo_dont_redraw_world) ... ok
+test_quest_wizard_validates_once_and_preserves_validation (test_narrative_responsiveness.WizardTests.test_quest_wizard_validates_once_and_preserves_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.482s
+
+OK

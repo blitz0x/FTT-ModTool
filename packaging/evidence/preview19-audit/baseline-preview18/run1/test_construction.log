@@ -1,0 +1,9 @@
+test_array_atomicity_and_elevation (test_construction.ConstructionTests.test_array_atomicity_and_elevation) ... ok
+test_export_legacy_and_xyz (test_construction.ConstructionTests.test_export_legacy_and_xyz) ... ok
+test_gui_snap_rotate_and_array (test_construction.ConstructionTests.test_gui_snap_rotate_and_array) ... ok
+test_rotations (test_construction.ConstructionTests.test_rotations) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.871s
+
+OK

@@ -1,0 +1,25 @@
+test_accessibility_actions (test_narrative.NarrativeTests.test_accessibility_actions) ... ok
+test_existing_actor (test_narrative.NarrativeTests.test_existing_actor) ... ok
+test_export (test_narrative.NarrativeTests.test_export) ... ok
+test_interior_placement (test_narrative.NarrativeTests.test_interior_placement) ... ok
+test_reject_missing_speaker_and_atomic (test_narrative.NarrativeTests.test_reject_missing_speaker_and_atomic) ... ok
+test_switch_and_save (test_narrative.NarrativeTests.test_switch_and_save) ... ok
+test_ui_workflow (test_narrative.NarrativeTests.test_ui_workflow) ... ok
+test_location_delete_guard (test_npc_placement.PlacementTests.test_location_delete_guard) ... ok
+test_move_export_persistence (test_npc_placement.PlacementTests.test_move_export_persistence) ... ok
+test_reject_invalid (test_npc_placement.PlacementTests.test_reject_invalid) ... ok
+test_ui (test_npc_placement.PlacementTests.test_ui) ... FAIL
+
+======================================================================
+FAIL: test_ui (test_npc_placement.PlacementTests.test_ui)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt20fix/FTT_ModTool_0.9.6-preview.20/TestSuite.zip/test_npc_placement.py", line 47, in test_ui
+    a.locations.open((0,0));a.update();d=a.interior_window;self.assertTrue(n.active());n.set_mode('Place / Move');d.plane.set('64');d.grid_snap.set(False);d.edge_snap.set(False);sx,sy=d.camera.project(3000,3000,64)[:2];d.click(SimpleNamespace(x=sx,y=sy,state=0));a.update();d.draw();self.assertTrue(d.canvas.find_withtag('npc:'+self.n));placed=state(a.world)['npcs'][self.n]['placement'];self.assertEqual(placed['cell'],0);self.assertAlmostEqual(placed['x'],3000);self.assertEqual(placed['z'],64);self.assertFalse(d.cell()['objects'])
+                                                                                                                                                                                                                                                                                           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: () is not true
+
+----------------------------------------------------------------------
+Ran 11 tests in 5.359s
+
+FAILED (failures=1)

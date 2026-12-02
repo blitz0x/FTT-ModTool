@@ -1,0 +1,13 @@
+test_import_dialog_and_undo (test_model_import.ImportTests.test_import_dialog_and_undo) ... ok
+test_invalid_and_png (test_model_import.ImportTests.test_invalid_and_png) ... ok
+test_open_imported_workshop (test_model_import.ImportTests.test_open_imported_workshop) ... ok
+test_portable_roundtrip (test_model_import.ImportTests.test_portable_roundtrip) ... ok
+test_bad_inputs (test_asset_workshop.WorkshopTests.test_bad_inputs) ... ok
+test_copy_and_block_sizes (test_asset_workshop.WorkshopTests.test_copy_and_block_sizes) ... ok
+test_preview_and_export (test_asset_workshop.WorkshopTests.test_preview_and_export) ... ok
+test_ui (test_asset_workshop.WorkshopTests.test_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.365s
+
+OK

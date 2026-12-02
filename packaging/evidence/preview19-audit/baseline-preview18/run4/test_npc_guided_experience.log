@@ -1,0 +1,10 @@
+test_armor_swap_and_preview_path (test_npc_guided_experience.GuidedExperience.test_armor_swap_and_preview_path) ... ok
+test_draft_placement (test_npc_guided_experience.GuidedExperience.test_draft_placement) ... ok
+test_merchant_and_companion_voice_export (test_npc_guided_experience.GuidedExperience.test_merchant_and_companion_voice_export) ... ok
+test_original_map_and_interior (test_npc_guided_experience.GuidedExperience.test_original_map_and_interior) ... ok
+test_voice_and_custom_actions (test_npc_guided_experience.GuidedExperience.test_voice_and_custom_actions) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.665s
+
+OK

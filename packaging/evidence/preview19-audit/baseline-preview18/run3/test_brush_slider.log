@@ -1,0 +1,8 @@
+test_keyboard (test_brush_slider.BrushSliderTests.test_keyboard) ... ok
+test_pointer_and_wheel (test_brush_slider.BrushSliderTests.test_pointer_and_wheel) ... ok
+test_visual_geometry (test_brush_slider.BrushSliderTests.test_visual_geometry) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.153s
+
+OK

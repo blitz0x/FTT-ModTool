@@ -1,0 +1,12 @@
+test_all_icon_buttons_have_tooltips (test_geck_controls.GeckTest.test_all_icon_buttons_have_tooltips) ... ok
+test_axis_move_rotate_scale_undo (test_geck_controls.GeckTest.test_axis_move_rotate_scale_undo) ... ok
+test_click_without_drag_no_history (test_geck_controls.GeckTest.test_click_without_drag_no_history) ... ok
+test_dispatch_and_compact_toolbar (test_geck_controls.GeckTest.test_dispatch_and_compact_toolbar) ... ok
+test_keys_camera_and_preferences (test_geck_controls.GeckTest.test_keys_camera_and_preferences) ... ok
+test_settings_choice_persists_and_classic_default (test_geck_controls.GeckTest.test_settings_choice_persists_and_classic_default) ... ok
+test_typing_does_not_trigger_viewport_hotkeys (test_geck_controls.GeckTest.test_typing_does_not_trigger_viewport_hotkeys) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 11.119s
+
+OK

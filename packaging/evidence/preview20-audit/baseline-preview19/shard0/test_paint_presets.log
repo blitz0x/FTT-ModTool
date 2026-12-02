@@ -1,0 +1,11 @@
+test_gui_high_res_both_views_and_export (test_paint_presets.PresetGuiTests.test_gui_high_res_both_views_and_export) ... ok
+test_all_presets_nonempty_and_transformed (test_paint_presets.PresetTests.test_all_presets_nonempty_and_transformed) ... ok
+test_high_res_proxy (test_paint_presets.PresetTests.test_high_res_proxy) ... ok
+test_invalid_and_limit_atomic (test_paint_presets.PresetTests.test_invalid_and_limit_atomic) ... ok
+test_mirrored_asymmetric_stamp_and_overlap (test_paint_presets.PresetTests.test_mirrored_asymmetric_stamp_and_overlap) ... ok
+test_stamp_layer_alpha_undo_and_save (test_paint_presets.PresetTests.test_stamp_layer_alpha_undo_and_save) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 9.359s
+
+OK

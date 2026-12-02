@@ -1,0 +1,10 @@
+test_flat_surface_roundtrip (test_viewport.CameraTests.test_flat_surface_roundtrip) ... ok
+test_miss (test_viewport.CameraTests.test_miss) ... ok
+test_pan_and_zoom (test_viewport.CameraTests.test_pan_and_zoom) ... ok
+test_interactive_edit_and_export (test_viewport.EditorTests.test_interactive_edit_and_export) ... ok
+test_sculpt_keeps_encodable_slopes (test_viewport.EditorTests.test_sculpt_keeps_encodable_slopes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.801s
+
+OK

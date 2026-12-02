@@ -1,0 +1,10 @@
+test_authored_text_edit (test_inherited_voice.InheritedVoiceTests.test_authored_text_edit) ... ok
+test_catalogue_and_restore (test_inherited_voice.InheritedVoiceTests.test_catalogue_and_restore) ... ok
+test_nonverbal_catalogue (test_inherited_voice.InheritedVoiceTests.test_nonverbal_catalogue) ... ok
+test_scoped_publish_and_save (test_inherited_voice.InheritedVoiceTests.test_scoped_publish_and_save) ... ok
+test_two_actors_same_original (test_inherited_voice.InheritedVoiceTests.test_two_actors_same_original) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.511s
+
+OK

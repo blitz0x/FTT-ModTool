@@ -1,0 +1,44 @@
+test_basic_roundtrip_and_commit (test_wizard_drafts.DraftTests.test_basic_roundtrip_and_commit) ... ok
+test_branch_and_scope (test_wizard_drafts.DraftTests.test_branch_and_scope) ... ok
+test_sequence_preserves_unfinished_task_and_destinations (test_wizard_drafts.DraftTests.test_sequence_preserves_unfinished_task_and_destinations) ... ok
+test_all_templates_export (test_quest_branch_templates.BranchTemplateTests.test_all_templates_export) ... ok
+test_invalid_assignment_and_duplicate_choices (test_quest_branch_templates.BranchTemplateTests.test_invalid_assignment_and_duplicate_choices) ... ok
+test_ui_review_and_create (test_quest_branch_templates.BranchTemplateTests.test_ui_review_and_create) ... ok
+test_cancel_review_and_return (test_quest_starters.StarterTests.test_cancel_review_and_return) ... ok
+test_review_create_export (test_quest_starters.StarterTests.test_review_create_export) ... ok
+test_templates (test_quest_starters.StarterTests.test_templates) ... ok
+test_multi_step_guidance (test_quest_polish.QuestPolishTests.test_multi_step_guidance) ... ok
+test_template_card_applies_and_retains_edits_on_cancel (test_quest_polish.QuestPolishTests.test_template_card_applies_and_retains_edits_on_cancel) ... ok
+test_validation_and_resize (test_quest_polish.QuestPolishTests.test_validation_and_resize) ... FAIL
+test_actions_and_setup (test_preview36_home.HomePolish.test_actions_and_setup) ... ok
+test_toolbar_wrap_and_workspace_switch (test_preview20_toolbar.MainToolbarTests.test_toolbar_wrap_and_workspace_switch) ... ok
+test_binary_update_requires_rediscovery (test_nvforever_console.BackendTests.test_binary_update_requires_rediscovery) ... ok
+test_cancel_and_timeout (test_nvforever_console.BackendTests.test_cancel_and_timeout) ... ok
+test_missing_and_unsupported (test_nvforever_console.BackendTests.test_missing_and_unsupported) ... ok
+test_output_bound (test_nvforever_console.BackendTests.test_output_bound) ... ok
+test_probe_nonzero_json_and_spaces (test_nvforever_console.BackendTests.test_probe_nonzero_json_and_spaces) ... ok
+test_unsupported_help (test_nvforever_console.BackendTests.test_unsupported_help) ... ok
+test_gui_optional_reuse_discovery_and_execution (test_nvforever_console.ConsoleTests.test_gui_optional_reuse_discovery_and_execution) ... ok
+test_additional_mod_not_silently_activated (test_nvforever_playtest.DirectTests.test_additional_mod_not_silently_activated) ... ok
+test_foreign_home (test_nvforever_playtest.DirectTests.test_foreign_home) ... ok
+test_full_publish_launch_update (test_nvforever_playtest.DirectTests.test_full_publish_launch_update) ... ok
+test_full_resource_install_and_cleanup (test_nvforever_playtest.DirectTests.test_full_resource_install_and_cleanup) ... ok
+test_game_root_protection (test_nvforever_playtest.DirectTests.test_game_root_protection) ... ok
+test_modified_plugin (test_nvforever_playtest.DirectTests.test_modified_plugin) ... ok
+test_native_gui (test_nvforever_playtest.DirectTests.test_native_gui) ... ok
+test_process_guard_and_missing_exe (test_nvforever_playtest.DirectTests.test_process_guard_and_missing_exe) ... ok
+test_project_home_stability (test_nvforever_playtest.DirectTests.test_project_home_stability) ... ok
+
+======================================================================
+FAIL: test_validation_and_resize (test_quest_polish.QuestPolishTests.test_validation_and_resize)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt38tests/test_quest_polish.py", line 18, in test_validation_and_resize
+    w=self.w;w.fields['name'].set('Supplies');w.choose_starter('Scavenger / collection');w.item_ids['task_item']=0x999;w.fields['task_count'].set('oops');w.next_page();self.assertEqual(w.page,0);self.assertIn('whole number',w.status.get());w.fields['task_count'].set('3');w.next_page();self.assertEqual(w.page,1);self.assertEqual(float(w.progress['value']),2);w.geometry('670x540');self.a.update();self.assertFalse(w.summary_panel.winfo_manager());w.geometry('980x760');self.a.update();self.assertTrue(w.summary_panel.winfo_manager());w.next_page();w.next_page();w.fields['xp'].set('no');w.next_page();self.assertEqual(w.page,3);self.assertIn('Experience reward',w.status.get());w.fields['xp'].set('100');w.next_page();self.assertEqual(w.page,4);self.assertIn('Validation passed',w.review_text.get('1.0','end'))
+                                                                                                                                                                                                                                                                                                                                                                                                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pack' is not false
+
+----------------------------------------------------------------------
+Ran 30 tests in 18.732s
+
+FAILED (failures=1)

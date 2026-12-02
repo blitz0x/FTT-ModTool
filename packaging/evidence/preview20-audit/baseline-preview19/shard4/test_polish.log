@@ -1,0 +1,8 @@
+test_pair_draft_protected_and_filter (test_polish.PolishTests.test_pair_draft_protected_and_filter) ... ok
+test_wheel_does_not_modify_spinbox (test_polish.PolishTests.test_wheel_does_not_modify_spinbox) ... ok
+test_world_entry_buttons_and_source_switch (test_polish.PolishTests.test_world_entry_buttons_and_source_switch) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 8.581s
+
+OK

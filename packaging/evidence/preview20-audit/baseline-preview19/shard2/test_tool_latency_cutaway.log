@@ -1,0 +1,23 @@
+test_autosave_waits_for_tool_transition (test_tool_latency_cutaway.CutawayAndToolLatency.test_autosave_waits_for_tool_transition) ... ok
+test_created_and_original_interior_relative_cutaway (test_tool_latency_cutaway.CutawayAndToolLatency.test_created_and_original_interior_relative_cutaway) ... ok
+test_exterior_switch_coalesces_and_defers_optional_work (test_tool_latency_cutaway.CutawayAndToolLatency.test_exterior_switch_coalesces_and_defers_optional_work) ... ok
+test_reference_slider_is_view_only_and_syncs_numeric_field (test_tool_latency_cutaway.CutawayAndToolLatency.test_reference_slider_is_view_only_and_syncs_numeric_field) ... ok
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+test_copy_commit_interior_and_undo (test_reference_scene.ReferenceTests.test_copy_commit_interior_and_undo) ... ok
+test_dock_and_place_exterior (test_reference_scene.ReferenceTests.test_dock_and_place_exterior) ... ok
+test_invalid_asset_rejected (test_reference_scene.ReferenceTests.test_invalid_asset_rejected) ... ok
+test_mesh_selection_gpu_and_read_only_keys (test_reference_scene.ReferenceTests.test_mesh_selection_gpu_and_read_only_keys) ... ok
+test_original_destination (test_reference_scene.ReferenceTests.test_original_destination) ... ok
+test_original_exterior_and_source_isolation (test_reference_scene.ReferenceTests.test_original_exterior_and_source_isolation) ... ok
+test_snapshot_no_mutation_and_original_browsing (test_reference_scene.ReferenceTests.test_snapshot_no_mutation_and_original_browsing) ... ok
+test_common_rgb_masks_with_padded_rows (test_tool_latency_cutaway.TextureDecode.test_common_rgb_masks_with_padded_rows) ... ok
+test_height_range_handles_empty_and_negative_scenes (test_tool_latency_cutaway.TextureDecode.test_height_range_handles_empty_and_negative_scenes) ... ok
+test_unknown_masks_fallback (test_tool_latency_cutaway.TextureDecode.test_unknown_masks_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 22.562s
+
+OK

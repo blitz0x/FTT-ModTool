@@ -1,0 +1,73 @@
+name: FTT ModTool native binaries
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*-rc.*'
+permissions:
+  contents: read
+concurrency:
+  group: ftt-rc-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - run: python packaging/release_tag.py
+      - run: python -m pip install -r packaging/requirements-build.txt
+      - run: python -m pip check
+      - run: python packaging/build_rc.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FTT-Windows-x64-Build
+          path: dist-rc/*
+          if-no-files-found: error
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - run: python packaging/release_tag.py
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth tk8.6 libgl1 libglu1-mesa libx11-6 libxext6 libxrender1 libfontconfig1 libfuse2
+      - run: python -m pip install -r packaging/requirements-build.txt
+      - run: python -m pip check
+      - run: xvfb-run -a python packaging/build_rc.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FTT-Linux-x86_64-Build
+          path: dist-rc/*
+          if-no-files-found: error
+  draft-release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && contains(github.ref, '-rc.')
+    needs: [windows, linux]
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: FTT-*-Build
+          path: release-assets
+          merge-multiple: true
+      - name: Verify both native artifacts
+        run: python packaging/release_tag.py --verify-assets release-assets
+      - name: Create draft prerelease (manual publication)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" release-assets/* --verify-tag --draft --prerelease --title "FTT ModTool $TAG" --notes-file PRE_RELEASE.md

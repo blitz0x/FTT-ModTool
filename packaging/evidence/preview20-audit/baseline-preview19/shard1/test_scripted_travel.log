@@ -1,0 +1,10 @@
+test_bad (test_scripted_travel.TravelTests.test_bad) ... ok
+test_bytes (test_scripted_travel.TravelTests.test_bytes) ... ok
+test_export_and_persistence (test_scripted_travel.TravelTests.test_export_and_persistence) ... ok
+test_original_and_attachment (test_scripted_travel.TravelTests.test_original_and_attachment) ... ok
+test_ui (test_scripted_travel.TravelTests.test_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.281s
+
+OK

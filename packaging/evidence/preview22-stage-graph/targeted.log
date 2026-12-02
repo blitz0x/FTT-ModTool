@@ -1,0 +1,10 @@
+test_branches_native_export_and_reload (test_quest_stage_graph.StageGraphTests.test_branches_native_export_and_reload) ... ok
+test_existing_paths (test_quest_stage_graph.StageGraphTests.test_existing_paths) ... ok
+test_invalid_and_unknown (test_quest_stage_graph.StageGraphTests.test_invalid_and_unknown) ... ok
+test_remove_unused_only (test_quest_stage_graph.StageGraphTests.test_remove_unused_only) ... ok
+test_ui (test_quest_stage_graph.StageGraphTests.test_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.890s
+
+OK

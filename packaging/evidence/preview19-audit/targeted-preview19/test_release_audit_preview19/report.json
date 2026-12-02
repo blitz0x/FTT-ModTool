@@ -1,0 +1,54 @@
+{
+  "version": "0.9.6-preview.19",
+  "utc": "2026-12-02T12:59:36.484827+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_release_audit_preview19",
+    "test_branding",
+    "test_edit_priority"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_release_audit_preview19",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.871,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_release_audit_preview19.log"
+    },
+    {
+      "module": "test_branding",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.556,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_branding.log"
+    },
+    {
+      "module": "test_edit_priority",
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 12.057,
+      "tests": 11,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_edit_priority.log"
+    }
+  ],
+  "summary": {
+    "modules": 3,
+    "tests_reported": 17,
+    "skipped": 0,
+    "nonpassing_modules": [
+      "test_edit_priority"
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "version": "0.9.6-preview.14",
+  "utc": "2026-12-02T11:37:53.061519+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_preview_certification",
+    "test_player_home_original",
+    "test_interior_floor_coverage",
+    "test_npc_companion",
+    "test_dialogue_voice",
+    "test_record_equipment",
+    "test_gameplay_examples",
+    "test_merchant_setup",
+    "test_quest_sequence",
+    "test_quest_outcomes",
+    "test_multiworld",
+    "test_portable_release"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_preview_certification",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.45,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_preview_certification.log"
+    },
+    {
+      "module": "test_player_home_original",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.808,
+      "tests": 2,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_player_home_original.log"
+    },
+    {
+      "module": "test_interior_floor_coverage",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.883,
+      "tests": 7,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_interior_floor_coverage.log"
+    },
+    {
+      "module": "test_npc_companion",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.687,
+      "tests": 13,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_npc_companion.log"
+    },
+    {
+      "module": "test_dialogue_voice",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.045,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_dialogue_voice.log"
+    },
+    {
+      "module": "test_record_equipment",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.084,
+      "tests": 17,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_record_equipment.log"
+    },
+    {
+      "module": "test_gameplay_examples",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.848,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_gameplay_examples.log"
+    },
+    {
+      "module": "test_merchant_setup",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.701,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_merchant_setup.log"
+    },
+    {
+      "module": "test_quest_sequence",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.685,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_quest_sequence.log"
+    },
+    {
+      "module": "test_quest_outcomes",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.603,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_quest_outcomes.log"
+    },
+    {
+      "module": "test_multiworld",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.131,
+      "tests": 8,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_multiworld.log"
+    },
+    {
+      "module": "test_portable_release",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.882,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_portable_release.log"
+    }
+  ],
+  "summary": {
+    "modules": 12,
+    "tests_reported": 79,
+    "skipped": 0,
+    "nonpassing_modules": []
+  }
+}

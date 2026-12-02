@@ -1,0 +1,12 @@
+test_real_gl_perspective_and_pick (test_game_preview.GameCameraTests.test_real_gl_perspective_and_pick) ... ok
+test_spawn_and_projection (test_game_preview.GameCameraTests.test_spawn_and_projection) ... ok
+test_speed_and_diagonal (test_game_preview.GameCameraTests.test_speed_and_diagonal) ... ok
+test_exterior_preview_transform_and_restore (test_game_preview.PreviewGUI.test_exterior_preview_transform_and_restore) ... ok
+test_interior_preview_toolbar_and_speed (test_game_preview.PreviewGUI.test_interior_preview_toolbar_and_speed) ... ok
+test_rotate_defaults_to_z_in_both_workspaces (test_game_preview.PreviewGUI.test_rotate_defaults_to_z_in_both_workspaces) ... ok
+test_shared_tool_keys_in_preview (test_game_preview.PreviewGUI.test_shared_tool_keys_in_preview) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 10.497s
+
+OK

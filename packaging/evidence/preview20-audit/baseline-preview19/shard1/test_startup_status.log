@@ -1,0 +1,11 @@
+test_background_status_until_record_future_finishes (test_startup_status.StartupStatusTests.test_background_status_until_record_future_finishes) ... ok
+test_index_failure_stays_visible (test_startup_status.StartupStatusTests.test_index_failure_stays_visible) ... ok
+test_missing_saved_data (test_startup_status.StartupStatusTests.test_missing_saved_data) ... ok
+test_no_data_and_reopen_details (test_startup_status.StartupStatusTests.test_no_data_and_reopen_details) ... ok
+test_progress_reports_actual_files (test_startup_status.StartupStatusTests.test_progress_reports_actual_files) ... ok
+test_segmented_status_and_return_to_project (test_startup_status.StartupStatusTests.test_segmented_status_and_return_to_project) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 7.973s
+
+OK

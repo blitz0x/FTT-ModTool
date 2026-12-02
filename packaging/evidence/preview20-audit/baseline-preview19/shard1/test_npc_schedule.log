@@ -1,0 +1,16 @@
+test_generic_export (test_npc_design.NPCDesignTests.test_generic_export) ... ok
+test_invalid_designs (test_npc_design.NPCDesignTests.test_invalid_designs) ... ok
+test_template_clothing (test_npc_design.NPCDesignTests.test_template_clothing) ... ok
+test_template_gender_change_preserves_custom_clothing (test_npc_design.NPCDesignTests.test_template_gender_change_preserves_custom_clothing) ... ok
+test_template_identity_and_name (test_npc_design.NPCDesignTests.test_template_identity_and_name) ... ok
+test_ui_create (test_npc_design.NPCDesignTests.test_ui_create) ... ok
+test_appearance_preserves_latest_packages (test_npc_schedule.ScheduleTests.test_appearance_preserves_latest_packages) ... ok
+test_export_roundtrip_order_conditions (test_npc_schedule.ScheduleTests.test_export_roundtrip_order_conditions) ... ok
+test_invalid_atomic_and_remove (test_npc_schedule.ScheduleTests.test_invalid_atomic_and_remove) ... ok
+test_multiworld_dlc_targets (test_npc_schedule.ScheduleTests.test_multiworld_dlc_targets) ... ok
+test_ui_save_undo_reopen (test_npc_schedule.ScheduleTests.test_ui_save_undo_reopen) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 7.390s
+
+OK

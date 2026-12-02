@@ -1,0 +1,11 @@
+test_compound (test_collision_hulls.HullTests.test_compound) ... ok
+test_compound_studio (test_collision_hulls.HullTests.test_compound_studio) ... ok
+test_invalid (test_collision_hulls.HullTests.test_invalid) ... ok
+test_planar (test_collision_hulls.HullTests.test_planar) ... ok
+test_project_roundtrip (test_collision_hulls.HullTests.test_project_roundtrip) ... ok
+test_single (test_collision_hulls.HullTests.test_single) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.993s
+
+OK

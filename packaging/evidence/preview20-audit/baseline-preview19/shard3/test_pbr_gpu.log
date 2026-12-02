@@ -1,0 +1,11 @@
+test_reimport_and_archive_preserve_variants (test_pbr_gpu.DedupTests.test_reimport_and_archive_preserve_variants) ... ok
+test_orbit_pan_zoom_all_shapes (test_pbr_gpu.GPUPreviewTests.test_orbit_pan_zoom_all_shapes) ... ok
+test_shader_cpu_parity_and_state (test_pbr_gpu.GPUPreviewTests.test_shader_cpu_parity_and_state) ... ok
+test_texture_cache_and_resize (test_pbr_gpu.GPUPreviewTests.test_texture_cache_and_resize) ... ok
+test_live_backend_toggle (test_pbr_gpu.GPUStudioTests.test_live_backend_toggle) ... ok
+test_viewport_events_and_continuous_motion (test_pbr_gpu.GPUStudioTests.test_viewport_events_and_continuous_motion) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 16.997s
+
+OK

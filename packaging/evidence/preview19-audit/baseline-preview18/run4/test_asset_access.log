@@ -1,0 +1,7 @@
+test_access_and_copy_guard (test_asset_access.AssetAccessTests.test_access_and_copy_guard) ... ok
+test_ammo_button_and_project_save (test_asset_access.AssetAccessTests.test_ammo_button_and_project_save) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.358s
+
+OK

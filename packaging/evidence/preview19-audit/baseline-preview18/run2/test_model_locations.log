@@ -1,0 +1,10 @@
+test_bad_model_rejected (test_model_locations.ModelLocations.test_bad_model_rejected) ... ok
+test_custom_checkpoint_reuses_runtime (test_model_locations.ModelLocations.test_custom_checkpoint_reuses_runtime) ... ok
+test_custom_upscale_pair_and_install (test_model_locations.ModelLocations.test_custom_upscale_pair_and_install) ... ok
+test_gui_paths_persist (test_model_locations.ModelLocations.test_gui_paths_persist) ... ok
+test_legacy_default_ready (test_model_locations.ModelLocations.test_legacy_default_ready) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.718s
+
+OK

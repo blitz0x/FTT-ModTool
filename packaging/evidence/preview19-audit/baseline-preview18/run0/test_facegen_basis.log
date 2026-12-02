@@ -1,0 +1,9 @@
+test_real_eyelid_rims (test_facegen_basis.FaceGenBasisTests.test_real_eyelid_rims) ... skipped 'optional user-provided geometry diagnostic'
+test_real_geometry_report (test_facegen_basis.FaceGenBasisTests.test_real_geometry_report) ... skipped 'optional user-provided geometry diagnostic'
+test_sex_specific_race_and_npc_offsets (test_facegen_basis.FaceGenBasisTests.test_sex_specific_race_and_npc_offsets) ... ok
+test_tri_base_does_not_add_to_nif_neutral (test_facegen_basis.FaceGenBasisTests.test_tri_base_does_not_add_to_nif_neutral) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK (skipped=2)

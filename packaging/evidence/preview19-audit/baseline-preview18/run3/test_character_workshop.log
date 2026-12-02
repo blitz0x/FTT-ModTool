@@ -1,0 +1,11 @@
+test_4k_and_8k_preserve (test_character_workshop.CharacterTests.test_4k_and_8k_preserve) ... ok
+test_high_resolution_preview (test_character_workshop.CharacterTests.test_high_resolution_preview) ... ok
+test_resolution_and_mips (test_character_workshop.CharacterTests.test_resolution_and_mips) ... ok
+test_resources_and_export (test_character_workshop.CharacterTests.test_resources_and_export) ... ok
+test_shared_separate (test_character_workshop.CharacterTests.test_shared_separate) ... ok
+test_ui (test_character_workshop.CharacterTests.test_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.257s
+
+OK

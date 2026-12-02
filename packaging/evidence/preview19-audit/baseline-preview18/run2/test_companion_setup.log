@@ -1,0 +1,8 @@
+test_create_edit_export (test_companion_wizard.CompanionWizardTests.test_create_edit_export) ... ok
+test_custom_inventory_and_cancel (test_companion_wizard.CompanionWizardTests.test_custom_inventory_and_cancel) ... ok
+test_page_order (test_companion_wizard.CompanionWizardTests.test_page_order) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.101s
+
+OK

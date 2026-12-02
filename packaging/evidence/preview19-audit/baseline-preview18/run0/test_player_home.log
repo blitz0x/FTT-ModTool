@@ -1,0 +1,8 @@
+test_actual_workflow_export_and_undo (test_player_home.PlayerHome.test_actual_workflow_export_and_undo) ... ok
+test_atomic_bad_door (test_player_home.PlayerHome.test_atomic_bad_door) ... ok
+test_no_exterior_cancel (test_player_home.PlayerHome.test_no_exterior_cancel) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.165s
+
+OK

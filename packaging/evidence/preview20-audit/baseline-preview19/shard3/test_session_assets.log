@@ -1,0 +1,11 @@
+test_categories_and_helpers (test_session_assets.CatalogTests.test_categories_and_helpers) ... ok
+test_asset_pagination_and_preferences (test_session_assets.SessionTests.test_asset_pagination_and_preferences) ... ok
+test_close_and_project_switch (test_session_assets.SessionTests.test_close_and_project_switch) ... ok
+test_named_autosave_and_external_change_protection (test_session_assets.SessionTests.test_named_autosave_and_external_change_protection) ... ok
+test_recovery_write_failure_blocks_switch (test_session_assets.SessionTests.test_recovery_write_failure_blocks_switch) ... ok
+test_unnamed_recovery_after_restart (test_session_assets.SessionTests.test_unnamed_recovery_after_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 19.807s
+
+OK

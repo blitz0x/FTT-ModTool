@@ -1,0 +1,8 @@
+test_export (test_gameplay_timers.TimerTests.test_export) ... ok
+test_gui_initial_fit_and_timer (test_gameplay_timers.TimerTests.test_gui_initial_fit_and_timer) ... ok
+test_roundtrip (test_gameplay_timers.TimerTests.test_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.156s
+
+OK

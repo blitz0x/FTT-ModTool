@@ -1,0 +1,8 @@
+test_all_templates_export (test_quest_branch_templates.BranchTemplateTests.test_all_templates_export) ... ok
+test_invalid_assignment_and_duplicate_choices (test_quest_branch_templates.BranchTemplateTests.test_invalid_assignment_and_duplicate_choices) ... ok
+test_ui_review_and_create (test_quest_branch_templates.BranchTemplateTests.test_ui_review_and_create) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.988s
+
+OK

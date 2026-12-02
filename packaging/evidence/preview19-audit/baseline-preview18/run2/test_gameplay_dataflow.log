@@ -1,0 +1,11 @@
+test_array_and_string (test_gameplay_dataflow.DataflowTests.test_array_and_string) ... ok
+test_canonical_example (test_gameplay_dataflow.DataflowTests.test_canonical_example) ... ok
+test_canvas_drag (test_gameplay_dataflow.DataflowTests.test_canvas_drag) ... ok
+test_numeric_bind_and_compile (test_gameplay_dataflow.DataflowTests.test_numeric_bind_and_compile) ... ok
+test_overwrite_and_guard (test_gameplay_dataflow.DataflowTests.test_overwrite_and_guard) ... ok
+test_types_and_branches (test_gameplay_dataflow.DataflowTests.test_types_and_branches) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.201s
+
+OK

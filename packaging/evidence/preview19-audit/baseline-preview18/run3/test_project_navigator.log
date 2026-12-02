@@ -1,0 +1,16 @@
+test_scoped_preferences (test_project_navigator.HistoryTests.test_scoped_preferences) ... ok
+test_unnamed_reset (test_project_navigator.HistoryTests.test_unnamed_reset) ... ok
+test_navigate_favorites_recent_and_rename (test_project_navigator.NavigatorTests.test_navigate_favorites_recent_and_rename) ... ok
+test_palette_history (test_project_navigator.NavigatorTests.test_palette_history) ... ok
+test_project_replacement_closes_window (test_project_navigator.NavigatorTests.test_project_replacement_closes_window) ... ok
+test_relationships_and_direct_open (test_project_navigator.NavigatorTests.test_relationships_and_direct_open) ... ok
+test_removed_target_cannot_open (test_project_navigator.NavigatorTests.test_removed_target_cannot_open) ... ok
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 14.388s
+
+OK

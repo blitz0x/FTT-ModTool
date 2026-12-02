@@ -1,0 +1,14 @@
+test_custom_record_graph_roundtrip_and_no_overwrite (test_portable_content_preview11.PortableGameplay.test_custom_record_graph_roundtrip_and_no_overwrite) ... ok
+test_missing_dependency_does_not_touch_destination (test_portable_content_preview11.PortableGameplay.test_missing_dependency_does_not_touch_destination) ... ok
+test_missing_script_item_rejected_before_import (test_portable_content_preview11.PortableGameplay.test_missing_script_item_rejected_before_import) ... ok
+test_voice_provenance_and_resources (test_portable_content_preview11.PortableGameplay.test_voice_provenance_and_resources) ... ok
+test_gameplay_share_and_import (test_portable_content_preview11.PortableUI.test_gameplay_share_and_import) ... ok
+test_project_library_save_selected (test_portable_content_preview11.PortableUI.test_project_library_save_selected) ... ok
+test_custom_assets_never_silently_bind_other_project (test_portable_content_preview11.PrefabPortability.test_custom_assets_never_silently_bind_other_project) ... ok
+test_geometry_preview_with_marker_fallback (test_portable_content_preview11.PrefabPortability.test_geometry_preview_with_marker_fallback) ... ok
+test_stable_identity_remaps_only_same_local_id (test_portable_content_preview11.PrefabPortability.test_stable_identity_remaps_only_same_local_id) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.601s
+
+OK

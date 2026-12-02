@@ -1,0 +1,9 @@
+test_mojave_scene_and_mixed_export (test_world_gates.GateTests.test_mojave_scene_and_mixed_export) ... ok
+test_overlapping_and_conflicting_gates_rejected (test_world_gates.GateTests.test_overlapping_and_conflicting_gates_rejected) ... ok
+test_shared_cell_distinct_teleports_and_save (test_world_gates.GateTests.test_shared_cell_distinct_teleports_and_save) ... ok
+test_ui_create_select_and_undo (test_world_gates.GateTests.test_ui_create_select_and_undo) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.980s
+
+OK

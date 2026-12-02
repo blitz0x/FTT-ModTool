@@ -1,0 +1,13 @@
+test_all_opcodes_multiple_references (test_quest_actions.QuestActions.test_all_opcodes_multiple_references) ... ok
+test_cross_quest_start (test_quest_actions.QuestActions.test_cross_quest_start) ... ok
+test_dlc_multiworld_actual_export (test_quest_actions.QuestActions.test_dlc_multiworld_actual_export) ... ok
+test_legacy_cache_ignored_and_recompile (test_quest_actions.QuestActions.test_legacy_cache_ignored_and_recompile) ... ok
+test_manual_source_validation (test_quest_actions.QuestActions.test_manual_source_validation) ... ok
+test_native_bytes_and_publish (test_quest_actions.QuestActions.test_native_bytes_and_publish) ... ok
+test_ui (test_quest_actions.QuestActions.test_ui) ... ok
+test_validate_action_targets (test_quest_actions.QuestActions.test_validate_action_targets) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.670s
+
+OK

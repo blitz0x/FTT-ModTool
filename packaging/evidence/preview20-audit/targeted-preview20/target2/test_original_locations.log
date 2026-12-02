@@ -1,0 +1,11 @@
+test_inclusion_is_project_metadata_only (test_original_locations.IncludedOriginalAreas.test_inclusion_is_project_metadata_only) ... ok
+test_interior_with_gate_and_npc (test_original_locations.OriginalExport.test_interior_with_gate_and_npc) ... ok
+test_invalid_and_atomic (test_original_locations.OriginalExport.test_invalid_and_atomic) ... ok
+test_mojave_and_roundtrip (test_original_locations.OriginalExport.test_mojave_and_roundtrip) ... ok
+test_home_and_browse (test_original_locations.OriginalUI.test_home_and_browse) ... ok
+test_visual_placement_draft_and_save (test_original_locations.OriginalVisual.test_visual_placement_draft_and_save) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 10.124s
+
+OK

@@ -1,0 +1,11 @@
+test_original_mojave_roundtrip (test_preview_travel.TraversalGUI.test_original_mojave_roundtrip) ... ok
+test_original_room_roundtrip (test_preview_travel.TraversalGUI.test_original_room_roundtrip) ... ok
+test_traverse_chain_and_back (test_preview_travel.TraversalGUI.test_traverse_chain_and_back) ... ok
+test_generated_and_facing (test_preview_travel.TraversalTests.test_generated_and_facing) ... ok
+test_manual_pose_and_export (test_preview_travel.TraversalTests.test_manual_pose_and_export) ... ok
+test_manual_ui (test_preview_travel.TraversalTests.test_manual_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 16.043s
+
+OK

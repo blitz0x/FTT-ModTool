@@ -1,0 +1,14 @@
+test_issue_routes (test_workspace_navigation.NavigationTests.test_issue_routes) ... ok
+test_problems_survives_workspace_change_and_detects_edits (test_workspace_navigation.NavigationTests.test_problems_survives_workspace_change_and_detects_edits) ... ok
+test_search_location (test_workspace_navigation.NavigationTests.test_search_location) ... ok
+test_stale_target_rejected (test_workspace_navigation.NavigationTests.test_stale_target_rejected) ... ok
+test_typed_picker_search_and_source_priority (test_workspace_navigation.NavigationTests.test_typed_picker_search_and_source_priority) ... ok
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 12.670s
+
+OK

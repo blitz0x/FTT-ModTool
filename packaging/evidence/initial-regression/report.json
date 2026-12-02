@@ -1,0 +1,253 @@
+{
+  "version": "0.9.6-preview.14",
+  "utc": "2026-12-02T11:36:34.401556+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_preview_certification",
+    "test_project_store",
+    "test_project_checkpoint",
+    "test_manual_save_worker",
+    "test_autosave_interval",
+    "test_session_assets",
+    "test_game_setup",
+    "test_startup_onboarding",
+    "test_startup_status",
+    "test_project_start",
+    "test_developer_diagnostics",
+    "test_portable_release",
+    "test_core",
+    "test_player_home_original",
+    "test_npc_companion",
+    "test_record_equipment",
+    "test_gameplay_examples",
+    "test_merchant_setup",
+    "test_quest_sequence",
+    "test_multiworld",
+    "test_runtime_verification"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_preview_certification",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.566,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_preview_certification.log"
+    },
+    {
+      "module": "test_project_store",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.123,
+      "tests": 7,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_project_store.log"
+    },
+    {
+      "module": "test_project_checkpoint",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.962,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_project_checkpoint.log"
+    },
+    {
+      "module": "test_manual_save_worker",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.937,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_manual_save_worker.log"
+    },
+    {
+      "module": "test_autosave_interval",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.106,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_autosave_interval.log"
+    },
+    {
+      "module": "test_session_assets",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 5.537,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_session_assets.log"
+    },
+    {
+      "module": "test_game_setup",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.245,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_game_setup.log"
+    },
+    {
+      "module": "test_startup_onboarding",
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 2.974,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_startup_onboarding.log"
+    },
+    {
+      "module": "test_startup_status",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.694,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_startup_status.log"
+    },
+    {
+      "module": "test_project_start",
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 2.488,
+      "tests": 15,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_project_start.log"
+    },
+    {
+      "module": "test_developer_diagnostics",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.129,
+      "tests": 7,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_developer_diagnostics.log"
+    },
+    {
+      "module": "test_portable_release",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.902,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_portable_release.log"
+    },
+    {
+      "module": "test_core",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.206,
+      "tests": 11,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_core.log"
+    },
+    {
+      "module": "test_player_home_original",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.726,
+      "tests": 2,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_player_home_original.log"
+    },
+    {
+      "module": "test_npc_companion",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.61,
+      "tests": 13,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_npc_companion.log"
+    },
+    {
+      "module": "test_record_equipment",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.085,
+      "tests": 17,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_record_equipment.log"
+    },
+    {
+      "module": "test_gameplay_examples",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.847,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_gameplay_examples.log"
+    },
+    {
+      "module": "test_merchant_setup",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.689,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_merchant_setup.log"
+    },
+    {
+      "module": "test_quest_sequence",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.527,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_quest_sequence.log"
+    },
+    {
+      "module": "test_multiworld",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.89,
+      "tests": 8,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_multiworld.log"
+    },
+    {
+      "module": "test_runtime_verification",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.084,
+      "tests": 9,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_runtime_verification.log"
+    }
+  ],
+  "summary": {
+    "modules": 21,
+    "tests_reported": 146,
+    "skipped": 0,
+    "nonpassing_modules": [
+      "test_startup_onboarding",
+      "test_project_start"
+    ]
+  }
+}

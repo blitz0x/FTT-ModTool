@@ -1,0 +1,15 @@
+test_gui_mesh_and_gizmo (test_meshes.MeshTests.test_gui_mesh_and_gizmo) ... FAIL
+
+======================================================================
+FAIL: test_gui_mesh_and_gizmo (test_meshes.MeshTests.test_gui_mesh_and_gizmo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt10-tests/test_meshes.py", line 69, in test_gui_mesh_and_gizmo
+    app.world.objects.append(dict(slot=0,base=0x101,x=2048,y=2048,angle=0,scale=1,offset=0));app.selected=0;app.refresh_objects();app.focus_object();app.tool.set('Move');app.redraw();self.assertTrue(any(i==1 for _,_,i in app.view.gpu_scene) if app.view.gpu_scene is not None else len(app.canvas.find_withtag('obj:0'))>1)
+                                                                                                                                                                                       ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.673s
+
+FAILED (failures=1)

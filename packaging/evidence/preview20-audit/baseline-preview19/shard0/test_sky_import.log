@@ -1,0 +1,11 @@
+test_cloud_alpha (test_sky_import.SkyImportTests.test_cloud_alpha) ... ok
+test_gui_import_persistence (test_sky_import.SkyImportTests.test_gui_import_persistence) ... ok
+test_import_and_dds (test_sky_import.SkyImportTests.test_import_and_dds) ... ok
+test_import_dialog (test_sky_import.SkyImportTests.test_import_dialog) ... ok
+test_scope_and_embedded_export (test_sky_import.SkyImportTests.test_scope_and_embedded_export) ... ok
+test_seam_and_center (test_sky_import.SkyImportTests.test_seam_and_center) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.822s
+
+OK

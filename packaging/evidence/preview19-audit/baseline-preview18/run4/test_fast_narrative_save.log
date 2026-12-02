@@ -1,0 +1,17 @@
+test_background_snapshot_and_flush (test_fast_narrative_save.FastNarrativeSaveTests.test_background_snapshot_and_flush) ... ok
+test_catalog_lazy (test_fast_narrative_save.FastNarrativeSaveTests.test_catalog_lazy) ... ok
+test_commit_never_compresses_or_writes_project (test_fast_narrative_save.FastNarrativeSaveTests.test_commit_never_compresses_or_writes_project) ... ok
+test_conflict_keeps_recovery (test_fast_narrative_save.FastNarrativeSaveTests.test_conflict_keeps_recovery) ... ok
+test_mixed_world_history (test_fast_narrative_save.FastNarrativeSaveTests.test_mixed_world_history) ... ok
+test_npc_create_uses_targeted_history (test_fast_narrative_save.FastNarrativeSaveTests.test_npc_create_uses_targeted_history) ... ok
+test_recovery_failure_after_project_write_retries (test_fast_narrative_save.FastNarrativeSaveTests.test_recovery_failure_after_project_write_retries) ... Background project save failed
+Traceback (most recent call last):
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/app.py", line 719, in _finish_narrative_autosave
+    raise OSError(error)
+OSError: Recovery disk error
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 9.025s
+
+OK

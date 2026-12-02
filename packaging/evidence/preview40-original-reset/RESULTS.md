@@ -1,0 +1,3 @@
+# Preview.40 original exterior reset
+
+40 test cases passed in the combined targeted regression run, including four new reset tests. Initial UI regression revealed missing Home refresh after scoped undo, fixed in app.py. Source smoke passed (editor window, project roundtrip, synthetic native export, archive, resources). All 452 Python source files compiled. No live game or Windows verification. The reset scope is original exteriors; original interiors retain their existing removal rules. Existing game saves are not migrated; if the final original area is deleted its per-area scenery ID high-water mark cannot be retained, so future scenery allocation may reuse removed IDs. Use a disposable game save when testing modified mods.

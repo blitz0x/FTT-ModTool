@@ -1,0 +1,7 @@
+test_local_checkpoint_reuses_prepared_family (test_remaster_setup.SetupTests.test_local_checkpoint_reuses_prepared_family) ... ok
+test_preview_setup_continues_and_cancel_does_not (test_remaster_setup.SetupTests.test_preview_setup_continues_and_cancel_does_not) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.789s
+
+OK

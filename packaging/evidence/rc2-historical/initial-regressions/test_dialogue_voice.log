@@ -1,0 +1,10 @@
+test_completion_rewards_and_no_double_grant (test_dialogue_voice.DialogueVoiceTests.test_completion_rewards_and_no_double_grant) ... ok
+test_edit_zero_reward_and_mo2_publish (test_dialogue_voice.DialogueVoiceTests.test_edit_zero_reward_and_mo2_publish) ... ok
+test_filename_and_invalid_import (test_dialogue_voice.DialogueVoiceTests.test_filename_and_invalid_import) ... ok
+test_import_export_preserves_recording_after_edit (test_dialogue_voice.DialogueVoiceTests.test_import_export_preserves_recording_after_edit) ... ok
+test_imported_lip_pair_and_cleanup (test_dialogue_voice.DialogueVoiceTests.test_imported_lip_pair_and_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.360s
+
+OK

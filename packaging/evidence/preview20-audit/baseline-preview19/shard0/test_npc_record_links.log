@@ -1,0 +1,16 @@
+test_archive_with_appearance (test_npc_record_links.ActorLinkTests.test_archive_with_appearance) ... ok
+test_equipment_shortcut_and_merchant_picker (test_npc_record_links.ActorLinkTests.test_equipment_shortcut_and_merchant_picker) ... ok
+test_gui_assignment (test_npc_record_links.ActorLinkTests.test_gui_assignment) ... ok
+test_publish_and_reload (test_npc_record_links.ActorLinkTests.test_publish_and_reload) ... ok
+test_race_compatibility (test_npc_record_links.ActorLinkTests.test_race_compatibility) ... ok
+test_usage_and_deletion (test_npc_record_links.ActorLinkTests.test_usage_and_deletion) ... ok
+test_bad_placement_missing_stock (test_npc_roles.RolesTests.test_bad_placement_missing_stock) ... ok
+test_dlc_and_multiworld (test_npc_roles.RolesTests.test_dlc_and_multiworld) ... ok
+test_original_interior (test_npc_roles.RolesTests.test_original_interior) ... ok
+test_stock_actor_dialogue (test_npc_roles.RolesTests.test_stock_actor_dialogue) ... ok
+test_ui (test_npc_roles.RolesTests.test_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 8.736s
+
+OK

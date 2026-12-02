@@ -1,0 +1,11 @@
+test_editor_material_brush (test_material_brush.MaterialBrushTests.test_editor_material_brush) ... ok
+test_paint_bake_project_payload_and_unpainted_regions (test_material_brush.MaterialBrushTests.test_paint_bake_project_payload_and_unpainted_regions) ... ok
+test_preview_gpu_and_mask (test_material_brush.MaterialBrushTests.test_preview_gpu_and_mask) ... ok
+test_rotation_and_tiling (test_material_brush.MaterialBrushTests.test_rotation_and_tiling) ... ok
+test_selective_channels_and_empty (test_material_brush.MaterialBrushTests.test_selective_channels_and_empty) ... ok
+test_switch_preserves_unbaked_channels_and_encodes_once (test_material_brush.MaterialBrushTests.test_switch_preserves_unbaked_channels_and_encodes_once) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.999s
+
+OK

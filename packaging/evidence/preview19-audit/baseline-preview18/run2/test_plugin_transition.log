@@ -1,0 +1,9 @@
+test_failed_migration_rolls_back (test_plugin_transition.TransitionTests.test_failed_migration_rolls_back) ... ok
+test_modified_old_plugin_refused (test_plugin_transition.TransitionTests.test_modified_old_plugin_refused) ... ok
+test_npc_transition_and_sticky_identity (test_plugin_transition.TransitionTests.test_npc_transition_and_sticky_identity) ... ok
+test_unowned_destination_refused (test_plugin_transition.TransitionTests.test_unowned_destination_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.394s
+
+OK

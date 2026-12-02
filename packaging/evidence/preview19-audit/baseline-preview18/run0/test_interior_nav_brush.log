@@ -1,0 +1,9 @@
+test_exact_connectivity (test_interior_nav_brush.BrushTests.test_exact_connectivity) ... ok
+test_front_surface_and_cutaway (test_interior_nav_brush.BrushTests.test_front_surface_and_cutaway) ... ok
+test_landing_diagnostics (test_interior_nav_brush.BrushTests.test_landing_diagnostics) ... ok
+test_live_viewport_paint_and_history (test_interior_nav_brush.BrushTests.test_live_viewport_paint_and_history) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.066s
+
+OK

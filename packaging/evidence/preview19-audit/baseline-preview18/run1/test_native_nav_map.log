@@ -1,0 +1,20 @@
+test_actual_evidence_optional (test_native_nav_map.MapCandidateTests.test_actual_evidence_optional) ... skipped 'Set FTT_NAV_EVIDENCE to a local matched evidence JSON'
+test_cross_world_door_candidates (test_native_nav_map.MapCandidateTests.test_cross_world_door_candidates) ... ok
+test_export_and_selective (test_native_nav_map.MapCandidateTests.test_export_and_selective) ... ok
+test_invalid (test_native_nav_map.MapCandidateTests.test_invalid) ... ok
+test_multi_master_identity (test_native_nav_map.MapCandidateTests.test_multi_master_identity) ... FAIL
+test_payload (test_native_nav_map.MapCandidateTests.test_payload) ... ok
+
+======================================================================
+FAIL: test_multi_master_identity (test_native_nav_map.MapCandidateTests.test_multi_master_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/TestSuite.zip/test_native_nav_map.py", line 45, in test_multi_master_identity
+    path=f.root/'Multi.esp';export(w,f.m,path);r=inspect_plugin(path);self.assertEqual(r['summary']['candidates'],1);m=r['maps'][0];self.assertEqual(int(m['mesh'],16)>>24,len(r['masters']));self.assertEqual(m['cell'],m['location']);self.assertEqual(m['grid_xy'],[0,0])
+                                                                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 1
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.704s
+
+FAILED (failures=1, skipped=1)

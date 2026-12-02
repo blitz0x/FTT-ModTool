@@ -1,0 +1,18 @@
+test_blocked_nearest_and_missing (test_native_interior_doors.NativeInteriorDoorTests.test_blocked_nearest_and_missing) ... ok
+test_cross_world_selective_and_reopen (test_native_interior_doors.NativeInteriorDoorTests.test_cross_world_selective_and_reopen) ... ok
+test_mixed_exterior_interior (test_native_interior_doors.NativeInteriorDoorTests.test_mixed_exterior_interior) ... ok
+test_two_interior_doors_and_optout (test_native_interior_doors.NativeInteriorDoorTests.test_two_interior_doors_and_optout) ... ok
+test_actor_spawn_endpoints (test_navigation_project.ProjectNavTests.test_actor_spawn_endpoints) ... ok
+test_cross_world_and_unlinked (test_navigation_project.ProjectNavTests.test_cross_world_and_unlinked) ... ok
+test_excluded (test_navigation_project.ProjectNavTests.test_excluded) ... ok
+test_exterior_provenance (test_navigation_project.ProjectNavTests.test_exterior_provenance) ... ok
+test_mixed_door_route_and_map (test_navigation_project.ProjectNavTests.test_mixed_door_route_and_map) ... ok
+test_prepare_isolated_and_settings (test_navigation_project.ProjectNavTests.test_prepare_isolated_and_settings) ... ok
+test_stale_and_missing (test_navigation_project.ProjectNavTests.test_stale_and_missing) ... ok
+test_ui (test_navigation_project.ProjectNavTests.test_ui) ... ok
+test_wrong_exterior_landing (test_navigation_project.ProjectNavTests.test_wrong_exterior_landing) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.353s
+
+OK

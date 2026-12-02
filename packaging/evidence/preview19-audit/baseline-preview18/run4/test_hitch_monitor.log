@@ -1,0 +1,10 @@
+test_idle_save (test_hitch_monitor.HitchTests.test_idle_save) ... ok
+test_interaction_defers_autosave_until_commit (test_hitch_monitor.HitchTests.test_interaction_defers_autosave_until_commit) ... ok
+test_poll_budget_preserves_queued_results (test_hitch_monitor.HitchTests.test_poll_budget_preserves_queued_results) ... ok
+test_probe_delay_and_cleanup (test_hitch_monitor.HitchTests.test_probe_delay_and_cleanup) ... ok
+test_threshold_and_bounded_log (test_hitch_monitor.HitchTests.test_threshold_and_bounded_log) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.190s
+
+OK

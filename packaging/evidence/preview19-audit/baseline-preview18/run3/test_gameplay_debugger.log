@@ -1,0 +1,12 @@
+test_attached (test_gameplay_debugger.DebuggerTests.test_attached) ... ok
+test_attached_window_and_grab (test_gameplay_debugger.DebuggerTests.test_attached_window_and_grab) ... ok
+test_branches (test_gameplay_debugger.DebuggerTests.test_branches) ... ok
+test_invalid_draft_disables_walkthrough (test_gameplay_debugger.DebuggerTests.test_invalid_draft_disables_walkthrough) ... ok
+test_managed_templates (test_gameplay_debugger.DebuggerTests.test_managed_templates) ... ok
+test_ui_read_only (test_gameplay_debugger.DebuggerTests.test_ui_read_only) ... ok
+test_warnings_and_unreachable (test_gameplay_debugger.DebuggerTests.test_warnings_and_unreachable) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.589s
+
+OK

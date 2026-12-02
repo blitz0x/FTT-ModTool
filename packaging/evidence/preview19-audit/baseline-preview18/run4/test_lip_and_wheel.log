@@ -1,0 +1,7 @@
+test_native_frames (test_lip_and_wheel.LipWheelTests.test_native_frames) ... ok
+test_wheel_topics_multiple_companions_and_voice (test_lip_and_wheel.LipWheelTests.test_wheel_topics_multiple_companions_and_voice) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.167s
+
+OK

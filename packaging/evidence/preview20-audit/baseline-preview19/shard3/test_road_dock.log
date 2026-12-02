@@ -1,0 +1,10 @@
+test_all_dock_tabs_accessible (test_road_dock.DockTests.test_all_dock_tabs_accessible) ... ok
+test_coordinates_and_commit_history (test_road_dock.DockTests.test_coordinates_and_commit_history) ... ok
+test_dock_and_reopen (test_road_dock.DockTests.test_dock_and_reopen) ... ok
+test_invalid_fields_keep_overlay_and_no_project_edits (test_road_dock.DockTests.test_invalid_fields_keep_overlay_and_no_project_edits) ... ok
+test_invalid_new_draft_requires_discard_confirmation (test_road_dock.DockTests.test_invalid_new_draft_requires_discard_confirmation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 16.279s
+
+OK

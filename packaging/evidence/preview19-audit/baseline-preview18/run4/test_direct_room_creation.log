@@ -1,0 +1,11 @@
+test_empty_cancel_and_create (test_direct_room_creation.DirectRoomTests.test_empty_cancel_and_create) ... ok
+test_empty_home_one_undo (test_direct_room_creation.DirectRoomTests.test_empty_home_one_undo) ... ok
+test_exterior_direct (test_direct_room_creation.DirectRoomTests.test_exterior_direct) ... ok
+test_exterior_only_size_and_advanced (test_direct_room_creation.DirectRoomTests.test_exterior_only_size_and_advanced) ... ok
+test_invalid_choices_leave_project_untouched (test_direct_room_creation.DirectRoomTests.test_invalid_choices_leave_project_untouched) ... ok
+test_shared_location_dialog_keeps_both_types (test_direct_room_creation.DirectRoomTests.test_shared_location_dialog_keeps_both_types) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 8.520s
+
+OK

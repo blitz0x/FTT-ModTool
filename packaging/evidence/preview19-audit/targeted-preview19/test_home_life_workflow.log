@@ -1,0 +1,3 @@
+test_home_life_workflow: failed (None tests, 3.8s)
+test_global_material_paint: passed (8 tests, 12.2s)
+Report: /tmp/ftt19final/test_home_life_workflow/report.json

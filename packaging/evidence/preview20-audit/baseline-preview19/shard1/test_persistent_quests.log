@@ -1,0 +1,11 @@
+test_dlc_slot_and_other_quest_variable (test_persistent_quests.PersistentQuestTests.test_dlc_slot_and_other_quest_variable) ... ok
+test_export_and_reopen (test_persistent_quests.PersistentQuestTests.test_export_and_reopen) ... ok
+test_local_and_remote_bytes (test_persistent_quests.PersistentQuestTests.test_local_and_remote_bytes) ... ok
+test_preserve_variable_slots_and_rollback (test_persistent_quests.PersistentQuestTests.test_preserve_variable_slots_and_rollback) ... ok
+test_ui_guided_and_script (test_persistent_quests.PersistentQuestTests.test_ui_guided_and_script) ... ok
+test_wizard_transaction_and_export (test_persistent_quests.PersistentQuestTests.test_wizard_transaction_and_export) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.496s
+
+OK

@@ -1,0 +1,34 @@
+test_export_menu_actions (test_preview44_character_ui.CharacterWorkspacePolishTests.test_export_menu_actions) ... ok
+test_preview_modes_and_camera (test_preview44_character_ui.CharacterWorkspacePolishTests.test_preview_modes_and_camera) ... ok
+test_compact_layout_and_sections (test_character_release_polish.CharacterReleasePolishTests.test_compact_layout_and_sections) ... FAIL
+test_first_use_scope_and_preview_clarity (test_character_release_polish.CharacterReleasePolishTests.test_first_use_scope_and_preview_clarity) ... ok
+test_loading_and_pending_slider_action_state (test_character_release_polish.CharacterReleasePolishTests.test_loading_and_pending_slider_action_state) ... ok
+test_one_editor_and_pending_paint_guard (test_character_release_polish.CharacterReleasePolishTests.test_one_editor_and_pending_paint_guard) ... ok
+test_assembly_comparison_and_reset (test_character_preview.CharacterPreviewTests.test_assembly_comparison_and_reset) ... ok
+test_face_body_texture_workspaces (test_character_preview.CharacterPreviewTests.test_face_body_texture_workspaces) ... ok
+test_material_palette_is_modeless_and_persistent (test_character_preview.CharacterPreviewTests.test_material_palette_is_modeless_and_persistent) ... ok
+test_missing_outfit_falls_back_to_body (test_character_preview.CharacterPreviewTests.test_missing_outfit_falls_back_to_body) ... ok
+test_opengl_before_after_pixels (test_character_preview.CharacterPreviewTests.test_opengl_before_after_pixels) ... ok
+test_paint_head_mapping_and_private_texture (test_character_preview.CharacterPreviewTests.test_paint_head_mapping_and_private_texture) ... ok
+test_pan_in_screen_plane (test_character_preview.CharacterPreviewTests.test_pan_in_screen_plane) ... ok
+test_search_and_outfit (test_character_preview.CharacterPreviewTests.test_search_and_outfit) ... ok
+test_selected_texture_can_open_2d_painter (test_character_preview.CharacterPreviewTests.test_selected_texture_can_open_2d_painter) ... ok
+test_ui_search_compare_and_camera (test_character_preview.CharacterPreviewTests.test_ui_search_compare_and_camera) ... ok
+test_clothing_change_preserves_appearance (test_project_npc_characters.IndependentNPCs.test_clothing_change_preserves_appearance) ... ok
+test_home_browser_and_workshop (test_project_npc_characters.IndependentNPCs.test_home_browser_and_workshop) ... ok
+test_independent_appearance_and_export (test_project_npc_characters.IndependentNPCs.test_independent_appearance_and_export) ... ok
+test_template_change_blocked_and_partial_export (test_project_npc_characters.IndependentNPCs.test_template_change_blocked_and_partial_export) ... ok
+
+======================================================================
+FAIL: test_compact_layout_and_sections (test_character_release_polish.CharacterReleasePolishTests.test_compact_layout_and_sections)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt44/tests/test_character_release_polish.py", line 33, in test_compact_layout_and_sections
+    self.assertTrue(button.winfo_ismapped(),str(button));self.assertGreaterEqual(button.winfo_width(),button.winfo_reqwidth()-3,str(button))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 is not true : .!characterworkshop.!frame.!panedwindow.!frame2.!notebook.!frame.!frame.!checkbutton3
+
+----------------------------------------------------------------------
+Ran 20 tests in 16.155s
+
+FAILED (failures=1)

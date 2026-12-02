@@ -1,0 +1,11 @@
+test_collision_and_running_guard (test_dlc_mo2.Integration.test_collision_and_running_guard) ... ok
+test_dependency_chain_and_vanilla_byte_parity (test_dlc_mo2.Integration.test_dependency_chain_and_vanilla_byte_parity) ... ok
+test_mo2_dialog (test_dlc_mo2.Integration.test_mo2_dialog) ... ok
+test_mo2_publish_and_launch (test_dlc_mo2.Integration.test_mo2_publish_and_launch) ... ok
+test_route_with_dlc_asset (test_dlc_mo2.Integration.test_route_with_dlc_asset) ... ok
+test_stable_ids_and_mapped_export (test_dlc_mo2.Integration.test_stable_ids_and_mapped_export) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.109s
+
+OK

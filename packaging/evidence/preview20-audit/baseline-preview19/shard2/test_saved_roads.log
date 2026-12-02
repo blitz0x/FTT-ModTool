@@ -1,0 +1,10 @@
+test_crossing_roads_replay (test_saved_roads.SavedRoadTests.test_crossing_roads_replay) ... ok
+test_gui_view_drag_apply_undo (test_saved_roads.SavedRoadTests.test_gui_view_drag_apply_undo) ... ok
+test_manual_edit_conflict_and_force (test_saved_roads.SavedRoadTests.test_manual_edit_conflict_and_force) ... ok
+test_move_and_delete_restore_footprint (test_saved_roads.SavedRoadTests.test_move_and_delete_restore_footprint) ... ok
+test_save_load_and_export_equivalence (test_saved_roads.SavedRoadTests.test_save_load_and_export_equivalence) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.443s
+
+OK

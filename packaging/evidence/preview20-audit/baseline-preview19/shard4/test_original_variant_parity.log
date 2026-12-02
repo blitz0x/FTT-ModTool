@@ -1,0 +1,8 @@
+test_dlc_formid_remapping (test_original_variant_parity.OriginalVariantParity.test_dlc_formid_remapping) ... ok
+test_original_variant_export_both_locations (test_original_variant_parity.OriginalVariantParity.test_original_variant_export_both_locations) ... ok
+test_ui_live_catalog_and_isolation (test_original_variant_parity.OriginalVariantParity.test_ui_live_catalog_and_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.421s
+
+OK

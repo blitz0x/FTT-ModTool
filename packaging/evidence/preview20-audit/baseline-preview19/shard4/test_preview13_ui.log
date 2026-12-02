@@ -1,0 +1,9 @@
+test_resume_is_coalesced_cancelled_and_visibility_guarded (test_preview13_ui.DeferredLocationTests.test_resume_is_coalesced_cancelled_and_visibility_guarded) ... ok
+test_confirmation_keyboard_uses_focused_button (test_preview13_ui.UIAudit.test_confirmation_keyboard_uses_focused_button) ... ok
+test_oversize_dialog_scroll_and_keyboard_reveal (test_preview13_ui.UIAudit.test_oversize_dialog_scroll_and_keyboard_reveal) ... ok
+test_tree_rows_follow_large_font (test_preview13_ui.UIAudit.test_tree_rows_follow_large_font) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.699s
+
+OK

@@ -1,0 +1,22 @@
+test_changed_asset_and_external_conflict (test_preview10_performance.IncrementalPerformanceTests.test_changed_asset_and_external_conflict) ... ok
+test_named_save_does_not_encode_unchanged_terrain_or_assets (test_preview10_performance.IncrementalPerformanceTests.test_named_save_does_not_encode_unchanged_terrain_or_assets) ... ok
+test_recovery_reads_only_changed_metadata (test_preview10_performance.IncrementalPerformanceTests.test_recovery_reads_only_changed_metadata) ... ok
+test_switch_and_edit_uses_disk_slot_not_current_slot (test_preview10_performance.IncrementalPerformanceTests.test_switch_and_edit_uses_disk_slot_not_current_slot) ... ok
+test_worker_uses_full_baseline_for_background_and_manual_save (test_preview10_performance.IncrementalPerformanceTests.test_worker_uses_full_baseline_for_background_and_manual_save) ... ok
+test_existing_eviction_policy (test_preview10_performance.MeshBudgetTests.test_existing_eviction_policy) ... ok
+test_replacement_eviction_and_clear (test_preview10_performance.MeshBudgetTests.test_replacement_eviction_and_clear) ... ok
+test_gui_mesh_and_gizmo (test_meshes.MeshTests.test_gui_mesh_and_gizmo) ... ERROR
+
+======================================================================
+ERROR: test_gui_mesh_and_gizmo (test_meshes.MeshTests.test_gui_mesh_and_gizmo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt10-tests/test_meshes.py", line 72, in test_gui_mesh_and_gizmo
+    a,b,v,_=app.view.handles[key];old=dict(app.world.objects[0]);app.click(event(*b));self.assertEqual(app.transform_drag[0],key);app.drag(event(b[0]+v[0]*10,b[1]+v[1]*10));app.end_stroke();o=app.world.objects[0];k={'X':'x','Y':'y','Z':'offset'}[key];self.assertAlmostEqual(o[k]-old[k],10,places=4)
+                                                                                                       ~~~~~~~~~~~~~~~~~~^^^
+TypeError: 'NoneType' object is not subscriptable
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.010s
+
+FAILED (errors=1)

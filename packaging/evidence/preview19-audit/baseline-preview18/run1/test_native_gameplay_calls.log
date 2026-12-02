@@ -1,0 +1,11 @@
+test_all_calls (test_native_gameplay_calls.NativeGameplayCalls.test_all_calls) ... ok
+test_gui_probe (test_native_gameplay_calls.NativeGameplayCalls.test_gui_probe) ... ok
+test_invalid_calls_rollback (test_native_gameplay_calls.NativeGameplayCalls.test_invalid_calls_rollback) ... ok
+test_probe (test_native_gameplay_calls.NativeGameplayCalls.test_probe) ... ok
+test_real_plugin (test_native_gameplay_calls.NativeGameplayCalls.test_real_plugin) ... ok
+test_registered_item_master_and_dependency (test_native_gameplay_calls.NativeGameplayCalls.test_registered_item_master_and_dependency) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.076s
+
+OK

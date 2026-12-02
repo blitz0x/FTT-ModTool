@@ -1,0 +1,8 @@
+test_game_and_project_readiness (test_setup_checklist.SetupStateTests.test_game_and_project_readiness) ... ok
+test_home_setup_refresh_navigation_and_fixed_column (test_setup_checklist.SetupStateTests.test_home_setup_refresh_navigation_and_fixed_column) ... ok
+test_manager_optional_and_real_profile (test_setup_checklist.SetupStateTests.test_manager_optional_and_real_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.650s
+
+OK

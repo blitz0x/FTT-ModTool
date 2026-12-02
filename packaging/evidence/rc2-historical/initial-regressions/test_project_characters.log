@@ -1,0 +1,25 @@
+test_binary_project_export_matches_original (test_project_characters.ProjectCharacterTests.test_binary_project_export_matches_original) ... ok
+test_race_unknown_and_malformed_fields_block_with_details (test_project_characters.ProjectCharacterTests.test_race_unknown_and_malformed_fields_block_with_details) ... ok
+test_shape_bake_and_round_trip (test_project_characters.ProjectCharacterTests.test_shape_bake_and_round_trip) ... ok
+test_shape_only_export_standalone (test_project_characters.ProjectCharacterTests.test_shape_only_export_standalone) ... ok
+test_source_change_blocks_archive (test_project_characters.ProjectCharacterTests.test_source_change_blocks_archive) ... ok
+test_transformed_writer (test_project_characters.ProjectCharacterTests.test_transformed_writer) ... ok
+test_two_npcs_and_shared_conflict (test_project_characters.ProjectCharacterTests.test_two_npcs_and_shared_conflict) ... ok
+test_ui_save_and_reload (test_project_characters.ProjectCharacterTests.test_ui_save_and_reload) ... ok
+test_unavailable_shape_blocks_export_but_saves_draft (test_project_characters.ProjectCharacterTests.test_unavailable_shape_blocks_export_but_saves_draft) ... ok
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.758s
+
+OK

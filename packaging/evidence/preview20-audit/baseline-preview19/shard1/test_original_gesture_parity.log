@@ -1,0 +1,11 @@
+test_constraints_and_alt (test_original_gesture_parity.GestureMath.test_constraints_and_alt) ... ok
+test_edge_snap_negative_ghost_commit (test_original_gesture_parity.OriginalGestures.test_edge_snap_negative_ghost_commit) ... ok
+test_exterior (test_original_gesture_parity.OriginalGestures.test_exterior) ... ok
+test_interior (test_original_gesture_parity.OriginalGestures.test_interior) ... ok
+test_protected_and_cell_boundary (test_original_gesture_parity.OriginalGestures.test_protected_and_cell_boundary) ... ok
+test_shift_movement_original_locations (test_original_gesture_parity.OriginalGestures.test_shift_movement_original_locations) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 12.617s
+
+OK

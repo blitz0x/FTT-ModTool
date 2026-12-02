@@ -1,0 +1,9 @@
+test_loaded_stock_and_hours_export (test_merchant_setup.ShopExport.test_loaded_stock_and_hours_export) ... ok
+test_hours (test_merchant_setup.ShopLogic.test_hours) ... ok
+test_merge (test_merchant_setup.ShopLogic.test_merge) ... ok
+test_draft_and_save (test_merchant_setup.ShopUI.test_draft_and_save) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.840s
+
+OK

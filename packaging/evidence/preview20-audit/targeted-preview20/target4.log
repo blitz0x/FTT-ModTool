@@ -1,0 +1,4 @@
+test_scatter_studio: failed (7 tests, 12.2s)
+test_nvforever_console: passed (7 tests, 13.1s)
+test_quest_polish: failed (3 tests, 5.2s)
+Report: /tmp/ftt20fix/evidence/target4/report.json

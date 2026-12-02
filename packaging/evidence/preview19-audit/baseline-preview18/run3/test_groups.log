@@ -1,0 +1,10 @@
+test_absolute_height_and_atomic_bounds (test_groups.Groups.test_absolute_height_and_atomic_bounds) ... ok
+test_compose_world_rotation (test_groups.Groups.test_compose_world_rotation) ... ok
+test_copy_assembly (test_groups.Groups.test_copy_assembly) ... ok
+test_gui_selection_transform_and_undo (test_groups.Groups.test_gui_selection_transform_and_undo) ... ok
+test_rigid_group (test_groups.Groups.test_rigid_group) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.873s
+
+OK

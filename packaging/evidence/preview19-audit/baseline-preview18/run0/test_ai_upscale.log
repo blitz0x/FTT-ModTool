@@ -1,0 +1,14 @@
+test_8k_target (test_ai_upscale.AIUpscaleTests.test_8k_target) ... ok
+test_alpha_and_export (test_ai_upscale.AIUpscaleTests.test_alpha_and_export) ... ok
+test_cancel_between_chunks (test_ai_upscale.AIUpscaleTests.test_cancel_between_chunks) ... ok
+test_chunk_target_and_seams (test_ai_upscale.AIUpscaleTests.test_chunk_target_and_seams) ... ok
+test_data_map_and_noop_never_invoke_ai (test_ai_upscale.AIUpscaleTests.test_data_map_and_noop_never_invoke_ai) ... ok
+test_dialog_ai_and_data_controls (test_ai_upscale.AIUpscaleTests.test_dialog_ai_and_data_controls) ... ok
+test_external_command_and_cancel (test_ai_upscale.AIUpscaleTests.test_external_command_and_cancel) ... ok
+test_strength (test_ai_upscale.AIUpscaleTests.test_strength) ... ok
+test_verify_missing_model (test_ai_upscale.AIUpscaleTests.test_verify_missing_model) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.407s
+
+OK

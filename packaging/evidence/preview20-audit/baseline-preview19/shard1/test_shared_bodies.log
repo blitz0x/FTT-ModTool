@@ -1,0 +1,13 @@
+test_conflicts (test_shared_bodies.SharedBodyTests.test_conflicts) ... ok
+test_export_matches_preview_without_private_race (test_shared_bodies.SharedBodyTests.test_export_matches_preview_without_private_race) ... ok
+test_individual_and_shared (test_shared_bodies.SharedBodyTests.test_individual_and_shared) ... ok
+test_project_explorer_direct_open (test_shared_bodies.SharedBodyTests.test_project_explorer_direct_open) ... ok
+test_reference_restore_and_reset (test_shared_bodies.SharedBodyTests.test_reference_restore_and_reset) ... ok
+test_switch_and_reload (test_shared_bodies.SharedBodyTests.test_switch_and_reload) ... ok
+test_two_sexes_and_mo2_cleanup (test_shared_bodies.SharedBodyTests.test_two_sexes_and_mo2_cleanup) ... ok
+test_ui (test_shared_bodies.SharedBodyTests.test_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.990s
+
+OK

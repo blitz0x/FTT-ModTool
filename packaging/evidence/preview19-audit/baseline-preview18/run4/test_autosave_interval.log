@@ -1,0 +1,9 @@
+test_close_flushes_changes_during_cooldown (test_autosave_interval.AutosaveIntervalTests.test_close_flushes_changes_during_cooldown) ... ok
+test_cooldown_precedes_full_change_check (test_autosave_interval.AutosaveIntervalTests.test_cooldown_precedes_full_change_check) ... ok
+test_studio_requests_coalesce_and_failure_retries (test_autosave_interval.AutosaveIntervalTests.test_studio_requests_coalesce_and_failure_retries) ... ok
+test_worker_completion_restarts_minute (test_autosave_interval.AutosaveIntervalTests.test_worker_completion_restarts_minute) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.566s
+
+OK

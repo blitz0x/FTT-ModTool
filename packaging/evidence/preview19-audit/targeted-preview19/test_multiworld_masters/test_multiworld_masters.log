@@ -1,0 +1,13 @@
+test_dependency_order_and_missing_master (test_multiworld_masters.ProjectMasterTests.test_dependency_order_and_missing_master) ... ok
+test_disjoint_dlc_union_cross_doors_interiors_landscape (test_multiworld_masters.ProjectMasterTests.test_disjoint_dlc_union_cross_doors_interiors_landscape) ... ok
+test_interior_native_navigation_master_remap (test_multiworld_masters.ProjectMasterTests.test_interior_native_navigation_master_remap) ... ok
+test_mo2_republish_mixed_master_project (test_multiworld_masters.ProjectMasterTests.test_mo2_republish_mixed_master_project) ... ok
+test_order_independent_of_table_order (test_multiworld_masters.ProjectMasterTests.test_order_independent_of_table_order) ... ok
+test_pinned_original_cell_takes_precedence_over_ordinary_dlc (test_multiworld_masters.ProjectMasterTests.test_pinned_original_cell_takes_precedence_over_ordinary_dlc) ... ok
+test_selective_export_retains_independent_interior (test_multiworld_masters.ProjectMasterTests.test_selective_export_retains_independent_interior) ... ok
+test_two_incompatible_opaque_contexts_fail_with_world_names (test_multiworld_masters.ProjectMasterTests.test_two_incompatible_opaque_contexts_fail_with_world_names) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.342s
+
+OK

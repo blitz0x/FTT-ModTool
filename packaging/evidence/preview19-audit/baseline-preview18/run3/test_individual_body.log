@@ -1,0 +1,10 @@
+test_clothing_change_neutral_isolated_requires_rebuild (test_individual_body.IndependentOutfitSave.test_clothing_change_neutral_isolated_requires_rebuild) ... ok
+test_dlc_armor_not_silently_ignored (test_individual_body.IndependentOutfitSave.test_dlc_armor_not_silently_ignored) ... ok
+test_noop_outfit_still_private (test_individual_body.IndependentOutfitSave.test_noop_outfit_still_private) ... ok
+test_reset_sliders_keeps_private_outfit_and_body (test_individual_body.IndependentOutfitSave.test_reset_sliders_keeps_private_outfit_and_body) ... ok
+test_world_preview_respects_neutral_isolation (test_individual_body.IndependentOutfitSave.test_world_preview_respects_neutral_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.164s
+
+OK

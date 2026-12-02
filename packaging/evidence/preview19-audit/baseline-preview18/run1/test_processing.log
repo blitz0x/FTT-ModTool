@@ -1,0 +1,10 @@
+test_actual_gl_clear_color (test_processing.ProcessingTests.test_actual_gl_clear_color) ... ok
+test_background_animation_failure_and_owner_destroy (test_processing.ProcessingTests.test_background_animation_failure_and_owner_destroy) ... ok
+test_closed_monitor_does_not_schedule_new_callbacks (test_processing.ProcessingTests.test_closed_monitor_does_not_schedule_new_callbacks) ... ok
+test_preview_color_reset_and_contrast (test_processing.ProcessingTests.test_preview_color_reset_and_contrast) ... ok
+test_synchronous_nested_exception_and_no_timer_dispatch (test_processing.ProcessingTests.test_synchronous_nested_exception_and_no_timer_dispatch) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.635s
+
+OK

@@ -1,0 +1,11 @@
+test_branch_flow (test_gameplay_graph.GraphTests.test_branch_flow) ... ok
+test_gui_graph_authoring (test_gameplay_graph.GraphTests.test_gui_graph_authoring) ... ok
+test_layout_and_mouse_interactions (test_gameplay_graph.GraphTests.test_layout_and_mouse_interactions) ... ok
+test_layout_validation (test_gameplay_graph.GraphTests.test_layout_validation) ... ok
+test_nested_branches (test_gameplay_graph.GraphTests.test_nested_branches) ... ok
+test_relocation (test_gameplay_graph.GraphTests.test_relocation) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.698s
+
+OK

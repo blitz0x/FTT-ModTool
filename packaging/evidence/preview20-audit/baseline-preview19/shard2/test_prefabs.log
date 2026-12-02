@@ -1,0 +1,10 @@
+test_capacity (test_prefabs.PrefabTests.test_capacity) ... ok
+test_gui_place_preview_undo_and_persistence (test_prefabs.PrefabTests.test_gui_place_preview_undo_and_persistence) ... ok
+test_library_and_sharing (test_prefabs.PrefabTests.test_library_and_sharing) ... ok
+test_reject_invalid_and_missing_assets (test_prefabs.PrefabTests.test_reject_invalid_and_missing_assets) ... ok
+test_rigid_placement (test_prefabs.PrefabTests.test_rigid_placement) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.871s
+
+OK

@@ -1,0 +1,11 @@
+test_exterior (test_original_placement_parity.OriginalPlacementParity.test_exterior) ... ok
+test_ground_and_always_on_ghost (test_original_placement_parity.OriginalPlacementParity.test_ground_and_always_on_ghost) ... ok
+test_interior (test_original_placement_parity.OriginalPlacementParity.test_interior) ... ok
+test_negative_scrub_and_grid_axis (test_original_placement_parity.OriginalPlacementParity.test_negative_scrub_and_grid_axis) ... ok
+test_repeat_click_and_shared_exterior_snap_settings (test_original_placement_parity.OriginalPlacementParity.test_repeat_click_and_shared_exterior_snap_settings) ... ok
+test_modifiers (test_original_placement_parity.RotationHelper.test_modifiers) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 10.073s
+
+OK

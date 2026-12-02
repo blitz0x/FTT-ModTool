@@ -1,0 +1,10 @@
+test_flags_preserve_other_bits (test_record_schema.SchemaTests.test_flags_preserve_other_bits) ... ok
+test_inline_edit_and_reset (test_record_schema.SchemaTests.test_inline_edit_and_reset) ... ok
+test_limits_and_shape (test_record_schema.SchemaTests.test_limits_and_shape) ... ok
+test_numeric_structure_and_unknown_preservation (test_record_schema.SchemaTests.test_numeric_structure_and_unknown_preservation) ... ok
+test_references_and_validation (test_record_schema.SchemaTests.test_references_and_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.389s
+
+OK

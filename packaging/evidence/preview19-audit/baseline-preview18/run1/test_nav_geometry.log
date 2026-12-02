@@ -1,0 +1,10 @@
+test_async_generation_commit_and_cancel (test_nav_geometry.GeometryNavigationTests.test_async_generation_commit_and_cancel) ... ok
+test_cross_cell_and_missing (test_nav_geometry.GeometryNavigationTests.test_cross_cell_and_missing) ... ok
+test_ignore_lights_and_water (test_nav_geometry.GeometryNavigationTests.test_ignore_lights_and_water) ... ok
+test_overhang_and_ground_surface (test_nav_geometry.GeometryNavigationTests.test_overhang_and_ground_surface) ... ok
+test_wall_beyond_origin_and_rotation (test_nav_geometry.GeometryNavigationTests.test_wall_beyond_origin_and_rotation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.193s
+
+OK

@@ -1,0 +1,12 @@
+test_focus_interior_door (test_terrain_palette_ui.TerrainPaletteTests.test_focus_interior_door) ... ok
+test_inline_texture_selection_and_repeat (test_terrain_palette_ui.TerrainPaletteTests.test_inline_texture_selection_and_repeat) ... ok
+test_minimum_window_layout (test_terrain_palette_ui.TerrainPaletteTests.test_minimum_window_layout) ... ok
+test_native_repaint_deferred (test_terrain_palette_ui.TerrainPaletteTests.test_native_repaint_deferred) ... ok
+test_palette_refresh_and_painted_removal (test_terrain_palette_ui.TerrainPaletteTests.test_palette_refresh_and_painted_removal) ... ok
+test_picker_preview_repeat_and_accept (test_terrain_palette_ui.TerrainPaletteTests.test_picker_preview_repeat_and_accept) ... ok
+test_record_texture (test_terrain_palette_ui.TerrainPaletteTests.test_record_texture) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 12.230s
+
+OK

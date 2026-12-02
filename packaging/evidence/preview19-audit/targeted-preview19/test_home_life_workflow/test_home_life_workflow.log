@@ -1,0 +1,67 @@
+test_click_and_focus (test_home_life_workflow.HomeClick.test_click_and_focus) ... ok
+test_daily_presets (test_home_life_workflow.HomeClick.test_daily_presets) ... ok
+test_draft_and_native_export (test_home_life_workflow.LifeJourney.test_draft_and_native_export) ... Tcl_AsyncDelete: async handler deleted by the wrong thread
+Fatal Python error: Aborted
+
+Current thread 0x00007f454b6556c0 (most recent call first):
+  Garbage-collecting
+  File "/tmp/ftt19fix/FTT_ModTool_0.9.6-preview.19/ftt/characters/character_workshop.py", line 14 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 1026 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/tmp/ftt19fix/FTT_ModTool_0.9.6-preview.19/ftt/characters/outfit_fit.py", line 7 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 1026 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/tmp/ftt19fix/FTT_ModTool_0.9.6-preview.19/ftt/characters/character_restore.py", line 20 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 1026 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/tmp/ftt19fix/FTT_ModTool_0.9.6-preview.19/nvforever_playtest.py", line 11 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 1026 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/tmp/ftt19fix/FTT_ModTool_0.9.6-preview.19/storage_stats.py", line 156 in collect
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.13/threading.py", line 994 in run
+  File "/usr/lib/python3.13/threading.py", line 1043 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1014 in _bootstrap
+
+Thread 0x00007f4564b00780 (most recent call first):
+  File "/usr/lib/python3.13/tkinter/__init__.py", line 2979 in _create
+  File "/usr/lib/python3.13/tkinter/__init__.py", line 3013 in create_text
+  File "/tmp/ftt19fix/FTT_ModTool_0.9.6-preview.19/storage_stats_ui.py", line 162 in text
+  File "/tmp/ftt19fix/FTT_ModTool_0.9.6-preview.19/storage_stats_ui.py", line 164 in render
+  File "/tmp/ftt19fix/FTT_ModTool_0.9.6-preview.19/storage_stats_ui.py", line 58 in <lambda>
+  File "/usr/lib/python3.13/tkinter/__init__.py", line 2071 in __call__
+  File "/usr/lib/python3.13/tkinter/__init__.py", line 1476 in update_idletasks
+  File "/tmp/ftt19fix/FTT_ModTool_0.9.6-preview.19/startup_status.py", line 174 in set
+  File "/tmp/ftt19fix/FTT_ModTool_0.9.6-preview.19/app.py", line 119 in __init__
+  File "/tmp/ftt19fix/FTT_ModTool_0.9.6-preview.19/TestSuite.zip/test_npc_creation_wizard.py", line 15 in app
+  File "/tmp/ftt19fix/FTT_ModTool_0.9.6-preview.19/TestSuite.zip/test_home_life_workflow.py", line 31 in test_draft_and_native_export
+  File "/usr/lib/python3.13/unittest/case.py", line 606 in _callTestMethod
+  File "/usr/lib/python3.13/unittest/case.py", line 651 in run
+  File "/usr/lib/python3.13/unittest/case.py", line 707 in __call__
+  File "/usr/lib/python3.13/unittest/suite.py", line 122 in run
+  File "/usr/lib/python3.13/unittest/suite.py", line 84 in __call__
+  File "/usr/lib/python3.13/unittest/suite.py", line 122 in run
+  File "/usr/lib/python3.13/unittest/suite.py", line 84 in __call__
+  File "/usr/lib/python3.13/unittest/suite.py", line 122 in run
+  File "/usr/lib/python3.13/unittest/suite.py", line 84 in __call__
+  File "/usr/lib/python3.13/unittest/runner.py", line 240 in run
+  File "/usr/lib/python3.13/unittest/main.py", line 270 in runTests
+  File "/usr/lib/python3.13/unittest/main.py", line 104 in __init__
+  File "/usr/lib/python3.13/unittest/__main__.py", line 18 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+
+Extension modules: PIL._imaging, numpy._core._multiarray_umath, numpy.linalg._umath_linalg, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._pcg64, numpy.random._mt19937, numpy.random._generator, numpy.random._philox, numpy.random._sfc64, numpy.random.mtrand, pandas._libs.tslibs.ccalendar, pandas._libs.tslibs.np_datetime, pandas._libs.tslibs.dtypes, pandas._libs.tslibs.base, pandas._libs.tslibs.nattype, pandas._libs.tslibs.timezones, pandas._libs.tslibs.fields, pandas._libs.tslibs.timedeltas, pandas._libs.tslibs.tzconversion, pandas._libs.tslibs.timestamps, pandas._libs.properties, pandas._libs.tslibs.offsets, pandas._libs.tslibs.strptime, pandas._libs.tslibs.parsing, pandas._libs.tslibs.conversion, pandas._libs.tslibs.period, pandas._libs.tslibs.vectorized, pandas._libs.ops_dispatch, pandas._libs.missing, pandas._libs.hashtable, pandas._libs.algos, pandas._libs.interval, pandas._libs.lib, pandas._libs.ops, numexpr.interpreter, pandas._libs.hashing, pandas._libs.arrays, pandas._libs.tslib, pandas._libs.sparse, pandas._libs.internals, pandas._libs.indexing, pandas._libs.index, pandas._libs.writers, pandas._libs.join, pandas._libs.window.aggregations, pandas._libs.window.indexers, pandas._libs.reshape, pandas._libs.groupby, pandas._libs.json, pandas._libs.parsers, pandas._libs.testing, _brotli, charset_normalizer.md, charset_normalizer.cd (total: 56)

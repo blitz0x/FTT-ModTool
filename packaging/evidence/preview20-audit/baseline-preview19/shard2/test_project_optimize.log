@@ -1,0 +1,13 @@
+test_actual_character_export_retains_records_and_uses_smaller_texture (test_project_optimize.OptimizeTests.test_actual_character_export_retains_records_and_uses_smaller_texture) ... ok
+test_cancel_no_disk_changes (test_project_optimize.OptimizeTests.test_cancel_no_disk_changes) ... ok
+test_eye_and_paint_protection (test_project_optimize.OptimizeTests.test_eye_and_paint_protection) ... ok
+test_home_button_workflow (test_project_optimize.OptimizeTests.test_home_button_workflow) ... ok
+test_mip_data_preserved_and_decodable (test_project_optimize.OptimizeTests.test_mip_data_preserved_and_decodable) ... ok
+test_missing_mips_or_bad_data_skipped (test_project_optimize.OptimizeTests.test_missing_mips_or_bad_data_skipped) ... ok
+test_persist_compacts_project_and_recovery (test_project_optimize.OptimizeTests.test_persist_compacts_project_and_recovery) ... ok
+test_scan_then_apply_aliases_and_no_op (test_project_optimize.OptimizeTests.test_scan_then_apply_aliases_and_no_op) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 7.615s
+
+OK

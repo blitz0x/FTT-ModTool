@@ -1,0 +1,7 @@
+test_compare_actual_three_outfits (test_outfit_diagnostics.DiagnosticsTests.test_compare_actual_three_outfits) ... ok
+test_modes_separate_mutations (test_outfit_diagnostics.DiagnosticsTests.test_modes_separate_mutations) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.339s
+
+OK

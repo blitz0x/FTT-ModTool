@@ -1,0 +1,71 @@
+test_actual_wgl_room (test_native_interior.NativeInteriorTests.test_actual_wgl_room) ... skipped 'actual WGL requires Windows'
+test_creation_failure_and_safe_mode (test_native_interior.NativeInteriorTests.test_creation_failure_and_safe_mode) ... Interior native view failed; using readback
+Traceback (most recent call last):
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/vanilla_interior_ui.py", line 172, in switch_native
+    self.direct=DirectView(self.canvas,self.app.renderer,self.schedule)
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1228, in _execute_mock_call
+    raise effect
+RuntimeError: init failure
+ok
+test_native_opt_in_and_no_readback_with_landing (test_native_interior.NativeInteriorTests.test_native_opt_in_and_no_readback_with_landing) ... ok
+test_presentation_failure_and_close (test_native_interior.NativeInteriorTests.test_presentation_failure_and_close) ... Interior native view failed; using readback
+Traceback (most recent call last):
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/vanilla_interior_ui.py", line 576, in draw
+    try:self.direct.present(cam.width,cam.height)
+        ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/TestSuite.zip/test_native_interior.py", line 16, in present
+    if self.fail:raise RuntimeError('test native failure')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: test native failure
+ok
+test_readback_failure_uses_software (test_native_interior.NativeInteriorTests.test_readback_failure_uses_software) ... Interior native view failed; using readback
+Traceback (most recent call last):
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/vanilla_interior_ui.py", line 576, in draw
+    try:self.direct.present(cam.width,cam.height)
+        ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/TestSuite.zip/test_native_interior.py", line 16, in present
+    if self.fail:raise RuntimeError('test native failure')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: test native failure
+Interior readback fallback failed
+Traceback (most recent call last):
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/vanilla_interior_ui.py", line 576, in draw
+    try:self.direct.present(cam.width,cam.height)
+        ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/TestSuite.zip/test_native_interior.py", line 16, in present
+    if self.fail:raise RuntimeError('test native failure')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: test native failure
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/vanilla_interior_ui.py", line 579, in draw
+    try:self.readback(renderer)
+        ~~~~~~~~~~~~~^^^^^^^^^^
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/vanilla_interior_ui.py", line 589, in readback
+    c=self.canvas;cam=self.camera;data=renderer.image(cam.width,cam.height)
+                                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1228, in _execute_mock_call
+    raise effect
+RuntimeError: readback failed
+ok
+test_rectangle_proxy_overlay (test_native_interior.NativeInteriorTests.test_rectangle_proxy_overlay) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.987s
+
+OK (skipped=1)

@@ -1,0 +1,11 @@
+test_block_border_and_reopen (test_manual_nav.ManualNavigationTests.test_block_border_and_reopen) ... ok
+test_flip_shared_edge (test_manual_nav.ManualNavigationTests.test_flip_shared_edge) ... ok
+test_gui_edit_and_undo (test_manual_nav.ManualNavigationTests.test_gui_edit_and_undo) ... ok
+test_invalid_and_immutable (test_manual_nav.ManualNavigationTests.test_invalid_and_immutable) ... ok
+test_move_split_and_border (test_manual_nav.ManualNavigationTests.test_move_split_and_border) ... ok
+test_unchanged_geometry_identical_records (test_manual_nav.ManualNavigationTests.test_unchanged_geometry_identical_records) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.865s
+
+OK

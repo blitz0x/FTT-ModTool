@@ -1,0 +1,8 @@
+test_asset_workers_do_not_capture_tk_editor (test_release_audit_preview19.AuditGuards.test_asset_workers_do_not_capture_tk_editor) ... ok
+test_canonical_brand_and_crash_diagnostics (test_release_audit_preview19.AuditGuards.test_canonical_brand_and_crash_diagnostics) ... ok
+test_foundation_includes_recent_release_fixes (test_release_audit_preview19.AuditGuards.test_foundation_includes_recent_release_fixes) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.306s
+
+OK

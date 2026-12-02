@@ -1,0 +1,9 @@
+test_direct_open_undo_redo (test_world_asset_edit.WorldAssetEdit.test_direct_open_undo_redo) ... ok
+test_gesture (test_world_asset_edit.WorldAssetEdit.test_gesture) ... ok
+test_inactive_world_interior_and_stale (test_world_asset_edit.WorldAssetEdit.test_inactive_world_interior_and_stale) ... ok
+test_isolation_roundtrip (test_world_asset_edit.WorldAssetEdit.test_isolation_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.353s
+
+OK

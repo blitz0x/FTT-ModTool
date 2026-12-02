@@ -1,0 +1,22 @@
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+test_generic_export (test_npc_design.NPCDesignTests.test_generic_export) ... ok
+test_invalid_designs (test_npc_design.NPCDesignTests.test_invalid_designs) ... ok
+test_template_clothing (test_npc_design.NPCDesignTests.test_template_clothing) ... ok
+test_template_gender_change_preserves_custom_clothing (test_npc_design.NPCDesignTests.test_template_gender_change_preserves_custom_clothing) ... ok
+test_template_identity_and_name (test_npc_design.NPCDesignTests.test_template_identity_and_name) ... ok
+test_ui_create (test_npc_design.NPCDesignTests.test_ui_create) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 6.144s
+
+OK

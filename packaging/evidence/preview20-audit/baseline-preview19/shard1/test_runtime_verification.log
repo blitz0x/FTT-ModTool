@@ -1,0 +1,14 @@
+test_cross_location_cases (test_runtime_verification.RuntimeVerificationTests.test_cross_location_cases) ... ok
+test_evidence_does_not_change_plugin (test_runtime_verification.RuntimeVerificationTests.test_evidence_does_not_change_plugin) ... ok
+test_evidence_persistence_and_revision (test_runtime_verification.RuntimeVerificationTests.test_evidence_persistence_and_revision) ... ok
+test_excluded_appearance_and_globals (test_runtime_verification.RuntimeVerificationTests.test_excluded_appearance_and_globals) ... ok
+test_guided_rewards (test_runtime_verification.RuntimeVerificationTests.test_guided_rewards) ... ok
+test_no_fabricated_status_and_validation (test_runtime_verification.RuntimeVerificationTests.test_no_fabricated_status_and_validation) ... ok
+test_normal_exit_flushes_evidence (test_runtime_verification.RuntimeVerificationTests.test_normal_exit_flushes_evidence) ... ok
+test_old_project_loads_without_evidence (test_runtime_verification.RuntimeVerificationTests.test_old_project_loads_without_evidence) ... ok
+test_ui_record_and_reload (test_runtime_verification.RuntimeVerificationTests.test_ui_record_and_reload) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.328s
+
+OK

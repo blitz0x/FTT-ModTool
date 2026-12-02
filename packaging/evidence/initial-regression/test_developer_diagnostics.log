@@ -1,0 +1,12 @@
+test_cancel_process_and_reap (test_developer_diagnostics.Diagnostics.test_cancel_process_and_reap) ... ok
+test_cancelled_suite_is_not_passed (test_developer_diagnostics.Diagnostics.test_cancelled_suite_is_not_passed) ... ok
+test_compare_only_matching_profiles (test_developer_diagnostics.Diagnostics.test_compare_only_matching_profiles) ... ok
+test_export_only_report_and_logs (test_developer_diagnostics.Diagnostics.test_export_only_report_and_logs) ... ok
+test_isolate_settings (test_developer_diagnostics.Diagnostics.test_isolate_settings) ... ok
+test_scoped_asset_history_across_worlds (test_developer_diagnostics.Diagnostics.test_scoped_asset_history_across_worlds) ... ok
+test_ui_run_and_close (test_developer_diagnostics.Diagnostics.test_ui_run_and_close) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.345s
+
+OK

@@ -1,0 +1,1 @@
+Targeted Project Library and deletion tests under Linux/Xvfb with synthetic game data. Tests cover exact-file deletion, cancellation, protection of open projects and recovery containers, changed files, missing entries, permission errors, and existing transfer workflows. No live Windows or NVForever test.

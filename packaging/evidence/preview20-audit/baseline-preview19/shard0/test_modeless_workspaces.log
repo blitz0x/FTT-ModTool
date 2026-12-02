@@ -1,0 +1,8 @@
+test_remaster_does_not_grab (test_modeless_workspaces.ModelessWorkspaces.test_remaster_does_not_grab) ... ok
+test_stale_generation_and_context_switch (test_modeless_workspaces.ModelessWorkspaces.test_stale_generation_and_context_switch) ... ok
+test_travel_interior_explorer_navigation_coexist (test_modeless_workspaces.ModelessWorkspaces.test_travel_interior_explorer_navigation_coexist) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 6.251s
+
+OK

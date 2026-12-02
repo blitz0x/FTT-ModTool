@@ -1,0 +1,15 @@
+F...
+======================================================================
+FAIL: test_all_controls_unobscured_at_common_sizes (test_interior_toolbar.InteriorToolbarLayout.test_all_controls_unobscured_at_common_sizes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt39tests/test_interior_toolbar.py", line 24, in test_all_controls_unobscured_at_common_sizes
+    self.assertEqual(set(checks),{'Roads','Night','Doors','Lighting','Wireframe','Navmesh','Ceiling cutaway','Angle','Grid','Edge snap'})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'Free orbit'
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.663s
+
+FAILED (failures=1)

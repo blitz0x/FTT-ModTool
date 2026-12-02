@@ -1,0 +1,7 @@
+test_apply_close_reopen_without_external_file (test_project_paint.ProjectPaintGuiTests.test_apply_close_reopen_without_external_file) ... ok
+test_roundtrip_and_stale_texture (test_project_paint.ProjectPaintTests.test_roundtrip_and_stale_texture) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.698s
+
+OK

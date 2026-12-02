@@ -1,0 +1,12 @@
+test_original_panes_are_adjustable_and_survive_focus (test_world_completion.Completion.test_original_panes_are_adjustable_and_survive_focus) ... ok
+test_placement_not_rearmed_by_tab (test_world_completion.Completion.test_placement_not_rearmed_by_tab) ... ok
+test_views_and_selection_survive_location_switches (test_world_completion.Completion.test_views_and_selection_survive_location_switches) ... ok
+test_browser_layout_and_open (test_original_workspace.Integration.test_browser_layout_and_open) ... ok
+test_metadata_add_no_full_snapshot_or_write (test_original_workspace.Integration.test_metadata_add_no_full_snapshot_or_write) ... ok
+test_reuse_encoded_world (test_original_workspace.Integration.test_reuse_encoded_world) ... ok
+test_tabs_npc_placement_and_undo (test_original_workspace.Integration.test_tabs_npc_placement_and_undo) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 16.048s
+
+OK

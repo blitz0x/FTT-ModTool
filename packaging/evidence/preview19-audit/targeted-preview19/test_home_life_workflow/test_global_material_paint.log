@@ -1,0 +1,13 @@
+test_eligible_migration_and_layers (test_global_material_paint.GlobalMaterialTests.test_eligible_migration_and_layers) ... ok
+test_logo_flat_compatibility (test_global_material_paint.GlobalMaterialTests.test_logo_flat_compatibility) ... ok
+test_pc_alias (test_global_material_paint.GlobalMaterialTests.test_pc_alias) ... ok
+test_pipboy_compatibility_and_model (test_global_material_paint.GlobalMaterialTests.test_pipboy_compatibility_and_model) ... ok
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 10.551s
+
+OK

@@ -1,0 +1,14 @@
+test_deleted_cell_blocks (test_location_sources.LocationSourceTests.test_deleted_cell_blocks) ... ok
+test_dlc_location_and_safe_export (test_location_sources.LocationSourceTests.test_dlc_location_and_safe_export) ... ok
+test_dlc_preview_roundtrip_poses (test_location_sources.LocationSourceTests.test_dlc_preview_roundtrip_poses) ... ok
+test_incompatible_contexts_block_export (test_location_sources.LocationSourceTests.test_incompatible_contexts_block_export) ... ok
+test_moved_out_reference (test_location_sources.LocationSourceTests.test_moved_out_reference) ... ok
+test_profile_order_change_guard (test_location_sources.LocationSourceTests.test_profile_order_change_guard) ... ok
+test_profile_override_preview_and_guard (test_location_sources.LocationSourceTests.test_profile_override_preview_and_guard) ... ok
+test_source_overwrite_guard (test_location_sources.LocationSourceTests.test_source_overwrite_guard) ... ok
+test_winning_override_chain (test_location_sources.LocationSourceTests.test_winning_override_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.305s
+
+OK

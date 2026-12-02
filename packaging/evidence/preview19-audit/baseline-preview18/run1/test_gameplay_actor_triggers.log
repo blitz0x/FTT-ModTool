@@ -1,0 +1,9 @@
+test_bad_trigger (test_gameplay_actor_triggers.ActorTriggerTests.test_bad_trigger) ... ok
+test_combat_example (test_gameplay_actor_triggers.ActorTriggerTests.test_combat_example) ... ok
+test_npc_attachment_without_quest (test_gameplay_actor_triggers.ActorTriggerTests.test_npc_attachment_without_quest) ... ok
+test_player_triggers (test_gameplay_actor_triggers.ActorTriggerTests.test_player_triggers) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.072s
+
+OK

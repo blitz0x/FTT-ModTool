@@ -1,0 +1,10 @@
+test_marker_moves_to_named_cell_and_preview (test_arrival.ArrivalTests.test_marker_moves_to_named_cell_and_preview) ... ok
+test_mojave_override (test_arrival.ArrivalTests.test_mojave_override) ... ok
+test_out_of_bounds_rejected (test_arrival.ArrivalTests.test_out_of_bounds_rejected) ... ok
+test_route_positions_and_reversal (test_arrival.ArrivalTests.test_route_positions_and_reversal) ... ok
+test_ui_save_arrival_undo (test_arrival.ArrivalTests.test_ui_save_arrival_undo) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.918s
+
+OK

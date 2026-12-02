@@ -1,0 +1,14 @@
+test_activate_backups_and_idempotent (test_mo2_instance.InstanceTests.test_activate_backups_and_idempotent) ... ok
+test_adopt_old_generated_build (test_mo2_instance.InstanceTests.test_adopt_old_generated_build) ... ok
+test_launcher_discovery_and_stale_title (test_mo2_instance.InstanceTests.test_launcher_discovery_and_stale_title) ... ok
+test_launcher_dropdown_on_connected_instance (test_mo2_instance.InstanceTests.test_launcher_dropdown_on_connected_instance) ... ok
+test_named_instance_overrides_stale_paths (test_mo2_instance.InstanceTests.test_named_instance_overrides_stale_paths) ... ok
+test_no_guess_on_ambiguous_or_missing_launcher (test_mo2_instance.InstanceTests.test_no_guess_on_ambiguous_or_missing_launcher) ... ok
+test_running_mo2_blocks_activation (test_mo2_instance.InstanceTests.test_running_mo2_blocks_activation) ... ok
+test_starred_plugin_format_and_comments (test_mo2_instance.InstanceTests.test_starred_plugin_format_and_comments) ... ok
+test_unrelated_plugin_not_adopted (test_mo2_instance.InstanceTests.test_unrelated_plugin_not_adopted) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.179s
+
+OK

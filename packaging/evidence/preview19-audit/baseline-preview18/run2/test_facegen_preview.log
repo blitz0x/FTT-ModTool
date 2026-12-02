@@ -1,0 +1,14 @@
+test_actual_assembly_and_reference_switch (test_facegen_preview.FaceGenTests.test_actual_assembly_and_reference_switch) ... ok
+test_coefficients_and_morph (test_facegen_preview.FaceGenTests.test_coefficients_and_morph) ... ok
+test_diagnostic_captures_reproducible_inputs (test_facegen_preview.FaceGenTests.test_diagnostic_captures_reproducible_inputs) ... ok
+test_indexed_topology_with_neutral_shape_difference (test_facegen_preview.FaceGenTests.test_indexed_topology_with_neutral_shape_difference) ... ok
+test_mismatched_head_does_not_morph_eyes (test_facegen_preview.FaceGenTests.test_mismatched_head_does_not_morph_eyes) ... ok
+test_shape_export_not_double_morphed (test_facegen_preview.FaceGenTests.test_shape_export_not_double_morphed) ... ok
+test_transformed_reordered_seam_vertices_and_topology (test_facegen_preview.FaceGenTests.test_transformed_reordered_seam_vertices_and_topology) ... ok
+test_uv_ambiguity_resolved_by_incident_triangles (test_facegen_preview.FaceGenTests.test_uv_ambiguity_resolved_by_incident_triangles) ... ok
+test_uv_mapping_with_arbitrary_rotation (test_facegen_preview.FaceGenTests.test_uv_mapping_with_arbitrary_rotation) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.259s
+
+OK

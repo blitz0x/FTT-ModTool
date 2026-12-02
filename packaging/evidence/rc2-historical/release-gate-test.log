@@ -1,0 +1,4 @@
+Mismatched tag rejected
+Synthetic two-platform inventory and hashes accepted
+Changed binary rejected
+PASS (synthetic gate only, not real native builds)

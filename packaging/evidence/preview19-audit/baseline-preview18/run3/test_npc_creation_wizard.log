@@ -1,0 +1,12 @@
+test_cancel_and_advanced (test_npc_creation_wizard.CreationJourney.test_cancel_and_advanced) ... ok
+test_carried_items_editable_without_unlock (test_npc_creation_wizard.CreationJourney.test_carried_items_editable_without_unlock) ... ok
+test_general_npc_home_button (test_npc_creation_wizard.CreationJourney.test_general_npc_home_button) ... ok
+test_home_to_saved_character (test_npc_creation_wizard.CreationJourney.test_home_to_saved_character) ... ok
+test_merchant_direct (test_npc_creation_wizard.CreationJourney.test_merchant_direct) ... ok
+test_personality_explains_actual_settings (test_npc_creation_wizard.CreationJourney.test_personality_explains_actual_settings) ... ok
+test_project_picker_cancel_and_confirm (test_npc_creation_wizard.CreationJourney.test_project_picker_cancel_and_confirm) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 10.921s
+
+OK

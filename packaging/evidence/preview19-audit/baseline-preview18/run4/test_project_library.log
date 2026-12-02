@@ -1,0 +1,13 @@
+test_connected_and_resident_scope (test_project_library.AssemblyTransfer.test_connected_and_resident_scope) ... ok
+test_cross_world_scope (test_project_library.AssemblyTransfer.test_cross_world_scope) ... ok
+test_selection_persists_and_cancel (test_project_library.FilteredLibraryUI.test_selection_persists_and_cancel) ... ok
+test_copy_and_undo (test_project_library.LibraryUI.test_copy_and_undo) ... ok
+test_dialogue_and_voice (test_project_library.Transfer.test_dialogue_and_voice) ... ok
+test_library_preferences (test_project_library.Transfer.test_library_preferences) ... ok
+test_location_and_npc (test_project_library.Transfer.test_location_and_npc) ... ok
+test_unplaced_and_missing_asset (test_project_library.Transfer.test_unplaced_and_missing_asset) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.372s
+
+OK

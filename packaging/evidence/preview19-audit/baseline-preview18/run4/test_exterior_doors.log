@@ -1,0 +1,9 @@
+test_base_door_export_and_prefab (test_exterior_doors.ExteriorDoorTests.test_base_door_export_and_prefab) ... ok
+test_custom_door (test_exterior_doors.ExteriorDoorTests.test_custom_door) ... ok
+test_dlc_door (test_exterior_doors.ExteriorDoorTests.test_dlc_door) ... ok
+test_gui_library_and_gallery (test_exterior_doors.ExteriorDoorTests.test_gui_library_and_gallery) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.826s
+
+OK

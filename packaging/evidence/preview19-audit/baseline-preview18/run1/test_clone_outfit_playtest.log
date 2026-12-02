@@ -1,0 +1,8 @@
+test_stale_fitted_mesh (test_clone_outfit_playtest.CloneOutfitTests.test_stale_fitted_mesh) ... ok
+test_stale_private_mesh (test_clone_outfit_playtest.CloneOutfitTests.test_stale_private_mesh) ... ok
+test_three_distinct_meshes_and_reference (test_clone_outfit_playtest.CloneOutfitTests.test_three_distinct_meshes_and_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.645s
+
+OK

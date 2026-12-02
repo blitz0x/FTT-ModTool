@@ -1,0 +1,13 @@
+test_custom_light_and_linked_door (test_world_records.WorldRecordTests.test_custom_light_and_linked_door) ... ok
+test_direct_publish_custom (test_world_records.WorldRecordTests.test_direct_publish_custom) ... ok
+test_dlc_remapping_and_opaque (test_world_records.WorldRecordTests.test_dlc_remapping_and_opaque) ... ok
+test_gui_transfer_undo_and_recovery (test_world_records.WorldRecordTests.test_gui_transfer_undo_and_recovery) ... ok
+test_incompatible_opaque_prefix (test_world_records.WorldRecordTests.test_incompatible_opaque_prefix) ... ok
+test_plain_export_parity (test_world_records.WorldRecordTests.test_plain_export_parity) ... ok
+test_reject_unsupported_and_missing (test_world_records.WorldRecordTests.test_reject_unsupported_and_missing) ... ok
+test_single_plugin_and_stable_reimport (test_world_records.WorldRecordTests.test_single_plugin_and_stable_reimport) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.083s
+
+OK

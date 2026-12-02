@@ -1,0 +1,12 @@
+test_bounded_geometry (test_debug_dump.DumpTests.test_bounded_geometry) ... ok
+test_cancel_and_error_cleanup (test_debug_dump.DumpTests.test_cancel_and_error_cleanup) ... ok
+test_large_project_compact_and_size_report (test_debug_dump.DumpTests.test_large_project_compact_and_size_report) ... ok
+test_light_and_full (test_debug_dump.DumpTests.test_light_and_full) ... ok
+test_profile (test_debug_dump.DumpTests.test_profile) ... ok
+test_geometry_and_ui (test_debug_dump.WorkshopDumpTest.test_geometry_and_ui) ... ok
+test_neck_repro (test_debug_dump.WorkshopDumpTest.test_neck_repro) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.674s
+
+OK

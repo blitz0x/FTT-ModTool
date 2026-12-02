@@ -1,0 +1,12 @@
+test_bind_selection (test_hair_fit.HairFitTests.test_bind_selection) ... ok
+test_card_center_intersection (test_hair_fit.HairFitTests.test_card_center_intersection) ... ok
+test_duplicate_uv_seams_and_deep_guard (test_hair_fit.HairFitTests.test_duplicate_uv_seams_and_deep_guard) ... ok
+test_fallback_estimated_before_vertex_conform (test_hair_fit.HairFitTests.test_fallback_estimated_before_vertex_conform) ... ok
+test_geometry_specific_attachment_translation (test_hair_fit.HairFitTests.test_geometry_specific_attachment_translation) ... ok
+test_inward_conform_reduces_floating_side_shell (test_hair_fit.HairFitTests.test_inward_conform_reduces_floating_side_shell) ... ok
+test_rear_crown_and_lower_protection (test_hair_fit.HairFitTests.test_rear_crown_and_lower_protection) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.718s
+
+OK

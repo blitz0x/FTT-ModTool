@@ -1,0 +1,8 @@
+test_record_path_matching_not_local_id (test_asset_visuals.AssetVisualTests.test_record_path_matching_not_local_id) ... ok
+test_travel_thumbnails_and_filter (test_asset_visuals.AssetVisualTests.test_travel_thumbnails_and_filter) ... ok
+test_vanilla_browser_and_grab (test_asset_visuals.AssetVisualTests.test_vanilla_browser_and_grab) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.718s
+
+OK

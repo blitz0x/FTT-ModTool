@@ -1,0 +1,12 @@
+test_geometry (test_obj_import.ObjTests.test_geometry) ... ok
+test_project_roundtrip (test_obj_import.ObjTests.test_project_roundtrip) ... ok
+test_reject (test_obj_import.ObjTests.test_reject) ... ok
+test_bad_inputs (test_asset_workshop.WorkshopTests.test_bad_inputs) ... ok
+test_copy_and_block_sizes (test_asset_workshop.WorkshopTests.test_copy_and_block_sizes) ... ok
+test_preview_and_export (test_asset_workshop.WorkshopTests.test_preview_and_export) ... ok
+test_ui (test_asset_workshop.WorkshopTests.test_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.186s
+
+OK

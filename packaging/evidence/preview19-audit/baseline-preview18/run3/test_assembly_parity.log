@@ -1,0 +1,11 @@
+test_arrays_atomic_and_rigid (test_assembly_parity.AssemblyParity.test_arrays_atomic_and_rigid) ... ok
+test_capture_transfer_and_undo (test_assembly_parity.AssemblyParity.test_capture_transfer_and_undo) ... ok
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 8.485s
+
+OK

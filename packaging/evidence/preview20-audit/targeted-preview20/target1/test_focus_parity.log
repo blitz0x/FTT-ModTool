@@ -1,0 +1,8 @@
+test_interior_focus_keyboard_and_restore (test_focus_parity.FocusParity.test_interior_focus_keyboard_and_restore) ... ok
+test_left_hover_pin_on_all_location_types (test_focus_parity.FocusParity.test_left_hover_pin_on_all_location_types) ... ok
+test_switch_interior_while_focused (test_focus_parity.FocusParity.test_switch_interior_while_focused) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 19.085s
+
+OK

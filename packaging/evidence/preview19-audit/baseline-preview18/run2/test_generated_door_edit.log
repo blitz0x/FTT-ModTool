@@ -1,0 +1,14 @@
+test_generated_objects_match_preview (test_generated_door_edit.GeneratedEdit.test_generated_objects_match_preview) ... ok
+test_gl_and_native_scene (test_generated_door_edit.GeneratedEdit.test_gl_and_native_scene) ... ok
+test_list_select_and_numeric_transform (test_generated_door_edit.GeneratedEdit.test_list_select_and_numeric_transform) ... ok
+test_saved_transforms (test_generated_door_edit.GeneratedEdit.test_saved_transforms) ... ok
+test_software_render (test_generated_door_edit.GeneratedEdit.test_software_render) ... ok
+test_viewport_rotate_move_undo (test_generated_door_edit.GeneratedEdit.test_viewport_rotate_move_undo) ... ok
+test_generated_objects_match_preview (test_generated_gate_render.GeneratedGateRender.test_generated_objects_match_preview) ... ok
+test_gl_and_native_scene (test_generated_gate_render.GeneratedGateRender.test_gl_and_native_scene) ... ok
+test_software_render (test_generated_gate_render.GeneratedGateRender.test_software_render) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 11.205s
+
+OK

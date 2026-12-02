@@ -1,0 +1,59 @@
+test_global_inventory_and_empty_export_confirmation (test_compressed_copy.CompressedTests.test_global_inventory_and_empty_export_confirmation) ... ok
+test_lossless_copy_incremental_and_conflicts (test_compressed_copy.CompressedTests.test_lossless_copy_incremental_and_conflicts) ... ok
+test_corrupt_recovery_preserved (test_project_loading.ProjectLoadingTests.test_corrupt_recovery_preserved) ... ok
+test_file_change_during_read_rejected (test_project_loading.ProjectLoadingTests.test_file_change_during_read_rejected) ... ok
+test_legacy_session_migrates_on_restart (test_project_loading.ProjectLoadingTests.test_legacy_session_migrates_on_restart) ... ok
+test_open_legacy_creates_new_container_without_overwriting (test_project_loading.ProjectLoadingTests.test_open_legacy_creates_new_container_without_overwriting) ... ok
+test_open_validates_once_when_unchanged (test_project_loading.ProjectLoadingTests.test_open_validates_once_when_unchanged) ... ok
+test_recovery_only_reads_text_once_and_never_draws_placeholder (test_project_loading.ProjectLoadingTests.test_recovery_only_reads_text_once_and_never_draws_placeholder) ... ok
+test_reopen_same_project_keeps_changes_flushed_by_leave (test_project_loading.ProjectLoadingTests.test_reopen_same_project_keeps_changes_flushed_by_leave) ... ok
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+test_blank_identity_roundtrip_and_export (test_project_start.NamedProjectTests.test_blank_identity_roundtrip_and_export) ... ok
+test_named_ui_and_task_flow (test_project_start.NamedProjectTests.test_named_ui_and_task_flow) ... ok
+test_paths_and_default (test_project_start.NamedProjectTests.test_paths_and_default) ... ok
+test_undo_first_exterior (test_project_start.NamedProjectTests.test_undo_first_exterior) ... ok
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+test_shapes_and_transforms (test_meshes.MeshTests.test_shapes_and_transforms) ... ok
+test_character_only_helper_filter (test_meshes.MeshTests.test_character_only_helper_filter) ... ok
+test_invalid_files (test_meshes.MeshTests.test_invalid_files) ... ok
+test_archive_variants_and_loose_override (test_meshes.MeshTests.test_archive_variants_and_loose_override) ... ok
+test_world_transform (test_meshes.MeshTests.test_world_transform) ... ok
+test_cancel_and_unowned_sidecar (test_portable_release.PortableTests.test_cancel_and_unowned_sidecar) ... ok
+test_distribution_sidecars_and_verification (test_portable_release.PortableTests.test_distribution_sidecars_and_verification) ... ok
+test_protected_output_and_duplicate_members (test_portable_release.PortableTests.test_protected_output_and_duplicate_members) ... ok
+test_quest_reward_remains_in_guarded_dialogue_for_object_event (test_portable_release.PortableTests.test_quest_reward_remains_in_guarded_dialogue_for_object_event) ... ok
+test_reject_unsafe_paths_and_reserved_names (test_portable_release.PortableTests.test_reject_unsafe_paths_and_reserved_names) ... ok
+test_rollback_preserves_previous_outputs (test_portable_release.PortableTests.test_rollback_preserves_previous_outputs) ... ok
+test_cancel_and_failed_readback (test_project_checkpoint.Checkpoints.test_cancel_and_failed_readback) ... ok
+test_existing_and_stale_rejected (test_project_checkpoint.Checkpoints.test_existing_and_stale_rejected) ... ok
+test_independent_copy (test_project_checkpoint.Checkpoints.test_independent_copy) ... ok
+test_previous_recovery_ui_does_not_save_current (test_project_checkpoint.Checkpoints.test_previous_recovery_ui_does_not_save_current) ... ok
+test_recovery_to_project (test_project_checkpoint.Checkpoints.test_recovery_to_project) ... ok
+test_target_race_no_overwrite (test_project_checkpoint.Checkpoints.test_target_race_no_overwrite) ... ok
+test_actual_character_export_retains_records_and_uses_smaller_texture (test_project_optimize.OptimizeTests.test_actual_character_export_retains_records_and_uses_smaller_texture) ... ok
+test_cancel_no_disk_changes (test_project_optimize.OptimizeTests.test_cancel_no_disk_changes) ... ok
+test_eye_and_paint_protection (test_project_optimize.OptimizeTests.test_eye_and_paint_protection) ... ok
+test_home_button_workflow (test_project_optimize.OptimizeTests.test_home_button_workflow) ... ok
+test_mip_data_preserved_and_decodable (test_project_optimize.OptimizeTests.test_mip_data_preserved_and_decodable) ... ok
+test_missing_mips_or_bad_data_skipped (test_project_optimize.OptimizeTests.test_missing_mips_or_bad_data_skipped) ... ok
+test_persist_compacts_project_and_recovery (test_project_optimize.OptimizeTests.test_persist_compacts_project_and_recovery) ... ok
+test_scan_then_apply_aliases_and_no_op (test_project_optimize.OptimizeTests.test_scan_then_apply_aliases_and_no_op) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 10.136s
+
+OK
+Synthetic lossless copy: 5,296,128 -> 1,118,208 bytes

@@ -1,0 +1,12 @@
+test_legacy_clone_bundle_regenerated_without_changing_actor (test_character_rebuild.CloneRebuild.test_legacy_clone_bundle_regenerated_without_changing_actor) ... ok
+test_failure_does_not_replace_saved_draft (test_character_rebuild.RebuildTests.test_failure_does_not_replace_saved_draft) ... ok
+test_repair_preserves_token_and_private_ids (test_character_rebuild.RebuildTests.test_repair_preserves_token_and_private_ids) ... ok
+test_source_change_after_worker_rejected (test_character_rebuild.RebuildTests.test_source_change_after_worker_rejected) ... ok
+test_stale_result_rejected (test_character_rebuild.RebuildTests.test_stale_result_rejected) ... ok
+test_variant_retirement_rejected (test_character_rebuild.RebuildTests.test_variant_retirement_rejected) ... ok
+test_home_rebuild_and_undo (test_character_rebuild.RebuildUI.test_home_rebuild_and_undo) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.775s
+
+OK

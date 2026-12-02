@@ -1,0 +1,43 @@
+{
+  "version": "0.9.6-preview.19",
+  "utc": "2026-12-02T12:59:36.488115+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_home_life_workflow",
+    "test_global_material_paint"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_home_life_workflow",
+      "status": "failed",
+      "returncode": -6,
+      "seconds": 3.76,
+      "tests": null,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_home_life_workflow.log"
+    },
+    {
+      "module": "test_global_material_paint",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 12.207,
+      "tests": 8,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_global_material_paint.log"
+    }
+  ],
+  "summary": {
+    "modules": 2,
+    "tests_reported": 8,
+    "skipped": 0,
+    "nonpassing_modules": [
+      "test_home_life_workflow"
+    ]
+  }
+}

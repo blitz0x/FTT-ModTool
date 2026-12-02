@@ -1,0 +1,10 @@
+test_appearance_bundle_preserves_current_event_script (test_npc_events.EventTests.test_appearance_bundle_preserves_current_event_script) ... ok
+test_clear_keeps_id_and_reject_original (test_npc_events.EventTests.test_clear_keeps_id_and_reject_original) ... ok
+test_event_ui (test_npc_events.EventTests.test_event_ui) ... ok
+test_multiple_blocks_and_references (test_npc_events.EventTests.test_multiple_blocks_and_references) ... ok
+test_wizard_death (test_npc_events.EventTests.test_wizard_death) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.855s
+
+OK

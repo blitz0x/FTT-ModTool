@@ -1,0 +1,3 @@
+newmtl Doorway
+Kd 0.55 0.50 0.42
+map_Kd doorway.png

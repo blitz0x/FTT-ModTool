@@ -1,0 +1,9 @@
+test_dlc_only_and_multiworld (test_dialogue_conditions.Conditions.test_dlc_only_and_multiworld) ... ok
+test_invalid (test_dialogue_conditions.Conditions.test_invalid) ... ok
+test_native_and_or (test_dialogue_conditions.Conditions.test_native_and_or) ... ok
+test_ui_graph_and_legacy (test_dialogue_conditions.Conditions.test_ui_graph_and_legacy) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.875s
+
+OK

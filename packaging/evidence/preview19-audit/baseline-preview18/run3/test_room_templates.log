@@ -1,0 +1,10 @@
+test_build_save_undo_export (test_room_templates.Rooms.test_build_save_undo_export) ... ok
+test_direct_full_room (test_room_templates.Rooms.test_direct_full_room) ... ok
+test_invalid_geometry_cancel_and_open_ceiling (test_room_templates.Rooms.test_invalid_geometry_cancel_and_open_ceiling) ... ok
+test_pending_cancel (test_room_templates.Rooms.test_pending_cancel) ... ok
+test_shell_bounds_and_opening (test_room_templates.Rooms.test_shell_bounds_and_opening) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.839s
+
+OK

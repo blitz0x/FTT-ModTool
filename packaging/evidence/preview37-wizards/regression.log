@@ -1,0 +1,24 @@
+.................F......F....
+======================================================================
+FAIL: test_validation_and_resize (test_quest_polish.QuestPolishTests.test_validation_and_resize)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt37-tests/test_quest_polish.py", line 18, in test_validation_and_resize
+    w=self.w;w.fields['name'].set('Supplies');w.choose_starter('Scavenger / collection');w.item_ids['task_item']=0x999;w.fields['task_count'].set('oops');w.next_page();self.assertEqual(w.page,0);self.assertIn('whole number',w.status.get());w.fields['task_count'].set('3');w.next_page();self.assertEqual(w.page,1);self.assertEqual(float(w.progress['value']),2);w.geometry('670x540');self.a.update();self.assertFalse(w.summary_panel.winfo_manager());w.geometry('980x760');self.a.update();self.assertTrue(w.summary_panel.winfo_manager());w.next_page();w.next_page();w.fields['xp'].set('no');w.next_page();self.assertEqual(w.page,3);self.assertIn('Experience reward',w.status.get());w.fields['xp'].set('100');w.next_page();self.assertEqual(w.page,4);self.assertIn('Validation passed',w.review_text.get('1.0','end'))
+                                                                                                                                                                                                                                                                                                                                                                                                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pack' is not false
+
+======================================================================
+FAIL: test_general_npc_home_button (test_npc_creation_wizard.CreationJourney.test_general_npc_home_button)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt37-tests/test_npc_creation_wizard.py", line 22, in test_general_npc_home_button
+    self.assertIn('Create an NPC…',buttons)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Create an NPC…' not found in {'Player home…': <tkinter.ttk.Button object .!frame4.!frame3.!scrollcolumn.!canvas.!frame.!frame.!button>, 'Outdoor…': <tkinter.ttk.Button object .!frame4.!frame3.!scrollcolumn.!canvas.!frame.!frame.!button2>, 'Indoor…': <tkinter.ttk.Button object .!frame4.!frame3.!scrollcolumn.!canvas.!frame.!frame.!button3>, 'NPC…': <tkinter.ttk.Button object .!frame4.!frame3.!scrollcolumn.!canvas.!frame.!frame.!button4>, 'Companion…': <tkinter.ttk.Button object .!frame4.!frame3.!scrollcolumn.!canvas.!frame.!frame.!button5>, 'Merchant…': <tkinter.ttk.Button object .!frame4.!frame3.!scrollcolumn.!canvas.!frame.!frame.!button6>, 'Edit appearance…': <tkinter.ttk.Button object .!frame4.!frame3.!scrollcolumn.!canvas.!frame.!frame.!button7>, 'Quest…': <tkinter.ttk.Button object .!frame4.!frame3.!scrollcolumn.!canvas.!frame.!frame.!button8>, 'Item or object…': <tkinter.ttk.Button object .!frame4.!frame3.!scrollcolumn.!canvas.!frame.!frame.!button9>, 'Gameplay…': <tkinter.ttk.Button object .!frame4.!frame3.!scrollcolumn.!canvas.!frame.!frame.!button10>}
+
+----------------------------------------------------------------------
+Ran 29 tests in 16.663s
+
+FAILED (failures=2)
+EXIT:1

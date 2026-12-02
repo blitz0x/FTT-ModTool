@@ -1,0 +1,8 @@
+test_home_and_settings (test_native_default.NativeDefaultTests.test_home_and_settings) ... ok
+test_native_outfit_and_legacy_opt_in (test_native_default.NativeDefaultTests.test_native_outfit_and_legacy_opt_in) ... ok
+test_native_storage_only (test_native_default.NativeDefaultTests.test_native_storage_only) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.065s
+
+OK

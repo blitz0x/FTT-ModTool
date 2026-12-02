@@ -1,0 +1,10 @@
+test_all_presets_are_deterministic_finite (test_pbr_quality.QualityTests.test_all_presets_are_deterministic_finite) ... ok
+test_bundled_examples (test_pbr_quality.QualityTests.test_bundled_examples) ... ok
+test_chrome_and_lighting (test_pbr_quality.QualityTests.test_chrome_and_lighting) ... ok
+test_glass_preview_is_not_exported (test_pbr_quality.QualityTests.test_glass_preview_is_not_exported) ... ok
+test_thumbnail_and_pack_compatibility (test_pbr_quality.QualityTests.test_thumbnail_and_pack_compatibility) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.495s
+
+OK

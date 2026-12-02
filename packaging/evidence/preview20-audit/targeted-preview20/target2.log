@@ -1,0 +1,7 @@
+test_original_locations: passed (6 tests, 12.4s)
+test_npc_world_preview: passed (10 tests, 14.8s)
+test_npc_placement: failed (11 tests, 7.9s)
+test_original_workspace: passed (4 tests, 9.4s)
+test_project_content_removal: passed (10 tests, 18.0s)
+test_outfit_fit: failed (9 tests, 7.3s)
+Report: /tmp/ftt20fix/evidence/target2/report.json

@@ -1,0 +1,9 @@
+test_actual_rig_and_reference_unchanged (test_outfit_animation_inspection.AnimatedInspectionTests.test_actual_rig_and_reference_unchanged) ... ok
+test_animated_crossing_and_strain_and_rejected (test_outfit_animation_inspection.AnimatedInspectionTests.test_animated_crossing_and_strain_and_rejected) ... ok
+test_gui_review_restore_cancel (test_outfit_animation_inspection.AnimatedInspectionTests.test_gui_review_restore_cancel) ... ok
+test_unsafe_and_cancel (test_outfit_animation_inspection.AnimatedInspectionTests.test_unsafe_and_cancel) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.630s
+
+OK

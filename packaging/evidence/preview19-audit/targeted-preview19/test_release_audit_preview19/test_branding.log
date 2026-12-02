@@ -1,0 +1,8 @@
+test_export_author_and_legacy_adoption (test_branding.BrandingTests.test_export_author_and_legacy_adoption) ... ok
+test_home_and_startup_brand (test_branding.BrandingTests.test_home_and_startup_brand) ... ok
+test_only_new_vegas_supported_and_settings_preserved (test_branding.BrandingTests.test_only_new_vegas_supported_and_settings_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.834s
+
+OK

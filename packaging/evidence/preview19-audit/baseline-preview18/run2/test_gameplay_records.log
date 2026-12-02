@@ -1,0 +1,11 @@
+test_calls_and_export (test_gameplay_records.GameplayRecords.test_calls_and_export) ... ok
+test_dlc_and_multiworld_relocation (test_gameplay_records.GameplayRecords.test_dlc_and_multiworld_relocation) ... ok
+test_gui_message_node (test_gameplay_records.GameplayRecords.test_gui_message_node) ... ok
+test_perks_abilities_items (test_gameplay_records.GameplayRecords.test_perks_abilities_items) ... ok
+test_project_items (test_gameplay_records.GameplayRecords.test_project_items) ... ok
+test_standard_queries (test_gameplay_records.GameplayRecords.test_standard_queries) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.152s
+
+OK

@@ -1,0 +1,8 @@
+test_gui_edit_and_export (test_manual_landing.ManualLandingTests.test_gui_edit_and_export) ... ok
+test_legacy_and_manual (test_manual_landing.ManualLandingTests.test_legacy_and_manual) ... ok
+test_unbounded_camera (test_manual_landing.ManualLandingTests.test_unbounded_camera) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.444s
+
+OK

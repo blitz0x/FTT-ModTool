@@ -1,0 +1,11 @@
+test_companion_with_gate_and_second_world (test_npc_visual_placement.VisualPlacement.test_companion_with_gate_and_second_world) ... ok
+test_missing_persistent_cell_fails_without_overwriting (test_npc_visual_placement.VisualPlacement.test_missing_persistent_cell_fails_without_overwriting) ... ok
+test_original_outdoor_companion_export_and_reopen (test_npc_visual_placement.VisualPlacement.test_original_outdoor_companion_export_and_reopen) ... ok
+test_proxy_and_scrubbing_draft (test_npc_visual_placement.VisualPlacement.test_proxy_and_scrubbing_draft) ... ok
+test_winning_persistent_cell_context (test_npc_visual_placement.VisualPlacement.test_winning_persistent_cell_context) ... ok
+test_wizard_companion_save (test_npc_visual_placement.VisualPlacement.test_wizard_companion_save) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.276s
+
+OK

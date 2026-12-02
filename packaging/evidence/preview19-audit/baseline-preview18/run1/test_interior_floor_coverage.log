@@ -1,0 +1,12 @@
+test_floor_material_on_opaque_static_but_not_furniture_or_roof (test_interior_floor_coverage.FloorCoverage.test_floor_material_on_opaque_static_but_not_furniture_or_roof) ... ok
+test_local_overhead_recovers_other_level_without_spawn_hint (test_interior_floor_coverage.FloorCoverage.test_local_overhead_recovers_other_level_without_spawn_hint) ... ok
+test_obstacle_and_hole_retained (test_interior_floor_coverage.FloorCoverage.test_obstacle_and_hole_retained) ... ok
+test_open_top_arrival_hint (test_interior_floor_coverage.FloorCoverage.test_open_top_arrival_hint) ... ok
+test_recessed_small_room_and_main_floor (test_interior_floor_coverage.FloorCoverage.test_recessed_small_room_and_main_floor) ... ok
+test_seed_native_output_and_existing_draft_preserved (test_interior_floor_coverage.FloorCoverage.test_seed_native_output_and_existing_draft_preserved) ... ok
+test_uncovered_arrival_diagnostic (test_interior_floor_coverage.FloorCoverage.test_uncovered_arrival_diagnostic) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.215s
+
+OK

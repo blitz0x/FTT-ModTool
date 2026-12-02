@@ -1,0 +1,10 @@
+test_gui_stroke_undo_persist_and_sliders (test_scatter.ScatterTests.test_gui_stroke_undo_persist_and_sliders) ... ok
+test_invalid_settings (test_scatter.ScatterTests.test_invalid_settings) ... ok
+test_scatter_export (test_scatter.ScatterTests.test_scatter_export) ... ok
+test_slope_and_limit (test_scatter.ScatterTests.test_slope_and_limit) ... ok
+test_spacing_seed_bounds_and_scale (test_scatter.ScatterTests.test_spacing_seed_bounds_and_scale) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.920s
+
+OK

@@ -1,0 +1,13 @@
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+test_flat_and_project_picker (test_project_door_links.PickerTests.test_flat_and_project_picker) ... ok
+test_duplicate_and_self_rejection (test_project_door_links.ProjectDoorTests.test_duplicate_and_self_rejection) ... ok
+test_independent_export_both_exteriors_off (test_project_door_links.ProjectDoorTests.test_independent_export_both_exteriors_off) ... ok
+test_local_inactive_and_remote_link_and_save (test_project_door_links.ProjectDoorTests.test_local_inactive_and_remote_link_and_save) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 18.575s
+
+OK

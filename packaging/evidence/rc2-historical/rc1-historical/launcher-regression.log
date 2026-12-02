@@ -1,0 +1,13 @@
+Diagnostics: /tmp/tmpt33zixjw
+Abnormal or unconfirmed exit. See /tmp/tmpt33zixjw
+Diagnostics: /tmp/tmpde5m19pf
+Abnormal or unconfirmed exit. See /tmp/tmpde5m19pf
+Diagnostics: /tmp/tmpxyrroggb
+ValueError: callback test
+Diagnostics: /tmp/tmphq5xrk3m
+Diagnostics: /tmp/tmprrg2dkv_
+Abnormal or unconfirmed exit. See /tmp/tmprrg2dkv_
+----------------------------------------------------------------------
+Ran 19 tests in 8.802s
+
+OK

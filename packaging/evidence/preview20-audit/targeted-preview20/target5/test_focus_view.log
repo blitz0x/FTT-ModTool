@@ -1,0 +1,9 @@
+test_close_jobs (test_focus_view.FocusViewTests.test_close_jobs) ... ok
+test_fullscreen_restore (test_focus_view.FocusViewTests.test_fullscreen_restore) ... ok
+test_hover_busy (test_focus_view.FocusViewTests.test_hover_busy) ... ok
+test_overlay_pin (test_focus_view.FocusViewTests.test_overlay_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 7.195s
+
+OK

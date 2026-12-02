@@ -1,0 +1,8 @@
+test_clone_and_reedit (test_record_creation.CreationTests.test_clone_and_reedit) ... ok
+test_gui_create_and_reopen (test_record_creation.CreationTests.test_gui_create_and_reopen) ... ok
+test_templates_and_names (test_record_creation.CreationTests.test_templates_and_names) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.689s
+
+OK

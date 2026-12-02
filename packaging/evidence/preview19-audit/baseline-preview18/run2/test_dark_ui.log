@@ -1,0 +1,11 @@
+test_classic_and_heading_styles (test_dark_ui.DarkUITests.test_classic_and_heading_styles) ... ok
+test_confirmation_and_input (test_dark_ui.DarkUITests.test_confirmation_and_input) ... ok
+test_custom_color_and_reset (test_dark_ui.DarkUITests.test_custom_color_and_reset) ... ok
+test_file_picker (test_dark_ui.DarkUITests.test_file_picker) ... ok
+test_hair_swatches_and_cancel (test_dark_ui.DarkUITests.test_hair_swatches_and_cancel) ... ok
+test_tooltip_lifecycle (test_dark_ui.DarkUITests.test_tooltip_lifecycle) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.579s
+
+OK

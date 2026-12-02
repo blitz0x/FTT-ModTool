@@ -1,0 +1,87 @@
+{
+  "version": "0.9.6-preview.14",
+  "utc": "2026-12-02T11:38:18.531058+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_startup_onboarding",
+    "test_project_start",
+    "test_game_setup",
+    "test_developer_diagnostics",
+    "test_autosave_interval",
+    "test_session_assets"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_startup_onboarding",
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 3.135,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_startup_onboarding.log"
+    },
+    {
+      "module": "test_project_start",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.905,
+      "tests": 15,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_project_start.log"
+    },
+    {
+      "module": "test_game_setup",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.021,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_game_setup.log"
+    },
+    {
+      "module": "test_developer_diagnostics",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.217,
+      "tests": 7,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_developer_diagnostics.log"
+    },
+    {
+      "module": "test_autosave_interval",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.005,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_autosave_interval.log"
+    },
+    {
+      "module": "test_session_assets",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 5.133,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_session_assets.log"
+    }
+  ],
+  "summary": {
+    "modules": 6,
+    "tests_reported": 40,
+    "skipped": 0,
+    "nonpassing_modules": [
+      "test_startup_onboarding"
+    ]
+  }
+}

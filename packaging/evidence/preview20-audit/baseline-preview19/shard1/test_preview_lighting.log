@@ -1,0 +1,8 @@
+test_opengl_exposure_and_no_leak (test_preview_lighting.PreviewLightingTests.test_opengl_exposure_and_no_leak) ... ok
+test_settings_validation_and_directions (test_preview_lighting.PreviewLightingTests.test_settings_validation_and_directions) ... ok
+test_software_brightness (test_preview_lighting.PreviewLightingTests.test_software_brightness) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.398s
+
+OK

@@ -1,0 +1,11 @@
+test_cycle_and_protected (test_record_actors.ActorRecordTests.test_cycle_and_protected) ... ok
+test_dlc_refs (test_record_actors.ActorRecordTests.test_dlc_refs) ... ok
+test_fields (test_record_actors.ActorRecordTests.test_fields) ... ok
+test_full_project (test_record_actors.ActorRecordTests.test_full_project) ... ok
+test_gui_relations (test_record_actors.ActorRecordTests.test_gui_relations) ... ok
+test_race_and_class (test_record_actors.ActorRecordTests.test_race_and_class) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.700s
+
+OK

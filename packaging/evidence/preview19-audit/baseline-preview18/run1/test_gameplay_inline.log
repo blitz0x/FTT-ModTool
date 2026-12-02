@@ -1,0 +1,8 @@
+test_canvas_fields (test_gameplay_inline.InlineTests.test_canvas_fields) ... ok
+test_shared_rules (test_gameplay_inline.InlineTests.test_shared_rules) ... ok
+test_typed_inline_edit (test_gameplay_inline.InlineTests.test_typed_inline_edit) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.054s
+
+OK

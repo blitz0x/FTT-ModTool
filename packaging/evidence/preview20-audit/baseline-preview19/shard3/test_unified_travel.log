@@ -1,0 +1,8 @@
+test_existing_route_graph_and_export (test_unified_travel.UnifiedTravelTests.test_existing_route_graph_and_export) ... ok
+test_saved_route_reopens (test_unified_travel.UnifiedTravelTests.test_saved_route_reopens) ... ok
+test_single_window_and_vanilla_lifecycle (test_unified_travel.UnifiedTravelTests.test_single_window_and_vanilla_lifecycle) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.234s
+
+OK

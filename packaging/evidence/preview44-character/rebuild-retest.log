@@ -1,0 +1,18 @@
+test_normal_save_regenerates_missing_assets (test_character_rebuild.RebuildUI.test_normal_save_regenerates_missing_assets) ... FAIL
+
+======================================================================
+FAIL: test_normal_save_regenerates_missing_assets (test_character_rebuild.RebuildUI.test_normal_save_regenerates_missing_assets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt44/tests/test_character_rebuild.py", line 75, in test_normal_save_regenerates_missing_assets
+    self.assertEqual(menu.entrycget(0,'label'),'Inspect published outfit…')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Preview details…' != 'Inspect published outfit…'
+- Preview details…
++ Inspect published outfit…
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.025s
+
+FAILED (failures=1)

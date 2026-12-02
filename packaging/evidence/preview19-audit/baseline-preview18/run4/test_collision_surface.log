@@ -1,0 +1,11 @@
+test_connected_doorway (test_collision_surface.SurfaceTests.test_connected_doorway) ... ok
+test_invalid (test_collision_surface.SurfaceTests.test_invalid) ... ok
+test_model_geometry (test_collision_surface.SurfaceTests.test_model_geometry) ... ok
+test_persistent_proxy (test_collision_surface.SurfaceTests.test_persistent_proxy) ... ok
+test_proxy_geometry_only (test_collision_surface.SurfaceTests.test_proxy_geometry_only) ... ok
+test_ui_proxy_and_undo (test_collision_surface.SurfaceTests.test_ui_proxy_and_undo) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.018s
+
+OK

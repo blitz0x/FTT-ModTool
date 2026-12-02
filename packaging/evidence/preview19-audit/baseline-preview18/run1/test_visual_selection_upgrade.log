@@ -1,0 +1,8 @@
+test_ground_swatch_picker_and_grab (test_visual_selection_upgrade.VisualSelectionUpgrade.test_ground_swatch_picker_and_grab) ... ok
+test_item_model_icon_and_project_template (test_visual_selection_upgrade.VisualSelectionUpgrade.test_item_model_icon_and_project_template) ... ok
+test_item_picker_preview (test_visual_selection_upgrade.VisualSelectionUpgrade.test_item_picker_preview) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.719s
+
+OK

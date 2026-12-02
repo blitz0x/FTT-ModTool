@@ -1,0 +1,8 @@
+test_cancel_review_and_return (test_quest_starters.StarterTests.test_cancel_review_and_return) ... ok
+test_review_create_export (test_quest_starters.StarterTests.test_review_create_export) ... ok
+test_templates (test_quest_starters.StarterTests.test_templates) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.532s
+
+OK

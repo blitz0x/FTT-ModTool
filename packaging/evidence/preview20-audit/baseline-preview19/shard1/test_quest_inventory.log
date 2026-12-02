@@ -1,0 +1,11 @@
+test_dlc_script_only_and_missing_master (test_quest_inventory.InventoryQuestTests.test_dlc_script_only_and_missing_master) ... ok
+test_exact_inventory_bytecode (test_quest_inventory.InventoryQuestTests.test_exact_inventory_bytecode) ... ok
+test_guided_collection_delivery_rewards (test_quest_inventory.InventoryQuestTests.test_guided_collection_delivery_rewards) ... ok
+test_reject_invalid (test_quest_inventory.InventoryQuestTests.test_reject_invalid) ... ok
+test_script_item_refs_in_persistent_and_event (test_quest_inventory.InventoryQuestTests.test_script_item_refs_in_persistent_and_event) ... ok
+test_visual_item_picker_and_wizard (test_quest_inventory.InventoryQuestTests.test_visual_item_picker_and_wizard) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.022s
+
+OK

@@ -1,0 +1,11 @@
+test_bake_and_reload_new_face (test_face_studio.FaceStudioTests.test_bake_and_reload_new_face) ... ok
+test_face_studio_ui (test_face_studio.FaceStudioTests.test_face_studio_ui) ... ok
+test_hide_hair_in_head_preview (test_face_studio.FaceStudioTests.test_hide_hair_in_head_preview) ... ok
+test_local_controls_and_symmetry (test_face_studio.FaceStudioTests.test_local_controls_and_symmetry) ... ok
+test_nose_direction_and_eye_spacing (test_face_studio.FaceStudioTests.test_nose_direction_and_eye_spacing) ... ok
+test_regions_masks_and_unexportable_attachments (test_face_studio.FaceStudioTests.test_regions_masks_and_unexportable_attachments) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.828s
+
+OK

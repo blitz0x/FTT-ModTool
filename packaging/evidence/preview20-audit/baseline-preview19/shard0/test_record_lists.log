@@ -1,0 +1,21 @@
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+test_dlc_ref (test_record_lists.RecordListTests.test_dlc_ref) ... ok
+test_gui_edit_entries (test_record_lists.RecordListTests.test_gui_edit_entries) ... ok
+test_invalid_and_ownership (test_record_lists.RecordListTests.test_invalid_and_ownership) ... ok
+test_order_and_empty (test_record_lists.RecordListTests.test_order_and_empty) ... ok
+test_project_link_and_container_export (test_record_lists.RecordListTests.test_project_link_and_container_export) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 5.604s
+
+OK

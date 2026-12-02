@@ -1,0 +1,7 @@
+test_exterior_tabs_and_cancel_clear (test_preview43_navigation_ui.NavigationPolish.test_exterior_tabs_and_cancel_clear) ... ok
+test_interior_tabs_and_empty_draft_guidance (test_preview43_navigation_ui.NavigationPolish.test_interior_tabs_and_empty_draft_guidance) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.654s
+
+OK

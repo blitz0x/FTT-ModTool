@@ -1,0 +1,11 @@
+test_generation_contract (test_creative_ai.CreativeTests.test_generation_contract) ... ok
+test_install_plan (test_creative_ai.CreativeTests.test_install_plan) ... ok
+test_no_model_no_noise (test_creative_ai.CreativeTests.test_no_model_no_noise) ... ok
+test_profiles (test_creative_ai.CreativeTests.test_profiles) ... ok
+test_source_and_composite (test_creative_ai.CreativeTests.test_source_and_composite) ... ok
+test_subprocess_and_cancel (test_creative_ai.CreativeTests.test_subprocess_and_cancel) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.888s
+
+OK

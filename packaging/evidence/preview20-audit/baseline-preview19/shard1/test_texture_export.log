@@ -1,0 +1,8 @@
+test_full_resolution_png_and_exact_dds (test_texture_export.TextureExportTests.test_full_resolution_png_and_exact_dds) ... ok
+test_menu_save (test_texture_export.TextureExportTests.test_menu_save) ... ok
+test_scope_isolation (test_texture_export.TextureExportTests.test_scope_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.341s
+
+OK

@@ -1,0 +1,11 @@
+test_archive_variants_and_loose_override (test_meshes.MeshTests.test_archive_variants_and_loose_override) ... ok
+test_character_only_helper_filter (test_meshes.MeshTests.test_character_only_helper_filter) ... ok
+test_gui_mesh_and_gizmo (test_meshes.MeshTests.test_gui_mesh_and_gizmo) ... ok
+test_invalid_files (test_meshes.MeshTests.test_invalid_files) ... ok
+test_shapes_and_transforms (test_meshes.MeshTests.test_shapes_and_transforms) ... ok
+test_world_transform (test_meshes.MeshTests.test_world_transform) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.806s
+
+OK

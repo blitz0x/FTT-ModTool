@@ -1,0 +1,12 @@
+test_actor_only_coverage (test_auto_exterior_nav.AutomaticExteriorTests.test_actor_only_coverage) ... ok
+test_auto_border_and_preserved_draft (test_auto_exterior_nav.AutomaticExteriorTests.test_auto_border_and_preserved_draft) ... ok
+test_cross_world_inactive_coverage (test_auto_exterior_nav.AutomaticExteriorTests.test_cross_world_inactive_coverage) ... ok
+test_manual_and_unused_worlds (test_auto_exterior_nav.AutomaticExteriorTests.test_manual_and_unused_worlds) ... ok
+test_mojave_persistent_gate_uses_physical_cell (test_auto_exterior_nav.AutomaticExteriorTests.test_mojave_persistent_gate_uses_physical_cell) ... ok
+test_original_check_read_only (test_auto_exterior_nav.AutomaticExteriorTests.test_original_check_read_only) ... ok
+test_ui_switch_and_generate_coverage (test_auto_exterior_nav.AutomaticExteriorTests.test_ui_switch_and_generate_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.311s
+
+OK

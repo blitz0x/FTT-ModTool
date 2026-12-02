@@ -1,0 +1,18 @@
+test_dialog_available_from_home (test_graphics_policy.GraphicsTests.test_dialog_available_from_home) ... ok
+test_incompatible_view_and_software (test_graphics_policy.GraphicsTests.test_incompatible_view_and_software) ... ok
+test_interior_and_game_preview (test_graphics_policy.GraphicsTests.test_interior_and_game_preview) ... ok
+test_shared_policy_and_failure (test_graphics_policy.GraphicsTests.test_shared_policy_and_failure) ... Native fallback: Asset preview
+Traceback (most recent call last):
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/graphics.py", line 78, in finish
+    try:self.surface.present(w,h)
+        ~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/TestSuite.zip/test_graphics_policy.py", line 17, in present
+    if self.fail:raise RuntimeError('simulated native error')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: simulated native error
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 9.683s
+
+OK

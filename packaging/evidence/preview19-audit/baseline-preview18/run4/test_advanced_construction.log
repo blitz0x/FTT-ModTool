@@ -1,0 +1,10 @@
+test_constructed (test_advanced_construction.AdvancedIntegration.test_constructed) ... ok
+test_original (test_advanced_construction.AdvancedIntegration.test_original) ... ok
+test_arrays (test_advanced_construction.AdvancedMath.test_arrays) ... ok
+test_bounds (test_advanced_construction.AdvancedMath.test_bounds) ... ok
+test_pivot_mirror (test_advanced_construction.AdvancedMath.test_pivot_mirror) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.965s
+
+OK

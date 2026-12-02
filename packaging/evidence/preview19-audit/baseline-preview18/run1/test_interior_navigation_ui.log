@@ -1,0 +1,10 @@
+test_door_report_worker_and_marker (test_interior_navigation_ui.InteriorNavigationUI.test_door_report_worker_and_marker) ... ok
+test_freeform_geometry_and_history (test_interior_navigation_ui.InteriorNavigationUI.test_freeform_geometry_and_history) ... ok
+test_generate_kit_and_empty_retry_preserves_draft (test_interior_navigation_ui.InteriorNavigationUI.test_generate_kit_and_empty_retry_preserves_draft) ... ok
+test_inspection_paint_history_and_stale (test_interior_navigation_ui.InteriorNavigationUI.test_inspection_paint_history_and_stale) ... ok
+test_native_region_report_and_stitch_undo (test_interior_navigation_ui.InteriorNavigationUI.test_native_region_report_and_stitch_undo) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.740s
+
+OK

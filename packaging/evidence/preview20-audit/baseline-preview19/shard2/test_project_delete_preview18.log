@@ -1,0 +1,11 @@
+test_active_and_changed (test_project_delete_preview18.DeleteProject.test_active_and_changed) ... ok
+test_delete_only_selected_save (test_project_delete_preview18.DeleteProject.test_delete_only_selected_save) ... ok
+test_failed_unlink_preserves_library (test_project_delete_preview18.DeleteProject.test_failed_unlink_preserves_library) ... ok
+test_missing_and_reappearing (test_project_delete_preview18.DeleteProject.test_missing_and_reappearing) ... ok
+test_recovery_and_journal_protected (test_project_delete_preview18.DeleteProject.test_recovery_and_journal_protected) ... ok
+test_cancel_delete_active_and_loaded_source (test_project_delete_preview18.DeleteUI.test_cancel_delete_active_and_loaded_source) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.550s
+
+OK

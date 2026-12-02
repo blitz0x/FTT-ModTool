@@ -1,0 +1,28 @@
+test_maximize_and_coalesced_redraw (test_performance.PerformanceTests.test_maximize_and_coalesced_redraw) ... FAIL
+test_paint_redraw_coalesces_and_release_flushes (test_performance.PerformanceTests.test_paint_redraw_coalesces_and_release_flushes) ... FAIL
+
+======================================================================
+FAIL: test_maximize_and_coalesced_redraw (test_performance.PerformanceTests.test_maximize_and_coalesced_redraw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt10-tests/test_performance.py", line 40, in test_maximize_and_coalesced_redraw
+    self.assertEqual(app.view.active_backend,'CPU / Tk software')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not rendered' != 'CPU / Tk software'
+- Not rendered
++ CPU / Tk software
+
+
+======================================================================
+FAIL: test_paint_redraw_coalesces_and_release_flushes (test_performance.PerformanceTests.test_paint_redraw_coalesces_and_release_flushes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt10-tests/test_performance.py", line 72, in test_paint_redraw_coalesces_and_release_flushes
+    app.end_stroke();self.assertIsNone(app.redraw_timer);self.assertEqual(len(app.undo),1)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'after#33' is not None
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.212s
+
+FAILED (failures=2)

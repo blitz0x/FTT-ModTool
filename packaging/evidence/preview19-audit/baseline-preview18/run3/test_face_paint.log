@@ -1,0 +1,18 @@
+test_history_and_resolution (test_face_paint.PaintingTests.test_history_and_resolution) ... ok
+test_modeless_studio_apply_twice (test_face_paint.PaintingTests.test_modeless_studio_apply_twice) ... ok
+test_rendered_brush_matches_screen_location (test_face_paint.PaintingTests.test_rendered_brush_matches_screen_location) ... ok
+test_rotation_and_zoom (test_face_paint.PaintingTests.test_rotation_and_zoom) ... ok
+test_visible_surface_and_occlusion (test_face_paint.PaintingTests.test_visible_surface_and_occlusion) ... ok
+test_continuous_brush_and_constant_opacity (test_face_paint.ResponsivePaintingTests.test_continuous_brush_and_constant_opacity) ... ok
+test_high_res_gui_keeps_painting_while_worker_busy (test_face_paint.ResponsivePaintingTests.test_high_res_gui_keeps_painting_while_worker_busy) ... ok
+test_live_texture_updates_without_reupload (test_face_paint.ResponsivePaintingTests.test_live_texture_updates_without_reupload) ... ok
+test_worker_stroke_matches_full_resolution_reference (test_face_paint.ResponsivePaintingTests.test_worker_stroke_matches_full_resolution_reference) ... ok
+test_custom_axis_clipped_and_no_double_opacity (test_face_paint.UVAndMirrorTests.test_custom_axis_clipped_and_no_double_opacity) ... ok
+test_mirror_head_projection_and_worker (test_face_paint.UVAndMirrorTests.test_mirror_head_projection_and_worker) ... ok
+test_uv_continuous_stroke_and_mirror_odd_width (test_face_paint.UVAndMirrorTests.test_uv_continuous_stroke_and_mirror_odd_width) ... ok
+test_uv_gui_zoom_pick_and_high_res_apply (test_face_paint.UVAndMirrorTests.test_uv_gui_zoom_pick_and_high_res_apply) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 22.683s
+
+OK

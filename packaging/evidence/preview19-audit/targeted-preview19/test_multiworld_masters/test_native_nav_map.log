@@ -1,0 +1,11 @@
+test_actual_evidence_optional (test_native_nav_map.MapCandidateTests.test_actual_evidence_optional) ... skipped 'Set FTT_NAV_EVIDENCE to a local matched evidence JSON'
+test_cross_world_door_candidates (test_native_nav_map.MapCandidateTests.test_cross_world_door_candidates) ... ok
+test_export_and_selective (test_native_nav_map.MapCandidateTests.test_export_and_selective) ... ok
+test_invalid (test_native_nav_map.MapCandidateTests.test_invalid) ... ok
+test_multi_master_identity (test_native_nav_map.MapCandidateTests.test_multi_master_identity) ... ok
+test_payload (test_native_nav_map.MapCandidateTests.test_payload) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.388s
+
+OK (skipped=1)

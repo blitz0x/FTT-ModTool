@@ -1,0 +1,8 @@
+test_checked_defaults_and_preview (test_visual_room.VisualRoom.test_checked_defaults_and_preview) ... ok
+test_missing_defaults_dont_commit (test_visual_room.VisualRoom.test_missing_defaults_dont_commit) ... ok
+test_no_matching_ceiling_and_light (test_visual_room.VisualRoom.test_no_matching_ceiling_and_light) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.462s
+
+OK

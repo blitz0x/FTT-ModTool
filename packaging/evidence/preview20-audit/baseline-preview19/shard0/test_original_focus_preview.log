@@ -1,0 +1,20 @@
+test_browser_layout_and_open (test_original_workspace.Integration.test_browser_layout_and_open) ... ok
+test_metadata_add_no_full_snapshot_or_write (test_original_workspace.Integration.test_metadata_add_no_full_snapshot_or_write) ... ok
+test_reuse_encoded_world (test_original_workspace.Integration.test_reuse_encoded_world) ... ok
+test_tabs_npc_placement_and_undo (test_original_workspace.Integration.test_tabs_npc_placement_and_undo) ... ok
+test_direct_negative_mojave_gate_and_geometry (test_original_focus_preview.OriginalFocusPreview.test_direct_negative_mojave_gate_and_geometry) ... ok
+test_direct_preview_uses_existing_gate (test_original_focus_preview.OriginalFocusPreview.test_direct_preview_uses_existing_gate) ... ok
+test_direct_preview_without_gate_and_switch_location (test_original_focus_preview.OriginalFocusPreview.test_direct_preview_without_gate_and_switch_location) ... ok
+test_f11_overlay_and_restore_both_types (test_original_focus_preview.OriginalFocusPreview.test_f11_overlay_and_restore_both_types) ... ok
+test_switch_tab_while_fullscreen (test_original_focus_preview.OriginalFocusPreview.test_switch_tab_while_fullscreen) ... ok
+test_filter_selects_stable_exterior_slot_and_inline_transform (test_world_builder_parity.WorldBuilderParity.test_filter_selects_stable_exterior_slot_and_inline_transform) ... ok
+test_interior_library_and_scrub (test_world_builder_parity.WorldBuilderParity.test_interior_library_and_scrub) ... ok
+test_original_exterior_tools_are_shared_and_guarded (test_world_builder_parity.WorldBuilderParity.test_original_exterior_tools_are_shared_and_guarded) ... ok
+test_original_filter_duplicate_and_camera (test_world_builder_parity.WorldBuilderParity.test_original_filter_duplicate_and_camera) ... ok
+test_original_view_selector_and_tab_restore (test_world_builder_parity.WorldBuilderParity.test_original_view_selector_and_tab_restore) ... ok
+test_placement_controls_in_both_original_locations (test_world_builder_parity.WorldBuilderParity.test_placement_controls_in_both_original_locations) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 34.555s
+
+OK

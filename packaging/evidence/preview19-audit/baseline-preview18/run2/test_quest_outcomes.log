@@ -1,0 +1,9 @@
+test_alternate_endings_and_native_export (test_quest_outcomes.Outcomes.test_alternate_endings_and_native_export) ... ok
+test_atomic_invalid (test_quest_outcomes.Outcomes.test_atomic_invalid) ... ok
+test_death_failure_and_existing_events (test_quest_outcomes.Outcomes.test_death_failure_and_existing_events) ... ok
+test_ui (test_quest_outcomes.Outcomes.test_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.849s
+
+OK

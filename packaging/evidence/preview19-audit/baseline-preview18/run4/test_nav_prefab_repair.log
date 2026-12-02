@@ -1,0 +1,14 @@
+test_blocked_nearest_and_missing (test_native_interior_doors.NativeInteriorDoorTests.test_blocked_nearest_and_missing) ... ok
+test_cross_world_selective_and_reopen (test_native_interior_doors.NativeInteriorDoorTests.test_cross_world_selective_and_reopen) ... ok
+test_mixed_exterior_interior (test_native_interior_doors.NativeInteriorDoorTests.test_mixed_exterior_interior) ... ok
+test_two_interior_doors_and_optout (test_native_interior_doors.NativeInteriorDoorTests.test_two_interior_doors_and_optout) ... ok
+test_actual_triangle_footprint (test_nav_prefab_repair.PrefabRepair.test_actual_triangle_footprint) ... ok
+test_dynamic_actor_and_linked_door (test_nav_prefab_repair.PrefabRepair.test_dynamic_actor_and_linked_door) ... ok
+test_generated_duplicate_floor_samples (test_nav_prefab_repair.PrefabRepair.test_generated_duplicate_floor_samples) ... ok
+test_repair_and_export_existing_nonmanifold (test_nav_prefab_repair.PrefabRepair.test_repair_and_export_existing_nonmanifold) ... ok
+test_unrelated_invalid_geometry_still_rejected (test_nav_prefab_repair.PrefabRepair.test_unrelated_invalid_geometry_still_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.352s
+
+OK

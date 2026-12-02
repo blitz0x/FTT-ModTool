@@ -1,0 +1,13 @@
+test_cross_world_roundtrip (test_multiworld.CrossPreviewTests.test_cross_world_roundtrip) ... ok
+test_project_graph_and_remove (test_multiworld.MultiWorldGraphTests.test_project_graph_and_remove) ... ok
+test_archive_name_and_validation (test_multiworld.MultiWorldTests.test_archive_name_and_validation) ... ok
+test_cross_interior_and_nav (test_multiworld.MultiWorldTests.test_cross_interior_and_nav) ... ok
+test_cross_world_teleports (test_multiworld.MultiWorldTests.test_cross_world_teleports) ... ok
+test_save_switch_and_stable_ids (test_multiworld.MultiWorldTests.test_save_switch_and_stable_ids) ... ok
+test_shared_original_cell (test_multiworld.MultiWorldTests.test_shared_original_cell) ... ok
+test_ui_switch_and_history (test_multiworld.MultiWorldTests.test_ui_switch_and_history) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.607s
+
+OK

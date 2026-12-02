@@ -1,0 +1,22 @@
+test_load_master_and_dispatch_events (test_gui.GuiRegression.test_load_master_and_dispatch_events) ... FAIL
+
+======================================================================
+FAIL: test_load_master_and_dispatch_events (test_gui.GuiRegression.test_load_master_and_dispatch_events)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fttbaseline/FTT_ModTool_0.9.6-rc.1/TestSuite.zip/test_gui.py", line 37, in test_load_master_and_dispatch_events
+    self.assertEqual(events, [app.canvas])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [<tkinter.Canvas object .!panedwindow.!frame2.!canvas>]
+
+Second list contains 1 additional elements.
+First extra element 0:
+<tkinter.Canvas object .!panedwindow.!frame2.!canvas>
+
+- []
++ [<tkinter.Canvas object .!panedwindow.!frame2.!canvas>]
+
+----------------------------------------------------------------------
+Ran 1 test in 1.236s
+
+FAILED (failures=1)

@@ -1,0 +1,10 @@
+test_blending_and_channel_protection (test_weathering.WeatheringTests.test_blending_and_channel_protection) ... ok
+test_restore_blended_layer (test_weathering.WeatheringTests.test_restore_blended_layer) ... ok
+test_selection_and_undo (test_weathering.WeatheringTests.test_selection_and_undo) ... ok
+test_ui_weather_and_layer_blend (test_weathering.WeatheringTests.test_ui_weather_and_layer_blend) ... ok
+test_weather_deterministic_and_bounded (test_weathering.WeatheringTests.test_weather_deterministic_and_bounded) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.985s
+
+OK

@@ -1,0 +1,24 @@
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+test_appearance_and_current_stats_merge (test_original_npcs.OriginalNPCTests.test_appearance_and_current_stats_merge) ... ok
+test_block_later_override (test_original_npcs.OriginalNPCTests.test_block_later_override) ... ok
+test_duplicate_and_placement_rejected (test_original_npcs.OriginalNPCTests.test_duplicate_and_placement_rejected) ... ok
+test_explicit_clear_factions (test_original_npcs.OriginalNPCTests.test_explicit_clear_factions) ... ok
+test_migrate_existing_appearance (test_original_npcs.OriginalNPCTests.test_migrate_existing_appearance) ... ok
+test_mixed_clone_and_override_multiworld (test_original_npcs.OriginalNPCTests.test_mixed_clone_and_override_multiworld) ... ok
+test_preserve_original (test_original_npcs.OriginalNPCTests.test_preserve_original) ... ok
+test_ui_original_mode (test_original_npcs.OriginalNPCTests.test_ui_original_mode) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 6.203s
+
+OK

@@ -1,0 +1,12 @@
+test_all_presets_export_without_template (test_record_defaults.DefaultsTests.test_all_presets_export_without_template) ... ok
+test_bulk_and_validation (test_record_defaults.DefaultsTests.test_bulk_and_validation) ... ok
+test_gui_creation_and_reopen (test_record_defaults.DefaultsTests.test_gui_creation_and_reopen) ... ok
+test_optional_insert_and_unchanged_preservation (test_record_defaults.DefaultsTests.test_optional_insert_and_unchanged_preservation) ... ok
+test_project_references_and_update (test_record_defaults.DefaultsTests.test_project_references_and_update) ... ok
+test_blank_environment_and_actor_assignment (test_record_defaults.FullProjectDefaultsTests.test_blank_environment_and_actor_assignment) ... ok
+test_full_project_persistence (test_record_defaults.FullProjectDefaultsTests.test_full_project_persistence) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.601s
+
+OK

@@ -1,0 +1,23 @@
+test_gpu_view_gallery_and_selection (test_gpu.GalleryGUI.test_gpu_view_gallery_and_selection) ... FAIL
+test_material_reference_and_uv (test_gpu.Materials.test_material_reference_and_uv) ... ok
+test_texture_archive_and_loose_override (test_gpu.Materials.test_texture_archive_and_loose_override) ... ok
+test_depth_and_pick (test_gpu.OpenGLTests.test_depth_and_pick) ... ok
+test_textured_render_and_thumbnail (test_gpu.OpenGLTests.test_textured_render_and_thumbnail) ... ok
+test_untextured_toggle (test_gpu.OpenGLTests.test_untextured_toggle) ... ok
+
+======================================================================
+FAIL: test_gpu_view_gallery_and_selection (test_gpu.GalleryGUI.test_gpu_view_gallery_and_selection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt19/FTT_ModTool_0.9.6-preview.18/TestSuite.zip/test_gpu.py", line 64, in test_gpu_view_gallery_and_selection
+    app.tool.set('Move');self.assertEqual(set(app.view.handles),{'X','Y','Z'});app.use_gl.set(False);app.switch_renderer();self.assertIsNone(app.view.renderer);self.assertEqual(errors,[])
+                         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'Y'
+'Z'
+'X'
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.829s
+
+FAILED (failures=1)

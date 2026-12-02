@@ -1,0 +1,55 @@
+test_basic_commit_and_overview (test_quest_studio.QuestStudioTests.test_basic_commit_and_overview) ... ok
+test_branch_cancel_returns_and_selected_template (test_quest_studio.QuestStudioTests.test_branch_cancel_returns_and_selected_template) ... ok
+test_catalog_search_and_cancel (test_quest_studio.QuestStudioTests.test_catalog_search_and_cancel) ... ok
+test_compact_layout_and_editor_handoff (test_quest_studio.QuestStudioTests.test_compact_layout_and_editor_handoff) ... ok
+test_sequence_selected_and_cancel (test_quest_studio.QuestStudioTests.test_sequence_selected_and_cancel) ... ok
+test_branches_native_export_and_reload (test_quest_stage_graph.StageGraphTests.test_branches_native_export_and_reload) ... ok
+test_existing_paths (test_quest_stage_graph.StageGraphTests.test_existing_paths) ... ok
+test_invalid_and_unknown (test_quest_stage_graph.StageGraphTests.test_invalid_and_unknown) ... ok
+test_remove_unused_only (test_quest_stage_graph.StageGraphTests.test_remove_unused_only) ... ok
+test_ui (test_quest_stage_graph.StageGraphTests.test_ui) ... ok
+test_all_opcodes_multiple_references (test_quest_actions.QuestActions.test_all_opcodes_multiple_references) ... ok
+test_cross_quest_start (test_quest_actions.QuestActions.test_cross_quest_start) ... ok
+test_dlc_multiworld_actual_export (test_quest_actions.QuestActions.test_dlc_multiworld_actual_export) ... ok
+test_legacy_cache_ignored_and_recompile (test_quest_actions.QuestActions.test_legacy_cache_ignored_and_recompile) ... ok
+test_manual_source_validation (test_quest_actions.QuestActions.test_manual_source_validation) ... ok
+test_native_bytes_and_publish (test_quest_actions.QuestActions.test_native_bytes_and_publish) ... ok
+test_ui (test_quest_actions.QuestActions.test_ui) ... ok
+test_validate_action_targets (test_quest_actions.QuestActions.test_validate_action_targets) ... ok
+test_no_reward_final_item (test_quest_sequence.SequenceTests.test_no_reward_final_item) ... ok
+test_sequence_export (test_quest_sequence.SequenceTests.test_sequence_export) ... ok
+test_ui (test_quest_sequence.SequenceTests.test_ui) ... ok
+test_visit_sequence (test_quest_sequence.SequenceTests.test_visit_sequence) ... ok
+test_dlc_slot_and_other_quest_variable (test_persistent_quests.PersistentQuestTests.test_dlc_slot_and_other_quest_variable) ... ok
+test_export_and_reopen (test_persistent_quests.PersistentQuestTests.test_export_and_reopen) ... ok
+test_local_and_remote_bytes (test_persistent_quests.PersistentQuestTests.test_local_and_remote_bytes) ... ok
+test_preserve_variable_slots_and_rollback (test_persistent_quests.PersistentQuestTests.test_preserve_variable_slots_and_rollback) ... ok
+test_ui_guided_and_script (test_persistent_quests.PersistentQuestTests.test_ui_guided_and_script) ... ok
+test_wizard_transaction_and_export (test_persistent_quests.PersistentQuestTests.test_wizard_transaction_and_export) ... ok
+test_dlc_script_only_and_missing_master (test_quest_inventory.InventoryQuestTests.test_dlc_script_only_and_missing_master) ... ok
+test_exact_inventory_bytecode (test_quest_inventory.InventoryQuestTests.test_exact_inventory_bytecode) ... ok
+test_guided_collection_delivery_rewards (test_quest_inventory.InventoryQuestTests.test_guided_collection_delivery_rewards) ... ok
+test_reject_invalid (test_quest_inventory.InventoryQuestTests.test_reject_invalid) ... ok
+test_script_item_refs_in_persistent_and_event (test_quest_inventory.InventoryQuestTests.test_script_item_refs_in_persistent_and_event) ... ok
+test_visual_item_picker_and_wizard (test_quest_inventory.InventoryQuestTests.test_visual_item_picker_and_wizard) ... ok
+test_custom_delivery_and_multiple_rewards (test_quest_targets.QuestTargetTests.test_custom_delivery_and_multiple_rewards) ... ok
+test_deleted_marker_rejected (test_quest_targets.QuestTargetTests.test_deleted_marker_rejected) ... ok
+test_invalid_visit_and_template (test_quest_targets.QuestTargetTests.test_invalid_visit_and_template) ... ok
+test_multiworld_visit_and_marker (test_quest_targets.QuestTargetTests.test_multiworld_visit_and_marker) ... ok
+test_original_interior_visit_and_npc_marker (test_quest_targets.QuestTargetTests.test_original_interior_visit_and_npc_marker) ... ok
+test_visit_and_persistent_markers (test_quest_targets.QuestTargetTests.test_visit_and_persistent_markers) ... ok
+test_wizard_visit_and_marker_editor (test_quest_targets.QuestTargetTests.test_wizard_visit_and_marker_editor) ... ok
+test_alternate_endings_and_native_export (test_quest_outcomes.Outcomes.test_alternate_endings_and_native_export) ... ok
+test_atomic_invalid (test_quest_outcomes.Outcomes.test_atomic_invalid) ... ok
+test_death_failure_and_existing_events (test_quest_outcomes.Outcomes.test_death_failure_and_existing_events) ... ok
+test_ui (test_quest_outcomes.Outcomes.test_ui) ... ok
+test_clothing_browse_cache_is_per_index_and_gender (test_narrative_responsiveness.CatalogTests.test_clothing_browse_cache_is_per_index_and_gender) ... ok
+test_validation_never_scans_all_armor_or_trusts_ui_cache (test_narrative_responsiveness.CatalogTests.test_validation_never_scans_all_armor_or_trusts_ui_cache) ... ok
+test_npc_change_still_refreshes_world (test_narrative_responsiveness.WizardTests.test_npc_change_still_refreshes_world) ... ok
+test_quest_commit_and_undo_dont_redraw_world (test_narrative_responsiveness.WizardTests.test_quest_commit_and_undo_dont_redraw_world) ... ok
+test_quest_wizard_validates_once_and_preserves_validation (test_narrative_responsiveness.WizardTests.test_quest_wizard_validates_once_and_preserves_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 20.474s
+
+OK

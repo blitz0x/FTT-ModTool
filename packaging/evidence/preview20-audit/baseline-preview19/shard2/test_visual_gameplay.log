@@ -1,0 +1,11 @@
+test_compilation (test_visual_gameplay.VisualTests.test_compilation) ... ok
+test_export_visual_reward (test_visual_gameplay.VisualTests.test_export_visual_reward) ... ok
+test_guard_existing_body (test_visual_gameplay.VisualTests.test_guard_existing_body) ... ok
+test_gui_execution_mode (test_visual_gameplay.VisualTests.test_gui_execution_mode) ... ok
+test_gui_roundtrip (test_visual_gameplay.VisualTests.test_gui_roundtrip) ... ok
+test_templates (test_visual_gameplay.VisualTests.test_templates) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.831s
+
+OK

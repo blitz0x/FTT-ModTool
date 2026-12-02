@@ -1,0 +1,10 @@
+test_archive_exclusion (test_character_exclusion.CharacterExclusionTests.test_archive_exclusion) ... ok
+test_character_only_all_excluded (test_character_exclusion.CharacterExclusionTests.test_character_only_all_excluded) ... ok
+test_exclude_original_keep_clone_and_global (test_character_exclusion.CharacterExclusionTests.test_exclude_original_keep_clone_and_global) ... ok
+test_legacy_selection_requires_republish (test_character_exclusion.CharacterExclusionTests.test_legacy_selection_requires_republish) ... ok
+test_untracked_private_files_flagged (test_character_exclusion.CharacterExclusionTests.test_untracked_private_files_flagged) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.088s
+
+OK

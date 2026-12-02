@@ -1,0 +1,11 @@
+test_blocked_faces_keep_draft_indices (test_interior_nav_regions.RegionInspection.test_blocked_faces_keep_draft_indices) ... ok
+test_cancellation (test_interior_nav_regions.RegionInspection.test_cancellation) ... ok
+test_exact_and_step_regions (test_interior_nav_regions.RegionInspection.test_exact_and_step_regions) ... ok
+test_horizontal_gap_and_stacked_floors (test_interior_nav_regions.RegionInspection.test_horizontal_gap_and_stacked_floors) ... ok
+test_stitch_and_preserve_original (test_interior_nav_regions.RegionInspection.test_stitch_and_preserve_original) ... ok
+test_stitch_rejects_wrong_candidate_and_blocked (test_interior_nav_regions.RegionInspection.test_stitch_rejects_wrong_candidate_and_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.023s
+
+OK

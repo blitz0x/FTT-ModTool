@@ -1,0 +1,15 @@
+test_mesh_studio_ui (test_body_studio.PrivateTests.test_mesh_studio_ui) ... ok
+test_private_and_shared_mesh (test_body_studio.PrivateTests.test_private_and_shared_mesh) ... ok
+test_private_skin_and_eyes (test_body_studio.PrivateTests.test_private_skin_and_eyes) ... ok
+test_anatomical_bands_use_full_stature (test_body_studio.ShapeTests.test_anatomical_bands_use_full_stature) ... ok
+test_bust_broad_blend_and_bounded_armor_stretch (test_body_studio.ShapeTests.test_bust_broad_blend_and_bounded_armor_stretch) ... ok
+test_bust_direction_from_side_view (test_body_studio.ShapeTests.test_bust_direction_from_side_view) ... ok
+test_face_components_share_frame (test_body_studio.ShapeTests.test_face_components_share_frame) ... ok
+test_misaligned_attachment_report (test_body_studio.ShapeTests.test_misaligned_attachment_report) ... ok
+test_shared_field_wrist_and_leg_centers (test_body_studio.ShapeTests.test_shared_field_wrist_and_leg_centers) ... ok
+test_sliders_preserve_topology_and_source (test_body_studio.ShapeTests.test_sliders_preserve_topology_and_source) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.881s
+
+OK

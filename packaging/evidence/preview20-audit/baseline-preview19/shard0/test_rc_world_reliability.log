@@ -1,0 +1,14 @@
+test_actual_profile_loader (test_rc_world_reliability.WorldReliabilityTests.test_actual_profile_loader) ... ok
+test_exact_stair_regions_and_export_warning (test_rc_world_reliability.WorldReliabilityTests.test_exact_stair_regions_and_export_warning) ... ok
+test_invalid_winner_and_stale_source (test_rc_world_reliability.WorldReliabilityTests.test_invalid_winner_and_stale_source) ... ok
+test_manual_mode_checks_original_without_writing_it (test_rc_world_reliability.WorldReliabilityTests.test_manual_mode_checks_original_without_writing_it) ... ok
+test_missing_draft_warnings_only_for_included_content (test_rc_world_reliability.WorldReliabilityTests.test_missing_draft_warnings_only_for_included_content) ... ok
+test_missing_physical_cell (test_rc_world_reliability.WorldReliabilityTests.test_missing_physical_cell) ... ok
+test_original_home_indoor_landing (test_rc_world_reliability.WorldReliabilityTests.test_original_home_indoor_landing) ... ok
+test_relocated_override_and_new_profile_mesh (test_rc_world_reliability.WorldReliabilityTests.test_relocated_override_and_new_profile_mesh) ... ok
+test_winning_override_and_tombstone (test_rc_world_reliability.WorldReliabilityTests.test_winning_override_and_tombstone) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.317s
+
+OK

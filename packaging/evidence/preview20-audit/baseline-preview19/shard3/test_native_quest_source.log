@@ -1,0 +1,10 @@
+test_both_editors (test_native_quest_source.NativeQuestSource.test_both_editors) ... ok
+test_invalid_and_rollback (test_native_quest_source.NativeQuestSource.test_invalid_and_rollback) ... ok
+test_plugin_attachment_and_source (test_native_quest_source.NativeQuestSource.test_plugin_attachment_and_source) ... ok
+test_reference_dependency_remains (test_native_quest_source.NativeQuestSource.test_reference_dependency_remains) ... ok
+test_source_and_inert_fallback (test_native_quest_source.NativeQuestSource.test_source_and_inert_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.810s
+
+OK

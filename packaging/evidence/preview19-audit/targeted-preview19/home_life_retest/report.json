@@ -1,0 +1,30 @@
+{
+  "version": "0.9.6-preview.19",
+  "utc": "2026-12-02T13:00:06.144594+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_home_life_workflow"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_home_life_workflow",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.808,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_home_life_workflow.log"
+    }
+  ],
+  "summary": {
+    "modules": 1,
+    "tests_reported": 3,
+    "skipped": 0,
+    "nonpassing_modules": []
+  }
+}

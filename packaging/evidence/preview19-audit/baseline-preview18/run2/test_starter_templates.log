@@ -1,0 +1,10 @@
+test_cancel_skip_and_no_overwrite (test_starter_templates.Templates.test_cancel_skip_and_no_overwrite) ... ok
+test_candidate_validation (test_starter_templates.Templates.test_candidate_validation) ... ok
+test_gameplay_example_from_guide (test_starter_templates.Templates.test_gameplay_example_from_guide) ... ok
+test_quest_preset_and_precondition (test_starter_templates.Templates.test_quest_preset_and_precondition) ... ok
+test_room_layout_save_export_undo (test_starter_templates.Templates.test_room_layout_save_export_undo) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.490s
+
+OK

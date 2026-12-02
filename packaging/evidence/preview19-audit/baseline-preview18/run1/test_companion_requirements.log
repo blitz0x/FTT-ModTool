@@ -1,0 +1,9 @@
+test_dlc_dependency_only_from_recruitment (test_companion_requirements.RecruitmentTests.test_dlc_dependency_only_from_recruitment) ... ok
+test_native_recruitment_only (test_companion_requirements.RecruitmentTests.test_native_recruitment_only) ... ok
+test_presets (test_companion_requirements.RecruitmentTests.test_presets) ... ok
+test_draft_and_reopen (test_companion_requirements.RecruitmentUITests.test_draft_and_reopen) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.006s
+
+OK

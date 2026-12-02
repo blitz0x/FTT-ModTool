@@ -1,0 +1,13 @@
+test_existing_edit_open_remove_undo (test_project_asset_contents.ContentsTests.test_existing_edit_open_remove_undo) ... ok
+test_metadata_roundtrip (test_project_asset_contents.ContentsTests.test_metadata_roundtrip) ... ok
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+test_actual_reopen_legacy_and_current (test_project_asset_contents.LegacyTextureResolutionTests.test_actual_reopen_legacy_and_current) ... ok
+test_legacy_exact_path_and_stale_source (test_project_asset_contents.LegacyTextureResolutionTests.test_legacy_exact_path_and_stale_source) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 15.591s
+
+OK

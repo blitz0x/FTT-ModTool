@@ -1,0 +1,10 @@
+test_complex_preservation (test_record_progression.ProgressionTests.test_complex_preservation) ... ok
+test_dlc_grant (test_record_progression.ProgressionTests.test_dlc_grant) ... ok
+test_fields_and_ranks (test_record_progression.ProgressionTests.test_fields_and_ranks) ... ok
+test_gui_perk (test_record_progression.ProgressionTests.test_gui_perk) ... ok
+test_project_chain (test_record_progression.ProgressionTests.test_project_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.705s
+
+OK

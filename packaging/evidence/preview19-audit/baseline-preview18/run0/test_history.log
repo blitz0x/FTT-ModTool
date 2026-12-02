@@ -1,0 +1,10 @@
+test_camera_and_autosave (test_history.HistoryTests.test_camera_and_autosave) ... ok
+test_keyboard_and_entry_guard (test_history.HistoryTests.test_keyboard_and_entry_guard) ... ok
+test_limit_and_project_reset (test_history.HistoryTests.test_limit_and_project_reset) ... ok
+test_noop_and_branch (test_history.HistoryTests.test_noop_and_branch) ... ok
+test_stroke_undo_redo (test_history.HistoryTests.test_stroke_undo_redo) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 8.463s
+
+OK

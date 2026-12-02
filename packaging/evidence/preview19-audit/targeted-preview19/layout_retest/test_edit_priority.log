@@ -1,0 +1,16 @@
+test_chunked_encoder_exact_escaping (test_edit_priority.Audit.test_chunked_encoder_exact_escaping) ... ok
+test_no_interactive_full_snapshot_or_autosave_calls (test_edit_priority.Audit.test_no_interactive_full_snapshot_or_autosave_calls) ... ok
+test_paint_mouse_down_drag_release_undo_and_erase (test_edit_priority.EditPriority.test_paint_mouse_down_drag_release_undo_and_erase) ... ok
+test_sculpt_stroke_is_sparse_and_noop_does_not_clear_redo (test_edit_priority.EditPriority.test_sculpt_stroke_is_sparse_and_noop_does_not_clear_redo) ... ok
+test_stroke_undo_does_not_switch_exteriors_or_overwrite_other_data (test_edit_priority.EditPriority.test_stroke_undo_does_not_switch_exteriors_or_overwrite_other_data) ... ok
+test_structural_fallback_does_not_encode_and_detaches_assets (test_edit_priority.EditPriority.test_structural_fallback_does_not_encode_and_detaches_assets) ... ok
+test_water_and_navigation_use_scoped_history_and_queued_save (test_edit_priority.EditPriority.test_water_and_navigation_use_scoped_history_and_queued_save) ... ok
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 11.723s
+
+OK

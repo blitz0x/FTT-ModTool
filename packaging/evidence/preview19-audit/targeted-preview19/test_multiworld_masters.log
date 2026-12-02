@@ -1,0 +1,4 @@
+test_multiworld_masters: passed (8 tests, 3.2s)
+test_native_nav_map: skipped-tests (6 tests, 2.0s)
+test_world_toolbar: passed (4 tests, 4.4s)
+Report: /tmp/ftt19final/test_multiworld_masters/report.json

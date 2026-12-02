@@ -1,0 +1,18 @@
+test_multi_step_guidance (test_quest_polish.QuestPolishTests.test_multi_step_guidance) ... ok
+test_template_card_applies_and_retains_edits_on_cancel (test_quest_polish.QuestPolishTests.test_template_card_applies_and_retains_edits_on_cancel) ... ok
+test_validation_and_resize (test_quest_polish.QuestPolishTests.test_validation_and_resize) ... ok
+test_basic_roundtrip_and_commit (test_wizard_drafts.DraftTests.test_basic_roundtrip_and_commit) ... ok
+test_branch_and_scope (test_wizard_drafts.DraftTests.test_branch_and_scope) ... ok
+test_sequence_preserves_unfinished_task_and_destinations (test_wizard_drafts.DraftTests.test_sequence_preserves_unfinished_task_and_destinations) ... ok
+test_companion_identity_and_compact_review (test_wizard_steps.WizardStepTests.test_companion_identity_and_compact_review) ... ok
+test_home_states_and_reset (test_wizard_steps.WizardStepTests.test_home_states_and_reset) ... ok
+test_npc_advanced_and_back (test_wizard_steps.WizardStepTests.test_npc_advanced_and_back) ... ok
+test_shared_rail (test_wizard_steps.WizardStepTests.test_shared_rail) ... ok
+test_every_template_validates_saves_and_exports (test_quest_journeys.JourneyTests.test_every_template_validates_saves_and_exports) ... ok
+test_template_ui (test_quest_journeys.JourneyTests.test_template_ui) ... ok
+test_unassigned_dependencies_are_not_silently_filled (test_quest_journeys.JourneyTests.test_unassigned_dependencies_are_not_silently_filled) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 7.321s
+
+OK

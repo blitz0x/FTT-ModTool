@@ -1,0 +1,15 @@
+test_aligned_parts_unchanged_and_outliers_not_invented (test_eye_assembly.EyeAssemblyTests.test_aligned_parts_unchanged_and_outliers_not_invented) ... ok
+test_bind_transform_read_only (test_eye_assembly.EyeAssemblyTests.test_bind_transform_read_only) ... ok
+test_eyelid_opening_detected (test_eye_assembly.EyeAssemblyTests.test_eyelid_opening_detected) ... ok
+test_local_eyes_are_separate_without_mutation (test_eye_assembly.EyeAssemblyTests.test_local_eyes_are_separate_without_mutation) ... ok
+test_preview_gaze_is_rigid_and_non_destructive (test_eye_assembly.EyeAssemblyTests.test_preview_gaze_is_rigid_and_non_destructive) ... ok
+test_race_same_path_both_eye_slots_and_texture (test_eye_assembly.EyeAssemblyTests.test_race_same_path_both_eye_slots_and_texture) ... ok
+test_rear_eye_relocated_even_at_correct_height (test_eye_assembly.EyeAssemblyTests.test_rear_eye_relocated_even_at_correct_height) ... ok
+test_actual_deformed_head_refit (test_eye_assembly.RimFitTests.test_actual_deformed_head_refit) ... ok
+test_depth_moves_forward_and_is_idempotent (test_eye_assembly.RimFitTests.test_depth_moves_forward_and_is_idempotent) ... ok
+test_reject_unrelated_geometry (test_eye_assembly.RimFitTests.test_reject_unrelated_geometry) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.084s
+
+OK

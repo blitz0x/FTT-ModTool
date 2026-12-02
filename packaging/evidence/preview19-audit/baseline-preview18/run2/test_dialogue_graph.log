@@ -1,0 +1,10 @@
+test_bad_edges (test_dialogue_graph.GraphTests.test_bad_edges) ... ok
+test_cycle_reuse_and_remove (test_dialogue_graph.GraphTests.test_cycle_reuse_and_remove) ... ok
+test_export_and_reload (test_dialogue_graph.GraphTests.test_export_and_reload) ... ok
+test_multi_speaker_and_unreachable (test_dialogue_graph.GraphTests.test_multi_speaker_and_unreachable) ... ok
+test_ui_save_and_legacy_editor (test_dialogue_graph.GraphTests.test_ui_save_and_legacy_editor) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.363s
+
+OK

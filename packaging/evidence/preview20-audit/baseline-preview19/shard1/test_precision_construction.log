@@ -1,0 +1,9 @@
+test_constructed_exterior_and_interior (test_precision_construction.PrecisionIntegration.test_constructed_exterior_and_interior) ... ok
+test_original_locations (test_precision_construction.PrecisionIntegration.test_original_locations) ... ok
+test_align_distribute_and_terrain (test_precision_construction.PrecisionMath.test_align_distribute_and_terrain) ... ok
+test_group_and_reset (test_precision_construction.PrecisionMath.test_group_and_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 7.686s
+
+OK

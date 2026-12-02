@@ -1,0 +1,10 @@
+test_context_menu_favorite (test_gallery.GalleryTests.test_context_menu_favorite) ... ok
+test_debounced_search_and_category (test_gallery.GalleryTests.test_debounced_search_and_category) ... ok
+test_favorite_filter_and_placement (test_gallery.GalleryTests.test_favorite_filter_and_placement) ... ok
+test_sort_and_source (test_gallery.GalleryTests.test_sort_and_source) ... ok
+test_virtual_grid_scroll_and_resize (test_gallery.GalleryTests.test_virtual_grid_scroll_and_resize) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 11.940s
+
+OK

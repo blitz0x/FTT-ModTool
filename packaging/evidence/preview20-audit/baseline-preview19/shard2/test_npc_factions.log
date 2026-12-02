@@ -1,0 +1,16 @@
+test_appearance_preserves_memberships (test_npc_factions.FactionTests.test_appearance_preserves_memberships) ... ok
+test_dlc_and_multiworld (test_npc_factions.FactionTests.test_dlc_and_multiworld) ... ok
+test_export_and_roundtrip (test_npc_factions.FactionTests.test_export_and_roundtrip) ... ok
+test_invalid_and_faction_only (test_npc_factions.FactionTests.test_invalid_and_faction_only) ... ok
+test_ui (test_npc_factions.FactionTests.test_ui) ... ok
+test_generic_export (test_npc_design.NPCDesignTests.test_generic_export) ... ok
+test_invalid_designs (test_npc_design.NPCDesignTests.test_invalid_designs) ... ok
+test_template_clothing (test_npc_design.NPCDesignTests.test_template_clothing) ... ok
+test_template_gender_change_preserves_custom_clothing (test_npc_design.NPCDesignTests.test_template_gender_change_preserves_custom_clothing) ... ok
+test_template_identity_and_name (test_npc_design.NPCDesignTests.test_template_identity_and_name) ... ok
+test_ui_create (test_npc_design.NPCDesignTests.test_ui_create) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 4.335s
+
+OK

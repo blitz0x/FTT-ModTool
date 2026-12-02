@@ -1,0 +1,10 @@
+test_forms (test_interaction_scripts.InteractionTests.test_forms) ... ok
+test_incompatible_target (test_interaction_scripts.InteractionTests.test_incompatible_target) ... ok
+test_invalid_arguments_and_subjects (test_interaction_scripts.InteractionTests.test_invalid_arguments_and_subjects) ... ok
+test_picker_and_graph (test_interaction_scripts.InteractionTests.test_picker_and_graph) ... ok
+test_roundtrip_and_export (test_interaction_scripts.InteractionTests.test_roundtrip_and_export) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.806s
+
+OK

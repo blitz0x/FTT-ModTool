@@ -1,0 +1,10 @@
+test_clear_seed_template_flags (test_clone_identity.CloneIdentityTests.test_clear_seed_template_flags) ... ok
+test_custom_outfit_named_vs_generic_same_seed (test_clone_identity.CloneIdentityTests.test_custom_outfit_named_vs_generic_same_seed) ... ok
+test_legacy_bundle_remains_exportable_and_resaves_as_clone (test_clone_identity.CloneIdentityTests.test_legacy_bundle_remains_exportable_and_resaves_as_clone) ... ok
+test_named_seed_bundle_is_new_actor_not_seed_override (test_clone_identity.CloneIdentityTests.test_named_seed_bundle_is_new_actor_not_seed_override) ... ok
+test_overlay_never_replays_source_inventory_or_actor_fields (test_clone_identity.CloneIdentityTests.test_overlay_never_replays_source_inventory_or_actor_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.155s
+
+OK

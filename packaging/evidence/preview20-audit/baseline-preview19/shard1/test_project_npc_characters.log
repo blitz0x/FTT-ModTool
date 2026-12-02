@@ -1,0 +1,9 @@
+test_clothing_change_preserves_appearance (test_project_npc_characters.IndependentNPCs.test_clothing_change_preserves_appearance) ... ok
+test_home_browser_and_workshop (test_project_npc_characters.IndependentNPCs.test_home_browser_and_workshop) ... ok
+test_independent_appearance_and_export (test_project_npc_characters.IndependentNPCs.test_independent_appearance_and_export) ... ok
+test_template_change_blocked_and_partial_export (test_project_npc_characters.IndependentNPCs.test_template_change_blocked_and_partial_export) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.574s
+
+OK

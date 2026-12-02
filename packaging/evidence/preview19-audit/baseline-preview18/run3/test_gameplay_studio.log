@@ -1,0 +1,9 @@
+test_catalogue (test_gameplay_studio.GameplayTests.test_catalogue) ... ok
+test_create_export_roundtrip (test_gameplay_studio.GameplayTests.test_create_export_roundtrip) ... ok
+test_gui (test_gameplay_studio.GameplayTests.test_gui) ... ok
+test_home_contents_scripts (test_gameplay_studio.GameplayTests.test_home_contents_scripts) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.767s
+
+OK

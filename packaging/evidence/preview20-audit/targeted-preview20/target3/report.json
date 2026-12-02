@@ -1,0 +1,52 @@
+{
+  "version": "0.9.6-preview.20",
+  "utc": "2026-12-02T13:18:43.769987+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_preview20_toolbar",
+    "test_npc_placement",
+    "test_workflows"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_preview20_toolbar",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 7.967,
+      "tests": 1,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_preview20_toolbar.log"
+    },
+    {
+      "module": "test_npc_placement",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 11.276,
+      "tests": 11,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_npc_placement.log"
+    },
+    {
+      "module": "test_workflows",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 24.9,
+      "tests": 16,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_workflows.log"
+    }
+  ],
+  "summary": {
+    "modules": 3,
+    "tests_reported": 28,
+    "skipped": 0,
+    "nonpassing_modules": []
+  }
+}

@@ -1,0 +1,8 @@
+test_all_location_types (test_world_sidebars.SidebarParity.test_all_location_types) ... ok
+test_compact_layout_all_locations (test_world_sidebars.SidebarParity.test_compact_layout_all_locations) ... ok
+test_small_library_and_group_selection (test_world_sidebars.SidebarParity.test_small_library_and_group_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 6.931s
+
+OK

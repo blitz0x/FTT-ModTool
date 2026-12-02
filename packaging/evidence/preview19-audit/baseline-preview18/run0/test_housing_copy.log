@@ -1,0 +1,8 @@
+test_cancel (test_housing_copy.HousingCopy.test_cancel) ... ok
+test_preserve_transforms_and_export (test_housing_copy.HousingCopy.test_preserve_transforms_and_export) ... ok
+test_ui_preview_create_and_empty (test_housing_copy.HousingCopy.test_ui_preview_create_and_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.737s
+
+OK

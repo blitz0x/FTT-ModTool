@@ -1,0 +1,10 @@
+test_export_interior_exterior_and_multiworld (test_original_scenery.SceneryExport.test_export_interior_exterior_and_multiworld) ... ok
+test_invalid_cross_cell_atomic (test_original_scenery.SceneryExport.test_invalid_cross_cell_atomic) ... ok
+test_preserve_winning_world_and_cell (test_original_scenery.SceneryExport.test_preserve_winning_world_and_cell) ... ok
+test_transform_and_disable_only_safe_ref (test_original_scenery.SceneryExport.test_transform_and_disable_only_safe_ref) ... ok
+test_place_transform_undo_navigation (test_original_scenery.SceneryUI.test_place_transform_undo_navigation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.271s
+
+OK

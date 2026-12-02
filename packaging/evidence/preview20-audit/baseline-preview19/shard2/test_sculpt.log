@@ -1,0 +1,11 @@
+test_inline_panel_and_undo (test_sculpt.SculptExportTests.test_inline_panel_and_undo) ... ok
+test_sculpt_only_project_export_matches_preview (test_sculpt.SculptExportTests.test_sculpt_only_project_export_matches_preview) ... ok
+test_mirror_falloff_mask (test_sculpt.SculptTests.test_mirror_falloff_mask) ... ok
+test_picking_front_surface_and_reference (test_sculpt.SculptTests.test_picking_front_surface_and_reference) ... ok
+test_push_pull_and_smooth (test_sculpt.SculptTests.test_push_pull_and_smooth) ... ok
+test_validation (test_sculpt.SculptTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.037s
+
+OK

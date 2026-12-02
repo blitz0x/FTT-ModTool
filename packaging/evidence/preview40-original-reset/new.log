@@ -1,0 +1,29 @@
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+test_accessibility_actions (test_narrative.NarrativeTests.test_accessibility_actions) ... ok
+test_existing_actor (test_narrative.NarrativeTests.test_existing_actor) ... ok
+test_export (test_narrative.NarrativeTests.test_export) ... ok
+test_interior_placement (test_narrative.NarrativeTests.test_interior_placement) ... ok
+test_reject_missing_speaker_and_atomic (test_narrative.NarrativeTests.test_reject_missing_speaker_and_atomic) ... ok
+test_switch_and_save (test_narrative.NarrativeTests.test_switch_and_save) ... ok
+test_ui_workflow (test_narrative.NarrativeTests.test_ui_workflow) ... ok
+test_clean_reset_and_export (test_original_exterior_reset.ResetData.test_clean_reset_and_export) ... ok
+test_dependencies_preserve_content (test_original_exterior_reset.ResetData.test_dependencies_preserve_content) ... ok
+test_interior_not_reset (test_original_exterior_reset.ResetData.test_interior_not_reset) ... ok
+test_remove_cancel_undo_redo (test_original_exterior_reset.ResetUI.test_remove_cancel_undo_redo) ... FAIL
+
+======================================================================
+FAIL: test_remove_cancel_undo_redo (test_original_exterior_reset.ResetUI.test_remove_cancel_undo_redo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt40tests/test_original_exterior_reset.py", line 46, in test_remove_cancel_undo_redo
+    a.undo_action();a.update();self.assertEqual(a.world.original_areas,before);self.assertTrue(e.tree.exists(iid));a.redo_action();a.update();self.assertFalse(e.tree.exists(iid));self.assertFalse(self.errors)
+                                                                               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 15 tests in 4.638s
+
+FAILED (failures=1)

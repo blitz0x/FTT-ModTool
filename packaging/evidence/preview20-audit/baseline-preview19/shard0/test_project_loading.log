@@ -1,0 +1,12 @@
+test_corrupt_recovery_preserved (test_project_loading.ProjectLoadingTests.test_corrupt_recovery_preserved) ... ok
+test_file_change_during_read_rejected (test_project_loading.ProjectLoadingTests.test_file_change_during_read_rejected) ... ok
+test_legacy_session_migrates_on_restart (test_project_loading.ProjectLoadingTests.test_legacy_session_migrates_on_restart) ... ok
+test_open_legacy_creates_new_container_without_overwriting (test_project_loading.ProjectLoadingTests.test_open_legacy_creates_new_container_without_overwriting) ... ok
+test_open_validates_once_when_unchanged (test_project_loading.ProjectLoadingTests.test_open_validates_once_when_unchanged) ... ok
+test_recovery_only_reads_text_once_and_never_draws_placeholder (test_project_loading.ProjectLoadingTests.test_recovery_only_reads_text_once_and_never_draws_placeholder) ... ok
+test_reopen_same_project_keeps_changes_flushed_by_leave (test_project_loading.ProjectLoadingTests.test_reopen_same_project_keeps_changes_flushed_by_leave) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 9.685s
+
+OK

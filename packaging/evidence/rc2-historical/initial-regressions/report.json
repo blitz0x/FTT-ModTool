@@ -1,0 +1,230 @@
+{
+  "version": "0.9.6-rc.2",
+  "utc": "2026-12-02T10:25:26.219315+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_portable_release",
+    "test_core",
+    "test_multiworld",
+    "test_project_readiness",
+    "test_dialogue_voice",
+    "test_quest_inventory",
+    "test_mo2_resources",
+    "test_native_deployment_safety",
+    "test_project_characters",
+    "test_project_optimize",
+    "test_prefabs",
+    "test_transfer_dependencies",
+    "test_runtime_verification",
+    "test_nav_doors",
+    "test_native_nav_publish",
+    "test_quest_sequence",
+    "test_export_selection",
+    "test_asset_workshop",
+    "test_gui"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_portable_release",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.123,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_portable_release.log"
+    },
+    {
+      "module": "test_core",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.364,
+      "tests": 11,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_core.log"
+    },
+    {
+      "module": "test_multiworld",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.491,
+      "tests": 8,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_multiworld.log"
+    },
+    {
+      "module": "test_project_readiness",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.818,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_project_readiness.log"
+    },
+    {
+      "module": "test_dialogue_voice",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.123,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_dialogue_voice.log"
+    },
+    {
+      "module": "test_quest_inventory",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.763,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_quest_inventory.log"
+    },
+    {
+      "module": "test_mo2_resources",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.123,
+      "tests": 10,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_mo2_resources.log"
+    },
+    {
+      "module": "test_native_deployment_safety",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.965,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_native_deployment_safety.log"
+    },
+    {
+      "module": "test_project_characters",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.646,
+      "tests": 20,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_project_characters.log"
+    },
+    {
+      "module": "test_project_optimize",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.889,
+      "tests": 8,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_project_optimize.log"
+    },
+    {
+      "module": "test_prefabs",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.683,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_prefabs.log"
+    },
+    {
+      "module": "test_transfer_dependencies",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.123,
+      "tests": 8,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_transfer_dependencies.log"
+    },
+    {
+      "module": "test_runtime_verification",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.927,
+      "tests": 9,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_runtime_verification.log"
+    },
+    {
+      "module": "test_nav_doors",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.684,
+      "tests": 9,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_nav_doors.log"
+    },
+    {
+      "module": "test_native_nav_publish",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.363,
+      "tests": 7,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_native_nav_publish.log"
+    },
+    {
+      "module": "test_quest_sequence",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.447,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_quest_sequence.log"
+    },
+    {
+      "module": "test_export_selection",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.569,
+      "tests": 18,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_export_selection.log"
+    },
+    {
+      "module": "test_asset_workshop",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.366,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_asset_workshop.log"
+    },
+    {
+      "module": "test_gui",
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 3.779,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_gui.log"
+    }
+  ],
+  "summary": {
+    "modules": 19,
+    "tests_reported": 153,
+    "skipped": 0,
+    "nonpassing_modules": [
+      "test_gui"
+    ]
+  }
+}

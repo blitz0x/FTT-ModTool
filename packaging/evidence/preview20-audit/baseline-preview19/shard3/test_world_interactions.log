@@ -1,0 +1,8 @@
+test_constructed_context_and_copy (test_world_interactions.Interactions.test_constructed_context_and_copy) ... ok
+test_original_context_and_copy (test_world_interactions.Interactions.test_original_context_and_copy) ... ok
+test_place_toolbar_and_list_keys (test_world_interactions.Interactions.test_place_toolbar_and_list_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.934s
+
+OK

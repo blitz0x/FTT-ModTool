@@ -1,0 +1,14 @@
+.....F.
+======================================================================
+FAIL: test_interior_keyboard_and_shared_toggle (test_preview39_world_controls.InteriorControls.test_interior_keyboard_and_shared_toggle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt39tests/test_preview39_world_controls.py", line 66, in test_interior_keyboard_and_shared_toggle
+    d=self.d;a=self.a;d.click(self.event(4096,4096));d.draw();self.assertTrue(d.canvas.find_withtag('selection_bounds'))
+                                                              ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: () is not true
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.184s
+
+FAILED (failures=1)

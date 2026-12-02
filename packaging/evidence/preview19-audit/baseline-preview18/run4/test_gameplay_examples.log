@@ -1,0 +1,8 @@
+test_actor_inventory (test_gameplay_examples.ExampleTests.test_actor_inventory) ... ok
+test_all_examples (test_gameplay_examples.ExampleTests.test_all_examples) ... ok
+test_gui_draft (test_gameplay_examples.ExampleTests.test_gui_draft) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.646s
+
+OK

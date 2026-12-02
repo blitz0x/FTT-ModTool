@@ -1,0 +1,8 @@
+test_authored_slot (test_character_materials.MaterialTests.test_authored_slot) ... ok
+test_calibration_uniforms_reuse_geometry_and_textures (test_character_materials.MaterialTests.test_calibration_uniforms_reuse_geometry_and_textures) ... ok
+test_real_shader_pixels_and_reset (test_character_materials.MaterialTests.test_real_shader_pixels_and_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.388s
+
+OK

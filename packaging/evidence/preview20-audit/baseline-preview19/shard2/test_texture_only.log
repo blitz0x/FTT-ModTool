@@ -1,0 +1,8 @@
+test_isolated_export_and_roundtrip (test_texture_only.TextureOnlyTests.test_isolated_export_and_roundtrip) ... ok
+test_preview_and_bad_egt (test_texture_only.TextureOnlyTests.test_preview_and_bad_egt) ... ok
+test_ui_and_save (test_texture_only.TextureOnlyTests.test_ui_and_save) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.002s
+
+OK

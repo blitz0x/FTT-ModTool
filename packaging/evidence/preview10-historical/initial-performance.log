@@ -1,0 +1,84 @@
+test_changed_asset_and_external_conflict (test_preview10_performance.IncrementalPerformanceTests.test_changed_asset_and_external_conflict) ... ok
+test_named_save_does_not_encode_unchanged_terrain_or_assets (test_preview10_performance.IncrementalPerformanceTests.test_named_save_does_not_encode_unchanged_terrain_or_assets) ... ok
+test_recovery_reads_only_changed_metadata (test_preview10_performance.IncrementalPerformanceTests.test_recovery_reads_only_changed_metadata) ... ok
+test_switch_and_edit_uses_disk_slot_not_current_slot (test_preview10_performance.IncrementalPerformanceTests.test_switch_and_edit_uses_disk_slot_not_current_slot) ... ok
+test_existing_eviction_policy (test_preview10_performance.MeshBudgetTests.test_existing_eviction_policy) ... ok
+test_replacement_eviction_and_clear (test_preview10_performance.MeshBudgetTests.test_replacement_eviction_and_clear) ... ok
+test_migration_preserves_original_and_identity (test_project_store.StoreTests.test_migration_preserves_original_and_identity) ... ok
+test_noncanonical_text_is_lossless (test_project_store.StoreTests.test_noncanonical_text_is_lossless) ... ok
+test_recovery_and_reclaim (test_project_store.StoreTests.test_recovery_and_reclaim) ... ok
+test_recovery_external_replacement_rejected (test_project_store.StoreTests.test_recovery_external_replacement_rejected) ... ok
+test_refuse_non_ftt (test_project_store.StoreTests.test_refuse_non_ftt) ... ok
+test_rollback_conflict_and_corruption (test_project_store.StoreTests.test_rollback_conflict_and_corruption) ... ok
+test_roundtrip_dedup_and_incremental (test_project_store.StoreTests.test_roundtrip_dedup_and_incremental) ... ok
+test_close_flushes_changes_during_cooldown (test_autosave_interval.AutosaveIntervalTests.test_close_flushes_changes_during_cooldown) ... ok
+test_cooldown_precedes_full_change_check (test_autosave_interval.AutosaveIntervalTests.test_cooldown_precedes_full_change_check) ... ok
+test_studio_requests_coalesce_and_failure_retries (test_autosave_interval.AutosaveIntervalTests.test_studio_requests_coalesce_and_failure_retries) ... ok
+test_worker_completion_restarts_minute (test_autosave_interval.AutosaveIntervalTests.test_worker_completion_restarts_minute) ... ok
+test_cancel_before_write_and_external_conflict (test_manual_save_worker.ManualSaveTests.test_cancel_before_write_and_external_conflict) ... ok
+test_legacy_migration_preserves_source (test_manual_save_worker.ManualSaveTests.test_legacy_migration_preserves_source) ... ok
+test_manual_save_worker_keeps_tk_event_loop_live (test_manual_save_worker.ManualSaveTests.test_manual_save_worker_keeps_tk_event_loop_live) ... ok
+test_named_commit_survives_recovery_failure (test_manual_save_worker.ManualSaveTests.test_named_commit_survives_recovery_failure) ... ok
+test_background_snapshot_and_flush (test_fast_narrative_save.FastNarrativeSaveTests.test_background_snapshot_and_flush) ... ok
+test_catalog_lazy (test_fast_narrative_save.FastNarrativeSaveTests.test_catalog_lazy) ... ok
+test_commit_never_compresses_or_writes_project (test_fast_narrative_save.FastNarrativeSaveTests.test_commit_never_compresses_or_writes_project) ... ok
+test_conflict_keeps_recovery (test_fast_narrative_save.FastNarrativeSaveTests.test_conflict_keeps_recovery) ... ok
+test_mixed_world_history (test_fast_narrative_save.FastNarrativeSaveTests.test_mixed_world_history) ... ok
+test_npc_create_uses_targeted_history (test_fast_narrative_save.FastNarrativeSaveTests.test_npc_create_uses_targeted_history) ... ok
+test_recovery_failure_after_project_write_retries (test_fast_narrative_save.FastNarrativeSaveTests.test_recovery_failure_after_project_write_retries) ... Background project save failed
+Traceback (most recent call last):
+  File "/tmp/ftt10/FTT_ModTool_0.9.6-preview.9/app.py", line 719, in _finish_narrative_autosave
+    raise OSError(error)
+OSError: Recovery disk error
+ok
+test_background_autosave_detached_and_coalesced (test_scene_history_performance.SceneHistoryPerformance.test_background_autosave_detached_and_coalesced) ... ok
+test_preview_release_does_not_validate_or_compress_unrelated_assets (test_scene_history_performance.SceneHistoryPerformance.test_preview_release_does_not_validate_or_compress_unrelated_assets) ... ok
+test_scoped_undo_preserves_unrelated_world_and_assets (test_scene_history_performance.SceneHistoryPerformance.test_scoped_undo_preserves_unrelated_world_and_assets) ... ok
+test_standard_move_no_whole_project_snapshot (test_scene_history_performance.SceneHistoryPerformance.test_standard_move_no_whole_project_snapshot) ... ok
+test_worker_encoding_matches_existing_format (test_scene_history_performance.SceneHistoryPerformance.test_worker_encoding_matches_existing_format) ... ok
+test_cancel_read_only_verification_discards_result (test_final_performance_audit.CheckWorkerTests.test_cancel_read_only_verification_discards_result) ... ok
+test_detached_verification_and_responsive_ui (test_final_performance_audit.CheckWorkerTests.test_detached_verification_and_responsive_ui) ... ok
+test_home_installed_check_runs_off_main_thread (test_final_performance_audit.CheckWorkerTests.test_home_installed_check_runs_off_main_thread) ... ok
+test_launch_cancel_before_process (test_final_performance_audit.CheckWorkerTests.test_launch_cancel_before_process) ... ok
+test_background_poll_throttles_idle_refresh (test_final_performance_audit.IdleRosterTests.test_background_poll_throttles_idle_refresh) ... ok
+test_unchanged_narrative_does_not_clone_on_each_refresh (test_final_performance_audit.IdleRosterTests.test_unchanged_narrative_does_not_clone_on_each_refresh) ... ok
+test_gpu_buffers_reused_and_pick (test_performance.PerformanceTests.test_gpu_buffers_reused_and_pick) ... ok
+test_maximize_and_coalesced_redraw (test_performance.PerformanceTests.test_maximize_and_coalesced_redraw) ... FAIL
+test_padded_region_reuse (test_performance.PerformanceTests.test_padded_region_reuse) ... ok
+test_paint_redraw_coalesces_and_release_flushes (test_performance.PerformanceTests.test_paint_redraw_coalesces_and_release_flushes) ... FAIL
+test_sparse_terrain_layers_share_full_lighting (test_performance.PerformanceTests.test_sparse_terrain_layers_share_full_lighting) ... ok
+test_terrain_cache_reuses_mesh_and_invalidates (test_performance.PerformanceTests.test_terrain_cache_reuses_mesh_and_invalidates) ... ok
+test_camera_and_autosave (test_history.HistoryTests.test_camera_and_autosave) ... ok
+test_keyboard_and_entry_guard (test_history.HistoryTests.test_keyboard_and_entry_guard) ... ok
+test_limit_and_project_reset (test_history.HistoryTests.test_limit_and_project_reset) ... ok
+test_noop_and_branch (test_history.HistoryTests.test_noop_and_branch) ... ok
+test_stroke_undo_redo (test_history.HistoryTests.test_stroke_undo_redo) ... ok
+test_geometry_only_matches_body_frame_without_texture_reads (test_fast_character_save.SaveGeometryTests.test_geometry_only_matches_body_frame_without_texture_reads) ... ok
+test_preview_still_loads_textures (test_fast_character_save.SaveGeometryTests.test_preview_still_loads_textures) ... ok
+test_character_history_no_world_compression_and_mixed_undo (test_fast_character_save.SaveHistoryTests.test_character_history_no_world_compression_and_mixed_undo) ... ok
+
+======================================================================
+FAIL: test_maximize_and_coalesced_redraw (test_performance.PerformanceTests.test_maximize_and_coalesced_redraw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt10-tests/test_performance.py", line 40, in test_maximize_and_coalesced_redraw
+    self.assertEqual(app.view.active_backend,'CPU / Tk software')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Not rendered' != 'CPU / Tk software'
+- Not rendered
++ CPU / Tk software
+
+
+======================================================================
+FAIL: test_paint_redraw_coalesces_and_release_flushes (test_performance.PerformanceTests.test_paint_redraw_coalesces_and_release_flushes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt10-tests/test_performance.py", line 72, in test_paint_redraw_coalesces_and_release_flushes
+    app.end_stroke();self.assertIsNone(app.redraw_timer);self.assertEqual(len(app.undo),1)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'after#378' is not None
+
+----------------------------------------------------------------------
+Ran 53 tests in 13.794s
+
+FAILED (failures=2)

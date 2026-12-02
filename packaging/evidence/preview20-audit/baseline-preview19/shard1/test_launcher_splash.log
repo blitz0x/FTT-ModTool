@@ -1,0 +1,12 @@
+test_bridge_snapshot_and_handoff (test_launcher_splash.LauncherSplashTests.test_bridge_snapshot_and_handoff) ... ok
+test_editor_signals_handoff_after_initialization (test_launcher_splash.LauncherSplashTests.test_editor_signals_handoff_after_initialization) ... ok
+test_launcher_paints_before_spawn_and_handoff (test_launcher_splash.LauncherSplashTests.test_launcher_paints_before_spawn_and_handoff) ... Diagnostics: /tmp/tmp6evwagmb
+ok
+test_supervisor_closes_on_early_child_exit (test_launcher_splash.LauncherSplashTests.test_supervisor_closes_on_early_child_exit) ... Diagnostics: /tmp/tmpz7fzvos5
+Abnormal or unconfirmed exit. See /tmp/tmpz7fzvos5
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.522s
+
+OK

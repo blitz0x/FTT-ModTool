@@ -1,0 +1,13 @@
+test_high_res_layer_workflow (test_paint_layers.LayerGuiTests.test_high_res_layer_workflow) ... ok
+test_abort_restores_layer (test_paint_layers.LayerTests.test_abort_restores_layer) ... ok
+test_hide_reveal_and_undo (test_paint_layers.LayerTests.test_hide_reveal_and_undo) ... ok
+test_mirrored_mask_replay (test_paint_layers.LayerTests.test_mirrored_mask_replay) ... ok
+test_no_buildup_in_stroke (test_paint_layers.LayerTests.test_no_buildup_in_stroke) ... ok
+test_order_visibility_and_opacity (test_paint_layers.LayerTests.test_order_visibility_and_opacity) ... ok
+test_proxy_keeps_layers_and_masks (test_paint_layers.LayerTests.test_proxy_keeps_layers_and_masks) ... ok
+test_save_load_and_dimensions (test_paint_layers.LayerTests.test_save_load_and_dimensions) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.362s
+
+OK

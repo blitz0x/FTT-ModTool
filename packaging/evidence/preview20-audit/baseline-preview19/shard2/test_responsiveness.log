@@ -1,0 +1,9 @@
+test_comparison_coalesces_redraws (test_responsiveness.ResponsivenessTests.test_comparison_coalesces_redraws) ... ok
+test_dds_mips_for_thumbnails (test_responsiveness.ResponsivenessTests.test_dds_mips_for_thumbnails) ... ok
+test_idle_autosave_skips_serialization_and_writes (test_responsiveness.ResponsivenessTests.test_idle_autosave_skips_serialization_and_writes) ... ok
+test_lighting_reuses_compressed_uploads_and_releases_geometry (test_responsiveness.ResponsivenessTests.test_lighting_reuses_compressed_uploads_and_releases_geometry) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.673s
+
+OK

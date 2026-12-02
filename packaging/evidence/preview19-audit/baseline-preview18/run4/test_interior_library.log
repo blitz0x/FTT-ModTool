@@ -1,0 +1,10 @@
+test_categories (test_interior_library.InteriorLibraryTests.test_categories) ... ok
+test_favorites_and_reopen (test_interior_library.InteriorLibraryTests.test_favorites_and_reopen) ... ok
+test_fullscreen_fit (test_interior_library.InteriorLibraryTests.test_fullscreen_fit) ... ok
+test_gallery_search_independent (test_interior_library.InteriorLibraryTests.test_gallery_search_independent) ... ok
+test_visual_gallery_favorite_place_and_recent (test_interior_library.InteriorLibraryTests.test_visual_gallery_favorite_place_and_recent) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 8.618s
+
+OK

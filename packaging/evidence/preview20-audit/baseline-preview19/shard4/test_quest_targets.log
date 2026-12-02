@@ -1,0 +1,12 @@
+test_custom_delivery_and_multiple_rewards (test_quest_targets.QuestTargetTests.test_custom_delivery_and_multiple_rewards) ... ok
+test_deleted_marker_rejected (test_quest_targets.QuestTargetTests.test_deleted_marker_rejected) ... ok
+test_invalid_visit_and_template (test_quest_targets.QuestTargetTests.test_invalid_visit_and_template) ... ok
+test_multiworld_visit_and_marker (test_quest_targets.QuestTargetTests.test_multiworld_visit_and_marker) ... ok
+test_original_interior_visit_and_npc_marker (test_quest_targets.QuestTargetTests.test_original_interior_visit_and_npc_marker) ... ok
+test_visit_and_persistent_markers (test_quest_targets.QuestTargetTests.test_visit_and_persistent_markers) ... ok
+test_wizard_visit_and_marker_editor (test_quest_targets.QuestTargetTests.test_wizard_visit_and_marker_editor) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.531s
+
+OK

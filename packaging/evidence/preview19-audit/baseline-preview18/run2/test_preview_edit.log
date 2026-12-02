@@ -1,0 +1,12 @@
+test_browser_select_and_cancel (test_preview_edit.PreviewEdit.test_browser_select_and_cancel) ... ok
+test_delete_duplicate_undo_redo_in_both_locations (test_preview_edit.PreviewEdit.test_delete_duplicate_undo_redo_in_both_locations) ... ok
+test_linked_door_delete_and_export (test_preview_edit.PreviewEdit.test_linked_door_delete_and_export) ... ok
+test_original_project_owned_only (test_preview_edit.PreviewEdit.test_original_project_owned_only) ... ok
+test_place_surface_depth_and_cancel (test_preview_edit.PreviewEdit.test_place_surface_depth_and_cancel) ... ok
+test_remote_world_edit_scope (test_preview_edit.PreviewEdit.test_remote_world_edit_scope) ... ok
+test_inverse (test_preview_edit.Projection.test_inverse) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 14.556s
+
+OK

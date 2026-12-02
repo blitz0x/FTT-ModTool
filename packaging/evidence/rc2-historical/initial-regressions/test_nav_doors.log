@@ -1,0 +1,14 @@
+test_blocked_and_height_mismatch (test_nav_doors.DoorNavTests.test_blocked_and_height_mismatch) ... ok
+test_cancel_and_runtime_case (test_nav_doors.DoorNavTests.test_cancel_and_runtime_case) ... ok
+test_cross_world_dlc (test_nav_doors.DoorNavTests.test_cross_world_dlc) ... ok
+test_gate (test_nav_doors.DoorNavTests.test_gate) ... ok
+test_manual_mesh_and_save_reload (test_nav_doors.DoorNavTests.test_manual_mesh_and_save_reload) ... ok
+test_opt_in_and_reciprocal_metadata (test_nav_doors.DoorNavTests.test_opt_in_and_reciprocal_metadata) ... ok
+test_selective_export_and_disabled_nav (test_nav_doors.DoorNavTests.test_selective_export_and_disabled_nav) ... ok
+test_two_doors_on_same_triangle_and_boundary (test_nav_doors.DoorNavTests.test_two_doors_on_same_triangle_and_boundary) ... ok
+test_ui (test_nav_doors.DoorNavTests.test_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.902s
+
+OK

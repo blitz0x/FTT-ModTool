@@ -1,0 +1,8 @@
+test_lit_geometry_and_reset (test_interior_cutaway.InteriorCutaway.test_lit_geometry_and_reset) ... ok
+test_opengl (test_interior_cutaway.InteriorCutaway.test_opengl) ... ok
+test_software (test_interior_cutaway.InteriorCutaway.test_software) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 6.584s
+
+OK

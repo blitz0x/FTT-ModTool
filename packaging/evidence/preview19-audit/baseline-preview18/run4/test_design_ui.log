@@ -1,0 +1,12 @@
+test_command_search_and_dispatch (test_design_ui.DesignTests.test_command_search_and_dispatch) ... ok
+test_context_help_and_palette_reuse (test_design_ui.DesignTests.test_context_help_and_palette_reuse) ... ok
+test_menu_and_navigation_routes (test_design_ui.DesignTests.test_menu_and_navigation_routes) ... ok
+test_navigation_visible_at_minimum_size (test_design_ui.DesignTests.test_navigation_visible_at_minimum_size) ... ok
+test_pbr_library_route_and_asset_shortcuts (test_design_ui.DesignTests.test_pbr_library_route_and_asset_shortcuts) ... ok
+test_sky_access_from_globals (test_design_ui.DesignTests.test_sky_access_from_globals) ... ok
+test_world_builder_has_no_secondary_shortcut_row (test_design_ui.DesignTests.test_world_builder_has_no_secondary_shortcut_row) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 6.905s
+
+OK

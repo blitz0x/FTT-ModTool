@@ -1,0 +1,21 @@
+test_binary_update_requires_rediscovery (test_nvforever_console.BackendTests.test_binary_update_requires_rediscovery) ... ok
+test_cancel_and_timeout (test_nvforever_console.BackendTests.test_cancel_and_timeout) ... ok
+test_missing_and_unsupported (test_nvforever_console.BackendTests.test_missing_and_unsupported) ... ok
+test_output_bound (test_nvforever_console.BackendTests.test_output_bound) ... FAIL
+test_probe_nonzero_json_and_spaces (test_nvforever_console.BackendTests.test_probe_nonzero_json_and_spaces) ... ok
+test_unsupported_help (test_nvforever_console.BackendTests.test_unsupported_help) ... ok
+test_gui_optional_reuse_discovery_and_execution (test_nvforever_console.ConsoleTests.test_gui_optional_reuse_discovery_and_execution) ... ok
+
+======================================================================
+FAIL: test_output_bound (test_nvforever_console.BackendTests.test_output_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt20fix/FTT_ModTool_0.9.6-preview.20/TestSuite.zip/test_nvforever_console.py", line 43, in test_output_bound
+    self.assertTrue(r.truncated);self.assertLessEqual(len(r.stdout),128)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 7 tests in 25.034s
+
+FAILED (failures=1)

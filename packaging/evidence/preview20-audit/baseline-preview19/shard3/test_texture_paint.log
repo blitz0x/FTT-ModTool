@@ -1,0 +1,11 @@
+test_brush_limits (test_texture_paint.TexturePaintTests.test_brush_limits) ... ok
+test_opacity_once_per_stroke (test_texture_paint.TexturePaintTests.test_opacity_once_per_stroke) ... ok
+test_preview_equals_committed_dab (test_texture_paint.TexturePaintTests.test_preview_equals_committed_dab) ... ok
+test_single_pixel_and_zero_opacity (test_texture_paint.TexturePaintTests.test_single_pixel_and_zero_opacity) ... /tmp/ftt20/FTT_ModTool_0.9.6-preview.19/TestSuite.zip/test_texture_paint.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+ok
+test_ghost_controls_and_zoom (test_texture_paint.TexturePaintUITests.test_ghost_controls_and_zoom) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.763s
+
+OK

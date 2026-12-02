@@ -1,0 +1,12 @@
+test_camera_toggle_preserves_pan_zoom_and_manual_orbit (test_floor_snap.FloorMath.test_camera_toggle_preserves_pan_zoom_and_manual_orbit) ... ok
+test_floating_and_buried_with_model_origin (test_floor_snap.FloorMath.test_floating_and_buried_with_model_origin) ... ok
+test_floor_height_and_overlaps (test_floor_snap.FloorMath.test_floor_height_and_overlaps) ... ok
+test_reject_gap_in_floor_mesh (test_floor_snap.FloorMath.test_reject_gap_in_floor_mesh) ... ok
+test_rotation_and_scaled_floor (test_floor_snap.FloorMath.test_rotation_and_scaled_floor) ... ok
+test_floor_button_undo_and_noop (test_floor_snap.FloorUI.test_floor_button_undo_and_noop) ... ok
+test_t_both_schemes_and_exterior (test_floor_snap.FloorUI.test_t_both_schemes_and_exterior) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.447s
+
+OK

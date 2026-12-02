@@ -1,0 +1,8 @@
+test_cancel_pending_open (test_record_index_service.IndexServiceTests.test_cancel_pending_open) ... ok
+test_direct_open_waits_and_restores_saved_character (test_record_index_service.IndexServiceTests.test_direct_open_waits_and_restores_saved_character) ... ok
+test_reuse_and_invalidate (test_record_index_service.IndexServiceTests.test_reuse_and_invalidate) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.201s
+
+OK

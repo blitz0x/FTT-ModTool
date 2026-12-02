@@ -1,0 +1,10 @@
+test_background_autosave_detached_and_coalesced (test_scene_history_performance.SceneHistoryPerformance.test_background_autosave_detached_and_coalesced) ... ok
+test_preview_release_does_not_validate_or_compress_unrelated_assets (test_scene_history_performance.SceneHistoryPerformance.test_preview_release_does_not_validate_or_compress_unrelated_assets) ... ok
+test_scoped_undo_preserves_unrelated_world_and_assets (test_scene_history_performance.SceneHistoryPerformance.test_scoped_undo_preserves_unrelated_world_and_assets) ... ok
+test_standard_move_no_whole_project_snapshot (test_scene_history_performance.SceneHistoryPerformance.test_standard_move_no_whole_project_snapshot) ... ok
+test_worker_encoding_matches_existing_format (test_scene_history_performance.SceneHistoryPerformance.test_worker_encoding_matches_existing_format) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.932s
+
+OK

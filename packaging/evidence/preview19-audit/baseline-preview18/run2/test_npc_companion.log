@@ -1,0 +1,18 @@
+test_appearance_preserves_role (test_npc_companion.CompanionTests.test_appearance_preserves_role) ... ok
+test_dlc_slots (test_npc_companion.CompanionTests.test_dlc_slots) ... ok
+test_export_records (test_npc_companion.CompanionTests.test_export_records) ... ok
+test_exterior_and_original_interior (test_npc_companion.CompanionTests.test_exterior_and_original_interior) ... ok
+test_placement_and_conflicts (test_npc_companion.CompanionTests.test_placement_and_conflicts) ... ok
+test_schedule_events_and_stable_ids (test_npc_companion.CompanionTests.test_schedule_events_and_stable_ids) ... ok
+test_ui (test_npc_companion.CompanionTests.test_ui) ... ok
+test_generic_export (test_npc_design.NPCDesignTests.test_generic_export) ... ok
+test_invalid_designs (test_npc_design.NPCDesignTests.test_invalid_designs) ... ok
+test_template_clothing (test_npc_design.NPCDesignTests.test_template_clothing) ... ok
+test_template_gender_change_preserves_custom_clothing (test_npc_design.NPCDesignTests.test_template_gender_change_preserves_custom_clothing) ... ok
+test_template_identity_and_name (test_npc_design.NPCDesignTests.test_template_identity_and_name) ... ok
+test_ui_create (test_npc_design.NPCDesignTests.test_ui_create) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 6.522s
+
+OK

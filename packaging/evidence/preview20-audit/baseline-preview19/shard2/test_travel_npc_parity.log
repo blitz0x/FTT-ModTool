@@ -1,0 +1,14 @@
+test_browser_layout_and_open (test_original_workspace.Integration.test_browser_layout_and_open) ... ok
+test_metadata_add_no_full_snapshot_or_write (test_original_workspace.Integration.test_metadata_add_no_full_snapshot_or_write) ... ok
+test_reuse_encoded_world (test_original_workspace.Integration.test_reuse_encoded_world) ... ok
+test_tabs_npc_placement_and_undo (test_original_workspace.Integration.test_tabs_npc_placement_and_undo) ... ok
+test_gate_draft_guard_and_direct_landing (test_travel_npc_parity.Parity.test_gate_draft_guard_and_direct_landing) ... ok
+test_gate_identity_and_round_trip (test_travel_npc_parity.Parity.test_gate_identity_and_round_trip) ... ok
+test_generated_interior_entrance_roundtrip (test_travel_npc_parity.Parity.test_generated_interior_entrance_roundtrip) ... ok
+test_new_gate_presets_cell_and_unplace (test_travel_npc_parity.Parity.test_new_gate_presets_cell_and_unplace) ... ok
+test_shared_placement_validation (test_travel_npc_parity.Parity.test_shared_placement_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 8.715s
+
+OK

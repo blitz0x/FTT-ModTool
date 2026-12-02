@@ -1,0 +1,11 @@
+test_debounce_and_multiple_windows (test_remaster_preferences.RemasterPreferenceTests.test_debounce_and_multiple_windows) ... ok
+test_dialog_roundtrip_and_source_fallback (test_remaster_preferences.RemasterPreferenceTests.test_dialog_roundtrip_and_source_fallback) ... ok
+test_explicit_reselection_and_write_failure (test_remaster_preferences.RemasterPreferenceTests.test_explicit_reselection_and_write_failure) ... Remaster settings save failed (/tmp/tmp4_dt6zvw/settings.json): denied
+ok
+test_invalid_values_and_unrelated_settings (test_remaster_preferences.RemasterPreferenceTests.test_invalid_values_and_unrelated_settings) ... ok
+test_upscaler_dropdowns_commit_before_reopen_and_apply (test_remaster_preferences.RemasterPreferenceTests.test_upscaler_dropdowns_commit_before_reopen_and_apply) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.141s
+
+OK

@@ -1,0 +1,10 @@
+test_launcher_dependency_check (test_linux_support.LinuxSupportTests.test_launcher_dependency_check) ... ok
+test_linux_portable_package (test_linux_support.LinuxSupportTests.test_linux_portable_package) ... ok
+test_missing_master_ignored (test_linux_support.LinuxSupportTests.test_missing_master_ignored) ... ok
+test_platform_package_choice (test_linux_support.LinuxSupportTests.test_platform_package_choice) ... ok
+test_steam_common_and_secondary_library (test_linux_support.LinuxSupportTests.test_steam_common_and_secondary_library) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.753s
+
+OK

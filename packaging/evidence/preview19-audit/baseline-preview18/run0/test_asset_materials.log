@@ -1,0 +1,12 @@
+test_actual_mesh_shader_and_state (test_asset_materials.AssetTests.test_actual_mesh_shader_and_state) ... ok
+test_channel_paint_and_assignment (test_asset_materials.AssetTests.test_channel_paint_and_assignment) ... ok
+test_color_only_project_payload (test_asset_materials.AssetTests.test_color_only_project_payload) ... ok
+test_editor_project_paint_and_reopen (test_asset_materials.AssetTests.test_editor_project_paint_and_reopen) ... ok
+test_live_composited_paint_shader (test_asset_materials.AssetTests.test_live_composited_paint_shader) ... ok
+test_paint_preview_preserves_other_slots (test_asset_materials.AssetTests.test_paint_preview_preserves_other_slots) ... ok
+test_tiled_projection (test_asset_materials.AssetTests.test_tiled_projection) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 6.701s
+
+OK

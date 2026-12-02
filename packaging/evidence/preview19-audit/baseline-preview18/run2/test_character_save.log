@@ -1,0 +1,8 @@
+test_detached_state_and_bake (test_character_save.AsyncSaveTests.test_detached_state_and_bake) ... ok
+test_gui_background_cancel_newer_edit_and_playtest (test_character_save.AsyncSaveTests.test_gui_background_cancel_newer_edit_and_playtest) ... ok
+test_stale_commit (test_character_save.AsyncSaveTests.test_stale_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.892s
+
+OK

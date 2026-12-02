@@ -1,0 +1,12 @@
+test_adjustment_preserves_alpha (test_texture_remaster.RemasterTests.test_adjustment_preserves_alpha) ... ok
+test_aspect_no_downscale (test_texture_remaster.RemasterTests.test_aspect_no_downscale) ... ok
+test_creative_mode_and_prompt_preserve_alpha (test_texture_remaster.RemasterTests.test_creative_mode_and_prompt_preserve_alpha) ... ok
+test_data_map_ignores_color (test_texture_remaster.RemasterTests.test_data_map_ignores_color) ... ok
+test_dialog_apply_and_cancel (test_texture_remaster.RemasterTests.test_dialog_apply_and_cancel) ... ok
+test_export_full_size_mips (test_texture_remaster.RemasterTests.test_export_full_size_mips) ... ok
+test_preview_crop (test_texture_remaster.RemasterTests.test_preview_crop) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.681s
+
+OK

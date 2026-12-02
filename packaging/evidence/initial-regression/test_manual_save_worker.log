@@ -1,0 +1,9 @@
+test_cancel_before_write_and_external_conflict (test_manual_save_worker.ManualSaveTests.test_cancel_before_write_and_external_conflict) ... ok
+test_legacy_migration_preserves_source (test_manual_save_worker.ManualSaveTests.test_legacy_migration_preserves_source) ... ok
+test_manual_save_worker_keeps_tk_event_loop_live (test_manual_save_worker.ManualSaveTests.test_manual_save_worker_keeps_tk_event_loop_live) ... ok
+test_named_commit_survives_recovery_failure (test_manual_save_worker.ManualSaveTests.test_named_commit_survives_recovery_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.075s
+
+OK

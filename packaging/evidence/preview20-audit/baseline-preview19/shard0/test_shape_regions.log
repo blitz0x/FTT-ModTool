@@ -1,0 +1,12 @@
+test_old_draft_defaults (test_shape_regions.RegionExportTests.test_old_draft_defaults) ... ok
+test_preview_matches_custom_region_export (test_shape_regions.RegionExportTests.test_preview_matches_custom_region_export) ... ok
+test_region_ui_overlay_and_save (test_shape_regions.RegionExportTests.test_region_ui_overlay_and_save) ... ok
+test_directional_depth_controls (test_shape_regions.RegionTests.test_directional_depth_controls) ... ok
+test_face_mask_independent_of_body (test_shape_regions.RegionTests.test_face_mask_independent_of_body) ... ok
+test_moved_band_and_protection (test_shape_regions.RegionTests.test_moved_band_and_protection) ... ok
+test_preset_roundtrip_and_validation (test_shape_regions.RegionTests.test_preset_roundtrip_and_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.901s
+
+OK

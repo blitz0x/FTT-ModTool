@@ -1,0 +1,11 @@
+test_all_encodings_and_legacy (test_navigation_triangles.TriangleNavigationTests.test_all_encodings_and_legacy) ... ok
+test_background_fallback_and_inspection (test_navigation_triangles.TriangleNavigationTests.test_background_fallback_and_inspection) ... ok
+test_export_and_reload (test_navigation_triangles.TriangleNavigationTests.test_export_and_reload) ... ok
+test_gui_triangle_undo_and_border (test_navigation_triangles.TriangleNavigationTests.test_gui_triangle_undo_and_border) ... ok
+test_half_triangles_and_borders (test_navigation_triangles.TriangleNavigationTests.test_half_triangles_and_borders) ... ok
+test_random_topology_matches_mesh (test_navigation_triangles.TriangleNavigationTests.test_random_topology_matches_mesh) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.335s
+
+OK

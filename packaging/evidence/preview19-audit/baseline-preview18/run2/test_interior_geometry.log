@@ -1,0 +1,10 @@
+test_bad_movement_is_atomic (test_interior_geometry.InteriorGeometry.test_bad_movement_is_atomic) ... ok
+test_overlap_rejected_but_stacked_allowed (test_interior_geometry.InteriorGeometry.test_overlap_rejected_but_stacked_allowed) ... ok
+test_shared_vertex_and_independent_layers (test_interior_geometry.InteriorGeometry.test_shared_vertex_and_independent_layers) ... ok
+test_split_preserves_edges_and_states (test_interior_geometry.InteriorGeometry.test_split_preserves_edges_and_states) ... ok
+test_step_seam (test_interior_geometry.InteriorGeometry.test_step_seam) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.008s
+
+OK

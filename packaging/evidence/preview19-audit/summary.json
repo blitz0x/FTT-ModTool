@@ -1,0 +1,136 @@
+{
+  "baseline_version": "0.9.6-preview.18",
+  "baseline_planned_modules": 385,
+  "baseline_completed_modules": 219,
+  "baseline_status_counts": {
+    "passed": 208,
+    "skipped-tests": 3,
+    "failed": 7,
+    "callback-warning": 1
+  },
+  "baseline_tests_reported": 1399,
+  "baseline_status": "intentionally interrupted after checkpoint; not full suite",
+  "preview_version": "0.9.6-preview.19",
+  "latest_targeted_status_counts": {
+    "passed": 8,
+    "skipped-tests": 1,
+    "failed": 1
+  },
+  "latest_targeted_modules": [
+    {
+      "module": "test_release_audit_preview19",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.871,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_release_audit_preview19.log"
+    },
+    {
+      "module": "test_branding",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.556,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_branding.log"
+    },
+    {
+      "module": "test_edit_priority",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 13.389,
+      "tests": 11,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_edit_priority.log"
+    },
+    {
+      "module": "test_home_life_workflow",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.808,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_home_life_workflow.log"
+    },
+    {
+      "module": "test_global_material_paint",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 12.207,
+      "tests": 8,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_global_material_paint.log"
+    },
+    {
+      "module": "test_multiworld_masters",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.249,
+      "tests": 8,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_multiworld_masters.log"
+    },
+    {
+      "module": "test_native_nav_map",
+      "status": "skipped-tests",
+      "returncode": 0,
+      "seconds": 2.023,
+      "tests": 6,
+      "skips": 1,
+      "callback_warnings": 0,
+      "log": "test_native_nav_map.log"
+    },
+    {
+      "module": "test_world_toolbar",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.425,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_world_toolbar.log"
+    },
+    {
+      "module": "test_focus_view",
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 6.178,
+      "tests": 4,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_focus_view.log"
+    },
+    {
+      "module": "test_gpu",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.095,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_gpu.log"
+    }
+  ],
+  "source_smoke": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "frozen": false,
+    "checks": {
+      "image_numpy_scipy": true,
+      "resources": true,
+      "project_roundtrip": true,
+      "portable_archive": true,
+      "native_export": true,
+      "editor_window": true
+    },
+    "version": "0.9.6-preview.19",
+    "status": "passed"
+  }
+}
