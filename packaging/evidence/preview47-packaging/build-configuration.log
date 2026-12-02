@@ -1,0 +1,8 @@
+Windows freeze configuration: explicit unittest.mock and bundled TestSuite.zip passed (simulated PyInstaller).
+Running gate: test-success
+success marker
+
+Running gate: test-failure
+failure marker
+
+Gate output capture and failure propagation passed.

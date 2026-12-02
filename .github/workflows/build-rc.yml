@@ -28,6 +28,13 @@ jobs:
           name: FTT-Windows-x64-Build
           path: dist-rc/*
           if-no-files-found: error
+      - name: Upload failed Windows gate logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: FTT-Windows-Failure-Logs
+          path: build-rc/gate-logs/
+          if-no-files-found: ignore
   linux:
     runs-on: ubuntu-22.04
     timeout-minutes: 45
@@ -47,6 +54,13 @@ jobs:
           name: FTT-Linux-x86_64-Build
           path: dist-rc/*
           if-no-files-found: error
+      - name: Upload failed Linux gate logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: FTT-Linux-Failure-Logs
+          path: build-rc/gate-logs/
+          if-no-files-found: ignore
   draft-release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && contains(github.ref, '-rc.')
     needs: [windows, linux]

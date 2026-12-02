@@ -17,10 +17,28 @@ OUT = ROOT/'dist-rc'
 sys.path.insert(0,str(ROOT))
 from diagnostics import VERSION
 STEM = f'FTT_ModTool_{VERSION}'
+PACKAGED_TESTS = ('test_core', 'test_portable_release')
+# Tests are imported dynamically from TestSuite.zip, outside PyInstaller's
+# analysis graph. Include their test-only dependencies explicitly.
+TEST_HIDDEN_IMPORTS = ('unittest.mock',)
 
 
 def run(*args, **kwargs):
     subprocess.run([str(arg) for arg in args],cwd=ROOT,check=True,**kwargs)
+
+
+def run_checked(log_name, *args, **kwargs):
+    """Keep complete gate output even when the candidate binary is rejected."""
+    logs = WORK/'gate-logs'
+    logs.mkdir(parents=True, exist_ok=True)
+    log = logs/(log_name+'.log')
+    env = dict(kwargs.pop('env', os.environ), PYTHONIOENCODING='utf-8', PYTHONUNBUFFERED='1')
+    print('Running gate:', log_name, flush=True)
+    try:
+        with log.open('wb') as stream:
+            run(*args, env=env, stdout=stream, stderr=subprocess.STDOUT, **kwargs)
+    finally:
+        print(log.read_text(encoding='utf-8', errors='replace'), flush=True)
 
 
 def digest(path):
@@ -82,7 +100,7 @@ def freeze(windows):
     modules += ['.'.join(p.relative_to(ROOT).with_suffix('').parts[:-1] if p.name=='__init__.py' else p.relative_to(ROOT).with_suffix('').parts) for p in (ROOT/'ftt').rglob('*.py')]
     cmd=[sys.executable,'-m','PyInstaller','--noconfirm','--clean','--noupx','--name','FTTModTool','--distpath',WORK/'frozen','--workpath',WORK/'pyinstaller','--specpath',WORK,'--paths',ROOT,'--onefile' if windows else '--onedir','--console']
     if windows:cmd += ['--icon',WORK/'ftt-modtool.ico']
-    for module in sorted(set(modules)):
+    for module in sorted(set(modules).union(TEST_HIDDEN_IMPORTS)):
         cmd += ['--hidden-import',module]
     # Preserve source files for developer diagnostics and the separate AI worker.
     for p,dest in assets():cmd += ['--add-data',f'{p}:{dest}']
@@ -136,11 +154,14 @@ def main():
     if sys.version_info[:2]!=(3,12):raise SystemExit('Use Python 3.12 for the native build.')
     if not windows and not os.environ.get('DISPLAY'):raise SystemExit('Run in a desktop session or xvfb-run -a to enable the required GUI smoke test.')
     WORK.mkdir(exist_ok=True);OUT.mkdir(exist_ok=True)
+    if (WORK/'gate-logs').is_dir(): shutil.rmtree(WORK/'gate-logs')
     expected=OUT/(STEM+('_Windows_x64.exe' if windows else '_Linux_x86_64.AppImage'))
     for stale in (expected, OUT/(expected.name+'.sha256'), OUT/(expected.stem+'-smoke.json'), OUT/(expected.stem+'-build.json')):
         stale.unlink(missing_ok=True)
     # Smoke in a child process: do not contaminate the build environment with test settings.
-    run(sys.executable,ROOT/'rc_entry.py','--smoke-test',WORK/'source-smoke.json',timeout=120)
+    run_checked('source-smoke',sys.executable,ROOT/'rc_entry.py','--smoke-test',WORK/'source-smoke.json',timeout=120)
+    for module in PACKAGED_TESTS:
+        run_checked('source-'+module,sys.executable,ROOT/'rc_entry.py','--test-module',module,timeout=240)
     frozen=freeze(windows)
     if windows:
         binary=OUT/(STEM+'_Windows_x64.exe');shutil.copy2(frozen,binary)
@@ -151,18 +172,18 @@ def main():
     env=dict(os.environ)
     if not windows:env['APPIMAGE_EXTRACT_AND_RUN']='1'
     try:
-        run(binary,'--smoke-test',report,env=env,timeout=240)
+        run_checked('packaged-smoke',binary,'--smoke-test',report,env=env,timeout=240)
         evidence=json.loads(report.read_text(encoding='utf-8'))
         if evidence.get('status')!='passed' or not evidence.get('frozen') or evidence.get('version')!=VERSION:raise RuntimeError('Packaged smoke test failed')
-        for module in ('test_core','test_portable_release'):
-            run(binary,'--test-module',module,env=env,timeout=240)
+        for module in PACKAGED_TESTS:
+            run_checked('packaged-'+module,binary,'--test-module',module,env=env,timeout=240)
     except BaseException:
         binary.unlink(missing_ok=True)
         raise
     sha=digest(binary)
     (OUT/(binary.name+'.sha256')).write_text(f'{sha}  {binary.name}\n',encoding='ascii')
     evidence={'version':VERSION,'sha256':sha,'platform':platform.platform(),'python':sys.version,
-              'source_commit':os.environ.get('GITHUB_SHA'), 'packaged_tests':['test_core','test_portable_release'],
+              'source_commit':os.environ.get('GITHUB_SHA'), 'packaged_tests':list(PACKAGED_TESTS),
               'installed_dependencies':sorted(f'{d.metadata["Name"]}=={d.version}' for d in metadata.distributions() if d.metadata.get('Name'))}
     (OUT/(binary.stem+'-build.json')).write_text(json.dumps(evidence,indent=2),encoding='utf-8')
     print('Verified package:',binary)

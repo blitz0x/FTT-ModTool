@@ -1,3 +1,7 @@
+# 0.9.6-preview.47 — Native build packaging correction
+
+Explicitly bundle `unittest.mock`, used by the dynamically imported portable-release regression module. Run the same two gate modules from source before freezing, preserve complete per-gate logs, and upload separate failure-log artifacts on GitHub Actions. All packaged gates remain mandatory. The reported Windows run compiled the executable but failed while loading the portable-release test; the screenshot omits the original exception, so the missing hidden import is a likely cause, not a confirmed native diagnosis. No project format or editor behavior changes. Native rebuild required.
+
 # 0.9.6-preview.46 — Shared visual and keyboard polish
 
 Scrollable inspectors now preserve native list/text wheel handling, isolate nested scrolling, refresh their scroll ranges after binding content, and reveal focused controls. Common buttons and input fields use the shared accent border for keyboard focus. Message dialogs align their action rows to the right without changing safe defaults; tooltips reuse the theme palette and navigation guidance reflects automatic publishing. Five new shared UI regression tests pass along with existing dialog, window, studio and wizard tests. Initial overflow tests were corrected to ensure content exceeds the actual window size under the test window manager. No project format, dependencies or publishing changes. See packaging/evidence/preview46-ui. Windows rendering and actual engine verification remain outstanding.

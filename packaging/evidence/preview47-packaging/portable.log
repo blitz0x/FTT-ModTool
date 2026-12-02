@@ -1,0 +1,11 @@
+test_cancel_and_unowned_sidecar (test_portable_release.PortableTests.test_cancel_and_unowned_sidecar) ... ok
+test_distribution_sidecars_and_verification (test_portable_release.PortableTests.test_distribution_sidecars_and_verification) ... ok
+test_protected_output_and_duplicate_members (test_portable_release.PortableTests.test_protected_output_and_duplicate_members) ... ok
+test_quest_reward_remains_in_guarded_dialogue_for_object_event (test_portable_release.PortableTests.test_quest_reward_remains_in_guarded_dialogue_for_object_event) ... ok
+test_reject_unsafe_paths_and_reserved_names (test_portable_release.PortableTests.test_reject_unsafe_paths_and_reserved_names) ... ok
+test_rollback_preserves_previous_outputs (test_portable_release.PortableTests.test_rollback_preserves_previous_outputs) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.152s
+
+OK
