@@ -1,0 +1,14 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "frozen": true,
+  "checks": {
+    "image_numpy_scipy": true,
+    "resources": true,
+    "project_roundtrip": true,
+    "native_export": true,
+    "editor_window": true
+  },
+  "version": "0.9.6-rc.1",
+  "status": "passed"
+}

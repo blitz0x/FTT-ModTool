@@ -1,0 +1,23 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.vsidx
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Build output
+build/
+dist/
+*.exe
+*.AppImage
+
+# Temporary files
+*.log
+*.tmp
+*.dmp

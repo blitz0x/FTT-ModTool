@@ -1,0 +1,6 @@
+FTT ModTool (formerly NVF ModTool)
+Original project and author attribution: FTT ModTool project and its original authors.
+Copyright in original protectable contributions remains with their respective rights holders.
+Licensed under the FTT ModTool Community License, version 1.0 (LICENSE.txt),
+except where separate terms apply. Preserve all existing third-party notices.
+Modified distributions must identify themselves as unofficial and retain this attribution.

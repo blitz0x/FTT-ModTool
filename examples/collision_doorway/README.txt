@@ -1,0 +1,1 @@
+Import doorway_visual.obj in Asset Studio. At import, choose scale 4 (or another scale). Do not generate a box. Open Collision Studio, load doorway_collision.obj and set Proxy Scale to the same value. Choose a thin Min Thickness and review the opening before applying. Publish only to a disposable test profile. The mesh is a flat facade, not a complete building.

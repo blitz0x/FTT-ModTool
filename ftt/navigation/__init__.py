@@ -1,0 +1,1 @@
+"""FTT ModTool navigation domain."""

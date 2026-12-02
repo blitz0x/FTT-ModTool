@@ -1,0 +1,146 @@
+"""Guided multi-task quest creation; no script or record IDs exposed."""
+from hitch_monitor import timed
+import tkinter as tk
+from tkinter import ttk
+from copy import deepcopy
+from narrative import state
+from window_policy import EditorWindow
+from design_ui import BG, PANEL, FG, ACC, MUTED, SELECT, SUCCESS, WARNING, BORDER
+from ftt.narrative.quest_sequence import build_sequence,MODES,VISIT
+from ftt.actors.npc_inventory import catalog,item_label
+from ftt.narrative.quest_item_picker import QuestItemPicker
+
+class SequenceWizard(EditorWindow):
+    def __init__(self,owner):
+        super().__init__(owner);self.owner=owner;self.world=owner.app.world;self.baseline=deepcopy(state(self.world));self.master_data=owner.app.game_master
+        self.title('Create a multi-step quest');self.geometry('900x700');self.minsize(700,600);self.configure(bg=BG)
+        self.npcs={f'{d["name"]} [{d["edid"]}]':k for k,d in self.baseline['npcs'].items()};self.labels=list(self.npcs);first=next(iter(self.labels),'')
+        from ftt.narrative.quest_targets import locations
+        self.destinations=locations(self.world,self.master_data);self.steps=[];self.rewards=[];self.item=None;self.page=0;self.selected_index=None;self.vars={};self.status=tk.StringVar(self)
+        top=ttk.Frame(self,padding=12);top.pack(fill='x');self.heading=ttk.Label(top,style='Title.TLabel');self.heading.pack(anchor='w');self.subtitle=ttk.Label(top,style='Hint.TLabel',wraplength=760,justify='left');self.subtitle.pack(anchor='w',pady=(3,8));rail=ttk.Frame(top);rail.pack(fill='x');self.step_tabs=[]
+        for i,name in enumerate(('Setup','Tasks','Rewards','Review')):
+            rail.columnconfigure(i,weight=1,uniform='sequence');lab=tk.Label(rail,text=f'{i+1}  {name}',bg=PANEL,fg=MUTED,pady=7);lab.grid(row=0,column=i,sticky='ew',padx=(0,3));self.step_tabs.append(lab)
+        bar=ttk.Frame(self,padding=12);bar.pack(side='bottom',fill='x');ttk.Button(bar,text='Cancel',command=self.destroy).pack(side='left');self.next=ttk.Button(bar,text='Next',command=self.advance,style='Accent.TButton');self.next.pack(side='right');self.back=ttk.Button(bar,text='Back',command=lambda:self.show(self.page-1));self.back.pack(side='right',padx=6)
+        self.status_label=tk.Label(self,textvariable=self.status,bg=BG,fg=WARNING,wraplength=800,justify='left',anchor='w');self.status_label.pack(side='bottom',fill='x',padx=12,pady=4)
+        shell=ttk.Frame(self);shell.pack(fill='both',expand=True);self.canvas=tk.Canvas(shell,bg=BG,highlightthickness=0);scroll=ttk.Scrollbar(shell,orient='vertical',command=self.canvas.yview);scroll.pack(side='right',fill='y');self.canvas.pack(side='left',fill='both',expand=True);self.canvas.configure(yscrollcommand=scroll.set);self.body=ttk.Frame(self.canvas,padding=12);win=self.canvas.create_window(0,0,window=self.body,anchor='nw');self.body.bind('<Configure>',lambda e:self.canvas.configure(scrollregion=self.canvas.bbox('all')));self.canvas.bind('<Configure>',lambda e:self.canvas.itemconfigure(win,width=e.width));self.pages=[ttk.Frame(self.body) for _ in range(4)];self.bind('<Configure>',self.resize_help,add='+');self.bind('<MouseWheel>',self.scroll_form,add='+');self.bind('<Button-4>',self.scroll_form,add='+');self.bind('<Button-5>',self.scroll_form,add='+')
+        def field(f,row,key,label,value='',choices=None):
+            ttk.Label(f,text=label).grid(row=row,column=0,sticky='w',pady=4,padx=(0,12));v=self.vars[key]=tk.StringVar(self,value=value);w=ttk.Entry(f,textvariable=v) if choices is None else ttk.Combobox(f,textvariable=v,values=choices,state='readonly');w.grid(row=row,column=1,sticky='ew',pady=4);return w
+        f=self.pages[0];f.columnconfigure(1,weight=1)
+        field(f,0,'name','Quest name');field(f,1,'giver','Quest giver (starting NPC)',first,self.labels);field(f,2,'offer','Player chooses','Do you need help?');field(f,3,'reply','Character replies','Yes, I have a task for you.')
+        self.markers=tk.BooleanVar(self,value=True);ttk.Checkbutton(f,text='Add compass markers where supported',variable=self.markers).grid(row=4,column=1,sticky='w',pady=8)
+        f=self.pages[1];f.columnconfigure(1,weight=1);f.rowconfigure(0,weight=1)
+        self.tree=ttk.Treeview(f,columns=('mode','npc'),show='tree headings',height=4,selectmode='browse');self.tree.heading('#0',text='Ordered task / objective');self.tree.heading('mode',text='Requirement');self.tree.heading('npc',text='Contact');self.tree.column('mode',width=170);self.tree.column('npc',width=155);self.tree.grid(row=0,column=0,columnspan=2,sticky='nsew');self.tree.bind('<<TreeviewSelect>>',self.select_step)
+        row=ttk.Frame(f);row.grid(row=1,column=0,columnspan=2,sticky='ew',pady=4)
+        for label,fn in [('+ New task',self.reset_task),('Move up',lambda:self.move(-1)),('Move down',lambda:self.move(1)),('Remove',self.remove_step),('Add return to giver',self.add_return)]:ttk.Button(row,text=label,command=fn).pack(side='left',padx=(0,5))
+        field(f,2,'mode','Task type',MODES[0],MODES);field(f,3,'npc','Completion character',first,self.labels);field(f,4,'objective','Objective shown to player','');field(f,5,'choice','Player says','I have completed the task.');field(f,6,'answer','Character replies','Thank you for your help.')
+        self.item_row=ttk.Frame(f);self.item_row.grid(row=7,column=0,columnspan=2,sticky='ew');self.item_text=tk.StringVar(self,value='No item selected');ttk.Label(self.item_row,textvariable=self.item_text).pack(side='left',fill='x',expand=True);ttk.Button(self.item_row,text='Choose item…',command=self.pick_item).pack(side='right');self.qty=tk.StringVar(self,value='1');ttk.Entry(self.item_row,textvariable=self.qty,width=7).pack(side='right',padx=5);ttk.Label(self.item_row,text='Qty').pack(side='right')
+        field(f,8,'destination','Visit destination','',list(self.destinations));self.task_hint=ttk.Label(f,style='Hint.TLabel',wraplength=750,justify='left');self.task_hint.grid(row=10,column=0,columnspan=2,sticky='ew',pady=(3,6));self.task_widgets=[(w,int(w.grid_info()['row'])) for w in f.grid_slaves()];self.vars['mode'].trace_add('write',lambda *a:self.show_item());self.show_item()
+        self.add=ttk.Button(f,text='Add task to quest',command=self.store_task,style='Accent.TButton');self.add.grid(row=9,column=1,sticky='e',pady=6)
+        f=self.pages[2];f.columnconfigure(1,weight=1);field(f,0,'xp','Experience reward','100');field(f,1,'caps','Caps reward','0');self.reward_tree=ttk.Treeview(f,columns=('qty',),show='tree headings',height=6);self.reward_tree.heading('#0',text='Reward item');self.reward_tree.heading('qty',text='Quantity');self.reward_tree.grid(row=2,column=0,columnspan=2,sticky='ew',pady=8);r=ttk.Frame(f);r.grid(row=3,column=0,columnspan=2,sticky='ew');ttk.Button(r,text='+ Add reward',command=self.pick_reward).pack(side='left');ttk.Button(r,text='Remove',command=self.remove_reward).pack(side='left',padx=6)
+        f=self.pages[3]
+        review_frame=ttk.Frame(f);review_frame.pack(fill='both',expand=True);self.review=tk.Text(review_frame,height=15,wrap='word',bg=PANEL,fg=FG,highlightthickness=0,padx=8,pady=8,state='disabled');rs=ttk.Scrollbar(review_frame,orient='vertical',command=self.review.yview);rs.pack(side='right',fill='y');self.review.configure(yscrollcommand=rs.set);self.review.pack(side='left',fill='both',expand=True);ttk.Label(f,text='All stages, conditions, scripts and objectives will be generated in one project edit. You can refine them in the advanced editors afterward.',wraplength=800,style='Hint.TLabel').pack(anchor='w',pady=10)
+        self.show(0);self.grab_set()
+    def resize_help(self,event):
+        if event.widget is self:
+            for lab in (self.subtitle,self.status_label,self.task_hint):lab.configure(wraplength=max(300,event.width-45))
+    def scroll_form(self,event):
+        if isinstance(event.widget,(tk.Text,ttk.Combobox,ttk.Treeview)):return
+        self.canvas.yview_scroll((-1 if getattr(event,'num',None)==4 or getattr(event,'delta',0)>0 else 1)*3,'units');return 'break'
+    def get(self,k):return self.vars[k].get()
+    def show(self,page):
+        self.page=max(0,min(3,page));titles=['Quest setup','Build the quest journey','Completion rewards','Review & create'];hints=['Name the adventure as it appears in the Pip-Boy. Choose who starts it and write the player’s choice and character’s reply.','Build the player’s journey in order. Fill in a task and select Add task to quest. Select a saved row to edit or reorder it. Add a return conversation after a final visit.','Choose experience, caps and optional items. Enter 0 for no XP or caps. Rewards are granted once, after the last task.','Read the ordered adventure before creating it. Your project is unchanged until you select Create quest.']
+        self.heading.configure(text=f'{self.page+1} / 4   {titles[self.page]}');self.subtitle.configure(text=hints[self.page]);self.status.set('');self.back.configure(state='disabled' if self.page==0 else 'normal');self.next.configure(text='Create quest' if self.page==3 else 'Next')
+        for f in self.pages:f.pack_forget()
+        self.pages[self.page].pack(fill='both',expand=True);self.canvas.yview_moveto(0)
+        for i,lab in enumerate(self.step_tabs):lab.configure(bg=SELECT if i==self.page else PANEL,fg=FG if i==self.page else SUCCESS if i<self.page else MUTED)
+        if self.page==3:
+            self.review.configure(state='normal');self.review.delete('1.0','end');self.review.insert('1.0',self.get('name')+'\n\nAccept from '+self.get('giver')+'\n\n'+'\n\n'.join(f'{i}. {s["objective"]} — {s["mode"]} / {self.contact(s)}' for i,s in enumerate(self.steps,1))+f'\n\nComplete: {self.get("xp")} XP, {self.get("caps")} caps, {len(self.rewards)} item reward(s).');self.review.configure(state='disabled')
+    def npc_label(self,k):return next((label for label,n in self.npcs.items() if n==k),k)
+    def contact(self,s):
+        if s['mode']==VISIT:return next((k for k,v in self.destinations.items() if v==s.get('destination')),'Missing destination')
+        return self.npc_label(s['npc'])
+    def show_item(self):
+        mode=self.get('mode')
+        hints={MODES[0]:'The player speaks to the selected character to finish this task. Write the dialogue they will see.',MODES[1]:'The player must collect the specified item and hand it to the selected character.',MODES[2]:'The player receives the selected items as this task begins, then delivers them to the selected character.',VISIT:'Entering the chosen interior advances this task automatically. No conversation is required.'};self.task_hint.configure(text=hints.get(mode,''))
+        for w,row in self.task_widgets:
+            if row in (3,5,6):visible=mode!=VISIT
+            elif row==7:visible=mode in MODES[1:3]
+            elif row==8:visible=mode==VISIT
+            else:continue
+            if visible:w.grid()
+            else:w.grid_remove()
+    def pick_item(self):
+        def chosen(n):self.item=n;self.item_text.set(item_label(n,catalog(self.master_data).get(n)))
+        return QuestItemPicker(self,self.master_data,chosen)
+    def refresh(self,select=None):
+        self.tree.delete(*self.tree.get_children())
+        for i,s in enumerate(self.steps):self.tree.insert('','end',iid=str(i),text=f'{i+1}. {s["objective"]}',values=(s['mode'],self.contact(s)))
+        if select is not None:self.tree.selection_set(str(select));self.select_step()
+    def reset_task(self):
+        self.selected_index=None;self.tree.selection_remove(*self.tree.selection());self.vars['mode'].set(MODES[0]);self.vars['npc'].set(next(iter(self.labels),''));self.vars['objective'].set('');self.vars['choice'].set('I have completed the task.');self.vars['answer'].set('Thank you for your help.');self.vars['destination'].set('');self.item=None;self.item_text.set('No item selected');self.qty.set('1');self.add.configure(text='Add task to quest')
+    def select_step(self,event=None):
+        sel=self.tree.selection()
+        if not sel:return
+        self.selected_index=int(sel[0]);s=self.steps[self.selected_index]
+        for k in ('mode','objective','choice'):self.vars[k].set(s.get(k,''))
+        self.vars['npc'].set(self.npc_label(s.get('npc','')));self.vars['answer'].set(s.get('response',''));self.vars['destination'].set(self.contact(s) if s['mode']==VISIT else '');self.item=s.get('item');self.item_text.set(item_label(self.item,catalog(self.master_data).get(self.item)) if self.item is not None else 'No item selected');self.qty.set(str(s.get('count',1)));self.add.configure(text='Update selected task')
+    def store_task(self):
+        try:
+            mode=self.get('mode');npc=self.npcs.get(self.get('npc'));s=dict(mode=mode,npc=npc,objective=self.get('objective').strip(),choice=self.get('choice').strip(),response=self.get('answer').strip())
+            if not s['objective']:raise ValueError('Enter the task objective.')
+            if mode==VISIT:
+                if self.get('destination') not in self.destinations:raise ValueError('Choose an interior destination.')
+                s=dict(mode=mode,objective=s['objective'],destination=self.destinations[self.get('destination')])
+            elif not npc or not all(s[k] for k in ('choice','response')):raise ValueError('Choose a contact and enter the dialogue.')
+            if mode in MODES[1:3]:
+                if self.item is None or not 1<=int(self.qty.get())<=16777216:raise ValueError('Choose an item and valid quantity.')
+                s.update(item=self.item,count=int(self.qty.get()))
+            if self.selected_index is None:
+                if len(self.steps)>=9:raise ValueError('Maximum 9 tasks.')
+                self.steps.append(s)
+            else:self.steps[self.selected_index]=s
+            self.refresh();self.reset_task();self.status.set('Task saved to the quest draft.');return True
+        except ValueError as exc:self.status.set(str(exc));return False
+    def add_return(self):
+        if self.selected_index is not None or self.get('objective').strip():
+            if not self.store_task():return
+        giver=self.npcs.get(self.get('giver'))
+        if giver is None:self.status.set('Choose a quest giver on the first page.');return
+        if len(self.steps)>=9:self.status.set('Maximum 9 tasks.');return
+        self.steps.append(dict(mode=MODES[0],npc=giver,objective='Return to '+self.baseline['npcs'][giver]['name']+'.',choice='I have completed the task.',response='Thank you for your help.'))
+        self.refresh();self.reset_task();self.status.set('Return conversation added.')
+    def move(self,delta):
+        if self.selected_index is None:return
+        i=self.selected_index;j=i+delta
+        if 0<=j<len(self.steps):self.steps[i],self.steps[j]=self.steps[j],self.steps[i];self.refresh(j)
+    def remove_step(self):
+        if self.selected_index is not None:self.steps.pop(self.selected_index);self.refresh();self.reset_task()
+    def refresh_rewards(self):
+        self.reward_tree.delete(*self.reward_tree.get_children())
+        for i,(n,count) in enumerate(self.rewards):self.reward_tree.insert('','end',iid=str(i),text=item_label(n,catalog(self.master_data).get(n)),values=(count,))
+    def pick_reward(self):
+        def chosen(n,count):
+            if len(self.rewards)>=32:raise ValueError('Maximum 32 item rewards.')
+            self.rewards.append((n,count));self.refresh_rewards()
+        return QuestItemPicker(self,self.master_data,chosen,with_quantity=True)
+    def remove_reward(self):
+        sel=self.reward_tree.selection()
+        if sel:self.rewards.pop(int(sel[0]));self.refresh_rewards()
+    def advance(self):
+        try:
+            if self.page==0 and (not self.get('name').strip() or self.get('giver') not in self.npcs or not self.get('offer').strip() or not self.get('reply').strip()):raise ValueError('Enter the quest name, giver and dialogue.')
+            if self.page==1:
+                if self.selected_index is not None or self.get('objective').strip():
+                    if not self.store_task():return
+                if not self.steps:raise ValueError('Add at least one task using Add task to quest.')
+                if self.steps[-1]['mode']==VISIT:raise ValueError('Add a final conversation or handover after the visit.')
+            if self.page==2:self.build_draft(validate_result=True)
+            if self.page==3:self.save()
+            else:self.show(self.page+1)
+        except ValueError as exc:self.status.set(str(exc))
+    def build_draft(self,validate_result=True):
+        if self.world is not self.owner.app.world or self.baseline!=state(self.world):raise ValueError('Project changed. Reopen guided creation.')
+        return build_sequence(self.world,self.get('name'),self.npcs.get(self.get('giver')),self.get('offer'),self.get('reply'),self.steps,int(self.get('xp')),int(self.get('caps')),self.rewards,self.master_data,self.markers.get(),validate_result=validate_result)
+    @timed("Multi-step quest creation")
+    def save(self):
+        s,key=self.build_draft(validate_result=False);self.owner.commit(s,'Create multi-step quest',self.world);owner=self.owner;self.destroy();owner.trees['quests'].selection_set(key);owner.trees['quests'].see(key)

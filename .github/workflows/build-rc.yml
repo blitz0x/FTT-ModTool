@@ -1,0 +1,39 @@
+name: FTT ModTool RC binaries
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - run: python -m pip install -r packaging/requirements-build.txt
+      - run: python packaging/build_rc.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FTT-Windows-x64-RC
+          path: dist-rc/*
+          if-no-files-found: error
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth tk8.6 libgl1 libglu1-mesa libx11-6 libxext6 libxrender1 libfontconfig1 libfuse2
+      - run: python -m pip install -r packaging/requirements-build.txt
+      - run: xvfb-run -a python packaging/build_rc.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FTT-Linux-x86_64-RC
+          path: dist-rc/*
+          if-no-files-found: error

@@ -1,0 +1,19 @@
+{
+  "research_date": "2026-11-30",
+  "revision": null,
+  "policy": "Verify local help and schema before enabling; no command is assumed to be a write API.",
+  "commands": [
+    {"args":["esm","inventory"],"schema":"fnv.esm.inventory/1","purpose":"plugin inventory","status":"documented"},
+    {"args":["pbr","list"],"schema":"fnv.pbr.listing/1","purpose":"effective material sets and mount context","status":"documented"},
+    {"args":["pbr","check"],"schema":"fnv.pbr.check/1","purpose":"validate material pack; nonzero exit can include JSON","status":"documented"},
+    {"args":["script","compile"],"schema":"fnv.script.compile/1","purpose":"batch compare existing embedded sources and compiled bytes","status":"documented; not arbitrary-source API"},
+    {"args":["script","stubs"],"schema":"fnv.script.stubs/1","purpose":"stub and unregistered function reporting","status":"documented"},
+    {"args":["script","uses"],"schema":"fnv.script.uses/1","purpose":"quest function and condition usage","status":"documented"},
+    {"args":["ext","report"],"schema":null,"purpose":"load-order extender compatibility","status":"status map; discover schema locally"},
+    {"args":["ext","script-runner"],"schema":null,"purpose":"script runner compatibility","status":"status map; discover schema locally"},
+    {"args":["actor","creator"],"schema":"fnv.actor.creator/1","purpose":"character options and FaceGen sliders","status":"documented"},
+    {"args":["nif","anim"],"schema":"fnv.nif.anim/1","purpose":"animation track diagnostics","status":"documented"},
+    {"args":["nif","textures"],"schema":"fnv.nif.textures/1","purpose":"mesh texture resolution","status":"documented"},
+    {"args":["nif","decode"],"schema":"fnv.nif.decode/1","purpose":"NIF block inspection","status":"documented"}
+  ]
+}
