@@ -29,7 +29,7 @@ def sync_rows(tree, rows):
 class NarrativePanel(ttk.Frame):
     def __init__(self,parent,app):
         super().__init__(parent);self.app=app;self.signature=None;self._diagnostic_state=None;self._pending_count=None;self._graph_issues=None
-        ttk.Label(self,text='Add NPCs, factions and quests, then connect them with dialogue. All changes belong to this project. Use dialogue actions to advance quests; Quest actions compile automatically when publishing.',style='Hint.TLabel',wraplength=880).pack(anchor='w',pady=(0,8))
+        ttk.Label(self,text='Create characters and quests, write their conversations, and decide what happens as the player progresses. Everything belongs to this project.',style='Hint.TLabel',wraplength=880).pack(anchor='w',pady=(0,8))
         tools=ttk.Frame(self);tools.pack(fill='x',pady=(0,6))
         app.button(tools,'Project readiness…',self.readiness).pack(side='left')
         app.button(tools,'Edit original quests & dialogue…',self.original_records).pack(side='left',padx=6)
@@ -39,7 +39,7 @@ class NarrativePanel(ttk.Frame):
             f=ttk.Frame(self.tabs,padding=8);self.tabs.add(f,text=title)
             bar=ttk.Frame(f);bar.pack(side='bottom',fill='x',pady=(6,0))
             new=app.button(bar,'+ New '+labels[kind],lambda k=kind:self.new_quest() if k=='quests' else self.edit(k),style='Accent.TButton');new.pack(side='left')
-            edit=app.button(bar,'Edit objectives & rewards…' if kind=='quests' else 'Edit selected',lambda k=kind:self.edit_selected(k));edit.pack(side='left',padx=5)
+            edit=app.button(bar,'Quest details & rewards…' if kind=='quests' else 'Edit selected',lambda k=kind:self.edit_selected(k));edit.pack(side='left',padx=5)
             remove=app.button(bar,'Remove selected',lambda k=kind:self.remove(k));remove.pack(side='right')
             self.actions[kind]=(new,edit,remove)
             if kind=="topics":
@@ -49,12 +49,17 @@ class NarrativePanel(ttk.Frame):
                 ttk.Label(studio,text='Quest Studio',style='Title.TLabel').pack(anchor='w')
                 self.quest_summary=tk.StringVar(self);ttk.Label(studio,textvariable=self.quest_summary,style='Hint.TLabel',wraplength=750,justify='left').pack(anchor='w',fill='x',pady=(2,6))
                 actions=ttk.Frame(studio);actions.pack(fill='x')
-                self.stage_graph_button=app.button(actions,"Stage graph…",self.stage_graph);self.stage_graph_button.pack(side='left')
-                self.quest_dialogue_button=app.button(actions,"Dialogue graph…",lambda:self.open_graph('quests'));self.quest_dialogue_button.pack(side='left',padx=5)
+                self.stage_graph_button=app.button(actions,"Edit quest flow…",self.stage_graph);self.stage_graph_button.pack(side='left')
+                self.quest_dialogue_button=app.button(actions,"Edit conversations…",lambda:self.open_graph('quests'));self.quest_dialogue_button.pack(side='left',padx=5)
                 self.quest_advanced=ttk.Menubutton(actions,text='Advanced…');self.quest_advanced.pack(side='left',padx=5)
                 self.quest_advanced_menu=tk.Menu(self.quest_advanced,tearoff=False);self.quest_advanced.configure(menu=self.quest_advanced_menu)
                 self.quest_advanced_menu.add_command(label='Persistent script…',command=self.persistent_script)
                 self.quest_advanced_menu.add_command(label='Quest script diagnostics…',command=self.quest_scripts)
+                from ftt.narrative.quest_visuals import QuestDiagram
+                ttk.Label(studio,text='PLAYER JOURNEY • click a card to edit that step',style='Hint.TLabel').pack(anchor='w',pady=(7,2))
+                self.quest_preview=QuestDiagram(studio,on_select=self.stage_graph,height=116);self.quest_preview.pack(fill='x')
+                self._quest_preview_data=None
+                self.quest_path_status=tk.StringVar(self);ttk.Label(studio,textvariable=self.quest_path_status,style='Hint.TLabel',wraplength=760).pack(anchor='w',pady=(3,0))
             if kind=="npcs":
                 self.appearance_button=app.button(bar,'Edit appearance…',self.edit_appearance);self.appearance_button.pack(side='left',padx=5);app.tooltips.attach(self.appearance_button,'Open this independent project NPC in Character Workshop.')
                 self.event_button=app.button(bar,"NPC events…",self.edit_events);self.event_button.pack(side="left",padx=5)
@@ -105,11 +110,11 @@ class NarrativePanel(ttk.Frame):
         key=self.selected(kind);q,t=(key.split(":",1) if kind=="topics" and key else (key if kind=="quests" else None,None))
         from ftt.narrative.dialogue_graph_ui import DialogueGraph
         return DialogueGraph(self,q,t)
-    def stage_graph(self):
+    def stage_graph(self,step=None):
         key=self.selected("quests")
         if key in story_quests(state(self.app.world)):
             from ftt.narrative.quest_stage_graph_ui import StageGraph
-            return StageGraph(self,key)
+            return StageGraph(self,key,step=step)
     def persistent_script(self):
         key=self.selected("quests")
         if key:
@@ -148,7 +153,16 @@ class NarrativePanel(ttk.Frame):
                 from ftt.narrative.quest_rewards import payment
                 pay=payment(q,self.selected(kind));reward=f' · {pay[0]} XP / {pay[1]} caps completion reward' if pay is not None else ''
                 self.quest_summary.set(f"{q['name']} — {len(q['objectives'])} objectives · {len(q['stages'])} stages · {len(q['topics'])} dialogue options{reward}")
-            else:self.quest_summary.set('Select a quest to edit its objectives, stage graph, dialogue and scripts, or create a new quest from a template.')
+            else:self.quest_summary.set('Select a quest to see its player journey, or create one using a template.')
+            from ftt.narrative.quest_visuals import native_diagram
+            from ftt.narrative.quest_stage_graph import edges,warnings
+            key=self.selected(kind);preview=native_diagram(s,key) if q else None
+            if preview!=self._quest_preview_data or self._quest_preview_data is None:
+                self.quest_preview.show(preview);self._quest_preview_data=preview
+            if q:
+                es=edges(s,key);unknown=sum(e.source is None for e in es);ws=warnings(s,key)
+                self.quest_path_status.set(f'{len(es)-unknown} known connections • {unknown} with an unknown starting step • {len(ws)} review notes. Open Edit quest flow to inspect.' if ws or unknown else 'Known connections shown above. Playtest to verify the actual quest.')
+            else:self.quest_path_status.set('Arrows show detected connections, not the order of stage numbers.')
             from ftt.narrative.quest_actions import pending
             if self._pending_count is None:self._pending_count=len(pending(s))
             count_pending=self._pending_count
@@ -599,8 +613,8 @@ class EditDialog(EditorWindow):
         self.relation_panel=FactionRows(tabs,self.s,self.app.game_master,d.get('relations',[]),relations=True,exclude=self.key);tabs.add(self.relation_panel,text='Relationships')
     def quest(self):
         d=self.s['quests'].get(self.key,{})
-        self.field('edid','Quest Editor ID',d.get('edid','NVFMT_Quest'));self.field('name','Quest name',d.get('name',''));self.field('priority','Priority (0–100)',d.get('priority',50));self.flag('start','Start game enabled',d.get('start',True))
-        self.note('Select rows to edit them. Add or Update selected commits a row to this draft. Use Dialogue graph to connect quest actions.')
+        self.field('edid','Quest Editor ID',d.get('edid','NVFMT_Quest'));self.field('name','Quest name',d.get('name',''));self.field('priority','Priority (0–100)',d.get('priority',50));self.flag('start','Enable quest when game starts',d.get('start',True))
+        self.note('Objectives are the tasks shown in the Pip-Boy. Stages track progress behind the scenes. To control how the player moves between steps, use Edit quest flow. Add or Update selected saves a row in this draft.')
         from ftt.narrative.quest_rewards import summary,payment
         self.guided_payment=payment(d,self.key) if self.key else None
         if self.guided_payment is not None:
@@ -611,11 +625,11 @@ class EditDialog(EditorWindow):
         else:self.note(summary(d))
         from ftt.narrative.quest_rows_ui import QuestRows
         from ftt.narrative.quest_targets import marker_choices
-        for name,label in [('stages','Stages'),('objectives','Objectives')]:
+        for name,label in [('stages','Progress stages'),('objectives','Player objectives')]:
             ttk.Label(self.f,text=label).grid(row=self.row,column=0,sticky='nw',pady=3)
             widget=QuestRows(self.f,d.get(name,[]),name=='stages',marker_choices(self.s) if name=='objectives' else None);setattr(self,name+'_editor',widget);widget.grid(row=self.row,column=1,sticky='ew',pady=3);self.row+=1
             if name=='stages':
-                ttk.Button(self.f,text='Edit selected stage actions…',command=self.stage_actions).grid(row=self.row,column=1,sticky='w',pady=3);self.row+=1
+                ttk.Button(self.f,text='What happens at this stage…',command=self.stage_actions).grid(row=self.row,column=1,sticky='w',pady=3);self.row+=1
     def stage_actions(self):
         if not self.key:
             messagebox.showinfo('Stage actions','Save this new quest before authoring stage scripts.',parent=self);return
@@ -676,8 +690,11 @@ class EditDialog(EditorWindow):
                     (original_parts if override(d) else clone_parts)(self.templates[base],d,self.app.game_master)
                 if open_appearance and not editable(d):raise ValueError('Linked game actors are not new project NPCs. Open the original actor in Characters to edit it.')
                 old=s['npcs'].get(key,{})
-                for field in ('events','event_script_id','companion_slots'):
+                for field in ('events','event_script_id','companion_slots','cloned_voice'):
                     if field in old:d[field]=deepcopy(old[field])
+                if old.get('private_voice'):
+                    if d['base']!=old['base'] or d['clone']!=old['clone']:raise ValueError('Restore original game voice in Sound Studio before changing the character template.')
+                    d['private_voice']=deepcopy(old['private_voice'])
                 if old.get('inherited_voice'):
                     if not d['clone'] or d['base']!=old['base']:raise ValueError('Restore original voice lines in Sound Studio before changing the character template.')
                     d['inherited_voice']=deepcopy(old['inherited_voice'])

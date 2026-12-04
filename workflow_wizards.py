@@ -77,12 +77,9 @@ class TaskWizard(GuideWindow):
     pass
 
 def open_task(app,key,*,tutorial=False):
-    if not app.project:
-        # Do not discard an existing unnamed session containing edits. The Save
-        # dialog names that project; an untouched blank starts via New Project.
-        from ftt.projects.project_start import is_pristine
-        if is_pristine(app.world):return NewProjectDialog.open(app,key,tutorial=tutorial)
-        if not app.save():return None
+    # A project exists in memory from startup, even without a saved file.
+    # Content creation never changes project identity or forces a Save As.
+    # Only the explicit New Project action opens NewProjectDialog.
     if tutorial:
         old=getattr(app,'task_tutorial',None)
         if old is not None and old.winfo_exists():

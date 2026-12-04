@@ -45,13 +45,18 @@ def verify_engine(path,model_path=''):
     return exe
 
 
-def install_engine(model_path='',cancel=None,progress=None):
+def install_engine(model_path='',cancel=None,progress=None,repair=False):
+    from ai_runtime import operation
+    with operation():return _install_engine(model_path,cancel,progress,repair)
+
+def _install_engine(model_path='',cancel=None,progress=None,repair=False):
     """Download official portable package into per-user storage.
     Never overwrite an external executable or selected external model."""
     if model_path:model_pair(model_path)
     exe=managed_engine();folder=exe.parent;folder.mkdir(parents=True,exist_ok=True)
-    try:verify_engine(exe,model_path);return str(exe)
-    except ValueError:pass
+    if not repair:
+        try:verify_engine(exe,model_path);return str(exe)
+        except ValueError:pass
     url=download_url()
     check_cancel(cancel)
     with tempfile.TemporaryDirectory(prefix='nvf-upscale-install-',dir=folder) as temp:
@@ -63,6 +68,7 @@ def install_engine(model_path='',cancel=None,progress=None):
                 check_cancel(cancel);chunk=response.read(1024*1024)
                 if not chunk:break
                 total+=len(chunk)
+                if progress:progress(f'Downloading Real-ESRGAN: {total/1024**2:.0f} MiB')
                 if total>512*1024**2:raise ValueError('Unexpectedly large upscaler package')
                 out.write(chunk)
         staged=tmp/'staged';staged.mkdir();seen=set();expanded=0
@@ -93,6 +99,10 @@ def check_cancel(cancel):
     if cancel is not None and cancel.is_set():raise CancelledError('Upscaling canceled')
 
 def infer(image,exe,tile,cancel,model_path=''):
+    from ai_runtime import operation
+    with operation():return _infer(image,exe,tile,cancel,model_path)
+
+def _infer(image,exe,tile,cancel,model_path=''):
     check_cancel(cancel)
     with tempfile.TemporaryDirectory(prefix='nvfmt-ai-') as tmp:
         inp=Path(tmp)/'input.png';out=Path(tmp)/'output.png';log=Path(tmp)/'engine.log'
@@ -109,7 +119,8 @@ def infer(image,exe,tile,cancel,model_path=''):
                 except OSError:shutil.copyfile(source,destination)
         cmd=[str(exe),'-i',str(inp),'-o',str(out),'-n',MODEL,'-m','models' if model_path else str(model_dir),'-s','4','-t',str(tile),'-f','png','-j','1:1:1']
         with log.open('wb') as f:
-            proc=subprocess.Popen(cmd,cwd=str(cwd),stdout=f,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+            from rc_runtime import external_popen, external_environment
+            proc=external_popen(cmd,env=external_environment(),cwd=str(cwd),stdout=f,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
             try:
                 while proc.poll() is None:
                     check_cancel(cancel);time.sleep(.1)

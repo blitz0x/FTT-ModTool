@@ -1,0 +1,24 @@
+test_clean_ui_and_open_normal_without_project (test_launcher_cleanup.LauncherCleanup.test_clean_ui_and_open_normal_without_project) ... ok
+test_normal_launch_keeps_profile_files_and_clears_diagnostics (test_launcher_cleanup.LauncherCleanup.test_normal_launch_keeps_profile_files_and_clears_diagnostics) ... ok
+test_normal_launch_rejects_isolated_home_and_missing_exe (test_launcher_cleanup.LauncherCleanup.test_normal_launch_rejects_isolated_home_and_missing_exe) ... ok
+test_collision_and_game_guard (test_regular_install.RegularInstallTests.test_collision_and_game_guard) ... ok
+test_install_update_disable (test_regular_install.RegularInstallTests.test_install_update_disable) ... ok
+test_override (test_regular_install.RegularInstallTests.test_override) ... ok
+test_rollback_normal_update (test_regular_install.RegularInstallTests.test_rollback_normal_update) ... ok
+test_additional_mod_not_silently_activated (test_nvforever_playtest.DirectTests.test_additional_mod_not_silently_activated) ... ok
+test_foreign_home (test_nvforever_playtest.DirectTests.test_foreign_home) ... ok
+test_full_publish_launch_update (test_nvforever_playtest.DirectTests.test_full_publish_launch_update) ... ok
+test_full_resource_install_and_cleanup (test_nvforever_playtest.DirectTests.test_full_resource_install_and_cleanup) ... ok
+test_game_root_protection (test_nvforever_playtest.DirectTests.test_game_root_protection) ... ok
+test_modified_plugin (test_nvforever_playtest.DirectTests.test_modified_plugin) ... ok
+test_native_gui (test_nvforever_playtest.DirectTests.test_native_gui) ... ok
+test_process_guard_and_missing_exe (test_nvforever_playtest.DirectTests.test_process_guard_and_missing_exe) ... ok
+test_project_home_stability (test_nvforever_playtest.DirectTests.test_project_home_stability) ... ok
+test_game_folder_applied_after_successful_index (test_game_setup.SetupTests.test_game_folder_applied_after_successful_index) ... ok
+test_paths_and_discovery (test_game_setup.SetupTests.test_paths_and_discovery) ... ok
+test_shared_setup_cancel_and_apply (test_game_setup.SetupTests.test_shared_setup_cancel_and_apply) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.212s
+
+OK

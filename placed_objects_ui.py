@@ -26,7 +26,7 @@ class PlacedObjects:
         if reveal:self.reveal_primary()
     def render(self):
         q=self.query.get().casefold().strip();old=self.list.yview();self.visible=tuple((k,t) for k,t in self.rows if q in t.casefold());self.list.delete(0,'end')
-        for _,t in self.visible:self.list.insert('end',t)
+        if self.visible:self.list.insert('end',*(t for _,t in self.visible))
         self.select_keys(self.selected,self.primary);self.list.yview_moveto(old[0] if old else 0)
         self.update_count()
     def select_keys(self,keys,primary=None):

@@ -1,0 +1,21 @@
+test_close_during_stroke_is_blocked (test_preview99_height_control.HeightControl.test_close_during_stroke_is_blocked) ... ok
+test_hidden_saved_multiplier_is_normalized (test_preview99_height_control.HeightControl.test_hidden_saved_multiplier_is_normalized) ... ok
+test_label_and_reset (test_preview99_height_control.HeightControl.test_label_and_reset) ... ok
+test_npc_drawer (test_tool_drawers.DrawerTests.test_npc_drawer) ... ok
+test_terrain_toggle_and_shortcuts (test_tool_drawers.DrawerTests.test_terrain_toggle_and_shortcuts) ... ok
+test_doors_and_cross_world (test_location_workspace.IntegratedLocations.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_workspace.IntegratedLocations.test_embed_and_restore) ... ok
+test_empty_project (test_location_workspace.IntegratedLocations.test_empty_project) ... ok
+test_location_navigation_does_not_save (test_location_workspace.IntegratedLocations.test_location_navigation_does_not_save) ... ok
+test_declined_original_close_retains_tab (test_location_tabs.OriginalTabs.test_declined_original_close_retains_tab) ... ok
+test_original_restore_after_master_load (test_location_tabs.OriginalTabs.test_original_restore_after_master_load) ... ok
+test_actual_session_restart (test_location_tabs.Tabs.test_actual_session_restart) ... ok
+test_close_inactive_and_active (test_location_tabs.Tabs.test_close_inactive_and_active) ... ok
+test_cross_world_does_not_add_unrequested_exterior (test_location_tabs.Tabs.test_cross_world_does_not_add_unrequested_exterior) ... ok
+test_overflow_retains_tabs (test_location_tabs.Tabs.test_overflow_retains_tabs) ... ok
+test_per_project_restore_and_no_project_write (test_location_tabs.Tabs.test_per_project_restore_and_no_project_write) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 11.569s
+
+OK

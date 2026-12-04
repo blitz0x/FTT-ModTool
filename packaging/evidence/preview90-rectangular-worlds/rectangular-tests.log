@@ -1,0 +1,12 @@
+test_cross_world_allocation_expansion (test_rectangular_world.RectangularWorldTests.test_cross_world_allocation_expansion) ... ok
+test_dimensions_and_legacy (test_rectangular_world.RectangularWorldTests.test_dimensions_and_legacy) ... ok
+test_expand_axes_preserves_paint_roads_and_heights (test_rectangular_world.RectangularWorldTests.test_expand_axes_preserves_paint_roads_and_heights) ... ok
+test_export_exact_cells_and_nav (test_rectangular_world.RectangularWorldTests.test_export_exact_cells_and_nav) ... ok
+test_paint_water_navigation_and_placement_bounds (test_rectangular_world.RectangularWorldTests.test_paint_water_navigation_and_placement_bounds) ... ok
+test_rectangular_mesh_and_pick (test_rectangular_world.RectangularWorldTests.test_rectangular_mesh_and_pick) ... ok
+test_ui_creation_planner_expand_undo_redo (test_rectangular_world.RectangularWorldTests.test_ui_creation_planner_expand_undo_redo) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.264s
+
+OK

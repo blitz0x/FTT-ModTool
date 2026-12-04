@@ -85,6 +85,13 @@ def verify_archive(path, expected):
 
 def readme(report):
     m = report['package_manifest']
+    startup=report.get('new_game_startup')
+    extra=['This mod replaces New Game. NVForever currently selects the startup quest through profile settings.', 'If installing outside FTT ModTool, back up NVForever.ini and merge these keys into its existing [General] section:', '[General]', 'sCharGenQuest='+startup, 'sIntroMovie=', 'Restore the previous values when disabling or removing this mod. Do not combine multiple custom starts.', ''] if startup else []
+    dependencies=report.get('texture_pack_dependencies',[])
+    if dependencies:extra+=['Texture pack requirements (lowest to highest priority):', *dependencies, 'Install the original packs separately in this order, then place this project at higher resource priority than every listed pack. Only project edits are included in the ZIP.', '']
+    if report.get('voice_assets'):
+        from ftt.narrative.voice_rights import RIGHTS, SHARING, PROJECT_SHARING
+        extra += ['Custom dialogue audio — rights and disclosure', RIGHTS, SHARING, PROJECT_SHARING, '']
     return '\n'.join([
         'FTT ModTool — Mod distribution notes', '',
         'Plugin: '+m['plugin'], 'Created with FTT ModTool '+m['editor_version'],
@@ -95,6 +102,7 @@ def readme(report):
         'The editor, Python and GECK are not needed to install this ZIP.',
         'Use a disposable save/profile first. To remove, disable and uninstall the mod using the same manager.',
         'Removing a mod from an existing save can cause persistent changes; keep a pre-install save.', '',
+        *extra,
         'Structural and integrity checks passed; in-game compatibility is not certified.',
         'The author must review asset redistribution rights and document the tested NVForever build before sharing.',
         'See the companion report JSON for warnings, dependencies and member hashes.', '',

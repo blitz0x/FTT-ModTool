@@ -3,6 +3,8 @@
 No source reference IDs, linked-door data, inventories or scripts are copied.
 Destination placement runs through its existing validation/history pipeline.
 """
+from interiors import extent
+from world_capacity import MAX_EXTERIOR_OBJECTS
 from copy import copy, deepcopy
 import ctypes
 import struct
@@ -66,8 +68,8 @@ def snapshot(app,key):
         refs=deepcopy([*w.objects,*generated_exterior_objects(w)])
         for o in refs:o['offset']+=w.height(o['x'],o['y'])
         # Bounded terrain overview; objects retain exact transforms.
-        n=min(w.n-1,40); limit=w.size*4096; step=limit/n
-        v=[(x*step,y*step,w.height(x*step,y*step)) for y in range(n+1) for x in range(n+1)]
+        n=min(w.n-1,40); limit=w.size*4096; step=limit/n;step_y=w.extent[1]/n
+        v=[(x*step,y*step_y,w.height(x*step,y*step_y)) for y in range(n+1) for x in range(n+1)]
         f=[]
         for y in range(n):
             for x in range(n):
@@ -183,8 +185,8 @@ def group_objects(editor,anchor,kind):
         dx,dy,dz=rotate_vertex(tuple(v*scale for v in relative),z=delta)
         px,py,pz=x+dx,y+dy,z+dz
         if kind in ('exterior','interior'):
-            limit=app.world.size*4096 if kind=='exterior' else EXTENT
-            if not 0<=px<limit or not 0<=py<limit:raise ValueError('Arrangement extends outside the editable location.')
+            limit=app.world.size*4096 if kind=='exterior' else extent(editor.cell())
+            if not 0<=px<limit or not 0<=py<(app.world.extent[1] if kind=='exterior' else limit):raise ValueError('Arrangement extends outside the editable location.')
             if kind=='exterior':pz-=app.world.height(px,py)
         if not all(isfinite(v) for v in (px,py,pz)) or abs(pz)>(100000 if kind=='interior' else 1000000):raise ValueError('Arrangement elevation exceeds placement limits.')
         o=dict(src,x=px,y=py,offset=pz,angle=(src['angle']+delta)%360,scale=src['scale']*scale)
@@ -207,7 +209,7 @@ def place_group(editor,anchor,kind):
         editor.commit(label,objects=table,next_object=start+len(new));editor.sync_from_project();editor.select_many(tuple(-start-i for i in range(len(new))))
     else:
         target=app.world.objects if kind=='exterior' else editor.cell()['objects']
-        used={o['slot'] for o in target};free=[i for i in range(4096 if kind=='exterior' else MAX_OBJECTS) if i not in used]
+        used={o['slot'] for o in target};free=[i for i in range(MAX_EXTERIOR_OBJECTS if kind=='exterior' else MAX_OBJECTS) if i not in used]
         if len(new)>len(free):raise ValueError('Not enough object slots for this arrangement.')
         new=[dict(o,slot=s) for o,s in zip(new,free)]
         if kind=='exterior':
@@ -226,7 +228,7 @@ def group_overlay(editor,anchor,kind):
     c=editor.canvas
     for o in items[:512]:
         if kind=='exterior' and editor.mapbox:
-            a,b,s=editor.mapbox;limit=editor.world.size*4096;x,y=a+o['x']/limit*s,b+s-o['y']/limit*s
+            a,b,s=editor.mapbox;limit=editor.world.size*4096;x,y=a+o['x']/limit*s,b+s-o['y']/editor.world.extent[1]*s
         else:
             cam=editor.view.camera if kind=='exterior' else editor.camera
             z=o['offset']+(editor.world.height(o['x'],o['y']) if kind=='exterior' else 0);x,y=cam.project(o['x'],o['y'],z)[:2]
@@ -476,7 +478,7 @@ class ReferenceDock(tk.Frame):
         if self.loader is None:self.loader=ThreadPoolExecutor(max_workers=1,thread_name_prefix='ReferenceNIF')
         if self.load_library is None:
             from meshes import MeshLibrary
-            self.load_library=MeshLibrary(getattr(self.app.game_master,'data_dir',self.app.game_master.path.parent),self.app.world.variant_assets,self.app.world.pbr_materials)
+            self.load_library=MeshLibrary.for_project(getattr(self.app.game_master,'data_dir',self.app.game_master.path.parent),self.app.world)
     def request_terrain_textures(self):
         if self.render_mode!='Shaded' or self.terrain_loaded or self.load_job is not None or not self.terrain:return
         mesh=self.terrain[0]

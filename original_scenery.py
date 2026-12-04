@@ -30,6 +30,9 @@ def validate(w):
                 elif not 0<n<0x1000000:raise ValueError('Only safe base-game reference overrides are supported')
                 if not all(type(o.get(t)) in (int,float) and math.isfinite(o[t]) and abs(o[t])<1e8 for t in KEYS) or not .01<=o['scale']<=100:raise ValueError('Invalid scenery transform')
                 if type(o.get('disabled',False))!=bool:raise ValueError('Invalid scenery visibility')
+                if o.get('arrival_marker'):
+                    from ftt.gameplay.script_references import token,PREFIX
+                    if name!='objects' or o.get('disabled') or not token(o.get('script_uid')).startswith(PREFIX):raise ValueError('Invalid private arrival marker')
 
 def allocate(w):
     # Monotonic within the saved project, including deletions.
@@ -57,6 +60,10 @@ def contexts(w,m):
         if a.get('objects') or a.get('overrides') or a.get('environment') or a.get('landscape'):
             _,ss=sources(m,int(k))
             for _,ctx in ss:yield ctx
+            if a.get('grid') is not None and any(o.get('arrival_marker') for o in a.get('objects',{}).values()):
+                from original_locations import persistent_sources
+                _,_,ss=persistent_sources(m,int(k))
+                for _,ctx in ss:yield ctx
     from ftt.travel.original_home_links import links
     from original_locations import persistent_sources
     from ftt.travel.map_markers import active as active_markers
@@ -144,7 +151,7 @@ def merge_into(blob,w,m):
         if n>>24 not in lookup:raise ValueError('Missing original scenery master')
         return lookup[n>>24]<<24|n&0xffffff
     from ftt.travel.original_home_links import links,arrivals
-    from multiworld import STRIDE
+    from world_allocation import local_id
     from original_locations import ensure_persistent_cell
     from interiors import object_id,cell_id
     from core import PERSIST
@@ -172,10 +179,17 @@ def merge_into(blob,w,m):
             used.add(n);nextid=max(nextid,int(key)+1)
             parts=[('NAME',fid(local(o['base']))),('XSCL',P('<f',o['scale'])),('DATA',pose(o))]
             link=home_links.get((k,key))
-            if link:
+            if o.get('arrival_marker'):
+                from ftt.travel.map_markers import heading_base
+                if o['base']!=heading_base(m):raise ValueError('Invalid arrival marker base')
+                dest=ensure_persistent_cell(nodes,m,cid,lookup) if v[2] is not None else target
+                per=next((g for g in dest.children if isinstance(g,Group) and g.kind==8),None)
+                if per is None:per=Group(8,dest.label);dest.children.insert(0,per)
+                per.children.append(record('REFR',n,[('EDID',z(o['script_uid'])),*parts],PERSIST,cell.version))
+            elif link:
                 ws,room,inside,l=link
                 if any(m.entries.get(v['base']) is None or m.entries[v['base']].typ!='DOOR' for v in (o,inside)):raise ValueError('Home links require two doors.')
-                interior=(slot<<24)|((object_id(room,inside)&0xffffff)+ws*STRIDE);icell=(slot<<24)|((cell_id(room)&0xffffff)+ws*STRIDE)
+                interior=(slot<<24)|local_id(w,ws,object_id(room,inside)&0xffffff);icell=(slot<<24)|local_id(w,ws,cell_id(room)&0xffffff)
                 outside,arrival=arrivals(room,inside,l,o)
                 raw=take_record(nodes,interior)
                 if raw is None:raise ValueError('Home interior door missing from build.')
@@ -226,7 +240,11 @@ def commit_area(app,cid,label,objects=None,overrides=None,next_object=None,lands
     from original_locations import include
     w=app.world;before=deepcopy(w.original_areas);candidate=copy(w);candidate.original_areas=deepcopy(before)
     include(candidate,app.game_master,cid);a=candidate.original_areas[str(cid)]
-    if objects is not None:a['objects']=objects
+    if objects is not None:
+        from ftt.gameplay.script_references import require_not_targeted
+        old=a.get('objects',{})
+        require_not_targeted(w,[o for k,o in old.items() if o.get('script_uid') and (k not in objects or objects[k].get('script_uid')!=o['script_uid'])])
+        a['objects']=objects
     if overrides is not None:a['overrides']=overrides
     if next_object is not None:a['next_object']=next_object
     if landscape is not None:
@@ -258,7 +276,7 @@ def preview_transform(app,cid,old,out):
     data={k:out[k] for k in KEYS};data['disabled']=current.get('disabled',False);position(app.game_master,cid,data)
     area=app.world.original_areas[str(cid)];ref=current['ref']
     if ref<0:
-        table=deepcopy(area.get('objects',{}));table[str(-ref)]=dict(data,base=current['base']);return commit_area(app,cid,'Game Preview original object transform',objects=table)
+        table=deepcopy(area.get('objects',{}));table[str(-ref)]=dict(table[str(-ref)],**data,base=current['base']);return commit_area(app,cid,'Game Preview original object transform',objects=table)
     table=deepcopy(area.get('overrides',{}));source=baseline[ref]
     if all(abs(source.get(k,0)-data[k])<1e-5 for k in KEYS) and source.get('disabled',False)==data['disabled']:table.pop(str(ref),None)
     else:table[str(ref)]=data

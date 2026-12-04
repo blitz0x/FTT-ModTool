@@ -78,7 +78,11 @@ class ExpressionParser:
                 from ftt.narrative.persistent_quests import resolve
                 left=resolve(self.s,t,self.scope)
                 return self.infix(left,minimum)
-            key=lookup(self.take(),self.s);args=[]
+            name=self.take()
+            if cmd=="GetQuestCompleted" and name.casefold()=="vcg01":
+                left=["intro_completed"]
+                return self.infix(left,minimum)
+            key=lookup(name,self.s);args=[]
             if QUERIES[cmd][1]:
                 arg=self.take()
                 if not re.fullmatch(r'[0-9]{1,10}',arg):raise ValueError('Expected literal stage/objective index')
@@ -96,6 +100,7 @@ def expression_source(n,s,depth=0,budget=None,scope=None):
     if budget[0]<0 or depth>80 or not isinstance(n,list) or not n:raise ValueError('Invalid or oversized expression')
     def sub(x):return expression_source(x,s,depth+1,budget,scope)
     if n==['button_pressed']:return 'GetButtonPressed'
+    if n==['intro_completed']:return 'GetQuestCompleted VCG01'
     if n[0]=='project_record_query' and len(n)==3:
         return __import__('ftt.gameplay.script_record_calls', fromlist=["*"]).source(n[1],n[2],s,True)
     if n[0]=='reference_query':
@@ -134,6 +139,35 @@ def _row(row,s,compiler):
     from ftt.gameplay.native_gameplay_calls import KIND as CALL_KIND, source as call_source
     if kind==__import__('ftt.gameplay.script_record_calls', fromlist=["*"]).KIND:
         return __import__('ftt.gameplay.script_record_calls', fromlist=["*"]).emit(row,compiler)
+    if kind=='Stop vanilla opening quest':
+        from ftt.gameplay.alternate_start import OPENING_QUESTS
+        target=row.get('opening')
+        if set(row)!={'kind','opening'} or not isinstance(target,str) or target not in OPENING_QUESTS:raise ValueError('Choose VCG00 or VCG01.')
+        compiler.call('StopQuest',OPENING_QUESTS[target],[])
+        return 'StopQuest '+target
+    if kind=='Review SPECIAL attributes':
+        if set(row)!={'kind','points'} or type(row['points']) is not int or not 7<=row['points']<=70:raise ValueError('SPECIAL total must be 7–70.')
+        import struct
+        compiler.emit(0x1218,struct.pack('<Hci',1,b'n',row['points']))
+        return 'SetSPECIALPoints '+str(row['points'])
+    if kind=='Choose tagged skills':
+        if set(row)!={'kind','count'} or type(row['count']) is not int or not 1<=row['count']<=13:raise ValueError('Choose 1–13 tagged skills.')
+        import struct
+        compiler.emit(0x121A,struct.pack('<Hci',1,b'n',row['count']))
+        return 'SetTagSkills '+str(row['count'])
+    if kind=='Choose character traits':
+        if set(row)!={'kind'}:raise ValueError('Invalid character traits action')
+        compiler.emit(0x1268)
+        return 'ShowTraitMenu'
+    if kind=='Choose SPECIAL attributes':
+        if set(row)!={'kind','points'} or type(row['points']) is not int or not 7<=row['points']<=70:raise ValueError('SPECIAL total must be 7–70.')
+        import struct
+        compiler.emit(0x1245,struct.pack('<Hci',1,b'n',row['points']))
+        return 'ShowLoveTesterMenuParams '+str(row['points'])
+    if kind=='Enable player controls':
+        if set(row)!={'kind'}:raise ValueError('Invalid player controls action')
+        compiler.emit(0x1060)
+        return 'EnablePlayerControls'
     if kind=='Reference action':
         from reference_script import action
         subject=row.get('subject');prefix=''
@@ -219,6 +253,23 @@ def parse_source(text,s,scope=None,attached=False):
             from reference_script import ACTIONS,match
             if (formcmd:=__import__('ftt.gameplay.script_record_calls', fromlist=["*"]).match(head,False)):
                 row={'kind':__import__('ftt.gameplay.script_record_calls', fromlist=["*"]).KIND,'command':formcmd,'record':__import__('ftt.gameplay.script_record_calls', fromlist=["*"]).parse(formcmd,rest,s)}
+            elif low=='stopquest' and rest.upper() in ('VCG00','VCG01'):
+                row={'kind':'Stop vanilla opening quest','opening':rest.upper()}
+            elif low=='setspecialpoints':
+                if not rest.isdecimal() or not 7<=int(rest)<=70:raise ValueError('SPECIAL total must be 7–70.')
+                row={'kind':'Review SPECIAL attributes','points':int(rest)}
+            elif low=='settagskills':
+                if not rest.isdecimal() or not 1<=int(rest)<=13:raise ValueError('Choose 1–13 tagged skills.')
+                row={'kind':'Choose tagged skills','count':int(rest)}
+            elif low=='showtraitmenu':
+                if rest:raise ValueError('ShowTraitMenu takes no arguments.')
+                row={'kind':'Choose character traits'}
+            elif low=='showlovetestermenuparams':
+                if not rest.isdecimal() or not 7<=int(rest)<=70:raise ValueError('SPECIAL total must be 7–70.')
+                row={'kind':'Choose SPECIAL attributes','points':int(rest)}
+            elif low=='enableplayercontrols':
+                if rest.split() not in ([],['1']*7):raise ValueError('Use EnablePlayerControls without arguments to enable all controls.')
+                row={'kind':'Enable player controls'}
             elif low=='player.moveto':
                 from ftt.gameplay.script_references import token
                 args=rest.split()

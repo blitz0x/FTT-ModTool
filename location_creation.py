@@ -1,4 +1,5 @@
 """Shared project location creation dialog. No editor is opened until confirmed."""
+from world_capacity import MAX_WORLD_SIZE
 import tkinter as tk
 from tkinter import ttk
 from dark_dialogs import messagebox
@@ -28,7 +29,8 @@ class NewLocation(EditorWindow):
         self.transient(app);self.protocol('WM_DELETE_WINDOW',self.destroy)
         f=ttk.Frame(self,padding=16);f.pack(fill='both',expand=True)
         ttk.Label(f,text='Create an outdoor area' if exterior_only else 'Create a location',style='Title.TLabel').pack(anchor='w')
-        ttk.Label(f,text='Create a new landscape for your project.' if exterior_only else 'Add to the current project. Both location types publish together.',style='Hint.TLabel',wraplength=390).pack(anchor='w',pady=(3,10))
+        ttk.Label(f,text='Add a new outdoor area to the current project.' if exterior_only else 'Add to the current project. Both location types publish together.',style='Hint.TLabel',wraplength=390).pack(anchor='w',pady=(3,10))
+        ttk.Label(f,text='Project: '+(app.project.stem if app.project else 'Untitled (unsaved project)'),style='Hint.TLabel').pack(anchor='w',pady=(0,6))
         self.kind=tk.StringVar(self,value='Exterior' if exterior_only else default);self.name=tk.StringVar(self);self.edid=tk.StringVar(self);self.size=tk.StringVar(self,value='4');self.seed=tk.StringVar(self,value='42');self.relief=tk.StringVar(self,value='1000')
         self.types=ttk.Frame(f)
         if not exterior_only:
@@ -37,11 +39,11 @@ class NewLocation(EditorWindow):
         self.description=ttk.Label(f,style='Hint.TLabel',wraplength=390);self.description.pack(anchor='w',pady=(5,8))
         ttk.Label(f,text='Name shown in the game' if exterior_only else 'Display name').pack(anchor='w');self.name_entry=ttk.Entry(f,textvariable=self.name,width=42);self.name_entry.pack(fill='x',pady=(2,8))
         self.extra=ttk.Frame(f);self.parent_label=ttk.Label(f,style='Hint.TLabel',wraplength=390)
-        for i,(label,var) in enumerate(zip(('Editor ID','Size (1–16 cells per side)','Terrain seed','Relief (0–3000 units)'),(self.edid,self.size,self.seed,self.relief))):
+        for i,(label,var) in enumerate(zip(('Editor ID','Size (width x height, 1–64)','Terrain seed','Relief (0–3000 units)'),(self.edid,self.size,self.seed,self.relief))):
             ttk.Label(self.extra,text=label).grid(row=i,column=0,sticky='w',pady=4);ttk.Entry(self.extra,textvariable=var,width=20).grid(row=i,column=1,sticky='ew',padx=(8,0))
         self.extra.columnconfigure(1,weight=1)
         self.advanced_btn=ttk.Checkbutton(f,text='Advanced terrain and technical options',variable=self.advanced,command=self.toggle_advanced)
-        self.simple_size=ttk.Frame(f);ttk.Label(self.simple_size,text='Outdoor area size').pack(anchor='w');self.sizes={'Small (1 × 1 cell)':'1','Medium (4 × 4 cells)':'4','Large (8 × 8 cells)':'8'};self.simple_choice=tk.StringVar(self,value='Medium (4 × 4 cells)');self.size_combo=ttk.Combobox(self.simple_size,state='readonly',textvariable=self.simple_choice,values=list(self.sizes));self.size_combo.pack(fill='x');self.size_combo.bind('<<ComboboxSelected>>',self.choose_size)
+        self.simple_size=ttk.Frame(f);ttk.Label(self.simple_size,text='Outdoor area size').pack(anchor='w');self.sizes={'Small (1 × 1 cell)':'1','Medium (4 × 4 cells)':'4','Large (8 × 8 cells)':'8','Very large (16 × 16 cells)':'16','Expansive (32 × 32 cells)':'32','Regional (64 × 64 cells)':'64'};self.simple_choice=tk.StringVar(self,value='Medium (4 × 4 cells)');self.size_combo=ttk.Combobox(self.simple_size,state='readonly',textvariable=self.simple_choice,values=list(self.sizes));self.size_combo.pack(fill='x');self.size_combo.bind('<<ComboboxSelected>>',self.choose_size)
         self.cell_info=ttk.Frame(f)
         ttk.Label(self.cell_info,text='What is a cell?',style='Hint.TLabel').pack(anchor='w',pady=(7,2))
         ttk.Label(self.cell_info,text='A cell is one square section of the outdoor map. The game loads nearby sections as the player travels. You can build across their borders without noticing them.',style='Hint.TLabel',wraplength=390).pack(anchor='w')
@@ -78,13 +80,13 @@ class NewLocation(EditorWindow):
     def update_size_hint(self,*_):
         value=self.size.get()
         choice=next((label for label,n in self.sizes.items() if n==value),None)
-        self.simple_choice.set(choice or f'Custom ({value} × {value} cells)')
-        try:n=int(value)
-        except ValueError:n=0
-        if not 1<=n<=16:
-            self.size_hint.set('Choose between 1 and 16 cells along each side.');return
-        example='Good for a small camp.' if n==1 else 'Good for a settlement or several buildings.' if n<=4 else 'Good for a larger landscape or several connected areas.'
-        self.size_hint.set(f'{n} × {n} = {n*n} {"cell" if n==1 else "cells"} in total. {example} Larger areas take longer to generate and edit.')
+        self.simple_choice.set(choice or f'Custom ({value} cells)')
+        from world_capacity import parse_dimensions
+        try:n,m=parse_dimensions(value)
+        except ValueError:
+            self.size_hint.set('Choose between 1 and 64 cells along each side.');return
+        example='Good for a small camp.' if n*m==1 else 'Good for a settlement or several buildings.' if max(n,m)<=4 else 'Good for a larger landscape or several connected areas.'
+        self.size_hint.set(f'{n} × {m} = {n*m} {"cell" if n*m==1 else "cells"} in total. {example} Larger areas take longer to generate and edit.')
     def refresh_ground(self):
         entries,preferred=ground_materials(self.workspace.app.game_master)
         previous=self.ground_entries.get(self.ground_choice.get())
@@ -112,11 +114,25 @@ class NewLocation(EditorWindow):
             texture=self.ground_entries.get(self.ground_choice.get())
             if not texture:self.error_text.set('Select a base ground texture before creating an exterior.');return
         self.create_button.state(['disabled']);self.error_text.set('Creating location…');self.update_idletasks()
+        a=self.workspace.app;before=a.world;before_slot=before.world_slot;before_next=before.next_world_slot;before_interior_count=len(before.interiors)
         try:
-            if self.kind.get()=='Exterior':ok=self.workspace.create_exterior(name,self.edid.get().strip(),int(self.size.get()),int(self.seed.get()),int(self.relief.get()),texture=texture)
+            if self.kind.get()=='Exterior':
+                from world_capacity import parse_dimensions
+                width,height=parse_dimensions(self.size.get())
+                ok=self.workspace.create_exterior(name,self.edid.get().strip(),width,int(self.seed.get()),int(self.relief.get()),texture=texture,**({'size_y':height} if width!=height else {}))
             else:ok=self.workspace.create_interior(name)
-        except (ValueError,TypeError,KeyError) as exc:self.error_text.set(str(exc));return
-        finally:self.create_button.state(['!disabled'])
+        except Exception as exc:
+            from diagnostics import log
+            log.exception('Location creation failed: %s (%s)',name,self.kind.get())
+            # A viewport or UI failure can happen after the model was committed.
+            # Never invite a second Create click if the location already exists.
+            committed=(a.world.world_slot!=before_slot or a.world.next_world_slot!=before_next or len(a.world.interiors)!=before_interior_count)
+            if committed:
+                a.dirty=True;a.queue_project_autosave();a.status.set('Location was added, but opening it failed. Open it from Locations. '+str(exc));self.destroy();return
+            message=str(exc).strip() or type(exc).__name__
+            self.error_text.set(message if isinstance(exc,ValueError) else f'Could not create location: {message} ({type(exc).__name__}). Details are in Diagnostics.');return
+        finally:
+            if self.winfo_exists():self.create_button.state(['!disabled'])
         if not ok:self.error_text.set('Creation could not proceed. Check the editor status and try again.');return
         callback=self.on_created;self.destroy()
         if callback:callback()

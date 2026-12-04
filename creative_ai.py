@@ -5,6 +5,8 @@ from PIL import Image, ImageChops
 from preferences import settings_path
 from ai_upscale import check_cancel
 from creative_models import DEFAULT, family, source_for
+from ai_runtime import exclusive, ensure_venv
+from rc_runtime import external_popen
 
 MODEL='stable-diffusion-v1-5/stable-diffusion-v1-5'
 MODEL_URL='https://huggingface.co/'+MODEL
@@ -84,7 +86,7 @@ def run(args,cancel,progress=None,offline=False,token=None):
     else:
         env.pop('HF_HUB_OFFLINE',None);env.pop('TRANSFORMERS_OFFLINE',None)
     with tempfile.TemporaryDirectory(prefix='nvf-ai-log-') as temp, open(Path(temp)/'worker.log','w+b') as log, open(Path(temp)/'worker.log','rb') as reader:
-        proc=subprocess.Popen([str(a) for a in args],stdout=log,stderr=subprocess.STDOUT,env=env,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),start_new_session=os.name!='nt')
+        proc=external_popen([str(a) for a in args],stdout=log,stderr=subprocess.STDOUT,env=env,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),start_new_session=os.name!='nt')
         tail=''
         try:
             while True:
@@ -108,14 +110,13 @@ def run(args,cancel,progress=None,offline=False,token=None):
     return tail
 
 
-def install(backend,cancel=None,progress=None,model_path='',model_family=DEFAULT,token=None):
+@exclusive
+def install(backend,cancel=None,progress=None,model_path='',model_family=DEFAULT,token=None,repair=False):
     spec=family(model_family);source=model_source(model_path,model_family)
     if spec.flux and backend=='CPU only':raise ValueError('FLUX requires a compatible NVIDIA GPU in this release. Use SD 1.5 or SDXL for CPU mode.')
-    if not (3,10)<=sys.version_info[:2]<=(3,13):raise ValueError('Optional creative runtime requires 64-bit Python 3.10–3.13. Standard upscale is unaffected.')
-    if sys.maxsize<=2**32:raise ValueError('Creative AI requires 64-bit Python.')
     with LOCK:
         check_cancel(cancel);folder=runtime(backend);folder.mkdir(parents=True,exist_ok=True)
-        if ready(backend,model_path,model_family):return 'Selected creative model already prepared.'
+        if not repair and ready(backend,model_path,model_family):return 'Selected creative model already prepared.'
         # Existing model weights are not copied or downloaded again. Allow space
         # for the isolated dependencies and, for checkpoints, support components.
         needed=spec.disk_gib if not model_path else 6 if not runtime_ready(backend) else 2
@@ -124,13 +125,16 @@ def install(backend,cancel=None,progress=None,model_path='',model_family=DEFAULT
         def stage(message,args):
             if progress:progress(message)
             return run(args,cancel,progress,token=token) if token and WORKER in args else run(args,cancel,progress)
-        if not runtime_ready(backend):
-            if not py.is_file():
-                from rc_runtime import external_python
-                stage('Creating isolated Python environment…',[external_python(),'-m','venv',folder])
+        if repair or not runtime_ready(backend):
+            if repair:
+                from ai_management import safe_remove
+                safe_remove(folder);folder.mkdir(parents=True,exist_ok=True)
+            (folder/'ready.json').unlink(missing_ok=True)
+            ensure_venv(folder,lambda args:stage('Creating isolated Python environment…',args),cancel,progress)
             index='https://download.pytorch.org/whl/'+dict(zip(BACKENDS,('cu128','cu118','cpu')))[backend]
             stage('Downloading PyTorch runtime…',[py,'-m','pip','install','--no-cache-dir','torch==2.7.1','torchvision==0.22.1','--index-url',index])
             stage('Installing image generation libraries…',[py,'-m','pip','install','--no-cache-dir','diffusers==0.35.2','transformers==4.55.4','accelerate==1.10.1','huggingface-hub==0.34.4','safetensors>=0.5.3,<1','Pillow>=10,<13','numpy<2.3'])
+            stage('Checking image runtime…',[py,'-c','import torch, torchvision, diffusers, transformers; print(torch.__version__)'+('; assert torch.cuda.is_available(), "CUDA unavailable; select CPU mode or check NVIDIA driver"; torch.ones(1,device="cuda").cpu()' if backend!='CPU only' else '; assert torch.version.cuda is None')])
             (folder/'ready.json').write_text(json.dumps({'backend':backend}),encoding='utf-8')
         if spec.flux and not (folder/'flux-deps.json').is_file():
             stage('Installing FLUX tokenizer support…',[py,'-m','pip','install','--no-cache-dir','sentencepiece>=0.2,<1','protobuf>=4,<7'])
@@ -143,6 +147,7 @@ def install(backend,cancel=None,progress=None,model_path='',model_family=DEFAULT
         return 'Selected creative model ready for local generation.'
 
 
+@exclusive
 def generate(image,settings,cancel=None,progress=None,mask_image=None):
     backend=settings.creative_backend;model_family=settings.creative_family;spec=family(model_family)
     prepared=ready(backend,settings.creative_model,model_family)

@@ -1,0 +1,65 @@
+test_assignment_and_replace_all_ignores_search_filter (test_voice_clone.CloneStudioTests.test_assignment_and_replace_all_ignores_search_filter) ... ok
+test_batch_uses_existing_game_export_and_preserves_unsafe_originals (test_voice_clone.VoiceCloneTests.test_batch_uses_existing_game_export_and_preserves_unsafe_originals) ... ok
+test_filter_read_only_nonverbal_and_retained_outside_filter (test_voice_clone.VoiceCloneTests.test_filter_read_only_nonverbal_and_retained_outside_filter) ... ok
+test_registration_copies_one_sample_and_optional_transcript (test_voice_clone.VoiceCloneTests.test_registration_copies_one_sample_and_optional_transcript) ... ok
+test_subprocess_cancellation (test_voice_clone.VoiceCloneTests.test_subprocess_cancellation) ... ok
+test_worker_reuses_prompt_and_writes_individual_wavs (test_voice_clone.VoiceCloneTests.test_worker_reuses_prompt_and_writes_individual_wavs) ... STATUS:Loading Qwen3-TTS on Mock GPU…
+STATUS:Encoding the reference voice once…
+STATUS:Generating 1–4 of 5 lines…
+PROGRESS:4/5
+STATUS:Generating 5–5 of 5 lines…
+PROGRESS:5/5
+STATUS:Generated all requested lines.
+ok
+test_cancel_and_stale_recording (test_sound_studio.SoundStudioTests.test_cancel_and_stale_recording) ... ok
+test_inline_voice_and_studio (test_sound_studio.SoundStudioTests.test_inline_voice_and_studio) ... ok
+test_role_and_topic_update_guard (test_sound_studio.SoundStudioTests.test_role_and_topic_update_guard) ... ok
+test_buffer_order_and_limit (test_sound_studio.VoiceCaptureTests.test_buffer_order_and_limit) ... ok
+test_native_capture_mock (test_sound_studio.VoiceCaptureTests.test_native_capture_mock) ... ok
+test_pcm (test_sound_studio.VoiceCaptureTests.test_pcm) ... ok
+test_completion_rewards_and_no_double_grant (test_dialogue_voice.DialogueVoiceTests.test_completion_rewards_and_no_double_grant) ... ok
+test_edit_zero_reward_and_mo2_publish (test_dialogue_voice.DialogueVoiceTests.test_edit_zero_reward_and_mo2_publish) ... ok
+test_filename_and_invalid_import (test_dialogue_voice.DialogueVoiceTests.test_filename_and_invalid_import) ... ok
+test_import_export_preserves_recording_after_edit (test_dialogue_voice.DialogueVoiceTests.test_import_export_preserves_recording_after_edit) ... ok
+test_imported_lip_pair_and_cleanup (test_dialogue_voice.DialogueVoiceTests.test_imported_lip_pair_and_cleanup) ... ok
+test_authored_text_edit (test_inherited_voice.InheritedVoiceTests.test_authored_text_edit) ... ok
+test_catalogue_and_restore (test_inherited_voice.InheritedVoiceTests.test_catalogue_and_restore) ... ok
+test_nonverbal_catalogue (test_inherited_voice.InheritedVoiceTests.test_nonverbal_catalogue) ... ok
+test_scoped_publish_and_save (test_inherited_voice.InheritedVoiceTests.test_scoped_publish_and_save) ... ok
+test_two_actors_same_original (test_inherited_voice.InheritedVoiceTests.test_two_actors_same_original) ... ok
+test_generic_vs_unrelated_quest (test_voice_eligibility.VoiceEligibilityTests.test_generic_vs_unrelated_quest) ... ok
+test_or_groups_and_target_conditions (test_voice_eligibility.VoiceEligibilityTests.test_or_groups_and_target_conditions) ... ok
+test_original_actor_and_identity_race_sex_class (test_voice_eligibility.VoiceEligibilityTests.test_original_actor_and_identity_race_sex_class) ... ok
+test_preserve_hidden_saved_take (test_voice_eligibility.VoiceEligibilityTests.test_preserve_hidden_saved_take) ... ok
+test_quest_membership_and_actual_clone_faction (test_voice_eligibility.VoiceEligibilityTests.test_quest_membership_and_actual_clone_faction) ... ok
+test_voice_list_and_stage_conditions (test_voice_eligibility.VoiceEligibilityTests.test_voice_list_and_stage_conditions) ... ok
+test_cancel_and_advanced (test_npc_creation_wizard.CreationJourney.test_cancel_and_advanced) ... ok
+test_carried_items_editable_without_unlock (test_npc_creation_wizard.CreationJourney.test_carried_items_editable_without_unlock) ... ok
+test_general_npc_home_button (test_npc_creation_wizard.CreationJourney.test_general_npc_home_button) ... ok
+test_home_to_saved_character (test_npc_creation_wizard.CreationJourney.test_home_to_saved_character) ... ok
+test_merchant_direct (test_npc_creation_wizard.CreationJourney.test_merchant_direct) ... ok
+test_personality_explains_actual_settings (test_npc_creation_wizard.CreationJourney.test_personality_explains_actual_settings) ... ok
+test_project_picker_cancel_and_confirm (test_npc_creation_wizard.CreationJourney.test_project_picker_cancel_and_confirm) ... ok
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+test_accessibility_actions (test_narrative.NarrativeTests.test_accessibility_actions) ... ok
+test_existing_actor (test_narrative.NarrativeTests.test_existing_actor) ... ok
+test_export (test_narrative.NarrativeTests.test_export) ... ok
+test_interior_placement (test_narrative.NarrativeTests.test_interior_placement) ... ok
+test_reject_missing_speaker_and_atomic (test_narrative.NarrativeTests.test_reject_missing_speaker_and_atomic) ... ok
+test_switch_and_save (test_narrative.NarrativeTests.test_switch_and_save) ... ok
+test_ui_workflow (test_narrative.NarrativeTests.test_ui_workflow) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 9.014s
+
+OK

@@ -11,7 +11,7 @@ class GeneratedEntrances(ttk.Frame):
     def __init__(self,app,manager,parent):
         super().__init__(parent);self.app=app;self.manager=manager
         cell_slot=door_slot=None
-        self.cell_slot=cell_slot;self.door_slot=door_slot;self.loading=False;self.draft=False;self.drafts={};self.bounds_world=None;self.zoom=1.;self.cx=self.cy=app.world.size*2048.;self.pan=None;self.render_id=None;self.marker_positions=[];self.query=tk.StringVar(self);self.filter=tk.StringVar(self,value='All locations');self.summary=tk.StringVar(self);self.status=tk.StringVar(self);self.detail=tk.StringVar(self);self.values={k:tk.StringVar(self) for k in ('label','x','y','offset','angle','distance')}
+        self.cell_slot=cell_slot;self.door_slot=door_slot;self.loading=False;self.draft=False;self.drafts={};self.bounds_world=None;self.zoom=1.;self.cx,self.cy=(v/2 for v in app.world.extent);self.pan=None;self.render_id=None;self.marker_positions=[];self.query=tk.StringVar(self);self.filter=tk.StringVar(self,value='All locations');self.summary=tk.StringVar(self);self.status=tk.StringVar(self);self.detail=tk.StringVar(self);self.values={k:tk.StringVar(self) for k in ('label','x','y','offset','angle','distance')}
         header=ttk.Frame(self,padding=(12,8));header.pack(fill='x');ttk.Label(header,textvariable=self.summary,style='Hint.TLabel').pack(anchor='w');ttk.Label(header,text='Optional: generate an exterior door for an existing interior door. For two already placed doors, use Project doors.',style='Hint.TLabel',wraplength=800).pack(anchor='w')
         body=ttk.Panedwindow(self,orient='horizontal');body.pack(fill='both',expand=True,padx=10,pady=5)
         left=ttk.Frame(body,padding=5);right=ttk.Frame(body,padding=5);body.add(left,weight=2);body.add(right,weight=4)
@@ -74,7 +74,7 @@ class GeneratedEntrances(ttk.Frame):
         self.door_slot=new;self.load_fields()
     def load_fields(self):
         c,o=self.selected();self.loading=True;lim=self.app.world.size*4096;cam=self.app.view.camera
-        link=self.drafts.get((self.cell_slot,self.door_slot)) or (o.get('link') if o else None) or dict(label='',x=round(max(200,min(lim-200,cam.x)),2),y=round(max(200,min(lim-200,cam.y)),2),offset=0,angle=0,distance=160)
+        link=self.drafts.get((self.cell_slot,self.door_slot)) or (o.get('link') if o else None) or dict(label='',x=round(max(200,min(lim-200,cam.x)),2),y=round(max(200,min(self.app.world.extent[1]-200,cam.y)),2),offset=0,angle=0,distance=160)
         from ftt.travel.door_network import pairs
         paired=(self.cell_slot,self.door_slot) in pairs(self.app.world) or bool(o and o.get('original_home_link'))
         for key,var in self.values.items():var.set(str(link.get(key,'')) if o else '');self.entries[key].configure(state='normal' if o and not paired else 'disabled')
@@ -122,7 +122,7 @@ class GeneratedEntrances(ttk.Frame):
     def show_exterior(self):
         try:x,y=float(self.values['x'].get()),float(self.values['y'].get());lim=self.app.world.size*4096
         except ValueError:return
-        if not (0<=x<lim and 0<=y<lim):return
+        if not (0<=x<lim and 0<=y<self.app.world.extent[1]):return
         if self.app.locations.open((self.app.world.world_slot,-1)):
             self.app.focus(x,y);self.app.lift();self.app.canvas.focus_set()
     def copy_coc(self):
@@ -130,18 +130,18 @@ class GeneratedEntrances(ttk.Frame):
         if c:self.clipboard_clear();self.clipboard_append('coc '+c['edid']);self.status.set('Copied teleport command: coc '+c['edid'])
     def set_xy(self,x,y):
         if not self.selected()[1] or 'disabled' in self.apply_btn.state():return
-        lim=self.app.world.size*4096;self.values['x'].set(f'{max(0,min(lim-.01,x)):.2f}');self.values['y'].set(f'{max(0,min(lim-.01,y)):.2f}')
+        lim=self.app.world.size*4096;self.values['x'].set(f'{max(0,min(lim-.01,x)):.2f}');self.values['y'].set(f'{max(0,min(self.app.world.extent[1]-.01,y)):.2f}')
     def camera_center(self):self.set_xy(self.app.view.camera.x,self.app.view.camera.y);self.center()
     def selected_object(self):
         i=self.app.selected
         if i is None or not 0<=i<len(self.app.world.objects):self.status.set('Select an exterior object in World Builder first.');return
         o=self.app.world.objects[i];self.set_xy(o['x'],o['y']);self.center()
-    def fit(self):self.zoom=1.;self.cx=self.cy=self.app.world.size*2048.;self.schedule()
+    def fit(self):self.zoom=1.;self.cx,self.cy=(v/2 for v in self.app.world.extent);self.schedule()
     def center(self):
         try:x,y=float(self.values['x'].get()),float(self.values['y'].get())
         except ValueError:return
-        if math.isfinite(x) and math.isfinite(y):self.cx=x;self.cy=y;self.zoom=max(self.zoom,min(32,self.app.world.size*4));self.schedule()
-    def scale(self):return max(1,min(self.map.winfo_width(),self.map.winfo_height())-20)*self.zoom/(self.app.world.size*4096)
+        if math.isfinite(x) and math.isfinite(y):self.cx=x;self.cy=y;self.zoom=max(self.zoom,min(32,max(self.app.world.dimensions)*4));self.schedule()
+    def scale(self):return max(1,min(self.map.winfo_width(),self.map.winfo_height())-20)*self.zoom/(max(self.app.world.dimensions)*4096)
     def project(self,x,y):
         s=self.scale();return self.map.winfo_width()/2+(x-self.cx)*s,self.map.winfo_height()/2-(y-self.cy)*s
     def unproject(self,x,y):
@@ -173,13 +173,15 @@ class GeneratedEntrances(ttk.Frame):
             for c in self.previews.values():c.delete('all');c.create_text(8,8,text='Select a door and valid coordinates',anchor='nw',fill='#a5b2bf')
     def draw(self):
         self.draw_previews();self.render_id=None;m=self.map;w=self.app.world;lim=w.size*4096;m.delete('all');self.marker_positions=[];width=m.winfo_width();height=m.winfo_height();s=self.scale();a,b=self.unproject(0,height);d,e=self.unproject(width,0);step=max(128,math.ceil(14/s/128)*128)
-        if self.bounds_world is not w:self.bounds_world=w;self.bounds=(min(map(min,w.heights)),max(map(max,w.heights)))
+        if self.bounds_world is not w:self.bounds_world=w;self.bounds=__import__('paged_terrain').elevation_bounds(w.heights)
         lo,hi=self.bounds;span=max(1,hi-lo)
-        for y in range(max(0,int(b//step)*step),min(lim,int(e)+step),step):
+        for y in range(max(0,int(b//step)*step),min(w.extent[1],int(e)+step),step):
             for x in range(max(0,int(a//step)*step),min(lim,int(d)+step),step):
-                v=(w.height(x,y)/8-lo)/span;col='#%02x%02x%02x'%(int(65+100*v),int(80+95*v),int(66+65*v));px,py=self.project(x,y);qx,qy=self.project(min(lim,x+step),min(lim,y+step));m.create_rectangle(px,qy,qx+1,py+1,fill=col,outline='')
+                v=(w.height(x,y)/8-lo)/span;col='#%02x%02x%02x'%(int(65+100*v),int(80+95*v),int(66+65*v));px,py=self.project(x,y);qx,qy=self.project(min(lim,x+step),min(w.extent[1],y+step));m.create_rectangle(px,qy,qx+1,py+1,fill=col,outline='')
         for i in range(w.size+1):
-            x,y=self.project(i*4096,0);_,top=self.project(0,lim);left,_=self.project(0,0);right,_=self.project(lim,0);_,yy=self.project(0,i*4096);m.create_line(x,y,x,top,fill='#78857c',dash=(2,3));m.create_line(left,yy,right,yy,fill='#78857c',dash=(2,3))
+            x,y=self.project(i*4096,0);_,top=self.project(0,w.extent[1]);m.create_line(x,y,x,top,fill='#78857c',dash=(2,3))
+        for i in range(w.height_cells+1):
+            left,_=self.project(0,0);right,_=self.project(lim,0);_,yy=self.project(0,i*4096);m.create_line(left,yy,right,yy,fill='#78857c',dash=(2,3))
         for o in w.objects:
             x,y=self.project(o['x'],o['y'])
             if 0<=x<=width and 0<=y<=height:m.create_rectangle(x-2,y-2,x+2,y+2,fill='#e2e3dc',outline='')
@@ -190,7 +192,7 @@ class GeneratedEntrances(ttk.Frame):
         if self.selected()[1]:
             try:x,y,angle,dist,off=(float(self.values[k].get()) for k in ('x','y','angle','distance','offset'))
             except ValueError:return
-            if all(map(math.isfinite,(x,y,angle,dist,off))) and 0<=x<lim and 0<=y<lim and 16<=dist<=2048:
+            if all(map(math.isfinite,(x,y,angle,dist,off))) and 0<=x<lim and 0<=y<self.app.world.extent[1] and 16<=dist<=2048:
                 from ftt.travel.landing_visual import transform,draw_marker
                 px,py=self.project(x,y);door=(x,y,w.height(x,y)+off,angle);arr=transform(*door,-dist if self.reverse['outside'].get() else dist,180 if self.turn['outside'].get() else 0);draw_marker(m,lambda x,y,z:self.project(x,y),door,arr,label='');m.create_oval(px-8,py-8,px+8,py+8,outline='#8ee5b2',width=2);m.create_text(px+11,py+12,text='Proposed' if self.draft else 'Selected',anchor='w',fill='#b6f4d0')
         m.create_text(10,10,text=f'N ↑   {self.zoom:.1f}×  ·  Purple: saved  ·  Green: selected',anchor='nw',fill=FG)

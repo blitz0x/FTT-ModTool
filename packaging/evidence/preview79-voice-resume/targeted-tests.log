@@ -1,0 +1,16 @@
+........DEVICE:Mock GPU
+STATUS:Loading Qwen3-TTS on Mock GPU…
+STATUS:Encoding the reference voice once…
+STATUS:Generating line(s) 1, 2, 3, 4 of 5: Line 0
+PROGRESS:1/5
+PROGRESS:2/5
+PROGRESS:3/5
+PROGRESS:4/5
+STATUS:Generating line(s) 5 of 5: Line 4
+PROGRESS:5/5
+STATUS:Generated all requested lines.
+.........................................
+----------------------------------------------------------------------
+Ran 49 tests in 4.889s
+
+OK

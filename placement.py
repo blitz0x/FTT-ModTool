@@ -91,12 +91,12 @@ def exterior_snap(world,obj,x,y,bounds_for,grid,edge,axis_lock=None,*,absolute_z
     """
     from ftt.construction.interior_snap import snap_position
     limit=world.size*4096-1e-4
-    def clamp(v):return max(0.,min(limit,v))
-    x,y=clamp(x),clamp(y)
+    def clamp(v,axis=0):return max(0.,min(world.extent[axis]-1e-4,v))
+    x,y=clamp(x),clamp(y,1)
     if not edge:
         from ftt.construction.construction import snapped
-        return tuple(clamp(snapped(v,grid)) if axis_lock in (None,i) else v for i,v in enumerate((x,y)))+(None,)
+        return tuple(clamp(snapped(v,grid),i) if axis_lock in (None,i) else v for i,v in enumerate((x,y)))+(None,)
     source=dict(obj,offset=world.height(x,y)+obj['offset'] if absolute_z is None else absolute_z)
     neighbors=tuple(dict(o,offset=world.height(o['x'],o['y'])+o['offset']) for o in world.objects if o['slot']!=obj.get('slot') and bounds_for(o['base']) is not None)
-    px,py,target=snap_position(source,x,y,neighbors,bounds_for,grid,edge,axis_lock,unbounded=True,extent=world.size*4096)
-    return clamp(px),clamp(py),target
+    px,py,target=snap_position(source,x,y,neighbors,bounds_for,grid,edge,axis_lock,unbounded=True,extent=max(world.extent))
+    return clamp(px),clamp(py,1),target

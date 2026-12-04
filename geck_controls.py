@@ -13,7 +13,8 @@ from brush_slider import BrushSlider
 from types import SimpleNamespace
 
 OBJECT_TOOLS={'Select','Move','Rotate','Scale'}
-TERRAIN_TOOLS={'Raise','Lower','Flatten','Smooth','Paint','Erase'}
+from terrain_sculpt import BRUSH_TOOLS
+TERRAIN_TOOLS=set(BRUSH_TOOLS)
 HELP='''GECK controls (focus the world viewport)\nShift + mouse: orbit camera\nSpace + mouse / middle drag: pan\nWheel / hold V + mouse: zoom\nLeft drag object in Select: move\nHold X/Y/Z while dragging: constrain movement or rotation\nRight drag with selection: rotate; without selection: orbit\nHold S + left drag: scale\nCtrl+click: multi-select\nC: focus selection    T: toggle top view\nEsc: deselect    F: snap origins to terrain    G: raise 1 unit\nQ: grid snap    Ctrl+Q: angle snap    Wireframe: use Scene toolbar\nH: switch landscape tools / Select\nWASD / arrows: move; Shift: faster; Page Up/Down: raise/lower camera\nCtrl+S: save    Ctrl+D: duplicate (offset)\nDelete: delete    Ctrl+Z: undo    Ctrl+Y: redo\nNumber keys 1–5: Select, Move, Rotate, Scale, Place. F1: all shared shortcuts.
 Existing toolbar tools and gizmos remain available.\nSwitch to Classic controls to retain right-drag camera orbit.'''
 

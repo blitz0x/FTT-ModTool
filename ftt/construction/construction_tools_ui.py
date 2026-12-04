@@ -95,7 +95,7 @@ def overlay(editor):
     if not ps or (not use_bounds and len(ps)<2):return
     if k=='exterior' and editor.mapbox:
         x,y,s=editor.mapbox;limit=editor.world.size*4096
-        project=lambda p:(x+p[0]/limit*s,y+s-p[1]/limit*s)
+        project=lambda p:(x+p[0]/limit*s,y+s-p[1]/editor.world.extent[1]*s)
     else:
         cam=editor.view.camera if k=='exterior' else editor.camera
         project=lambda p:cam.project(*p)[:2]

@@ -1,0 +1,12 @@
+test_opengl_region_preserves_pick_indices (test_regional_view.RegionalViewTests.test_opengl_region_preserves_pick_indices) ... ok
+test_gpu_view_gallery_and_selection (test_gpu.GalleryGUI.test_gpu_view_gallery_and_selection) ... ok
+test_material_reference_and_uv (test_gpu.Materials.test_material_reference_and_uv) ... ok
+test_texture_archive_and_loose_override (test_gpu.Materials.test_texture_archive_and_loose_override) ... ok
+test_depth_and_pick (test_gpu.OpenGLTests.test_depth_and_pick) ... ok
+test_textured_render_and_thumbnail (test_gpu.OpenGLTests.test_textured_render_and_thumbnail) ... ok
+test_untextured_toggle (test_gpu.OpenGLTests.test_untextured_toggle) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.772s
+
+OK

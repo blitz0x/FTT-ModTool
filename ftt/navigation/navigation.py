@@ -2,6 +2,7 @@
 Generated meshes use a conservative grid; manual planar refinements retain the
 cell perimeter. No NAVI finalization or verified runtime pathfinding.
 """
+from world_capacity import terrain_cell_id, terrain_nav_id
 import math, struct
 from collections import defaultdict
 STEP=256; N=16; MAX_SLOPE=75
@@ -17,8 +18,8 @@ def edit_triangle(tile,half,state):
 def triangle_count(tiles):return sum(bool(a)+bool(b) for a,b in map(triangle_states,tiles))
 
 def key(x,y):return f'{x},{y}'
-def nav_id(x,y):return 0x01030000+y*16+x
-def cell_id(x,y):return 0x01001000+2*(y*16+x)
+nav_id=terrain_nav_id
+cell_id=terrain_cell_id
 def validate(world):
     n=world.navigation
     if not isinstance(n,dict) or set(n)-{'cells','export','manual','door_links','spatial_grid','sources'}:raise ValueError('Invalid navigation settings')
@@ -26,11 +27,11 @@ def validate(world):
     if type(n.get('door_links',False)) is not bool:raise ValueError('Invalid navigation door export option')
     if type(n.get('export',False)) is not bool:raise ValueError('Invalid navigation export option')
     cells=n.get('cells',{})
-    if not isinstance(cells,dict) or len(cells)>world.size**2:raise ValueError('Invalid navigation cells')
+    if not isinstance(cells,dict) or len(cells)>(world.size*world.height_cells):raise ValueError('Invalid navigation cells')
     for k,v in cells.items():
         try:x,y=map(int,k.split(','))
         except (ValueError,AttributeError):raise ValueError('Invalid navigation cell key')
-        if k!=key(x,y) or not(0<=x<world.size and 0<=y<world.size) or not isinstance(v,list) or len(v)!=N*N or any(type(i) is not int or not 0<=i<len(TILE_STATES) for i in v):raise ValueError('Invalid navigation tile data')
+        if k!=key(x,y) or not(0<=x<world.size and 0<=y<world.height_cells) or not isinstance(v,list) or len(v)!=N*N or any(type(i) is not int or not 0<=i<len(TILE_STATES) for i in v):raise ValueError('Invalid navigation tile data')
     sources=n.get('sources',{})
     if not isinstance(sources,dict) or not set(sources)<=set(cells) or any(not isinstance(v,str) or len(v)!=64 or any(c not in '0123456789abcdef' for c in v) for v in sources.values()):raise ValueError('Invalid navigation generation provenance')
     manual=n.get('manual',{})
@@ -48,6 +49,8 @@ def scene_signature(world):
     """
     import hashlib,json
     data={k:getattr(world,k) for k in ('size','heights','objects','water','route','extra_gates','arrival','interiors','door_links')}
+    if world.size_y is not None and world.size_y!=world.size:data['size_y']=world.size_y
+    data['objects']=[o for o in data['objects'] if not o.get('arrival_marker')]
     # Interior navigation or unrelated appearance changes are not exterior geometry.
     data['interiors']=[{'slot':c['slot'],'links':[(o['slot'],o.get('link')) for o in c['objects'] if o.get('link')]} for c in world.interiors]
     digest=hashlib.sha256()
@@ -75,10 +78,11 @@ def authored_count(n,cx,cy):
     return triangle_count(n.get('cells',{}).get(k,()))
 
 def generate_cell(world,cx,cy,slope=35,clearance=128,avoid_water=True):
+    if not (0<=cx<world.size and 0<=cy<world.height_cells):raise ValueError('Navigation cell outside worldspace')
     if not 0<=slope<=MAX_SLOPE or not 0<=clearance<=2048:raise ValueError('Invalid slope or clearance')
     limit=math.tan(math.radians(slope))*128
     wet=world.water.get(key(cx,cy)) if avoid_water else None
-    obstacles=[(o['x'],o['y'],clearance*max(1.,o.get('scale',1.))) for o in world.objects if cx*4096-clearance*10<=o['x']<=(cx+1)*4096+clearance*10 and cy*4096-clearance*10<=o['y']<=(cy+1)*4096+clearance*10] if clearance else []
+    obstacles=[(o['x'],o['y'],clearance*max(1.,o.get('scale',1.))) for o in world.objects if not o.get('arrival_marker') and cx*4096-clearance*10<=o['x']<=(cx+1)*4096+clearance*10 and cy*4096-clearance*10<=o['y']<=(cy+1)*4096+clearance*10] if clearance else []
     result=[]
     for j in range(N):
         for i in range(N):

@@ -21,7 +21,7 @@ def category(master,base):
         return interior_category(entry)
 
 
-def fit_piece(obj, neighbors, bounds_for, category_for, tolerance=32):
+def fit_piece(obj, neighbors, bounds_for, category_for, tolerance=32, *, extent=8192):
     """Return a fitted copy and supporting slot, or an unchanged copy.
 
     Same-class tile edges and panel ends magnetize; wall/door bottoms can
@@ -81,13 +81,12 @@ def fit_piece(obj, neighbors, bounds_for, category_for, tolerance=32):
         if best is None or rank<best[0]:best=(rank,p,n['slot'])
     if best:
         _,p,target=best
-        from interiors import EXTENT
-        if 0<=p[0]<EXTENT and 0<=p[1]<EXTENT and abs(p[2])<=100000:
+        if 0<=p[0]<extent and 0<=p[1]<extent and abs(p[2])<=100000:
             out.update(zip(('x','y','offset'),p));return out,target
     return out,None
 
 
-def fit_assembly(anchor, items, neighbors, bounds_for, category_for, tolerance=32):
+def fit_assembly(anchor, items, neighbors, bounds_for, category_for, tolerance=32, *, extent=8192):
     """Join a single-level prefab to an existing floor without deforming it."""
     floors=[];heights=[]
     for item in items:
@@ -99,7 +98,7 @@ def fit_assembly(anchor, items, neighbors, bounds_for, category_for, tolerance=3
     # Actual tile edges, not a potentially misleading L-shaped envelope.
     best=None
     for item in floors:
-        fitted,slot=fit_piece(item,neighbors,bounds_for,category_for,tolerance)
+        fitted,slot=fit_piece(item,neighbors,bounds_for,category_for,tolerance,extent=extent)
         if slot is None:continue
         d=tuple(fitted[k]-item[k] for k in ('x','y','offset'))
         rank=(sum(v*v for v in d),slot)

@@ -34,4 +34,4 @@ def implicit_exclusions(world):
 def is_pristine(world):
     from narrative import populated
     return (world.draft_anchor and world.name=='Untitled project' and not world.other_worlds and not world.interiors and not world.objects
-            and not populated(world) and not any(getattr(world,k) for k in ('project_characters','shared_bodies','original_areas','record_registry','custom_records','variant_assets','global_textures','pbr_materials')))
+            and not populated(world) and not any(getattr(world,k) for k in ('project_characters','shared_bodies','original_areas','record_registry','custom_records','variant_assets','global_textures','texture_packs','pbr_materials')))

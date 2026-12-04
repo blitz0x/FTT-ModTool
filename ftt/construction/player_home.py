@@ -1,4 +1,5 @@
 """Draft-only player home construction in a project-owned exterior."""
+from world_capacity import MAX_EXTERIOR_OBJECTS
 import math,re
 from copy import deepcopy
 from asset_browser import helper
@@ -35,12 +36,12 @@ def placement_scale(pose):
     if not math.isfinite(scale) or not .01<=scale<=10:raise ValueError('Scale must be between 0.01 and 10.')
     return scale
 
-def transform(base,pose,world=None):
+def transform(base,pose,world=None,*,interior_extent=8192):
     x,y,z,angle=(float(pose[k]) for k in ('x','y','offset','angle'))
     scale=placement_scale(pose)
     if not all(map(math.isfinite,(x,y,z,angle))):raise ValueError('Choose a valid position.')
-    limit=world.size*4096 if world else 8192
-    if not (0<=x<limit and 0<=y<limit):raise ValueError('Keep the object inside the selected location.')
+    limit=world.size*4096 if world else interior_extent
+    if not (0<=x<limit and 0<=y<(world.extent[1] if world else limit)):raise ValueError('Keep the object inside the selected location.')
     return dict(base=base,x=x,y=y,offset=z-(world.height(x,y) if world else 0),angle=angle%360,scale=scale,angle_x=0.,angle_y=0.)
 
 
@@ -76,11 +77,14 @@ def build_home(source,master,slot,name,house,door,layout,inside_slot=None,inside
     if not is_door(master,door):raise ValueError('Choose a travel entrance, not a local interactive door.')
     if any(c['name'].casefold()==name.casefold() for w in worlds(candidate).values() for c in w.interiors):raise ValueError('An indoor area already uses that name.')
     c=new_cell(candidate,name);c.update(objects=deepcopy(layout.objects),spawn=list(layout.spawn),ambient=layout.ambient)
+    from interiors import expand,required_extent
+    expand(c,required_extent(c['objects'],c['spawn']))
     if original_cell is None:
-        for o in (house,door):candidate.objects.append(dict(o,slot=free_slot(candidate.objects,4096)))
+        for o in (house,door):candidate.objects.append(dict(o,slot=free_slot(candidate.objects,MAX_EXTERIOR_OBJECTS)))
         exterior_door=candidate.objects[-1]
     if inside_new is not None:
         inside_slot=free_slot(c['objects'],MAX_OBJECTS);c['objects'].append(dict(inside_new,slot=inside_slot))
+        expand(c,max(c.get('extent',8192),required_extent(c['objects'],c['spawn'])))
     inside=next((o for o in c['objects'] if o['slot']==inside_slot),None)
     if not is_door(master,inside):raise ValueError('Choose a door inside the home.')
     c['objects']=home_interior_objects(master,c['objects'],inside_slot,remove_extra_doors)

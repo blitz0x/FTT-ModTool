@@ -149,6 +149,8 @@ def run_project_check(owner, app, label, check):
     from time import perf_counter
     from hitch_monitor import monitor
     start=perf_counter()
+    from world_allocation import ensure
+    ensure(app.world)
     frozen=World(**clone_world(app.world.__dict__))
     master=app.game_master
     monitor.record('Detach verification snapshot',perf_counter()-start)

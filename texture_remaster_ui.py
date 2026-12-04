@@ -83,7 +83,7 @@ class RemasterDialog(EditorWindow):
         ttk.Label(guide,text='Examples: "more realistic burned flesh", "grittier wasteland skin", "sharper cloth weave"',style='Hint.TLabel').pack(anchor='w')
 
         local=ttk.Frame(self.creative_options);local.pack(fill='x',pady=(0,4))
-        prefs=read_settings(self.prefs);backend=prefs.get('creative_backend',BACKENDS[0]);profile=prefs.get('creative_profile','Auto')
+        prefs=read_settings(self.prefs);backend=prefs.get('creative_backend',BACKENDS[0]);profile=prefs.get('creative_profile','Auto');self._backend_detected=prefs.get('creative_backend') in BACKENDS
         self.creative_backend=tk.StringVar(self,value=backend if backend in BACKENDS else BACKENDS[0]);self.creative_profile=tk.StringVar(self,value=profile if profile in PROFILES else 'Auto')
         ttk.Label(local,text='Creative engine').pack(side='left');self.backend_box=ttk.Combobox(local,textvariable=self.creative_backend,values=BACKENDS,width=19,state='readonly');self.backend_box.pack(side='left',padx=4)
         self.profile_box=ttk.Combobox(local,textvariable=self.creative_profile,values=PROFILES,width=16,state='readonly');self.profile_box.pack(side='left',padx=4)
@@ -284,7 +284,7 @@ class RemasterDialog(EditorWindow):
         if self.job:return
         if not messagebox.askyesno('Optional upscaler',NOTICE+'\n\n'+UPSCALE_NOTE+'\n\nDownload the official Real-ESRGAN portable package into ModTool user storage? Existing external models will not be overwritten. The portable archive includes default models, but only required files are extracted.',parent=self):return
         self.cancel_event=Event();self.messages=SimpleQueue();self.status.set('Installing upscaler…')
-        self.job=self.executor.submit(install_engine,self.upscale_model.get(),self.cancel_event,self.messages.put)
+        self.job=self.executor.submit(install_engine,self.upscale_model.get(),self.cancel_event,self.messages.put,repair=resume is None)
         self.job=track_future(self,'Installing optional upscaler…',self.job);self.sync_controls();self.timer=self.after(100,lambda:self.finish_install(True,resume))
 
     def variation(self):
@@ -292,17 +292,33 @@ class RemasterDialog(EditorWindow):
         self.seed=(self.seed+1)%2147483647;self.queue_preferences('seed');self.changed()
 
     def hardware_changed(self,*_):
+        self._backend_detected=True
         try:update_settings(self.prefs,creative_backend=self.creative_backend.get(),creative_profile=self.creative_profile.get())
         except OSError:pass
         self.changed()
 
     def install_model(self,resume=None):
         if self.job:return
+        if not self._backend_detected:
+            # Hardware probing occurs only after a creative setup request, not at launch.
+            from ai_runtime import creative_backend
+            self.cancel_event=Event();self.status.set('Detecting compatible GPU runtime…');self.job=self.executor.submit(creative_backend);self.sync_controls()
+            def detected():
+                if not self.job.done():self.timer=self.after(100,detected);return
+                job=self.job;self.job=None;self.timer=None
+                if self.cancel_event.is_set():self.sync_controls();self.status.set('Setup canceled.');return
+                try:backend=dict(cu128=BACKENDS[0],cu118=BACKENDS[1],cpu=BACKENDS[2])[job.result()]
+                except Exception as exc:
+                    self.sync_controls();self.status.set('GPU setup unavailable. Select CPU only explicitly if desired.');messagebox.showerror('Creative AI',str(exc),parent=self);return
+                self._backend_detected=True;self.creative_backend.set(backend);self.sync_controls();self.install_model(resume)
+            self.timer=self.after(100,detected);return
         backend=self.creative_backend.get()
         path=self.creative_model.get()
         name=self.creative_family.get();spec=family(name)
         if spec.flux and backend=='CPU only':messagebox.showerror('Creative AI','FLUX requires a BF16-capable NVIDIA GPU. Use SD 1.5 or SDXL for CPU mode.',parent=self);return
         detail=(f'Use existing {name} model: {path}\nInstall missing runtime and support files. Verify your model license.' if path else f'Install {name} and missing {backend} runtime. Allow at least {spec.disk_gib} GiB free space. Model license: {spec.url}.')
+        detail+=f'\nSelected hardware backend: {backend}. Private Python is installed automatically if needed.'
+        if backend=='CPU only':detail+=' CPU generation can be very slow.'
         if spec.gated:detail+='\nFLUX.1 dev weights have non-commercial license terms; review them before use. High system RAM and VRAM recommended.'
         try:model_source(path,name)
         except (ValueError,OSError) as exc:
@@ -313,8 +329,9 @@ class RemasterDialog(EditorWindow):
         if spec.gated and not path:
             token=simpledialog.askstring('Hugging Face access','Accept the model license at '+spec.url+' first. Enter a Hugging Face read token (used only for this installation, never saved by ModTool).',show='*',parent=self)
             if not token:return
+        update_settings(self.prefs,creative_backend=backend)
         self.cancel_event=Event();self.messages=SimpleQueue();self.status.set('Installing optional model…')
-        self.job=self.executor.submit(install,backend,self.cancel_event,self.messages.put,path,name,token);self.job=track_future(self,'Installing optional creative AI…',self.job)
+        self.job=self.executor.submit(install,backend,self.cancel_event,self.messages.put,path,name,token,repair=resume is None and ready(backend,path,name));self.job=track_future(self,'Installing optional creative AI…',self.job)
         self.sync_controls();self.timer=self.after(100,lambda:self.finish_install(False,resume))
 
     def finish_install(self,upscale=False,resume=None):
@@ -410,10 +427,10 @@ class RemasterDialog(EditorWindow):
         self.creative_location.set(self.creative_model.get() or str(ROOT/'models'/'hub'/('models--'+spec.repo.replace('/','--'))))
         self.upscale_location.set(self.upscale_model.get() or str(Path(self.engine.get()).parent/'models'/f'{UPSCALE_MODEL}.param'))
         for b in self.model_buttons:b.state(['disabled'] if busy else ['!disabled'])
-        self.upscale_install.state(['disabled'] if busy or engine_ready else ['!disabled'])
+        self.upscale_install.configure(text='Repair optional upscaler…' if engine_ready else 'Install optional upscaler…');self.upscale_install.state(['disabled'] if busy else ['!disabled'])
         self.backend_box.configure(state='readonly' if creative and not busy else 'disabled');self.profile_box.configure(state='readonly' if creative and not busy and self.creative_backend.get()!='CPU only' else 'disabled')
         self.family_box.configure(state='readonly' if creative and not busy else 'disabled');self.family_hint.set(('High-memory NVIDIA only • gated download' if spec.flux else 'Lower memory • CPU can be slow' if spec.name==DEFAULT else 'Higher memory • CPU can be slow'))
-        self.install_btn.state(['!disabled'] if creative and not busy and not installed else ['disabled']);self.new_seed.state(['!disabled'] if creative and not busy else ['disabled'])
+        self.install_btn.configure(text='Repair optional AI…' if installed else 'Prepare optional AI…');self.install_btn.state(['!disabled'] if creative and not busy else ['disabled']);self.new_seed.state(['!disabled'] if creative and not busy else ['disabled'])
         same=output_size(self.source.size,self.settings().target)==self.source.size
         if creative and same:upscale_hint='Same-size creative remaster: Real-ESRGAN is bypassed. '
         elif ai and same:upscale_hint='Same-size neural enhancement. ' if engine_ready else 'Upscaler or model missing — install runtime or choose compatible files. '

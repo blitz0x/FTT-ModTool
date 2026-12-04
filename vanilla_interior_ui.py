@@ -16,7 +16,7 @@ from vanilla_interior import load_scene,plane_position,surface_position,clip_tri
 
 class VanillaSceneMixin:
     def __init__(self,route,cell_id,door_id,mojave=None,project_scene=None):
-        self.asset_mode=bool(getattr(route,"asset_mode",False));self.mojave=mojave;self.terrain=None;self.project_mode=project_scene is not None;self.npc_mode=bool(getattr(route,"npc_mode",False));self.preview_mode=bool(getattr(route,"preview_mode",False))
+        self.arrival_mode=bool(getattr(route,"arrival_mode",False));self.asset_mode=bool(getattr(route,"asset_mode",False));self.mojave=mojave;self.terrain=None;self.project_mode=project_scene is not None;self.npc_mode=bool(getattr(route,"npc_mode",False));self.preview_mode=bool(getattr(route,"preview_mode",False))
         self.scene_records={} if getattr(self,'scene_edit',False) else None
         if self.project_mode:
             refs,self.terrain=project_scene;skipped=0
@@ -32,7 +32,7 @@ class VanillaSceneMixin:
             for ref in refs:ref["movable"]=False
         super().__init__(route.manager);self.embedded=bool(getattr(route,'embedded',False));self.route=route;self.app=route.app;self.cell_id=cell_id;self.door_id=door_id;self.refs=refs;self.originals={o["ref"]:dict(o) for o in refs};self.moves=copy.deepcopy(route.moves);self.selected="door";self.handles={};self.object_drag=None;self.pick_scene=[];self.skipped=skipped;self.timer=None;self.drag=None;self.photo=None;self.geometry_faces=[];self.local_meshes={};self.camera=Camera(exaggeration=1);self.camera.unbounded=True;self.direct=None;self.direct_error='';self.gl_failed=False;self.previous_grab=self.grab_current()
         if not self.embedded:
-            self.title((getattr(route,'placement_title','Place model')+' · ' if self.asset_mode else 'Preview · ' if self.preview_mode else 'Place NPC · ' if self.npc_mode else 'Edit player arrival · ' if self.project_mode else 'Place world entrance · ')+route.labels['cell'].get());self.geometry('1120x760');self.minsize(980,650);self.configure(bg=BG);self.protocol('WM_DELETE_WINDOW',self.close);self.grab_set()
+            self.title((getattr(route,'placement_title','Place model')+' · ' if self.asset_mode else 'Preview · ' if self.preview_mode else 'Choose player arrival · ' if self.arrival_mode else 'Place NPC · ' if self.npc_mode else 'Edit player arrival · ' if self.project_mode else 'Place world entrance · ')+route.labels['cell'].get());self.geometry('1120x760');self.minsize(980,650);self.configure(bg=BG);self.protocol('WM_DELETE_WINDOW',self.close);self.grab_set()
         if self.terrain:self.local_meshes[-999]=self.terrain[0]
         for o in refs:
             if str(o["ref"]) in self.moves:o.update(self.moves[str(o["ref"])])
@@ -41,11 +41,11 @@ class VanillaSceneMixin:
             from ftt.actors.npc_placement import terrain_height
             z=terrain_height(self.terrain,float(route.values['x'].get()),float(route.values['y'].get()))
             if z is not None:route.values['z'].set(str(z))
-        self.manual_landing=copy.deepcopy(route.manual_landing);self.vars={k:tk.StringVar(self,value=v.get()) for k,v in route.values.items()};self.mode=tk.StringVar(self,value='Surface');self.plane=tk.StringVar(self,value='0');self.cut=tk.BooleanVar(self,value=mojave is None and not self.terrain);self.cut_height=tk.StringVar(self,value='180');self.tool=tk.StringVar(self,value='Place');self.selection_text=tk.StringVar(self,value='Selected model' if self.asset_mode else 'NPC placement marker' if self.npc_mode else 'New entrance door');self.status=tk.StringVar(self);self.note=tk.StringVar(self,value='Click a floor or terrain surface to place the model.' if self.asset_mode else 'Click a floor or terrain surface to place the NPC.' if self.npc_mode else 'Click a floor to place the entrance. Lower the cutaway if ceilings still cover the floor.');self.show_disabled=tk.BooleanVar(self,value=False);self.use_direct=tk.BooleanVar(self,value=False);self.backend=tk.StringVar(self,value='Preparing room…');self.original_exterior_shell=bool(getattr(self,'scene_edit',False) and self.terrain is not None);self.top_view_label=tk.StringVar(self,value='Top / 3D' if self.original_exterior_shell else 'Top / 3D');self.view_mode=tk.StringVar(self,value='3D terrain' if self.original_exterior_shell else 'Top / 3D');self.road_show=tk.BooleanVar(self,value=False)
+        self.manual_landing=copy.deepcopy(route.manual_landing);self.vars={k:tk.StringVar(self,value=v.get()) for k,v in route.values.items()};self.mode=tk.StringVar(self,value='Surface');self.plane=tk.StringVar(self,value='0');self.cut=tk.BooleanVar(self,value=mojave is None and not self.terrain);self.cut_height=tk.StringVar(self,value='180');self.tool=tk.StringVar(self,value='Place');self.selection_text=tk.StringVar(self,value='Selected model' if self.asset_mode else 'Player arrival marker' if self.arrival_mode else 'NPC placement marker' if self.npc_mode else 'New entrance door');self.status=tk.StringVar(self);self.note=tk.StringVar(self,value='Click a floor or terrain surface to place the model.' if self.asset_mode else 'Click an open floor or terrain surface to position the player arrival.' if self.arrival_mode else 'Click a floor or terrain surface to place the NPC.' if self.npc_mode else 'Click a floor to place the entrance. Lower the cutaway if ceilings still cover the floor.');self.show_disabled=tk.BooleanVar(self,value=False);self.use_direct=tk.BooleanVar(self,value=False);self.backend=tk.StringVar(self,value='Preparing room…');self.original_exterior_shell=bool(getattr(self,'scene_edit',False) and self.terrain is not None);self.top_view_label=tk.StringVar(self,value='Top / 3D' if self.original_exterior_shell else 'Top / 3D');self.view_mode=tk.StringVar(self,value='3D terrain' if self.original_exterior_shell else 'Top / 3D');self.road_show=tk.BooleanVar(self,value=False)
         if self.asset_mode and 'scale' not in self.vars:self.vars['scale']=tk.StringVar(self,value='1.0')
-        header=ttk.Frame(self,padding=8);header.pack(fill='x');ttk.Label(header,text=getattr(route,'placement_title','Place model') if self.asset_mode else 'Explore original location' if self.preview_mode else ('Place NPC in project location' if self.project_mode else 'Place NPC in original location') if self.npc_mode else 'Edit player arrival' if self.project_mode else 'Place entrance in original game interior' if mojave is None else 'Place entrance in Mojave exterior',style='Title.TLabel').pack(anchor='w');ttk.Label(header,text='Click a surface, then move, rotate or scale the model. Right drag orbits; wheel zooms.' if self.asset_mode else 'Read-only preview. WASD moves · right drag orbits · middle drag pans · wheel zooms.' if self.preview_mode else 'Click a surface to place your character. Right drag orbits · middle drag pans · wheel zooms. The preview shows approximate size and facing.' if self.npc_mode else 'Only the green arrival marker is editable. Right drag orbits · middle drag pans · wheel zooms.' if self.project_mode else 'Place or move the entrance and room objects. Right drag orbits · middle drag pans · wheel zooms. Green = selectable player landing.' if mojave is None else 'Place the new door and player landing on original terrain. Original scenery is read-only. Right drag orbits · middle drag pans · wheel zooms.',style='Hint.TLabel',wraplength=950).pack(anchor='w')
+        header=ttk.Frame(self,padding=8);header.pack(fill='x');ttk.Label(header,text=getattr(route,'placement_title','Place model') if self.asset_mode else 'Explore original location' if self.preview_mode else 'Choose player arrival · '+route.labels['cell'].get() if self.arrival_mode else ('Place NPC in project location' if self.project_mode else 'Place NPC in original location') if self.npc_mode else 'Edit player arrival' if self.project_mode else 'Place entrance in original game interior' if mojave is None else 'Place entrance in Mojave exterior',style='Title.TLabel').pack(anchor='w');ttk.Label(header,text='Click a surface, then move, rotate or scale the model. Right drag orbits; wheel zooms.' if self.asset_mode else 'Read-only preview. WASD moves · right drag orbits · middle drag pans · wheel zooms.' if self.preview_mode else 'Click an open surface for the arrival. Right drag orbits · middle drag pans · wheel zooms. Adjust the marker and confirm.' if self.arrival_mode else 'Click a surface to place your character. Right drag orbits · middle drag pans · wheel zooms. The preview shows approximate size and facing.' if self.npc_mode else 'Only the green arrival marker is editable. Right drag orbits · middle drag pans · wheel zooms.' if self.project_mode else 'Place or move the entrance and room objects. Right drag orbits · middle drag pans · wheel zooms. Green = selectable player landing.' if mojave is None else 'Place the new door and player landing on original terrain. Original scenery is read-only. Right drag orbits · middle drag pans · wheel zooms.',style='Hint.TLabel',wraplength=950).pack(anchor='w')
         if self.embedded:header.pack_forget()
-        footer=ttk.Frame(self,padding=(4,2) if self.embedded else 8);footer.pack(side='bottom',fill='x');self.apply_btn=ttk.Button(footer,text='Use this position' if self.asset_mode else 'Use NPC position' if self.npc_mode else 'Use arrival' if self.project_mode else 'Use door placement',style='Accent.TButton',command=self.apply);self.apply_btn.pack(side='right');
+        footer=ttk.Frame(self,padding=(4,2) if self.embedded else 8);footer.pack(side='bottom',fill='x');self.apply_btn=ttk.Button(footer,text='Use this position' if self.asset_mode else 'Use this arrival point' if self.arrival_mode else 'Use NPC position' if self.npc_mode else 'Use arrival' if self.project_mode else 'Use door placement',style='Accent.TButton',command=self.apply);self.apply_btn.pack(side='right');
         if not self.embedded:ttk.Button(footer,text='Close preview' if self.preview_mode else 'Cancel',command=self.close).pack(side='right',padx=6)
         ttk.Label(footer,textvariable=self.status,style='Hint.TLabel',wraplength=660).pack(side='left',fill='x',expand=True)
         if getattr(self,'scene_edit',False):
@@ -73,7 +73,7 @@ class VanillaSceneMixin:
             bar=viewbar.group()
             ttk.Button(bar,text='Fit scene' if self.project_mode else 'Fit location' if mojave is None else 'Fit cell',command=self.fit,width=0,style='Compact.TButton').pack(side='left',padx=2)
             ttk.Button(bar,text='Top (T)',command=self.top,width=0,style='Compact.TButton').pack(side='left',padx=2)
-            if not self.preview_mode:ttk.Button(bar,text='Focus model' if self.asset_mode else 'Focus NPC' if self.npc_mode else 'Focus door',command=self.focus,width=0,style='Compact.TButton').pack(side='left')
+            if not self.preview_mode:ttk.Button(bar,text='Focus model' if self.asset_mode else 'Focus arrival' if self.arrival_mode else 'Focus NPC' if self.npc_mode else 'Focus door',command=self.focus,width=0,style='Compact.TButton').pack(side='left')
             if self.embedded and hasattr(route.manager,'open_game_preview'):add_scene_actions(viewbar,self.app,self.app.open_door_network,self.app.open_navigation)
             visibility=viewbar.group();ttk.Checkbutton(visibility,text='Show disabled objects',variable=self.show_disabled,command=self.schedule).pack(side='left')
         self.canvas=tk.Canvas(main,bg='#10151b',highlightthickness=0);self.canvas.pack(fill='both',expand=True);self.canvas.bind('<Configure>',lambda e:self.schedule());self.canvas.bind('<Button-1>',self.click);self.canvas.bind('<B1-Motion>',self.drag_object);self.canvas.bind('<ButtonRelease-1>',lambda e:setattr(self,'object_drag',None));self.canvas.bind('<ButtonRelease-2>',lambda e:setattr(self,'drag',None));self.canvas.bind('<ButtonRelease-3>',lambda e:setattr(self,'drag',None));self.canvas.bind('<Button-3>',lambda e:self.start_drag(e,'orbit'));self.canvas.bind('<B3-Motion>',self.move);self.canvas.bind('<Button-2>',lambda e:self.start_drag(e,'pan'));self.canvas.bind('<B2-Motion>',self.move)
@@ -82,7 +82,7 @@ class VanillaSceneMixin:
         if self.original_exterior_shell:
             from scene_toolbar import build_world_toolbar
             from tooltips import TIPS
-            editbar,self.tool_buttons,self.terrain_flow=build_world_toolbar(main,self.app,self.tool,self.tool_changed,TIPS,disabled=('Raise','Lower','Flatten','Smooth','Scatter','Paint','Erase','Road'));editbar.pack(fill='x',before=self.edit_flow,pady=(1,0));tools_group=editbar
+            editbar,self.tool_buttons,self.terrain_flow=build_world_toolbar(main,self.app,self.tool,self.tool_changed,TIPS,disabled=('Raise','Lower','Flatten','Smooth','Erosion','Noise','Ramp','Terrace','Scatter','Paint','Erase','Road'));editbar.pack(fill='x',before=self.edit_flow,pady=(1,0));tools_group=editbar
         else:
             tools_group=self.edit_flow;allowed=tuple(t for t in TOOLS if t[0] not in (('Arrival',) if getattr(self,'scene_edit',False) else ('Arrival',) if self.asset_mode else ('Scale','Arrival') if self.npc_mode else ('Scale','Place') if self.project_mode else ('Scale',)))
             self.tool_buttons=add_tool_groups(self.edit_flow,self.app,self.tool,self.tool_changed,tools=allowed)
@@ -94,7 +94,7 @@ class VanillaSceneMixin:
             from scene_toolbar import add_pitch_control
             add_pitch_control(viewbar,self.app,lambda:self.camera,self.schedule)
         selectbar=None if getattr(self,'scene_edit',False) else self.edit_flow.group()
-        if not self.project_mode and not getattr(self,'scene_edit',False):ttk.Button(selectbar,text='Select model' if self.asset_mode else 'Select NPC' if self.npc_mode else 'Select door',command=self.select_door,style='Compact.TButton').pack(side='left')
+        if not self.project_mode and not getattr(self,'scene_edit',False):ttk.Button(selectbar,text='Select model' if self.asset_mode else 'Select arrival' if self.arrival_mode else 'Select NPC' if self.npc_mode else 'Select door',command=self.select_door,style='Compact.TButton').pack(side='left')
         if not self.npc_mode and not getattr(self,'scene_edit',False):
             ttk.Button(selectbar,text='Select landing',command=self.select_landing,style='Compact.TButton').pack(side='left',padx=2);ttk.Button(selectbar,text='Reset selected',command=self.reset_selected,style='Compact.TButton').pack(side='left')
         if not getattr(self,'scene_edit',False):ttk.Label(sidebar,textvariable=self.selection_text,style='Hint.TLabel',wraplength=245).pack(anchor='w',pady=(0,3))
@@ -103,7 +103,7 @@ class VanillaSceneMixin:
             cutbar=build_cutaway_controls(self.edit_flow,self.app,self.cut,self.cut_height,self.schedule,self.change_cut)
             if getattr(self,'scene_edit',False):self.edit_flow.break_before(cutbar,min_width=800)
             self.cut_slider=self.add_cut_slider(cutbar)
-            if not getattr(self,'scene_edit',False):ttk.Button(cutbar,text='At model' if self.asset_mode else 'At NPC' if self.npc_mode else 'At door',command=self.plane_at_door,style='Compact.TButton').pack(side='left',padx=2)
+            if not getattr(self,'scene_edit',False):ttk.Button(cutbar,text='At model' if self.asset_mode else 'At arrival' if self.arrival_mode else 'At NPC' if self.npc_mode else 'At door',command=self.plane_at_door,style='Compact.TButton').pack(side='left',padx=2)
         settings=self.inspector.location_content if getattr(self,'scene_edit',False) else sidebar
         if getattr(self,'scene_edit',False):
             disabled_toggle=ttk.Checkbutton(settings,text='Show disabled objects',variable=self.show_disabled,command=self.schedule);disabled_toggle.pack(anchor='w',pady=(0,3));self.app.tooltips.attach(disabled_toggle,'Show disabled original references for inspection. This does not restore or edit them.')
@@ -306,10 +306,10 @@ class VanillaSceneMixin:
                 if not self.door():self.note.set('Place the entrance door first.');return
                 self.selected='landing';self.selection_text.set('Player landing');self.update_target(dict(x=pos[0],y=pos[1],offset=pos[2]+8));self.tool.set('Move')
             else:
-                self.selected='door';self.selection_text.set('Selected model' if self.asset_mode else 'NPC placement marker' if self.npc_mode else 'New entrance door')
+                self.selected='door';self.selection_text.set('Selected model' if self.asset_mode else 'Player arrival marker' if self.arrival_mode else 'NPC placement marker' if self.npc_mode else 'New entrance door')
                 self.npc_position_confirmed=True
                 for k,v in zip(('x','y','z'),pos):self.vars[k].set(f'{v:.3f}')
-                self.note.set('Model positioned. Move, rotate or scale it, then confirm.' if self.asset_mode else 'NPC positioned. Move or rotate the marker, then use NPC position.' if self.npc_mode else 'Door placed. Select or place the green landing marker independently.');self.tool.set('Move')
+                self.note.set('Model positioned. Move, rotate or scale it, then confirm.' if self.asset_mode else 'Arrival positioned. Move or rotate the marker, then confirm.' if self.arrival_mode else 'NPC positioned. Move or rotate the marker, then use NPC position.' if self.npc_mode else 'Door placed. Select or place the green landing marker independently.');self.tool.set('Move')
             self.refresh_fields();self.schedule()
         except ValueError as exc:self.note.set(str(exc))
     def add_cut_slider(self,parent):
@@ -333,14 +333,14 @@ class VanillaSceneMixin:
         from hitch_monitor import mark_editor_priority
         mark_editor_priority(self.app)
         self.object_drag=None
-        if self.tool.get() in ('Place','Place door'):self.selected='door';self.selection_text.set('Selected model' if self.asset_mode else 'NPC placement marker' if self.npc_mode else 'New entrance door')
+        if self.tool.get() in ('Place','Place door'):self.selected='door';self.selection_text.set('Selected model' if self.asset_mode else 'Player arrival marker' if self.arrival_mode else 'NPC placement marker' if self.npc_mode else 'New entrance door')
         self.refresh_fields();self.canvas.focus_set()
         self.schedule()
     def select_door(self):
-        self.selected='door';self.tool.set('Move');self.selection_text.set('Selected model' if self.asset_mode else 'NPC placement marker' if self.npc_mode else 'New entrance door');self.refresh_fields();self.schedule();self.canvas.focus_set()
+        self.selected='door';self.tool.set('Move');self.selection_text.set('Selected model' if self.asset_mode else 'Player arrival marker' if self.arrival_mode else 'NPC placement marker' if self.npc_mode else 'New entrance door');self.refresh_fields();self.schedule();self.canvas.focus_set()
     def select_object(self,o):
         if not o or 'ref' not in o:
-            self.selected='door';self.selection_text.set('Selected model' if self.asset_mode else 'NPC placement marker' if self.npc_mode else 'New entrance door');self.refresh_fields();self.schedule();return
+            self.selected='door';self.selection_text.set('Selected model' if self.asset_mode else 'Player arrival marker' if self.arrival_mode else 'NPC placement marker' if self.npc_mode else 'New entrance door');self.refresh_fields();self.schedule();return
         if not o['movable']:
             self.note.set('This reference is protected. Choose a movable static, furniture or container.');return
         self.selected=o['ref'];entry=self.app.game_master.entries.get(o['base']);self.selection_text.set(f'{(entry.edid if entry else "Object")} [{o["ref"]:08X}]');self.note.set('Drag colored handles to move the selected object, or drag its center to move on the XY plane.');self.refresh_fields();self.schedule()
@@ -351,7 +351,7 @@ class VanillaSceneMixin:
         if self.fields_dirty:return
         self.canvas.focus_set()
         if self.tool.get() in ('Place','Place door'):
-            self.selected='door';self.selection_text.set('Selected model' if self.asset_mode else 'NPC placement marker' if self.npc_mode else 'New entrance door');self.place(e);return
+            self.selected='door';self.selection_text.set('Selected model' if self.asset_mode else 'Player arrival marker' if self.arrival_mode else 'NPC placement marker' if self.npc_mode else 'New entrance door');self.place(e);return
         if self.tool.get()=='Arrival':self.place(e,landing=True);return
         if self.timer is not None:self.draw()
         target=self.target();mode=self.tool.get()
@@ -452,7 +452,7 @@ class VanillaSceneMixin:
             if not self.npc_position_confirmed:
                 self.note.set('Click the floor or terrain, or deliberately adjust the position before confirming. The initial marker is only a guide.');return
             d=self.door()
-            if not d:self.note.set('Enter valid NPC position coordinates.');return
+            if not d:self.note.set('Enter valid arrival coordinates.' if self.arrival_mode else 'Enter valid NPC position coordinates.');return
             try:self.route.accept_position(d)
             except ValueError as exc:self.note.set(str(exc));return
             if not self.embedded:self.close()
@@ -575,10 +575,10 @@ class VanillaSceneMixin:
             col='#ffd78b' if controller is not None and key==active_key else '#79b7d6';tags=('npc:'+key,) if key is not None else ()
             c.create_oval(pt[0]-6,pt[1]-6,pt[0]+6,pt[1]+6,outline=col,width=2,tags=tags);c.create_line(*pt[:2],*tip[:2],fill=col,width=2,arrow='last',tags=tags);c.create_text(pt[0]+10,pt[1]-12,text=label,fill=col,anchor='w',tags=tags)
         if door and self.npc_mode:
-            x,y,z,a=door['x'],door['y'],door['offset'],door['angle'];p=cam.project(x,y,z);aa=math.radians(a);tip=cam.project(x+100*math.sin(aa),y+100*math.cos(aa),z);c.create_oval(p[0]-7,p[1]-7,p[0]+7,p[1]+7,outline='#e8c081',width=3);c.create_line(*p[:2],*tip[:2],fill='#e8c081',width=3,arrow='last');c.create_text(p[0]+10,p[1]-15,text=self.route.npc_name+(' · preview' if draft_proxy is not None else ''),fill='#e8c081',anchor='w');self.coords.set(f'{"Model" if self.asset_mode else "NPC"}: X {x:.1f}  Y {y:.1f}\nZ {z:.1f} · {a%360:g}°'+(f' · Scale {door["scale"]:g}×' if self.asset_mode else ''))
+            x,y,z,a=door['x'],door['y'],door['offset'],door['angle'];p=cam.project(x,y,z);aa=math.radians(a);tip=cam.project(x+100*math.sin(aa),y+100*math.cos(aa),z);c.create_oval(p[0]-7,p[1]-7,p[0]+7,p[1]+7,outline='#e8c081',width=3);c.create_line(*p[:2],*tip[:2],fill='#e8c081',width=3,arrow='last');c.create_text(p[0]+10,p[1]-15,text=self.route.npc_name+(' · preview' if draft_proxy is not None else ''),fill='#e8c081',anchor='w');self.coords.set(f'{"Model" if self.asset_mode else "Arrival" if self.arrival_mode else "NPC"}: X {x:.1f}  Y {y:.1f}\nZ {z:.1f} · {a%360:g}°'+(f' · Scale {door["scale"]:g}×' if self.asset_mode else ''))
         elif door:
             x,y,z,a=door['x'],door['y'],door['offset'],door['angle'];arr=self.landing_pose();p=cam.project(x,y,z);aa=math.radians(a);p1=cam.project(x-48*math.cos(aa),y+48*math.sin(aa),z);p2=cam.project(x+48*math.cos(aa),y-48*math.sin(aa),z);c.create_line(*p1[:2],*p2[:2],fill='#e8c081',width=4);c.create_text(p[0]+8,p[1]-10,text='Map marker' if getattr(self,'fast_travel_preview',False) else 'Connected door' if self.project_mode else 'New door',fill='#e8c081',anchor='w');draw_marker(c,cam.project,(x,y,z),arr);self.coords.set(f'Player landing: X {arr[0]:.1f}  Y {arr[1]:.1f}\nZ {arr[2]:.1f} · {math.degrees(arr[5])%360:g}°')
-        else:self.coords.set('' if getattr(self,'scene_edit',False) else 'No valid NPC position yet.' if self.npc_mode else 'No valid door position yet.')
+        else:self.coords.set('' if getattr(self,'scene_edit',False) else 'No valid arrival position yet.' if self.arrival_mode else 'No valid NPC position yet.' if self.npc_mode else 'No valid door position yet.')
         target=self.transform_anchor() if hasattr(self,'transform_anchor') else self.target()
         if not self.fields_dirty:self.refresh_fields()
         self.selected_coords.set(f'Selected: X {target["x"]:.1f}  Y {target["y"]:.1f}\nZ {target["offset"]:.1f} · {target["angle"]:.1f}°' if target and self.selected!='door' else '')

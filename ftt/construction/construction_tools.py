@@ -1,4 +1,5 @@
 """Shared precision construction: absolute object origins, atomic candidate edits."""
+from interiors import extent
 import math
 from copy import deepcopy
 from ftt.construction.construction import rotate_vertex, composed_angles
@@ -83,7 +84,7 @@ def primary_index(editor,items):
 
 def terrain_height(app):
     def height(x,y):
-        if not (0<=x<app.world.size*4096 and 0<=y<app.world.size*4096):raise ValueError('Keep objects inside the world.')
+        if not (0<=x<app.world.size*4096 and 0<=y<app.world.height_cells*4096):raise ValueError('Keep objects inside the world.')
         return app.world.height(x,y)
     return height
 
@@ -116,9 +117,9 @@ def apply(editor, operation, **kwargs):
         keys=editor.selection_keys();selected=editor.selected
         if not commit_area(app,editor.cell_id,label,objects,overrides):return False
         editor.sync_from_project();editor.select_many(keys,selected);editor.note.set(label);return True
-    limit=app.world.size*4096 if k=='exterior' else 8192
+    limit=app.world.size*4096 if k=='exterior' else extent(editor.cell())
     for o in new:
-        if not all(math.isfinite(o.get(f,0)) for f in FIELDS) or not (0<=o['x']<limit and 0<=o['y']<limit and .01<=o['scale']<=10 and abs(o['offset'])<=(1000000 if k=='exterior' else 100000)):
+        if not all(math.isfinite(o.get(f,0)) for f in FIELDS) or not (0<=o['x']<limit and 0<=o['y']<(app.world.extent[1] if k=='exterior' else limit) and .01<=o['scale']<=10 and abs(o['offset'])<=(1000000 if k=='exterior' else 100000)):
             raise ValueError('Transform would exceed location, elevation or scale limits.')
     def update():
         for o,n in zip(items,new):o.update(n)

@@ -80,7 +80,7 @@ def cases(source, selected):
                 'Play every recorded line, compare the spoken take to the intended subtitle, inspect lip movement, then save/reload and repeat.',
                 'Each intended recording plays for its speaker, with matching lip movement; changed subtitles are reviewed rather than silently replacing recordings.')
     for key,d in sorted(state(selected)['npcs'].items()):
-        if list(role_topics(d,key)) or d.get('inherited_voice'):
+        if list(role_topics(d,key)) or d.get('inherited_voice') or d.get('private_voice'):
             add('voice:npc:'+key,'Audio',d['name']+' — recorded role or inherited lines',
                 'Exercise each recorded role or inherited line, inspect speaker, audio and lip movement, then save/reload and repeat.',
                 'The intended recorded lines play on the intended NPC with lip movement; other actors remain unaffected.')

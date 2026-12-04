@@ -1,0 +1,15 @@
+test_tool_sizes_and_context (test_world_toolbar.WorldToolbarTests.test_tool_sizes_and_context) ... FAIL
+
+======================================================================
+FAIL: test_tool_sizes_and_context (test_world_toolbar.WorldToolbarTests.test_tool_sizes_and_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt99tests/test_world_toolbar.py", line 90, in test_tool_sizes_and_context
+    self.assertGreater(a.canvas.winfo_height(),100)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 81 not greater than 100
+
+----------------------------------------------------------------------
+Ran 1 test in 0.981s
+
+FAILED (failures=1)

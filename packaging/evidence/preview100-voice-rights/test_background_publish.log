@@ -1,0 +1,18 @@
+test_cancel_preserves_installed_build (test_background_publish.PublishTests.test_cancel_preserves_installed_build) ... ok
+test_commit_cannot_be_cancelled (test_background_publish.PublishTests.test_commit_cannot_be_cancelled) ... ok
+test_worker_keeps_tk_timers_running (test_background_publish.PublishTests.test_worker_keeps_tk_timers_running) ... ok
+test_archive_parity_and_cleanup (test_mo2_resources.ResourcePublishTests.test_archive_parity_and_cleanup) ... ok
+test_external_change_and_activation (test_mo2_resources.ResourcePublishTests.test_external_change_and_activation) ... ok
+test_failed_build_retains_files (test_mo2_resources.ResourcePublishTests.test_failed_build_retains_files) ... ok
+test_multiworld_and_missing_resource_repair (test_mo2_resources.ResourcePublishTests.test_multiworld_and_missing_resource_repair) ... ok
+test_previous_plugin_only_manifest (test_mo2_resources.ResourcePublishTests.test_previous_plugin_only_manifest) ... ok
+test_rollback (test_mo2_resources.ResourcePublishTests.test_rollback) ... ok
+test_symlink_guard (test_mo2_resources.ResourcePublishTests.test_symlink_guard) ... ok
+test_unchanged_resources_not_rewritten (test_mo2_resources.ResourcePublishTests.test_unchanged_resources_not_rewritten) ... ok
+test_unowned_collision (test_mo2_resources.ResourcePublishTests.test_unowned_collision) ... ok
+test_unsafe_path (test_mo2_resources.ResourcePublishTests.test_unsafe_path) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.556s
+
+OK

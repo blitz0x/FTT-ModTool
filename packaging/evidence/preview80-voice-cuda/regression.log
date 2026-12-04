@@ -1,0 +1,41 @@
+DIAGNOSTIC:{"python": "/opt/pyvenv/bin/python", "torch": "2.7.1+cpu", "cuda_build": null, "ok": false, "reason": "CPU-only PyTorch is installed (torch.version.cuda is None). Use BlitzStory engine or Repair NVIDIA voice support."}
+DIAGNOSTIC:{"ok": true, "gpu": "Mock GPU", "cuda_build": "13.0"}
+DEVICE:Mock GPU (CUDA 13.0)
+STATUS:Loading Qwen3-TTS on Mock GPU (CUDA 13.0)…
+STATUS:Encoding the reference voice once…
+STATUS:Generating line(s) 1, 2, 3, 4 of 5: Line 0
+PROGRESS:1/5
+PROGRESS:2/5
+PROGRESS:3/5
+PROGRESS:4/5
+STATUS:Generating line(s) 5 of 5: Line 4
+PROGRESS:5/5
+STATUS:Generated all requested lines.
+DIAGNOSTIC:{"ok": true, "gpu": "Mock GPU", "cuda_build": "13.0"}
+DEVICE:Mock GPU (CUDA 13.0)
+STATUS:Loading Qwen3-TTS on Mock GPU (CUDA 13.0)…
+STATUS:Encoding the reference voice once…
+STATUS:Generating line(s) 1, 2, 3, 4 of 5: Line 0
+PROGRESS:1/5
+PROGRESS:2/5
+PROGRESS:3/5
+PROGRESS:4/5
+STATUS:Generating line(s) 5 of 5: Line 4
+PROGRESS:5/5
+STATUS:Generated all requested lines.
+DIAGNOSTIC:{"ok": true, "gpu": "Mock GPU", "cuda_build": "13.0"}
+DEVICE:Mock GPU (CUDA 13.0)
+STATUS:Loading Qwen3-TTS on Mock GPU (CUDA 13.0)…
+STATUS:Encoding the reference voice once…
+STATUS:Generating line(s) 1, 2, 3, 4 of 5: Line 0
+PROGRESS:1/5
+PROGRESS:2/5
+PROGRESS:3/5
+PROGRESS:4/5
+STATUS:Generating line(s) 5 of 5: Line 4
+PROGRESS:5/5
+STATUS:Generated all requested lines.
+----------------------------------------------------------------------
+Ran 57 tests in 4.680s
+
+OK

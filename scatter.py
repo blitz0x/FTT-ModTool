@@ -1,4 +1,5 @@
 """Deterministic, bounded terrain scatter brush; ordinary plugin references only."""
+from world_capacity import MAX_EXTERIOR_OBJECTS
 import math
 import random
 from dataclasses import dataclass
@@ -22,7 +23,7 @@ class ScatterSettings:
 
 
 def slope_at(world,x,y):
-    lim=world.size*4096; x0=max(0,x-64);x1=min(lim,x+64);y0=max(0,y-64);y1=min(lim,y+64)
+    lim=world.size*4096; x0=max(0,x-64);x1=min(lim,x+64);y0=max(0,y-64);y1=min(world.extent[1],y+64)
     dx=(world.height(x1,y)-world.height(x0,y))/(x1-x0)
     dy=(world.height(x,y1)-world.height(x,y0))/(y1-y0)
     return math.degrees(math.atan(math.hypot(dx,dy)))
@@ -32,7 +33,7 @@ class ScatterStroke:
         settings.validate(); self.world=world;self.settings=settings;self.bases=tuple(dict.fromkeys(bases))
         if not self.bases:raise ValueError('Add at least one static asset to the scatter palette.')
         self.rng=random.Random(settings.seed + len(world.objects)*1000003); self.grid={}; self.last=None
-        used={o['slot'] for o in world.objects}; self.slots=iter(i for i in range(4096) if i not in used);self.remaining=4096-len(used)
+        used={o['slot'] for o in world.objects}; self.slots=iter(i for i in range(MAX_EXTERIOR_OBJECTS) if i not in used);self.remaining=MAX_EXTERIOR_OBJECTS-len(used)
         for o in world.objects:self.insert(o['x'],o['y'])
 
     def key(self,x,y):return math.floor(x/self.settings.spacing),math.floor(y/self.settings.spacing)
@@ -48,7 +49,7 @@ class ScatterStroke:
             if len(result)>=target:break
             angle=self.rng.random()*math.tau;d=math.sqrt(self.rng.random())*radius
             x=point[0]+d*math.cos(angle);y=point[1]+d*math.sin(angle)
-            if not (0<=x<lim and 0<=y<lim):continue
+            if not (0<=x<lim and 0<=y<self.world.extent[1]):continue
             if s.protect_arrival:
                 from ftt.travel.arrival import anchor,landing
                 ax,ay,*_=anchor(self.world);lx,ly,*_=landing(self.world)

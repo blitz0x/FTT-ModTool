@@ -1,6 +1,7 @@
 """Guided branch template authoring with a fixed action bar and editable route fields."""
 import tkinter as tk
 from tkinter import ttk
+from ftt.narrative.quest_visuals import QuestDiagram,native_diagram
 from copy import deepcopy
 from window_policy import EditorWindow, center_dialog
 from design_ui import ScrollPanel
@@ -74,7 +75,7 @@ class BranchWizard(EditorWindow):
         f=self.page('4. Conclusion');self.task_fields(f,p['tasks'][-1],1)
         self.vars['xp']=self.field(f,'Experience reward',str(p['xp']));self.vars['caps']=self.field(f,'Caps reward',str(p['caps']))
         ttk.Label(f,text='Both routes converge here. The common reward is granted only on completion.',style='Hint.TLabel',wraplength=620).pack(anchor='w',pady=10)
-        f=self.page('5. Review');self.review=ttk.Label(f,text='Select Review paths to validate and show both player journeys.',wraplength=620,justify='left');self.review.pack(anchor='w')
+        f=self.page('5. Review');self.review_diagram=QuestDiagram(f,height=240);self.review_diagram.pack(fill='x',pady=(0,8));self.review=ttk.Label(f,text='Select Review paths to validate and show both player journeys.',wraplength=620,justify='left');self.review.pack(anchor='w')
         for page in self.pages:page.bind_children()
         for v in [*self.vars.values(),*(v for r in self.task_vars+self.branch_vars for v in r.values())]:v.trace_add('write',lambda *_:self.update_steps())
         self.book.select(self.pages[0]);self.update_steps();self.status.set('Assign the quest giver and each route’s contacts. All dialogue is editable.')
@@ -90,12 +91,12 @@ class BranchWizard(EditorWindow):
         p['branches']=[{k:v.get() for k,v in vs.items()} for vs in self.branch_vars]
         return p
     def review_paths(self):
-        try:p=self.draft();build_branch(self.world,p,self.master_data,self.markers.get())
+        try:p=self.draft();s,key=build_branch(self.world,p,self.master_data,self.markers.get())
         except (ValueError,KeyError) as exc:self.status.set(str(exc));return False
         lines=[p['name'], '', 'ACCEPT — '+self.labels[p['giver']], p['decision']]
         for i,b in enumerate(p['branches']):
             lines.extend(['',f'ROUTE {"AB"[i]} — {b["choice"]}',*[f'• {t["objective"]} ({self.labels[t["npc"]]})' for t in p['tasks'][2*i:2*i+2]]])
-        lines.extend(['','SHARED CONCLUSION',p['tasks'][-1]['objective'],f'{p["xp"]} XP / {p["caps"]} caps','Only the chosen route is displayed.']);self.review.configure(text='\n'.join(lines));self.book.select(self.pages[-1]);self.status.set('Validation passed. Review both routes before creating the quest.');return True
+        lines.extend(['','SHARED CONCLUSION',p['tasks'][-1]['objective'],f'{p["xp"]} XP / {p["caps"]} caps','Only the chosen route is displayed.']);self.review_diagram.show(native_diagram(s,key));self.review.configure(text='\n'.join(lines));self.book.select(self.pages[-1]);self.status.set('Validation passed. Review both routes before creating the quest.');return True
     def submit(self):
         try:p=self.draft();s,k=build_branch(self.world,p,self.master_data,self.markers.get());self.owner.commit(s,'Create branching quest',self.world)
         except (ValueError,KeyError) as exc:self.status.set(str(exc));return False

@@ -1,0 +1,1 @@
+75 targeted tests passed under Linux/Xvfb. Native game and Windows not tested. Source: NVForever crates/fnv-game/src/functions/player.rs (no-argument EnablePlayerControls) and engine/nvf-play/src/script.rs (GameMode and menu holding). Legacy project migration and startup phase bytecode covered.

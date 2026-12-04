@@ -1,0 +1,26 @@
+test_editor_selection_and_undo (test_construction_layers.EditorLayers.test_editor_selection_and_undo) ... ok
+test_export_is_identical (test_construction_layers.LayerTests.test_export_is_identical) ... ok
+test_lifecycle (test_construction_layers.LayerTests.test_lifecycle) ... ok
+test_reject_invalid_metadata (test_construction_layers.LayerTests.test_reject_invalid_metadata) ... ok
+test_world_and_room_roundtrip (test_construction_layers.LayerTests.test_world_and_room_roundtrip) ... ok
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+test_all_previous_terrain_ids_unchanged (test_cell_planner.CellPlannerTests.test_all_previous_terrain_ids_unchanged) ... ok
+test_expansion_remaps_paint_and_road_history (test_cell_planner.CellPlannerTests.test_expansion_remaps_paint_and_road_history) ... ok
+test_region_indices_and_focus (test_cell_planner.CellPlannerTests.test_region_indices_and_focus) ... ok
+test_undo_roundtrip_preserves_stride (test_cell_planner.CellPlannerTests.test_undo_roundtrip_preserves_stride) ... ok
+test_planner_focus_selection_and_world_switch (test_cell_planner_ui.PlannerUI.test_planner_focus_selection_and_world_switch) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.900s
+
+OK

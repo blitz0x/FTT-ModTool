@@ -1,0 +1,93 @@
+test_custom_exterior (test_arrival_destination.DestinationTests.test_custom_exterior) ... ERROR
+test_invalid_position_no_mutation (test_arrival_destination.DestinationTests.test_invalid_position_no_mutation) ... ok
+test_map_and_3d (test_arrival_destination.DestinationTests.test_map_and_3d) ... ok
+test_original_exterior (test_arrival_destination.DestinationTests.test_original_exterior) ... ERROR
+test_original_interior (test_arrival_destination.DestinationTests.test_original_interior) ... ERROR
+
+======================================================================
+ERROR: test_custom_exterior (test_arrival_destination.DestinationTests.test_custom_exterior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt52-tests/test_arrival_destination.py", line 25, in test_custom_exterior
+    key=self.make((0,-1),dict(x=100,y=200,offset=520,angle=90));self.check(key,0x01000801,(100.,200.,520.))
+                                                                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt52-tests/test_arrival_destination.py", line 23, in check
+    export(self.w,self.m,self.p);rs=list(walk(self.p.read_bytes()));ref=next(r for r in rs if r.fields().get('EDID')==z(key));self.assertEqual(ref.typ,'REFR');self.assertTrue(ref.flags&PERSIST);self.assertEqual(ref.path[-2:],((6,fid(owner)),(8,fid(owner))));self.assertEqual(U('<6f',ref.fields()['DATA'])[:3],xyz);self.assertIn(fid(ref.id),[b for r in rs if r.typ=='SCPT' for k,b in fields(r.data()) if k=='SCRO']);self.assertNotIn('XMRK',ref.fields());p=self.f.root/'Saved.ftt';self.w.save(p);self.assertIn(key,index(World.load(p)))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/core.py", line 296, in export
+    else:report=_export_impl(prepared,m,path,_skip_scenery=_skip_scenery,_voice_archive=_voice_archive,_skip_registry=_skip_registry)
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/core.py", line 355, in _export_impl
+    staged=Path(stage)/path.name;report=_export_impl(base,m,staged,_skip_scenery=True,_voice_archive=_voice_archive,_skip_registry=True);blob=staged.read_bytes()
+                                        ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/core.py", line 386, in _export_impl
+    slots,pinned=dependencies(w,m,with_prefix=True)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/dlc.py", line 114, in dependencies
+    ids.extend(condition_dependencies(world,master))
+               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/ftt/narrative/dialogue_conditions.py", line 81, in dependencies
+    if n not in catalog(kind,m):raise ValueError(f'Missing {kind} condition record {n:08X}. Load its official master or change the condition.')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Missing Inventory item condition record 0000000F. Load its official master or change the condition.
+
+======================================================================
+ERROR: test_original_exterior (test_arrival_destination.DestinationTests.test_original_exterior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt52-tests/test_arrival_destination.py", line 29, in test_original_exterior
+    key=self.make((-1,0x106),dict(x=100,y=200,offset=520,angle=90));self.check(key,0x105,(100.,200.,520.));self.assertIn('Arrival',display(self.w,self.m,key));self.assertFalse(any(r.typ=='WRLD' and r.id>>24 for r in walk(self.p.read_bytes())))
+                                                                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt52-tests/test_arrival_destination.py", line 23, in check
+    export(self.w,self.m,self.p);rs=list(walk(self.p.read_bytes()));ref=next(r for r in rs if r.fields().get('EDID')==z(key));self.assertEqual(ref.typ,'REFR');self.assertTrue(ref.flags&PERSIST);self.assertEqual(ref.path[-2:],((6,fid(owner)),(8,fid(owner))));self.assertEqual(U('<6f',ref.fields()['DATA'])[:3],xyz);self.assertIn(fid(ref.id),[b for r in rs if r.typ=='SCPT' for k,b in fields(r.data()) if k=='SCRO']);self.assertNotIn('XMRK',ref.fields());p=self.f.root/'Saved.ftt';self.w.save(p);self.assertIn(key,index(World.load(p)))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/core.py", line 296, in export
+    else:report=_export_impl(prepared,m,path,_skip_scenery=_skip_scenery,_voice_archive=_voice_archive,_skip_registry=_skip_registry)
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/core.py", line 324, in _export_impl
+    report=_export_impl(v,m,staged,_skip_scenery=_skip_scenery,_voice_archive=_voice_archive)
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/core.py", line 355, in _export_impl
+    staged=Path(stage)/path.name;report=_export_impl(base,m,staged,_skip_scenery=True,_voice_archive=_voice_archive,_skip_registry=True);blob=staged.read_bytes()
+                                        ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/core.py", line 386, in _export_impl
+    slots,pinned=dependencies(w,m,with_prefix=True)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/dlc.py", line 114, in dependencies
+    ids.extend(condition_dependencies(world,master))
+               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/ftt/narrative/dialogue_conditions.py", line 81, in dependencies
+    if n not in catalog(kind,m):raise ValueError(f'Missing {kind} condition record {n:08X}. Load its official master or change the condition.')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Missing Inventory item condition record 0000000F. Load its official master or change the condition.
+
+======================================================================
+ERROR: test_original_interior (test_arrival_destination.DestinationTests.test_original_interior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt52-tests/test_arrival_destination.py", line 32, in test_original_interior
+    key=self.make((-1,0x103),dict(x=-100,y=200,offset=20,angle=90));self.check(key,0x103,(-100.,200.,20.))
+                                                                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt52-tests/test_arrival_destination.py", line 23, in check
+    export(self.w,self.m,self.p);rs=list(walk(self.p.read_bytes()));ref=next(r for r in rs if r.fields().get('EDID')==z(key));self.assertEqual(ref.typ,'REFR');self.assertTrue(ref.flags&PERSIST);self.assertEqual(ref.path[-2:],((6,fid(owner)),(8,fid(owner))));self.assertEqual(U('<6f',ref.fields()['DATA'])[:3],xyz);self.assertIn(fid(ref.id),[b for r in rs if r.typ=='SCPT' for k,b in fields(r.data()) if k=='SCRO']);self.assertNotIn('XMRK',ref.fields());p=self.f.root/'Saved.ftt';self.w.save(p);self.assertIn(key,index(World.load(p)))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/core.py", line 296, in export
+    else:report=_export_impl(prepared,m,path,_skip_scenery=_skip_scenery,_voice_archive=_voice_archive,_skip_registry=_skip_registry)
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/core.py", line 355, in _export_impl
+    staged=Path(stage)/path.name;report=_export_impl(base,m,staged,_skip_scenery=True,_voice_archive=_voice_archive,_skip_registry=True);blob=staged.read_bytes()
+                                        ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/core.py", line 386, in _export_impl
+    slots,pinned=dependencies(w,m,with_prefix=True)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/dlc.py", line 114, in dependencies
+    ids.extend(condition_dependencies(world,master))
+               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/ftt52/FTT_ModTool_0.9.6-preview.51/ftt/narrative/dialogue_conditions.py", line 81, in dependencies
+    if n not in catalog(kind,m):raise ValueError(f'Missing {kind} condition record {n:08X}. Load its official master or change the condition.')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Missing Inventory item condition record 0000000F. Load its official master or change the condition.
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.081s
+
+FAILED (errors=3)

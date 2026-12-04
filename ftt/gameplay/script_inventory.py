@@ -80,6 +80,12 @@ def register(s,n,m,w=None):
     return n
 
 def check(s,n,m):
+    from ftt.gameplay.alternate_start import OPENING_QUESTS
+    for name,form in OPENING_QUESTS.items():
+        if n!=form:continue
+        r=getattr(m,"dialogue_quests",{}).get(n)
+        if r is None or r.typ!="QUST" or string(r.fields().get("EDID",b"")).casefold()!=name.casefold():raise ValueError("Missing or changed original character-creation quest "+name)
+        return
     ed=label(s,n);r=catalog(m).get(n)
     if r is None or r.typ not in TYPES or string(r.fields().get('EDID',b'')).casefold()!=ed.casefold():raise ValueError(f'Missing or changed script item {ed} [{n:08X}]')
 

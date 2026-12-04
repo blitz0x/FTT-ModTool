@@ -9,7 +9,7 @@ def validate_water(world):
     for key,entry in world.water.items():
         try:
             x,y=map(int,key.split(','))
-            if key!=cell_key(x,y) or not (0<=x<world.size and 0<=y<world.size):raise ValueError()
+            if key!=cell_key(x,y) or not (0<=x<world.size and 0<=y<world.height_cells):raise ValueError()
             if set(entry)!= {'height','type'}:raise ValueError()
             h,t=entry['height'],entry['type']
             if type(h) not in (float,int) or not math.isfinite(h) or not -100000<=h<=100000 or type(t) is not int or not 0<=t<=0xffffffff:raise ValueError()
@@ -19,7 +19,7 @@ def validate_water(world):
 def point_cell(world,p):
     if p is None:return None
     x,y=map(lambda v:int(math.floor(v/CELL)),p)
-    return (x,y) if 0<=x<world.size and 0<=y<world.size else None
+    return (x,y) if 0<=x<world.size and 0<=y<world.height_cells else None
 
 def stroke_cells(world,start,end,radius=0):
     """Interpolate fast pointer motion so no cells are skipped."""
@@ -28,7 +28,7 @@ def stroke_cells(world,start,end,radius=0):
     dx,dy=b[0]-a[0],b[1]-a[1];n=max(1,abs(dx),abs(dy));out=set()
     for i in range(n+1):
         x,y=round(a[0]+dx*i/n),round(a[1]+dy*i/n)
-        for yy in range(max(0,y-radius),min(world.size,y+radius+1)):
+        for yy in range(max(0,y-radius),min(world.height_cells,y+radius+1)):
             for xx in range(max(0,x-radius),min(world.size,x+radius+1)):out.add((xx,yy))
     return out
 

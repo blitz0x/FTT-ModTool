@@ -12,6 +12,13 @@ from reference_script import ACTOR_CODES
 OPS=('==','!=','>','>=','<','<=')
 # label -> (argument fields, template); fields are presented in a dialog, not code snippets.
 FORMS={
+    'Stop vanilla opening sequence':((),'StopQuest VCG00'),
+    'Stop Doc Mitchell introduction':((),'StopQuest VCG01'),
+    'Review and choose SPECIAL':(('Total SPECIAL points',),'SetSPECIALPoints {0}'),
+    'Choose tagged skills':(('Number of tagged skills',),'SetTagSkills {0}'),
+    'Choose character traits (including Wild Wasteland)':((),'ShowTraitMenu'),
+    'Open Vigor Tester':(('Total SPECIAL points',),'ShowLoveTesterMenuParams {0}'),
+    'Enable all player controls':((),'EnablePlayerControls'),
     'Give player an item':(('Item','Quantity'),'Player.AddItem {0} {1}'),
     'Remove player item':(('Item','Quantity'),'Player.RemoveItem {0} {1}'),
     'Grant experience':(('Quantity',),'RewardXP {0}'),
@@ -127,7 +134,7 @@ INTERACTION_HELP.update({'GetActorValue': 'Read the current stat including modif
 
 INTERACTION_FORMS.update({'Read target actor stat':'GetActorValue','Read target actor item count':'GetItemCount'})
 INTERACTION_FORMS.update({'Move player to destination':'MoveTo','Move player to reference origin':'MoveTo'})
-INTERACTION_HELP['MoveTo']='Teleports the player to the placed reference, including across cells. Choose a safe landing point; offsets are world-axis game units. Avoid solid geometry and repeated execution. Test on a disposable save.'
+INTERACTION_HELP['MoveTo']='Choose a location, then click a safe arrival point in 3D. The player can travel between cells; offsets are world-axis game units. Test on a disposable save.'
 
 def declarations(text):
     result={}
@@ -402,7 +409,11 @@ class VisualEditor:
         lo,hi=self.bounds();return not lo<=index<hi
     def managed_names(self):
         t=self.managed_trigger();return t.names if t else self.guarded()
+    def phased_start(self):
+        from ftt.gameplay.alternate_start import LEGACY_NAME
+        return self.s.name.get()==LEGACY_NAME and not self.s.start.get() and any('ShowLoveTesterMenuParams' in line or 'SetSPECIALPoints' in line for line in self.lines()) and any(line.strip().startswith('ElseIf') for line in self.lines())
     def trigger_label(self):
+        if self.phased_start():return 'New Game • step by step'
         t=self.managed_trigger()
         return t.label if t else 'Once per saved game' if self.guarded() or self.mode.get()=='once' else 'Repeated during gameplay'
     def clear_selection(self):
@@ -427,7 +438,9 @@ class VisualEditor:
         timer=self.timer();event=self.event();trigger=timer or event;protection=self.protection();self.mode.set(trigger.mode if trigger else 'once' if guarded or default_once else 'repeat')
         self.timer_btn.configure(text='Edit timer…' if timer else 'Timer…')
         self.event_btn.configure(text='Edit event…' if event else 'Event…')
-        if event:
+        if self.phased_start():
+            self.when_hint.set('New Game only • stop the original opening before gameplay, travel, review SPECIAL, then restore controls on separate gameplay passes. Do not wrap in another one-time guard.')
+        elif event:
             self.when_hint.set(event.label+' • Evaluated during gameplay; an already true condition counts on activation.')
         elif timer:
             self.when_hint.set(timer.label+' • Active gameplay only; pauses in menus and loading screens.')
@@ -576,8 +589,9 @@ class BlockDialog(EditorWindow):
         else:ttk.Entry(r,textvariable=v).pack(side='left',fill='x',expand=True)
         if label=='Item' or label in PROJECT_FIELDS:ttk.Button(r,text='Browse…',command=lambda:self.pick(label)).pack(side='left',padx=3)
         if label=='Target':
-            r.winfo_children()[1].configure(state='readonly');ttk.Button(r,text='Browse…',command=self.pick_target).pack(side='left',padx=3)
-            self.target_hint=tk.StringVar(self,value=self.target_description(v.get()));ttk.Label(self.fields,textvariable=self.target_hint,wraplength=490,style='Hint.TLabel').pack(anchor='w')
+            from ftt.gameplay.target_guidance import guidance
+            g=guidance(INTERACTION_FORMS.get(self.form.get()));r.winfo_children()[0].configure(text='Destination' if g.noun=='destinations' else 'Character' if g.noun=='characters' else 'Target')
+            r.winfo_children()[1].destroy();self.target_hint=tk.StringVar(self,value=self.target_description(v.get()));ttk.Entry(r,textvariable=self.target_hint,state='readonly').pack(side='left',fill='x',expand=True);ttk.Button(r,text='Choose…',command=self.pick_target).pack(side='left',padx=3)
     def build(self,values=None):
         for w in self.fields.winfo_children():w.destroy()
         self.inputs={};form=self.form.get();fields,_=FORMS[form];nums=[n for n,t in declarations(self.decl).values() if t in ('short','long','float')]
@@ -587,9 +601,11 @@ class BlockDialog(EditorWindow):
             self.note.set('Targets the instance running this event, not every copy of its base asset. Position and rotation are absolute, not offsets. Disabling may prevent further events until another script enables it.' if not form.startswith('If ') else 'Tests the instance running this event. Scale is a multiplier; rotation is in degrees; position is in game units.')
         if form in INTERACTION_FORMS:
             self.note.set(INTERACTION_HELP[INTERACTION_FORMS[form]])
+        if form in ('Stop vanilla opening sequence','Stop Doc Mitchell introduction'):
+            self.note.set('For custom New Game scripts only. Stops the original quest without completing it or running its stage results. Does not initialize the rest of the game.')
         for i,label in enumerate(fields):
             opts={'Lock level':('0','25','50','75','100','255'),'Lock state':('0','1','2'),'Open state':('0','1','2','3','4'),'Comparison':OPS,'Axis':('X','Y','Z'),'Actor value':ACTOR_VALUES,'Target attribute':tuple(ACTOR_CODES),'Actor state':('0','1'),'Native query':tuple(k for k,v in CALLS.items() if v[0]=='av' and v[1]),'Native action':tuple(k for k,v in CALLS.items() if v[0]=='avnum'),'Quest':quests}.get(label)
-            default={'X offset':'0','Y offset':'0','Z offset':'32','Target attribute':'Health','Scale':'1.5','Position':'0','Degrees':'90','Item':'Caps001','Quantity':'1','Amount':'1','Stage':'10','Objective':'10','Value / expression':'1','Expression':'','Variable':'Result' if '(NVF)' in form else nums[0] if nums else 'Result','Text variable':'Label','Array variable':'Values','Text':'FTT','Integers (comma-separated)':'10, 20, 30'}.get(label,opts[0] if opts else '')
+            default={'Number of tagged skills':'3','Total SPECIAL points':'40','X offset':'0','Y offset':'0','Z offset':'32','Target attribute':'Health','Scale':'1.5','Position':'0','Degrees':'90','Item':'Caps001','Quantity':'1','Amount':'1','Stage':'10','Objective':'10','Value / expression':'1','Expression':'','Variable':'Result' if '(NVF)' in form else nums[0] if nums else 'Result','Text variable':'Label','Array variable':'Values','Text':'FTT','Integers (comma-separated)':'10, 20, 30'}.get(label,opts[0] if opts else '')
             if values and i<len(values):default=values[i]
             self.field(label,default,opts)
             available=nums if label=='Variable' else [n for n,t in declarations(self.decl).values() if t=={'Text variable':'string_var','Array variable':'array_var'}.get(label)]
@@ -598,12 +614,12 @@ class BlockDialog(EditorWindow):
                 r=self.fields.winfo_children()[-1];r.winfo_children()[1].destroy();ttk.Combobox(r,textvariable=self.inputs[label],values=available).pack(side='left',fill='x',expand=True)
     def target_description(self,key):
         from ftt.gameplay.script_references import display
-        return display(self.world,self.s.app.game_master,key) if key else 'Choose an individual placed object, not a base asset.'
+        return display(self.world,self.s.app.game_master,key) if key else 'Not selected — click Choose…'
     def pick_target(self):
-        from ftt.gameplay.script_reference_picker import ReferenceTargetPicker
+        from ftt.gameplay.script_reference_picker import open_target_picker
         def chosen(key):
             self.inputs['Target'].set(key);self.target_hint.set(self.target_description(key))
-        ReferenceTargetPicker(self,self.s.app,chosen,command=INTERACTION_FORMS.get(self.form.get()))
+        open_target_picker(self,self.s.app,chosen,command=INTERACTION_FORMS.get(self.form.get()),context=self.form.get())
     def pick(self,field='Item'):
         from ftt.narrative.quest_item_picker import QuestItemPicker
         from ftt.gameplay.script_inventory import register,label,register_project,form_label,project_options,TYPES
@@ -617,7 +633,7 @@ class BlockDialog(EditorWindow):
             else:
                 register(base,n,self.s.app.game_master,self.world);ed=label(base,n)
             self.reg=dict(base['script_items']);self.inputs[field].set(ed)
-        picker=QuestItemPicker(self,self.s.app.game_master if field=='Item' else None,apply,project=self.baseline if field=='Item' else {},allowed_types=types,registry_items=options,app=self.s.app,registry_provider=lambda w:project_options(w,types),creation_types=types)
+        picker=QuestItemPicker(self,self.s.app.game_master if field=='Item' else None,apply,project=self.baseline if field=='Item' else {},allowed_types=types,registry_items=options,app=self.s.app,registry_provider=lambda w:project_options(w,types),creation_types=types,context='Choose '+('an item for this action' if field=='Item' else 'a project '+field.lower()))
         if field!='Item':picker.title('Choose project '+field.lower())
         return picker
     def apply(self):

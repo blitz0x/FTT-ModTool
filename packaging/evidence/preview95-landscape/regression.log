@@ -1,0 +1,86 @@
+test_creation_error_is_inline_and_retryable (test_preview95_landscape.CreationUI.test_creation_error_is_inline_and_retryable) ... Location creation failed: Exterior 2 (Exterior)
+Traceback (most recent call last):
+  File "/tmp/ftt95/FTT_ModTool_0.9.6-preview.94/location_creation.py", line 121, in submit
+    ok=self.workspace.create_exterior(name,self.edid.get().strip(),width,int(self.seed.get()),int(self.relief.get()),texture=texture,**({'size_y':height} if width!=height else {}))
+  File "/usr/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1228, in _execute_mock_call
+    raise effect
+OSError: test storage failure
+ok
+test_home_create_default_and_paged (test_preview95_landscape.CreationUI.test_home_create_default_and_paged) ... ok
+test_integrated_apply_undo (test_preview95_landscape.CreationUI.test_integrated_apply_undo) ... ok
+test_flat_roundtrip (test_preview95_landscape.Heightmaps.test_flat_roundtrip) ... ok
+test_paged_replacement (test_preview95_landscape.Heightmaps.test_paged_replacement) ... ok
+test_presets (test_preview95_landscape.Heightmaps.test_presets) ... ok
+test_replacement_native_export (test_preview95_landscape.Heightmaps.test_replacement_native_export) ... ok
+test_roundtrip_rectangular (test_preview95_landscape.Heightmaps.test_roundtrip_rectangular) ... ok
+test_slope_guard (test_preview95_landscape.Heightmaps.test_slope_guard) ... ok
+test_cancel_does_not_open_editor (test_location_creation.CreationTests.test_cancel_does_not_open_editor) ... ok
+test_catalog_cache_invalidated_for_custom_overlay (test_location_creation.CreationTests.test_catalog_cache_invalidated_for_custom_overlay) ... ok
+test_creation_undo_redo (test_location_creation.CreationTests.test_creation_undo_redo) ... ok
+test_dialog_both_kinds (test_location_creation.CreationTests.test_dialog_both_kinds) ... ok
+test_doors_and_cross_world (test_location_creation.CreationTests.test_doors_and_cross_world) ... ok
+test_embed_and_restore (test_location_creation.CreationTests.test_embed_and_restore) ... ok
+test_empty_project (test_location_creation.CreationTests.test_empty_project) ... ok
+test_explorer_new_location (test_location_creation.CreationTests.test_explorer_new_location) ... ok
+test_invalid_exterior_stays_in_dialog (test_location_creation.CreationTests.test_invalid_exterior_stays_in_dialog) ... Location creation failed: Exterior 2 (Exterior)
+Traceback (most recent call last):
+  File "/tmp/ftt95/FTT_ModTool_0.9.6-preview.94/location_creation.py", line 120, in submit
+    width,height=parse_dimensions(self.size.get())
+                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt95/FTT_ModTool_0.9.6-preview.94/world_capacity.py", line 97, in parse_dimensions
+    if not 1<=x<=MAX_WORLD_SIZE or not 1<=y<=MAX_WORLD_SIZE:raise ValueError(f'Each axis must be 1–{MAX_WORLD_SIZE} cells.')
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Each axis must be 1–64 cells.
+ok
+test_location_navigation_does_not_save (test_location_creation.CreationTests.test_location_navigation_does_not_save) ... ok
+test_create_select_persist_export (test_terrain_creation.TerrainCreation.test_create_select_persist_export) ... ok
+test_resolved_materials_preferred (test_terrain_creation.TerrainCreation.test_resolved_materials_preferred) ... ok
+test_cross_world_allocation_expansion (test_rectangular_world.RectangularWorldTests.test_cross_world_allocation_expansion) ... ok
+test_dimensions_and_legacy (test_rectangular_world.RectangularWorldTests.test_dimensions_and_legacy) ... ok
+test_expand_axes_preserves_paint_roads_and_heights (test_rectangular_world.RectangularWorldTests.test_expand_axes_preserves_paint_roads_and_heights) ... ok
+test_export_exact_cells_and_nav (test_rectangular_world.RectangularWorldTests.test_export_exact_cells_and_nav) ... ok
+test_paint_water_navigation_and_placement_bounds (test_rectangular_world.RectangularWorldTests.test_paint_water_navigation_and_placement_bounds) ... ok
+test_rectangular_mesh_and_pick (test_rectangular_world.RectangularWorldTests.test_rectangular_mesh_and_pick) ... ok
+test_ui_creation_planner_expand_undo_redo (test_rectangular_world.RectangularWorldTests.test_ui_creation_planner_expand_undo_redo) ... ok
+test_backing_is_detached_from_project_file (test_paged_terrain.PagedTerrainTests.test_backing_is_detached_from_project_file) ... ok
+test_complete_native_export_after_eviction (test_paged_terrain.PagedTerrainTests.test_complete_native_export_after_eviction) ... ok
+test_corrupt_cell_rejected_and_temp_failure_falls_back (test_paged_terrain.PagedTerrainTests.test_corrupt_cell_rejected_and_temp_failure_falls_back) ... ok
+test_expansion_and_land_normals_byte_identical (test_paged_terrain.PagedTerrainTests.test_expansion_and_land_normals_byte_identical) ... ok
+test_gui_planner_sculpt_undo_save (test_paged_terrain.PagedTerrainTests.test_gui_planner_sculpt_undo_save) ... ok
+test_large_project_open_does_not_leave_dense_saved_baselines (test_paged_terrain.PagedTerrainTests.test_large_project_open_does_not_leave_dense_saved_baselines) ... ok
+test_paged_project_incremental_save_and_recovery (test_paged_terrain.PagedTerrainTests.test_paged_project_incremental_save_and_recovery) ... ok
+test_prefetch_and_world_switch (test_paged_terrain.PagedTerrainTests.test_prefetch_and_world_switch) ... ok
+test_read_write_edges_and_eviction (test_paged_terrain.PagedTerrainTests.test_read_write_edges_and_eviction) ... ok
+test_snapshot_copy_on_write_and_sparse_undo (test_paged_terrain.PagedTerrainTests.test_snapshot_copy_on_write_and_sparse_undo) ... ok
+test_snapshot_saved_from_worker_while_live_edits_continue (test_paged_terrain.PagedTerrainTests.test_snapshot_saved_from_worker_while_live_edits_continue) ... ok
+test_corruption_missing_cell_data_is_rejected (test_cell_storage.CellStorageTests.test_corruption_missing_cell_data_is_rejected) ... ok
+test_legacy_and_compressed_migration (test_cell_storage.CellStorageTests.test_legacy_and_compressed_migration) ... ok
+test_native_export_bytes_identical_after_save (test_cell_storage.CellStorageTests.test_native_export_bytes_identical_after_save) ... ok
+test_object_move_delete_reorder (test_cell_storage.CellStorageTests.test_object_move_delete_reorder) ... ok
+test_one_vertex_and_paint_save_only_changed_cell (test_cell_storage.CellStorageTests.test_one_vertex_and_paint_save_only_changed_cell) ... ok
+test_partial_reader_does_not_decode_unselected_data (test_cell_storage.CellStorageTests.test_partial_reader_does_not_decode_unselected_data) ... ok
+test_recovery_upgrade_and_incremental (test_cell_storage.CellStorageTests.test_recovery_upgrade_and_incremental) ... ok
+test_rollback_during_migration_and_cell_write (test_cell_storage.CellStorageTests.test_rollback_during_migration_and_cell_write) ... ok
+test_roundtrip_and_shared_edges (test_cell_storage.CellStorageTests.test_roundtrip_and_shared_edges) ... ok
+test_world_switch_expansion_and_removal (test_cell_storage.CellStorageTests.test_world_switch_expansion_and_removal) ... ok
+test_crossing_roads_replay (test_saved_roads.SavedRoadTests.test_crossing_roads_replay) ... ok
+test_gui_view_drag_apply_undo (test_saved_roads.SavedRoadTests.test_gui_view_drag_apply_undo) ... ok
+test_manual_edit_conflict_and_force (test_saved_roads.SavedRoadTests.test_manual_edit_conflict_and_force) ... ok
+test_move_and_delete_restore_footprint (test_saved_roads.SavedRoadTests.test_move_and_delete_restore_footprint) ... ok
+test_save_load_and_export_equivalence (test_saved_roads.SavedRoadTests.test_save_load_and_export_equivalence) ... ok
+test_editor_selection_and_undo (test_construction_layers.EditorLayers.test_editor_selection_and_undo) ... ok
+test_export_is_identical (test_construction_layers.LayerTests.test_export_is_identical) ... ok
+test_lifecycle (test_construction_layers.LayerTests.test_lifecycle) ... ok
+test_reject_invalid_metadata (test_construction_layers.LayerTests.test_reject_invalid_metadata) ... ok
+test_world_and_room_roundtrip (test_construction_layers.LayerTests.test_world_and_room_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 21.541s
+
+OK

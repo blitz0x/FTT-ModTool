@@ -1,6 +1,6 @@
 # Source layout
 
-Domain packages use explicit Python imports. Launchers, shared core and infrastructure remain at the application root. Existing project data formats and user settings paths are unchanged.
+Domain packages use explicit Python imports. Launchers, shared core and infrastructure remain at the application root. Existing project data remains readable. Preview.88 adds project-level world allocation metadata; preview.89 permits overflow allocations in legacy worlds; preview.90 adds optional local `size_y` (north/south cell count) while keeping `size` as east/west count; legacy projects default to square terrain. Preview.91 adds optional per-interior `extent` and optional saved interior navigation draft `extent` metadata; legacy data defaults to 8192. User settings paths are unchanged.
 
 ## `ftt/actors/`
 
@@ -43,3 +43,12 @@ Domain packages use explicit Python imports. Launchers, shared core and infrastr
 `advanced_construction`, `assembly_preview`, `assembly_ui`, `construction`, `construction_tools`, `construction_tools_ui`, `housing_templates`, `housing_templates_ui`, `interior_floor`, `interior_snap`, `player_home`, `player_home_ui`, `prefab_ui`, `prefabs`, `room_asset_preview`, `room_kit_snap`, `room_layouts`, `starter_layouts`, `starter_templates_ui`
 
 Tests remain in `TestSuite.zip`; run `python release_check.py --list` or `python release_check.py --suite foundation`. Historical evidence is distributed separately and can be extracted beside the app to recover the original `ReleaseEvidence/` paths.
+
+- `construction_layers.py` / `construction_layers_ui.py`: per-location organizational metadata, construction selection/visibility policies, and non-modal layer manager. See `CONSTRUCTION_LAYERS.md`.
+
+- `cell_storage.py` / `project_store.py`: v3/v4 `.ftt` cell-addressed terrain, sparse paint and ordinary exterior references, transactional migration and direct regional read API. See `CELL_STORAGE.md`.
+
+- `paged_terrain.py` / `paged_terrain_benchmark.py`: fixed-size row-compatible paged terrain adapter, immutable temporary backing, bounded decoded cache, dirty-page freezing and cheap detached snapshots. Used automatically for large exterior height grids; objects and paint remain dense. See `TERRAIN_PAGING.md`.
+
+- `terrain_sculpt.py`: shared local terrain sculpting brushes with bounded LAND deltas, deterministic noise and sparse undo callbacks.
+- `terrain_heightmaps.py` / `terrain_heightmaps_ui.py`: World Builder contextual heightmap exchange, deterministic terrain generation, LAND slope validation and undoable height replacement. See `LANDSCAPE_TOOLS.md`.

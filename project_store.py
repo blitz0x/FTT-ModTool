@@ -1,7 +1,8 @@
 """FTT transactional project/recovery container (Python 3.10+, SQLite stdlib).
 
 The editor's established JSON-shaped API is unchanged. Binary payloads are
-content-addressed, chunked BLOBs on disk; metadata is stored by top-level field.
+content-addressed, chunked BLOBs on disk; exterior terrain, paint and references
+are stored by world slot and cell. Other metadata stays section-addressed.
 A verified previous snapshot lets subsequent saves skip unchanged binary data.
 """
 import base64
@@ -18,6 +19,9 @@ MAGIC = b'SQLite format 3\x00'
 APP_ID = 0x46545450  # FTTP
 VERSION = 1
 COMPRESSED_VERSION = 2
+CELL_VERSION = 3
+CELL_COMPRESSED_VERSION = 4
+VERSIONS = (VERSION, COMPRESSED_VERSION, CELL_VERSION, CELL_COMPRESSED_VERSION)
 CHUNK = 1024 * 1024  # divisible by 4; bound encoding/SQLite work
 MARK = '$ftt_blob'
 _UNSET = object()
@@ -33,18 +37,27 @@ def encode(value):
     return json.dumps(value, ensure_ascii=True, separators=(',', ':'), allow_nan=False)
 
 
-def sections(data, kind):
-    if kind == 'project':return {str(k):v for k,v in data.items()}
+def sections(data, kind, cell_based=False):
+    from cell_storage import partition
+    if kind == 'project':
+        meta,parts=partition(data) if cell_based else (data,{})
+        if cell_based and any(str(k).startswith('cell:') for k in meta):raise ValueError('Reserved FTT cell section name')
+        return {**{str(k):v for k,v in meta.items()},**parts}
     if kind == 'session':
-        return {**{'world:'+str(k):v for k,v in data['world'].items()},
-                **{'session:'+str(k):v for k,v in data.items() if k!='world'}}
+        meta,parts=partition(data['world']) if cell_based else (data['world'],{})
+        return {**{'world:'+str(k):v for k,v in meta.items()},
+                **{'session:'+str(k):v for k,v in data.items() if k!='world'},**parts}
     raise ValueError('Unknown FTT container kind')
 
 
-def unsections(data, kind):
-    if kind == 'project':return data
+def unsections(data, kind, cell_based=False):
+    from cell_storage import restore
+    parts={k:v for k,v in data.items() if k.startswith('cell:')} if cell_based else {}
+    if kind == 'project':
+        meta={k:v for k,v in data.items() if k not in parts}
+        return restore(meta,parts) if cell_based else meta
     return {**{k[8:]:v for k,v in data.items() if k.startswith('session:')},
-            'world':{k[6:]:v for k,v in data.items() if k.startswith('world:')}}
+            'world':restore({k[6:]:v for k,v in data.items() if k.startswith('world:')},parts) if cell_based else {k[6:]:v for k,v in data.items() if k.startswith('world:')}}
 
 
 def binary_path(path):
@@ -61,13 +74,13 @@ def binary_path(path):
 
 
 def _check(db, kind):
-    if db.execute('PRAGMA application_id').fetchone()[0]!=APP_ID or db.execute('PRAGMA user_version').fetchone()[0] not in (VERSION, COMPRESSED_VERSION):
+    if db.execute('PRAGMA application_id').fetchone()[0]!=APP_ID or db.execute('PRAGMA user_version').fetchone()[0] not in VERSIONS:
         raise ValueError('Unsupported FTT project container')
     if db.execute('SELECT kind FROM format').fetchall()!=[(kind,)]:raise ValueError('Wrong FTT container type')
 
 
-def _schema(db, kind, compressed=False):
-    db.executescript(f'''PRAGMA application_id={APP_ID}; PRAGMA user_version={COMPRESSED_VERSION if compressed else VERSION};
+def _schema(db, kind, compressed=False, *, cell_based=True):
+    db.executescript(f'''PRAGMA application_id={APP_ID}; PRAGMA user_version={(CELL_COMPRESSED_VERSION if compressed else CELL_VERSION) if cell_based else (COMPRESSED_VERSION if compressed else VERSION)};
     CREATE TABLE format(kind TEXT NOT NULL);
     CREATE TABLE sections(name TEXT PRIMARY KEY, metadata TEXT NOT NULL);
     CREATE TABLE blobs(digest TEXT PRIMARY KEY, codec TEXT NOT NULL, chars INTEGER NOT NULL, chunks INTEGER NOT NULL);
@@ -95,7 +108,7 @@ def _put_blob(db,value,known,stats):
             if base64.b64encode(raw).decode('ascii')!=part:raise ValueError('Noncanonical')
         except (ValueError,UnicodeError,binascii.Error):codec='text';break
     count=(len(value)+CHUNK-1)//CHUNK
-    if codec=='base64' and db.execute('PRAGMA user_version').fetchone()[0]==COMPRESSED_VERSION:
+    if codec=='base64' and db.execute('PRAGMA user_version').fetchone()[0] in (COMPRESSED_VERSION,CELL_COMPRESSED_VERSION):
         codec='base64-packed'
     db.execute('INSERT INTO blobs VALUES (?,?,?,?)',(key,codec,len(value),count))
     for i,part in enumerate(_chunks(value)):
@@ -166,7 +179,8 @@ def _unpack(db,v,path,cache):
     return v
 
 
-def read(path,kind='project'):
+def read(path,kind='project',*,paged_terrain=False):
+    from paged_terrain import TerrainBackingError
     db=None
     try:
         path=Path(path).resolve()
@@ -175,9 +189,76 @@ def read(path,kind='project'):
         mode='rw' if Path(str(path)+'-journal').exists() else 'ro'
         db=sqlite3.connect(path.as_uri()+'?mode='+mode,uri=True)
         db.execute('BEGIN');_check(db,kind);cache={}
-        values={name:_unpack(db,json.loads(text),(name,),cache) for name,text in db.execute('SELECT name,metadata FROM sections')}
-        return unsections(values,kind)
+        cell_based=db.execute('PRAGMA user_version').fetchone()[0] in (CELL_VERSION,CELL_COMPRESSED_VERSION)
+        paged_slots=set();backing=None
+        if paged_terrain and cell_based:
+            from cell_storage import _layout
+            from paged_terrain import MIN_CELLS,TileBacking,PackedCell
+            for name,text in db.execute("SELECT name,metadata FROM sections WHERE name LIKE 'cell:%:layout'"):
+                w,h,fields=_layout(json.loads(text))
+                if 'h' in fields and w*h>=MIN_CELLS:paged_slots.add(name.split(':')[1])
+            if paged_slots:backing=TileBacking()
+        values={}
+        for name,text in db.execute('SELECT name,metadata FROM sections'):
+            value=json.loads(text);parts=name.split(':')
+            if len(parts)==5 and parts[0]=='cell' and parts[2]=='h' and parts[1] in paged_slots:
+                if not isinstance(value,list) or any(not isinstance(row,list) for row in value):raise ValueError('Invalid FTT terrain cell')
+                values[name]=PackedCell.from_rows(value,backing)
+            else:values[name]=_unpack(db,value,(name,),cache)
+        result=unsections(values,kind,cell_based)
+        if paged_terrain:
+            from paged_terrain import page_data
+            data=result['world'] if kind=='session' else result
+            page_data(data)
+            for other in data.get('other_worlds',{}).values():page_data(other)
+        return result
+    except TerrainBackingError:
+        if not paged_terrain:raise
+        import logging
+        logging.getLogger('FTTModTool').warning('Temporary terrain backing unavailable; reading dense terrain',exc_info=True)
+        if db is not None:db.close();db=None
+        return read(path,kind)
     except sqlite3.Error as exc:raise OSError('Cannot read FTT container: '+str(exc)) from exc
+    finally:
+        if db is not None:db.close()
+
+
+def read_cells(path,slot,area,kind='project'):
+    """Read only selected exterior cell payloads from a saved snapshot.
+
+    Returns {(x,y): {'heights': owned rows, 'objects': list, 'paint': dict}}.
+    Height rows own 32 vertices per axis, 33 at the outer boundary; callers
+    drawing complete LAND quads must also load neighboring boundary vertices.
+    Paint keys use local row*33+column. Absent sparse rows mean empty cells.
+    This is a storage primitive, not a live editor or partial export API.
+    """
+    from cell_storage import key,_layout,tile_shape
+    if type(slot) is not int or slot<0:raise ValueError('Invalid exterior slot')
+    if not isinstance(area,(list,tuple)) or len(area)!=4 or any(type(i) is not int for i in area):raise ValueError('Invalid cell rectangle')
+    path=Path(path).resolve();db=None
+    try:
+        mode='rw' if Path(str(path)+'-journal').exists() else 'ro'
+        db=sqlite3.connect(path.as_uri()+'?mode='+mode,uri=True)
+        db.execute('BEGIN');_check(db,kind)
+        if db.execute('PRAGMA user_version').fetchone()[0] not in (CELL_VERSION,CELL_COMPRESSED_VERSION):raise ValueError('Save the project in the new cell format first')
+        row=db.execute('SELECT metadata FROM sections WHERE name=?',(key(slot,'layout'),)).fetchone()
+        if row is None:raise ValueError('No cell storage for this exterior')
+        w,h,fields=_layout(json.loads(row[0]));x0,y0,x1,y1=area
+        if not (0<=x0<=x1<w and 0<=y0<=y1<h):raise ValueError('Cell rectangle outside the exterior')
+        if set(fields)!={'h','o','p'}:raise ValueError('Exterior does not have complete cell storage')
+        result={(x,y):{'heights':None,'objects':[],'paint':{}} for y in range(y0,y1+1) for x in range(x0,x1+1)}
+        names={key(slot,f,x,y):((x,y),{'h':'heights','o':'objects','p':'paint'}[f]) for x,y in result for f in fields}
+        requested=list(names)
+        for i in range(0,len(requested),300):
+            batch=requested[i:i+300]
+            for name,text in db.execute('SELECT name,metadata FROM sections WHERE name IN ('+','.join('?' for _ in batch)+')',batch):
+                xy,field=names[name];result[xy][field]=json.loads(text)
+        for (x,y),cell in result.items():
+            rows=cell['heights'];tw,th=tile_shape(w,h,x,y)
+            if not isinstance(rows,list) or len(rows)!=th or any(not isinstance(r,list) or len(r)!=tw for r in rows):raise ValueError('Missing or invalid FTT terrain cell')
+            if not isinstance(cell['objects'],list) or not isinstance(cell['paint'],dict):raise ValueError('Invalid FTT sparse cell payload')
+        return result
+    except sqlite3.Error as exc:raise OSError('Cannot read FTT cells: '+str(exc)) from exc
     finally:
         if db is not None:db.close()
 
@@ -211,7 +292,7 @@ def write(path,data,kind='project',previous=None,*,expected=_UNSET,compressed=Fa
     from session import stamp
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
     existing=path.exists();temp=None;db=None
-    stats={'hashed':0,'reused':0,'binary_bytes_written':0,'sections_written':0,'metadata_reads':0,'sections_encoded':0}
+    stats={'hashed':0,'reused':0,'binary_bytes_written':0,'sections_written':0,'metadata_reads':0,'sections_encoded':0,'cell_sections_written':0,'cell_sections_encoded':0,'cell_sections_deleted':0}
     try:
         if existing and not is_container(path):raise ValueError('Refusing to replace a non-FTT file: '+str(path))
         if expected is not _UNSET and stamp(path)!=expected:raise OSError('Project changed on disk')
@@ -226,8 +307,18 @@ def write(path,data,kind='project',previous=None,*,expected=_UNSET,compressed=Fa
             if kind!='project' or previous is not None or expected is _UNSET:raise ValueError('Canonical baseline requires a stamped named project')
             if existing:previous=_project_previous(db,previous_content)
         old={r[0] for r in db.execute('SELECT name FROM sections')};known=None
-        incoming=sections(data,kind);prior=sections(previous,kind) if previous is not None else {};memo={}
-        for name in old-incoming.keys():db.execute('DELETE FROM sections WHERE name=?',(name,))
+        old_version=db.execute('PRAGMA user_version').fetchone()[0]
+        was_cell=old_version in (CELL_VERSION,CELL_COMPRESSED_VERSION)
+        # Upgrade inside this transaction. Existing compressed assets retain their codec.
+        if not was_cell:
+            version=CELL_COMPRESSED_VERSION if old_version==COMPRESSED_VERSION else CELL_VERSION
+            db.execute(f'PRAGMA user_version={version}')
+        incoming=sections(data,kind,True);prior=sections(previous,kind,was_cell) if previous is not None else {};memo={}
+        from cell_storage import TerrainTile,align_terrain_baseline
+        align_terrain_baseline(incoming,prior)
+        for name in old-incoming.keys():
+            db.execute('DELETE FROM sections WHERE name=?',(name,))
+            if name.startswith('cell:'):stats['cell_sections_deleted']+=1
         for name,value in incoming.items():
             prev=prior.get(name,_UNSET)
             if name in old and prev is not _UNSET and value==prev:continue
@@ -242,10 +333,12 @@ def write(path,data,kind='project',previous=None,*,expected=_UNSET,compressed=Fa
                 # No binary payload paths can occur in these sections. The C
                 # JSON encoder handles numeric terrain directly; no recursive
                 # metadata copy or old JSON decode is needed.
-                packed=value
+                packed=value.materialize() if isinstance(value,TerrainTile) else value
             text=encode(packed);stats['sections_encoded']+=1
+            if name.startswith('cell:'):stats['cell_sections_encoded']+=1
             if old_text==text:continue
             db.execute('INSERT INTO sections VALUES (?,?) ON CONFLICT(name) DO UPDATE SET metadata=excluded.metadata',(name,text));stats['sections_written']+=1
+            if name.startswith('cell:'):stats['cell_sections_written']+=1
             db.execute('DELETE FROM refs WHERE section=?',(name,));db.executemany('INSERT INTO refs VALUES (?,?)',((name,key) for key in refs))
         # Free orphaned pages for reuse; no full-file VACUUM on an edit/save.
         db.execute('DELETE FROM blobs WHERE NOT EXISTS (SELECT 1 FROM refs WHERE refs.digest=blobs.digest)')

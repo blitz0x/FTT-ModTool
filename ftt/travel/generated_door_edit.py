@@ -1,4 +1,5 @@
 """Edit route-owned exterior references without duplicating exported doors."""
+from world_capacity import GENERATED_DOOR_BASE, decode_generated_door
 from window_policy import EditorWindow
 import math
 from world_gates import generated_exterior_objects, get, validate_extra
@@ -19,7 +20,7 @@ def update_transform(world, slot, values):
         if not route:raise ValueError('Entrance no longer exists')
     else:
         from ftt.travel.travel import lookup
-        cell,obj=lookup(world,(slot-4096)//1024,(slot-4096)%1024)
+        cell,obj=lookup(world,*decode_generated_door(slot))
         if not obj or not obj.get('link'):raise ValueError('Entrance no longer exists')
         fields=obj['link']
     old=dict(fields)
@@ -47,12 +48,12 @@ class GeneratedDoorEdit:
             if self.mode.get()=='3D terrain':
                 x,y,_=self.view.camera.project(o['x'],o['y'],self.world.height(o['x'],o['y'])+o['offset'])
             elif self.mapbox:
-                a,b,s=self.mapbox;lim=self.world.size*4096;x=a+o['x']/lim*s;y=b+s-o['y']/lim*s
+                a,b,s=self.mapbox;lim=self.world.size*4096;x=a+o['x']/lim*s;y=b+s-o['y']/self.world.extent[1]*s
             else:continue
             if math.hypot(x-e.x,y-e.y)<=10:return o['slot']
         if self.mode.get()=='3D terrain':
             hit=self.view.object_at(e.x,e.y)
-            if hit is not None and hit>=4096 and object_for(self.world,hit):return hit
+            if hit is not None and hit>=GENERATED_DOOR_BASE and object_for(self.world,hit):return hit
         return None
 
     def select_generated(self,slot):
@@ -101,7 +102,7 @@ class GeneratedDoorEdit:
         else:
             delta=axis_delta(vec,dx,dy)
             if kind in ('X','Y'):
-                k=kind.lower();v[k]=max(0,min(lim,self.snap_value(old[k]+delta)))
+                k=kind.lower();v[k]=max(0,min(self.world.extent[0 if k=='x' else 1]-1e-4,self.snap_value(old[k]+delta)))
             else:z=self.snap_value(z+delta)
             v['offset']=0 if kind!='Z' and self.surface_snap.get() else z-self.world.height(v['x'],v['y'])
         self.apply_generated(slot,v)

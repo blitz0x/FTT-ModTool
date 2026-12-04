@@ -52,7 +52,7 @@ def validate(world):
     names={world.edid.casefold(),(world.edid+'_Arrival').casefold(),(world.edid+'_ArrivalMarker').casefold()}
     names.update(c['edid'].casefold() for c in world.interiors)
     names.update((c['edid']+'_Marker').casefold() for c in world.interiors)
-    names.update(f'{world.edid}_C{x:02}_{y:02}'.casefold() for x in range(world.size) for y in range(world.size))
+    names.update(f'{world.edid}_C{x:02}_{y:02}'.casefold() for x in range(world.size) for y in range(world.height_cells))
     origins=set();total=0
     for k,item in records.items():
         rec,parts,d=decode(k,item);total+=len(rec.raw);name=string(d['EDID']).casefold()

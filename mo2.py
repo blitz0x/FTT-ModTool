@@ -56,6 +56,7 @@ class Connection:
         # Explicit empty instance selects portable on modern MO2; named instances are exact.
         return [self.executable,'-i',self.instance,'-p',Path(self.profile).name,'run','-e',self.title]
     def publish(self,w,m,adopt=False,character_paths=None,control=None):
+        if w.texture_packs:raise ValueError("Selected texture packs require native NVForever publishing. For MO2, export the project ZIP and install the base packs separately below the project in resource priority.")
         if control:control.stage("Checking ownership, dependencies and profile…")
         require_closed();self.validate();running=[n for n in active_game() if n.lower()!='nvngx_update.exe']
         if running:raise ValueError('Close game/editor/updater processes before publishing: '+', '.join(running))

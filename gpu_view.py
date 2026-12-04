@@ -1,11 +1,12 @@
 """OpenGL world and thumbnail rendering while retaining the existing editor camera."""
 import math, time, tkinter as tk
+from bisect import bisect_left,bisect_right
 from meshes import Mesh
-from viewport import Camera
+from viewport import Camera, terrain_sample_step
 from landscape import vertex_color,preview_weights
 from terrain_visual import material_meshes
 
-def terrain_mesh(world,cam,color,bounds,cache=None,paint_colors=None):
+def terrain_mesh(world,cam,color,bounds,cache=None,paint_colors=None,*,interactive=False,weights_cache=None,layout_cache=None,sampling_state=None):
     corners=[]
     for sx,sy in ((0,0),(cam.width,0),(0,cam.height),(cam.width,cam.height)):
         o,d=cam.ray(sx,sy)
@@ -13,10 +14,9 @@ def terrain_mesh(world,cam,color,bounds,cache=None,paint_colors=None):
             t=(z-o[2])/d[2];corners.append((o[0]+t*d[0],o[1]+t*d[1]))
     limit=world.n-1
     x0=max(0,math.floor(min(p[0] for p in corners)/128)-2);x1=min(limit,math.ceil(max(p[0] for p in corners)/128)+2)
-    y0=max(0,math.floor(min(p[1] for p in corners)/128)-2);y1=min(limit,math.ceil(max(p[1] for p in corners)/128)+2)
-    step=1
-    while max(x1-x0,y1-y0)/step>128:step*=2
-    def samples(a,b):
+    y0=max(0,math.floor(min(p[1] for p in corners)/128)-2);y1=min(world.ny-1,math.ceil(max(p[1] for p in corners)/128)+2)
+    step=terrain_sample_step(cam,world,max(x1-x0,y1-y0),128,sampling_state)
+    def samples(a,b,limit=limit):
         if b<a:return []
         a=max(0,a//step*step);b=min(limit,(b+step-1)//step*step)
         return sorted(set(range(a,b+1,step))|{b})
@@ -29,15 +29,45 @@ def terrain_mesh(world,cam,color,bounds,cache=None,paint_colors=None):
     # Quantize the visible region to reduce rebuilds during orbit/pan.
     tile=16*step
     x0=max(0,(x0//tile)*tile-tile);y0=max(0,(y0//tile)*tile-tile)
-    x1=min(limit,((x1+tile-1)//tile)*tile+tile);y1=min(limit,((y1+tile-1)//tile)*tile+tile)
+    x1=min(limit,((x1+tile-1)//tile)*tile+tile);y1=min(world.ny-1,((y1+tile-1)//tile)*tile+tile)
     key=(x0,x1,y0,y1,step)
     if cache is not None and key in cache:return cache[key]
-    xs,ys=samples(x0,x1),samples(y0,y1);n=len(xs);h=world.heights
-    v=[(i*128,j*128,h[j][i]*8) for j in ys for i in xs];f=[]
-    for j in range(len(ys)-1):
-        for i in range(n-1):
-            a=j*n+i;f.extend(((a,a+1,a+n+1),(a,a+n+1,a+n)))
-    m=Mesh(v,f);m.paint_weights=[preview_weights(world,int(x/128),int(y/128),step) for x,y,z in v];m.material_ids={int(t) for weights in m.paint_weights for t in weights};m.colors=[tuple(int(c[k:k+2],16)/255 for k in (1,3,5)) for c in (vertex_color(world,int(x/128),int(y/128),color(z/8),paint_colors or {},weights=weights) for (x,y,z),weights in zip(v,m.paint_weights))]
+    layout=layout_cache.get(key) if layout_cache is not None else None
+    if layout is None:
+        xs,ys=samples(x0,x1),samples(y0,y1,world.ny-1);n=len(xs);f=[]
+        for j in range(len(ys)-1):
+            for i in range(n-1):
+                a=j*n+i;f.extend(((a,a+1,a+n+1),(a,a+n+1,a+n)))
+        weights=weights_cache.get(key) if weights_cache is not None else None
+        if weights is None:
+            if not world.paint:weights=[{}]*(len(xs)*len(ys))
+            else:weights=[preview_weights(world,i,j,step) for j in ys for i in xs]
+            if weights_cache is not None:
+                if len(weights_cache)>=4:weights_cache.pop(next(iter(weights_cache)))
+                weights_cache[key]=weights
+        layout={'xs':xs,'ys':ys,'faces':f,'weights':weights,'ids':{int(t) for p in weights for t in p},'arrays':{}}
+        if layout_cache is not None:
+            if len(layout_cache)>=4:layout_cache.pop(next(iter(layout_cache)))
+            layout_cache[key]=layout
+    xs,ys,f,weights=(layout[k] for k in ('xs','ys','faces','weights'));h=world.heights
+    from paged_terrain import PagedTerrain
+    get=h.get if isinstance(h,PagedTerrain) else lambda i,j:h[j][i]
+    old=layout.get('vertices');dirty=layout.pop('dirty',None)
+    if old is None:v=[(i*128,j*128,get(i,j)*8) for j in ys for i in xs]
+    elif dirty is None:v=old
+    else:
+        v=old.copy();a,b,c,d=dirty
+        for jy in range(bisect_left(ys,b),bisect_right(ys,d)):
+            j=ys[jy]
+            for ix in range(bisect_left(xs,a),bisect_right(xs,c)):
+                i=xs[ix];v[jy*len(xs)+ix]=(i*128,j*128,get(i,j)*8)
+    layout['vertices']=v
+    m=Mesh(v,f);m.paint_weights=weights;m.material_ids=layout['ids'];m._terrain_layout=layout;m._terrain_arrays=layout['arrays']
+    # The editor's elevation palette has an equivalent vectorized path; other
+    # callers retain the general callback and dependency-free fallback.
+    from terrain_render_fast import terrain_colors
+    m.colors=terrain_colors(m,color,paint_colors or {})
+    if m.colors is None:m.colors=[tuple(int(c[k:k+2],16)/255 for k in (1,3,5)) for c in (vertex_color(world,int(x/128),int(y/128),color(z/8),paint_colors or {},weights=w) for (x,y,z),w in zip(v,weights))]
     if cache is not None:
         if len(cache)>=4:cache.pop(next(iter(cache)))
         cache[key]=m
@@ -46,10 +76,10 @@ def terrain_mesh(world,cam,color,bounds,cache=None,paint_colors=None):
 def draw_world(view,canvas,world,selected,color,wire):
     r=view.renderer;cam=view.camera
     t0=time.perf_counter()
-    m=terrain_mesh(world,cam,color,view.bounds,view.terrain_cache,getattr(view,'paint_colors',{}));view.gpu_terrain=m
+    m=terrain_mesh(world,cam,color,view.bounds,view.terrain_cache,getattr(view,'paint_colors',{}),interactive=getattr(view,'sculpting',False),weights_cache=getattr(view,'terrain_weights_cache',None),layout_cache=view.terrain_layout_cache,sampling_state=view.terrain_sampling);view.gpu_terrain=m
     scene=[(m,None,0)];view.objects=[];proxies=[]
     models={}
-    for i,o in enumerate(world.objects):
+    for i,o in view.frame_rows:
         z=world.height(o['x'],o['y'])+o['offset'];p=cam.project(o['x'],o['y'],z)
         if o['base'] not in models:models[o['base']]=view.mesh_for(o['base'])
         mesh=models[o['base']]
@@ -83,8 +113,14 @@ def draw_world(view,canvas,world,selected,color,wire):
     # The original opaque terrain remains the picking geometry. Paint passes are visual only.
     passes=material_meshes(m,world,base,materials,getattr(view,'paint_colors',{})) if materials else [m]
     t1=time.perf_counter();r.begin(cam,wire)
+    # Terrain meshes are immutable per update. Discard obsolete GPU arrays now
+    # that the renderer context is current, rather than accumulating each dab.
+    active=[m,*passes];active_ids={id(x) for x in active}
+    for old in getattr(view,'gpu_terrain_drawn',[]):
+        if id(old) not in active_ids:r.forget_mesh(old)
+    view.gpu_terrain_drawn=active
     from lighting import sources,configure_exterior
-    items=sources(getattr(view,'light_master',None),world.objects,lambda o:world.height(o['x'],o['y'])+o['offset'],getattr(view,'ghost',None))
+    items=sources(getattr(view,'light_master',None),[o for _,o in view.frame_rows],lambda o:world.height(o['x'],o['y'])+o['offset'],getattr(view,'ghost',None))
     view.light_status=configure_exterior(r,cam,items,night=getattr(view,'light_ambient',1.)<1.,enabled=getattr(view,'light_enabled',False),wire=wire)
     if view.light_status=='Lighting preview unavailable':raise RuntimeError('Lighting shader unavailable: '+str(getattr(r,'light_error','unknown error')))
     for mesh in passes:

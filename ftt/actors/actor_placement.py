@@ -1,6 +1,7 @@
 """Registry-backed actor placement without copying actor definitions into world assets.
 Canonical IDs use the same reserved local range as the final registry compiler.
 """
+from world_capacity import exterior_reference_id
 TYPES={'NPC_':'ACHR','CREA':'ACRE','LVLN':'REFR','LVLC':'REFR'}
 BASE=0x01700000
 
@@ -45,7 +46,8 @@ def apply_zones(nodes,world,slot,existing,lookup=None,m=None):
     """Apply assigned location encounter zones to generated actor placements.
     Resolve after final relocation; never modify original placed references.
     """
-    from multiworld import worlds,STRIDE
+    from multiworld import worlds
+    from world_allocation import canonical_id
     from interiors import object_id
     from core import P,fields,walk,record
     from multiworld_export import Group
@@ -56,9 +58,9 @@ def apply_zones(nodes,world,slot,existing,lookup=None,m=None):
         n=resolve(zone,'ECZN',slot,existing,lookup or {0:0},m)
         placements[(slot<<24)|(ref&0xffffff)]=n
     for index,v in worlds(world).items():
-        for o in v.objects:add(o,0x01003000+o['slot']+index*STRIDE,v.environment.get('encounter'))
+        for o in v.objects:add(o,canonical_id(world,index,exterior_reference_id(o['slot'])),v.environment.get('encounter'))
         for c in v.interiors:
-            for o in c['objects']:add(o,object_id(c,o)+index*STRIDE,c.get('environment',{}).get('encounter'))
+            for o in c['objects']:add(o,canonical_id(world,index,object_id(c,o)),c.get('environment',{}).get('encounter'))
     def visit(items):
         for i,node in enumerate(items):
             if isinstance(node,Group):visit(node.children);continue

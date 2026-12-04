@@ -1,0 +1,47 @@
+test_all_capacity_ids_are_unique_and_reserved (test_world_capacity.WorldCapacity.test_all_capacity_ids_are_unique_and_reserved) ... ok
+test_dense_objects_and_extended_interiors (test_world_capacity.WorldCapacity.test_dense_objects_and_extended_interiors) ... ok
+test_expand_and_export_preserves_world_and_handles_new_cells (test_world_capacity.WorldCapacity.test_expand_and_export_preserves_world_and_handles_new_cells) ... ok
+test_extended_cross_world_doors_and_world_slot (test_world_capacity.WorldCapacity.test_extended_cross_world_doors_and_world_slot) ... ok
+test_maximum_size_and_dense_export (test_world_capacity.WorldCapacity.test_maximum_size_and_dense_export) ... ok
+test_new_slots_from_scatter_and_construction (test_world_capacity.WorldCapacity.test_new_slots_from_scatter_and_construction) ... ok
+test_all_previous_terrain_ids_unchanged (test_cell_planner.CellPlannerTests.test_all_previous_terrain_ids_unchanged) ... ok
+test_expansion_remaps_paint_and_road_history (test_cell_planner.CellPlannerTests.test_expansion_remaps_paint_and_road_history) ... ok
+test_region_indices_and_focus (test_cell_planner.CellPlannerTests.test_region_indices_and_focus) ... ok
+test_undo_roundtrip_preserves_stride (test_cell_planner.CellPlannerTests.test_undo_roundtrip_preserves_stride) ... ok
+test_planner_focus_selection_and_world_switch (test_cell_planner_ui.PlannerUI.test_planner_focus_selection_and_world_switch) ... ok
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+test_curve_preserves_endpoints (test_roads.RoadTests.test_curve_preserves_endpoints) ... ok
+test_grade_only_and_export (test_roads.RoadTests.test_grade_only_and_export) ... ok
+test_grade_paint_and_shoulder (test_roads.RoadTests.test_grade_paint_and_shoulder) ... ok
+test_gui_draft_apply_undo_recover (test_roads.RoadTests.test_gui_draft_apply_undo_recover) ... ok
+test_invalid_paths_and_layer_cap (test_roads.RoadTests.test_invalid_paths_and_layer_cap) ... ok
+test_paint_only_and_base_erase (test_roads.RoadTests.test_paint_only_and_base_erase) ... ok
+test_crossing_roads_replay (test_saved_roads.SavedRoadTests.test_crossing_roads_replay) ... ok
+test_gui_view_drag_apply_undo (test_saved_roads.SavedRoadTests.test_gui_view_drag_apply_undo) ... ok
+test_manual_edit_conflict_and_force (test_saved_roads.SavedRoadTests.test_manual_edit_conflict_and_force) ... ok
+test_move_and_delete_restore_footprint (test_saved_roads.SavedRoadTests.test_move_and_delete_restore_footprint) ... ok
+test_save_load_and_export_equivalence (test_saved_roads.SavedRoadTests.test_save_load_and_export_equivalence) ... ok
+test_cross_world_roundtrip (test_multiworld.CrossPreviewTests.test_cross_world_roundtrip) ... ok
+test_project_graph_and_remove (test_multiworld.MultiWorldGraphTests.test_project_graph_and_remove) ... ok
+test_archive_name_and_validation (test_multiworld.MultiWorldTests.test_archive_name_and_validation) ... ok
+test_cross_interior_and_nav (test_multiworld.MultiWorldTests.test_cross_interior_and_nav) ... ok
+test_cross_world_teleports (test_multiworld.MultiWorldTests.test_cross_world_teleports) ... ok
+test_save_switch_and_stable_ids (test_multiworld.MultiWorldTests.test_save_switch_and_stable_ids) ... ok
+test_shared_original_cell (test_multiworld.MultiWorldTests.test_shared_original_cell) ... ok
+test_ui_switch_and_history (test_multiworld.MultiWorldTests.test_ui_switch_and_history) ... ok
+test_invalid_exterior_stays_in_dialog (test_location_creation.CreationTests.test_invalid_exterior_stays_in_dialog) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 15.888s
+
+OK

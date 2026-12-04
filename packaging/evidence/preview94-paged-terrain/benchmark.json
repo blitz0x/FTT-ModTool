@@ -1,0 +1,43 @@
+{
+  "dimensions": [
+    64,
+    64
+  ],
+  "vertices": 4198401,
+  "initial_read_ms": {
+    "dense": 704.575,
+    "paged": 727.783
+  },
+  "snapshot": {
+    "dense": {
+      "median_ms": 14.805,
+      "peak_traced_bytes": 33720232,
+      "runs": 5
+    },
+    "paged": {
+      "median_ms": 0.849,
+      "peak_traced_bytes": 148552,
+      "runs": 5
+    }
+  },
+  "selected_cell_cache": {
+    "total": 4096,
+    "resident": 9,
+    "capacity": 128,
+    "loads": 9,
+    "evictions": 0,
+    "dirty": 0,
+    "packed_edits": 4096
+  },
+  "after_region_change_and_old_cell_read": {
+    "total": 4096,
+    "resident": 10,
+    "capacity": 128,
+    "loads": 19,
+    "evictions": 9,
+    "dirty": 0,
+    "packed_edits": 4096
+  },
+  "staged_terrain_bytes": 16793604,
+  "notes": "Synthetic flat terrain, local temporary-file staging; timings exclude UI, assets, validation and NVForever. Peak traced bytes measures allocations during one isolated snapshot, not total app RSS."
+}

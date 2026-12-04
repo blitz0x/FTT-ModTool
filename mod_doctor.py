@@ -74,10 +74,10 @@ def navigation_issues(world):
     for slot,w in sorted(worlds(world).items()):
         n=w.navigation
         if not w.draft_anchor and not excluded(world,f'location:{slot}'):
-            cells=n.get('cells',{});missing=w.size**2-len(cells)
+            cells=n.get('cells',{});missing=(w.size*w.height_cells)-len(cells)
             blocked=sum(not authored_count(n,*map(int,k.split(','))) for k in cells)
             stale,legacy=provenance(w)
-            if missing:add(slot,-1,w.name,f'{missing} of {w.size**2} outdoor cells have no navigation draft. Generate missing cells without replacing your existing edits.')
+            if missing:add(slot,-1,w.name,f'{missing} of {(w.size*w.height_cells)} outdoor cells have no navigation draft. Generate missing cells without replacing your existing edits.')
             if blocked:add(slot,-1,w.name,f'{blocked} outdoor cells have no walkable triangles. Review whether these areas are intentionally blocked.')
             if stale:add(slot,-1,w.name,f'{len(stale)} outdoor drafts are stale after scene changes. Regenerate or review and accept the existing draft.')
             if legacy:add(slot,-1,w.name,f'{len(legacy)} outdoor drafts have no recorded scene provenance. Review clearance before accepting them.')

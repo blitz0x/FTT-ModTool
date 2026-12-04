@@ -38,12 +38,12 @@ class FacePaintStudio(EditorWindow):
     def __init__(self,owner,mesh,resource,raw,face_ids,texture_key,apply,executor,layer_archive=None,project_apply=None,asset_mode=False,material_preview=None,material_mode=False):
         with Image.open(io.BytesIO(raw)) as im:doc=LayerDocument.load(io.BytesIO(layer_archive),im.size) if layer_archive is not None else LayerDocument(im)
         super().__init__(owner);self.owner=owner;self.resource=resource;self.apply_result=apply;self.executor=executor;self.project_apply=project_apply;self.asset_mode=asset_mode;self.material_mode=material_mode;self.material_preview=material_preview;self.close_after_apply=False;self.doc=doc
-        self.paint_title='Material Texture Paint' if material_mode else 'Texture Paint Studio' if asset_mode else 'Face Texture Painting Studio';self.title(self.paint_title);self.geometry('1200x800');self.minsize(800,580)
+        self.paint_title='Material Texture Paint' if material_mode else 'Texture Paint Studio' if asset_mode else 'Face Texture Painting Studio';self.title(self.paint_title);self.geometry(f'{min(1200,max(800,self.winfo_screenwidth()-32))}x{min(800,max(580,self.winfo_screenheight()-80))}' if material_mode else '1200x800');self.minsize(800,580)
         w,h=self.doc.image.size;k=min(1,1024/max(w,h));self.preview_size=(max(1,round(w*k)),max(1,round(h*k)))
         self.high_res=self.preview_size!=self.doc.image.size
         self.live_doc=self.doc.proxy(self.preview_size) if self.high_res else self.doc
         self.live_texture=LiveTexture(self.live_doc.image);self.paint_executor=ThreadPoolExecutor(max_workers=1,thread_name_prefix='face-paint') if self.high_res else None
-        self.paint_jobs=deque();self.paint_poll=None;self.warm_job=None;self.projection_future=None;self.uv_job=None;self.stroke_points=[];self.stroke_settings=None;self.stroke_projection=None;self.cursor_position=None;self.paint_error=None;self.last_proxy=None;self.structure_busy=False;self.layer_file_revision=0
+        self.paint_jobs=deque();self.paint_poll=None;self.warm_job=None;self.projection_poll=None;self.projection_future=None;self.uv_job=None;self.stroke_points=[];self.stroke_settings=None;self.stroke_projection=None;self.cursor_position=None;self.paint_error=None;self.last_proxy=None;self.structure_busy=False;self.layer_file_revision=0
         self.mesh=mesh;self.face_ids=tuple(face_ids);self.original_texture_key=texture_key;self.pending_surface=None;self.pending_surface_hit=None;self.texture_key='face_paint/'+str(id(self))
         # Do not change other materials even if their original bytes were identical.
         paint_set=set(self.face_ids);mesh.parts=[(a,n,self.texture_key if k==texture_key and a in paint_set else k) for a,n,k in mesh.parts];mesh.textures[self.texture_key]=mesh.textures[texture_key];mesh.live_textures={self.texture_key:self.live_texture}
@@ -55,7 +55,7 @@ class FacePaintStudio(EditorWindow):
         ttk.Label(f,text=f'{resource.path}  •  {self.doc.image.width:,} × {self.doc.image.height:,}  •  {"Asset texture" if asset_mode else "NPC only"}',style='Hint.TLabel').pack(anchor='w',pady=(0,7))
         self.build_surface_picker(f)
         tools=ttk.Frame(f);tools.pack(fill='x',pady=(0,4));self.tool=tk.StringVar(self,value='Paint')
-        tool_select=ttk.Combobox(tools,textvariable=self.tool,values=('Paint','Erase','Select Face','Select Island','Orbit') if material_mode else ('Paint','Clone','Heal','Stamp','Orbit','Pick color'),state='readonly',width=12);tool_select.pack(side='left',padx=(0,7));tool_select.bind('<<ComboboxSelected>>',lambda e:self.change_tool());
+        tool_select=ttk.Combobox(tools,textvariable=self.tool,values=('Paint','Erase','Select Face','Select Island','Polygon','Sample material','Clone','Gradient','Orbit') if material_mode else ('Paint','Clone','Heal','Stamp','Orbit','Pick color'),state='readonly',width=12);tool_select.pack(side='left',padx=(0,7));tool_select.bind('<<ComboboxSelected>>',lambda e:self.change_tool());
         for seq in ('<MouseWheel>','<Button-4>','<Button-5>'):tool_select.bind(seq,lambda e:'break')
         self.swatch=tk.Canvas(tools,width=34,height=23,bg=self.color,highlightthickness=1,highlightbackground='#77828e',cursor='hand2');self.swatch.pack(side='left',padx=4);self.swatch.bind('<Button-1>',self.choose_color)
         color_button=ttk.Button(tools,text='Color…',command=self.choose_color);color_button.pack(side='left')
@@ -72,26 +72,46 @@ class FacePaintStudio(EditorWindow):
         if material_preview is not None:
             self.shading=tk.StringVar(self,value='Material Preview');shading=ttk.Combobox(tools,textvariable=self.shading,values=('Material Preview','Paint Channel'),state='readonly',width=17);self.shading_box=shading;shading.pack(side='right',padx=5);shading.bind('<<ComboboxSelected>>',lambda e:self.change_shading())
             if material_preview.role!='Base Color':self.set_color('#808080')
+        if material_mode:
+            ttk.Button(tools,text='Fullscreen (F11)',command=self.toggle_paint_fullscreen).pack(side='right',padx=4)
+            ttk.Button(tools,text='Tools (F10)',command=self.toggle_paint_tools).pack(side='right',padx=4)
         views=ttk.Frame(f);views.pack(fill='x',pady=(0,4));ttk.Label(views,text='View').pack(side='left',padx=(0,6));self.view_buttons={}
         for name in ('Front','Back','Left','Right','Top','Bottom','Perspective'):
             button=ttk.Button(views,text=name,command=lambda n=name:self.set_view(n));button.pack(side='left',padx=2);self.view_buttons[name]=button
-        brush=ttk.Frame(f);brush.pack(fill='x',pady=4)
+        if material_mode:
+            # Footer is allocated before the expandable workspace: never clipped by controls.
+            footer=ttk.Frame(f);footer.pack(side='bottom',fill='x',pady=(5,0))
+            workspace=ttk.Frame(f);workspace.pack(fill='both',expand=True)
+            self.paint_sidebar=ttk.Frame(workspace,width=355);self.paint_sidebar.pack(side='right',fill='y',padx=(6,0));self.paint_sidebar.pack_propagate(False)
+            self.sidebar_split=ttk.Panedwindow(self.paint_sidebar,orient='vertical');self.sidebar_split.pack(fill='both',expand=True)
+            self.paint_properties=ttk.Frame(self.sidebar_split);self.paint_tabs=ttk.Notebook(self.paint_properties);self.paint_tabs.pack(fill='both',expand=True)
+            self.sidebar_split.add(self.paint_properties,weight=3)
+            brush_parent=self.paint_tool_page(self.paint_tabs,'Brush')
+            self.paint_workspace=workspace;self.paint_fullscreen=False
+            self.bind('<F11>',self.toggle_paint_fullscreen,add='+');self.bind('<Escape>',self.exit_paint_fullscreen,add='+');self.bind('<F10>',self.toggle_paint_tools,add='+')
+        else:brush_parent=f
+        brush=ttk.Frame(brush_parent);brush.pack(fill='x',pady=4)
         self.radius=tk.DoubleVar(self,value=24);self.opacity=tk.DoubleVar(self,value=45);self.hardness=tk.DoubleVar(self,value=40)
         for title,var,a,b in [('Radius (px)',self.radius,2,100),('Opacity %',self.opacity,1,100),('Hardness %',self.hardness,0,100)]:
-            cell=ttk.Frame(brush);cell.pack(side='left',fill='x',expand=True,padx=(0,12));ttk.Label(cell,text=title).pack(side='left');val=tk.StringVar(self,value=str(round(var.get())))
+            cell=ttk.Frame(brush);cell.pack(side='top' if material_mode else 'left',fill='x',expand=not material_mode,padx=(0,4),pady=3);ttk.Label(cell,text=title).pack(side='left');val=tk.StringVar(self,value=str(round(var.get())))
             ttk.Scale(cell,from_=a,to=b,variable=var,command=lambda _,v=var,t=val:t.set(str(round(v.get())))).pack(side='left',fill='x',expand=True,padx=4);ttk.Label(cell,textvariable=val,width=3).pack(side='left')
-        mirror=ttk.Frame(f);mirror.pack(fill='x',pady=(0,4));self.symmetry=tk.BooleanVar(self,value=False);self.mirror_axis=tk.StringVar(self,value='50.0')
-        self.mirror_check=ttk.Checkbutton(mirror,text='Mirror paint (UV left/right)',variable=self.symmetry,command=self.change_tool);self.mirror_check.pack(side='left');ttk.Label(mirror,text='Mirror U %').pack(side='left',padx=(10,4));ttk.Entry(mirror,textvariable=self.mirror_axis,width=6).pack(side='left');ttk.Label(mirror,text='Set mirror center for the UV layout.' if asset_mode else 'Center at 50% for standard faces; adjust for custom UVs.',style='Hint.TLabel').pack(side='left',padx=6)
+        mirror=ttk.Frame(brush_parent);mirror.pack(fill='x',pady=(0,4));self.symmetry=tk.BooleanVar(self,value=False);self.mirror_axis=tk.StringVar(self,value='50.0')
+        self.mirror_check=ttk.Checkbutton(mirror,text='Mirror paint (UV left/right)',variable=self.symmetry,command=self.change_tool);self.mirror_check.pack(side='top' if material_mode else 'left',anchor='w');ttk.Label(mirror,text='Mirror U %').pack(side='left',padx=(4,4));ttk.Entry(mirror,textvariable=self.mirror_axis,width=6).pack(side='left');
+        if not material_mode:ttk.Label(mirror,text='Set mirror center for the UV layout.' if asset_mode else 'Center at 50% for standard faces; adjust for custom UVs.',style='Hint.TLabel').pack(side='left',padx=6)
         if material_preview is not None and material_preview.role!='Base Color':
             valuebar=ttk.Frame(f);valuebar.pack(fill='x',pady=(0,4));ttk.Label(valuebar,text=material_preview.role+' brush value').pack(side='left');self.brush_value=tk.DoubleVar(self,value=128/255);self.brush_value_text=tk.StringVar(self,value='0.502');ttk.Scale(valuebar,from_=0,to=1,variable=self.brush_value,command=self.set_brush_value).pack(side='left',fill='x',expand=True,padx=8);ttk.Label(valuebar,textvariable=self.brush_value_text,width=6).pack(side='left');ttk.Button(valuebar,text='0',width=4,command=lambda:self.set_brush_value(0)).pack(side='left',padx=2);ttk.Button(valuebar,text='1',width=4,command=lambda:self.set_brush_value(1)).pack(side='left',padx=2)
         sourcebar=ttk.Frame(f);sourcebar.pack(fill='x',pady=(0,4));self.source_btn=ttk.Button(sourcebar,text='Set clone / heal source…',command=self.arm_source);self.source_btn.pack(side='left');ttk.Button(sourcebar,text='Clear source',command=self.clear_source).pack(side='left',padx=4);self.source_label=tk.StringVar(self,value='No source selected');ttk.Label(sourcebar,textvariable=self.source_label,style='Hint.TLabel').pack(side='left',padx=4)
         ttk.Button(sourcebar,text='Presets / decals…',command=self.open_presets).pack(side='right')
         if material_mode:sourcebar.pack_forget()
         if not asset_mode:ttk.Button(sourcebar,text='Optional AI edit…',command=self.open_ai).pack(side='right',padx=4)
-        self.build_layers(f)
-        ttk.Label(f,text='Left drag: paint  •  Right drag: orbit  •  Middle drag: pan  •  Wheel: zoom  •  Both views paint the same texture',style='Hint.TLabel').pack(anchor='w',pady=(0,5))
-        panes=ttk.Panedwindow(f,orient='horizontal');panes.pack(fill='both',expand=True);a=ttk.Frame(panes);b=ttk.Frame(panes);panes.add(a,weight=3);panes.add(b,weight=2)
-        ttk.Label(a,text='Paint on mesh' if asset_mode else 'Paint on head',style='Section.TLabel').pack(anchor='w');uvbar=ttk.Frame(b);uvbar.pack(fill='x');ttk.Label(uvbar,text='Material / Mask (UV)' if material_mode else 'Paint on UV texture',style='Section.TLabel').pack(side='left');ttk.Button(uvbar,text='Fit UV',command=self.fit_uv).pack(side='right')
+        self.build_layers(self.paint_tabs if material_mode else f)
+        if not material_mode:ttk.Label(f,text='Left drag: paint  •  Right drag: orbit  •  Middle drag: pan  •  Wheel: zoom  •  Both views paint the same texture',style='Hint.TLabel').pack(anchor='w',pady=(0,5))
+        panes=ttk.Panedwindow(workspace if material_mode else f,orient='horizontal');panes.pack(fill='both',expand=True);self.paint_panes=panes;a=ttk.Frame(panes);b=ttk.Frame(panes);panes.add(a,weight=3);panes.add(b,weight=2)
+        meshbar=ttk.Frame(a);meshbar.pack(fill='x')
+        ttk.Label(meshbar,text='Paint on mesh' if asset_mode else 'Paint on head',style='Section.TLabel').pack(side='left')
+        if material_mode:
+            self.active_tool_label=ttk.Label(meshbar,text='',foreground='#9edcf3',style='Section.TLabel');self.active_tool_label.pack(side='right',padx=(4,0))
+        uvbar=ttk.Frame(b);uvbar.pack(fill='x');ttk.Label(uvbar,text='Material / Mask (UV)' if material_mode else 'Paint on UV texture',style='Section.TLabel').pack(side='left');ttk.Button(uvbar,text='Fit UV',command=self.fit_uv).pack(side='right')
         self.canvas=tk.Canvas(a,bg='#10151b',highlightthickness=0,width=600,height=500);self.canvas.pack(fill='both',expand=True)
         self.uv_canvas=tk.Canvas(b,bg='#10151b',highlightthickness=0,width=350,height=500);self.uv_canvas.pack(fill='both',expand=True);self.uv_canvas.bind('<Configure>',self.resize_uv);self.uv_canvas.bind('<Map>',lambda e:self.schedule_preview())
         self.view=PaintModelView(self.canvas,owner.models[1].renderer);self.view.restore_cursor=self.restore_cursor;self.view.draw_model_overlays=self.paint_overlays;self.view.set_lighting(owner.models[1].preview_light or ('Studio','100%','Front left'),False);self.view.set_materials(owner.models[1].preview_materials,False);self.view.set_background(owner.models[1].background_mode,False);self.view.set(mesh)
@@ -101,10 +121,38 @@ class FacePaintStudio(EditorWindow):
         for seq in ('<MouseWheel>','<Button-4>','<Button-5>'):self.uv_canvas.bind(seq,self.zoom_uv)
         self.canvas.bind('<Configure>',self.resize_canvas,add='+')
         self.bind('<Control-z>',lambda e:self.undo());self.bind('<Control-y>',lambda e:self.redo())
-        footer=ttk.Frame(f);footer.pack(fill='x',pady=(8,0));self.status=tk.StringVar(self,value='Paint directly on the mesh. Only the selected texture is edited.' if asset_mode else 'Paint directly on the head. Only the selected diffuse texture is edited.');ttk.Label(footer,textvariable=self.status,wraplength=620).pack(side='left',fill='x',expand=True)
+        if not material_mode:
+            footer=ttk.Frame(f);footer.pack(fill='x',pady=(8,0))
+        self.status=tk.StringVar(self,value='Paint directly on the mesh. Only the selected texture is edited.' if asset_mode else 'Paint directly on the head. Only the selected diffuse texture is edited.');
+        # Pack actions first so status text can never consume their space.
+        status_label=ttk.Label(footer,textvariable=self.status,wraplength=460 if material_mode else 620)
         self.apply_btn=ttk.Button(footer,text='Apply texture' if asset_mode else 'Apply to character',style='Accent.TButton',command=self.apply);self.apply_btn.pack(side='right',padx=(5,0));ttk.Button(footer,text='Close',command=self.close).pack(side='right')
+        status_label.pack(side='left',fill='x',expand=True)
         self.ai_cancel_btn=ttk.Button(footer,text='Cancel AI',command=self.cancel_ai)
         self.fit();self.refresh_layers();self.update_buttons();self.schedule_preview()
+        if material_mode:
+            for tab in self.paint_tabs.winfo_children():tab.bind_children()
+            self.after_idle(self.maximize_paint_workspace)
+    def maximize_paint_workspace(self):
+        if not self.winfo_exists() or self.paint_fullscreen or getattr(self,'restored_paint_layout',False):return
+        try:self.state('zoomed')
+        except tk.TclError:
+            try:self.attributes('-zoomed',True)
+            except tk.TclError:pass
+    def paint_tool_page(self,notebook,title):
+        from design_ui import ScrollPanel
+        page=ScrollPanel(notebook,padding=7,width=290);notebook.add(page,text=title);return page.content
+    def toggle_paint_fullscreen(self,event=None):
+        self.finish_stroke();self.paint_fullscreen=not self.paint_fullscreen
+        self.attributes('-fullscreen',self.paint_fullscreen)
+        return 'break'
+    def exit_paint_fullscreen(self,event=None):
+        if self.paint_fullscreen:self.toggle_paint_fullscreen();return 'break'
+    def toggle_paint_tools(self,event=None):
+        self.finish_stroke()
+        if self.paint_sidebar.winfo_manager():self.paint_sidebar.pack_forget()
+        else:self.paint_sidebar.pack(side='right',fill='y',padx=(6,0),before=self.paint_panes)
+        return 'break'
     def build_surface_picker(self,parent):
         if not self.asset_mode or not hasattr(self.owner,'paint_targets') or self.owner.mode.get()!='Project textures':return
         from meshes import normalize
@@ -114,12 +162,17 @@ class FacePaintStudio(EditorWindow):
         self.surface_choice=ttk.Combobox(row,values=self.surface_paths,state='readonly',width=42);self.surface_choice.set(self.active_surface);self.surface_choice.pack(side='left',fill='x',expand=True,padx=5)
         self.surface_choice.bind('<<ComboboxSelected>>',lambda e:self.request_surface(self.surface_choice.get()))
         self.surface_auto=tk.BooleanVar(self,value=True);ttk.Checkbutton(row,text='Auto-apply on surface change',variable=self.surface_auto).pack(side='right')
-        ttk.Label(parent,text='Click another textured surface to switch and paint. Each continuous stroke targets one texture.',style='Hint.TLabel').pack(anchor='w')
+        if not self.material_mode:ttk.Label(parent,text='Click another textured surface to switch and paint. Each continuous stroke targets one texture.',style='Hint.TLabel').pack(anchor='w')
     def surface_state(self):
-        return dict(camera=replace(self.view.camera),geometry=self.geometry(),window_state=self.state(),radius=self.radius.get(),opacity=self.opacity.get(),hardness=self.hardness.get(),tool=self.tool.get(),color=self.color,auto=self.surface_auto.get(),symmetry=self.symmetry.get(),axis=self.mirror_axis.get())
+        return dict(fullscreen=getattr(self,'paint_fullscreen',False),tools_hidden=self.material_mode and not self.paint_sidebar.winfo_manager(),tool_tab=self.paint_tabs.index('current') if self.material_mode else None,camera=replace(self.view.camera),geometry=self.geometry(),window_state=self.state(),radius=self.radius.get(),opacity=self.opacity.get(),hardness=self.hardness.get(),tool=self.tool.get(),color=self.color,auto=self.surface_auto.get(),symmetry=self.symmetry.get(),axis=self.mirror_axis.get())
     def restore_surface_state(self,state):
         self.geometry(state['geometry']);self.view.camera=state['camera']
-        if state['window_state']=='zoomed':
+        if self.material_mode:
+            self.restored_paint_layout=True
+            if state.get('fullscreen'):self.toggle_paint_fullscreen()
+            if state.get('tools_hidden'):self.toggle_paint_tools()
+            if state.get('tool_tab') is not None:self.paint_tabs.select(state['tool_tab'])
+        if state['window_state']=='zoomed' and not getattr(self,'paint_fullscreen',False):
             try:self.state('zoomed')
             except tk.TclError:pass
         for name in ('radius','opacity','hardness','tool','symmetry'):getattr(self,name).set(state[name])
@@ -298,6 +351,7 @@ class FacePaintStudio(EditorWindow):
     def invalidate_projection(self):
         self.projection=None;self.projection_key=None
         if self.projection_future is not None:self.projection_future[1].cancel();self.projection_future=None
+        if self.projection_poll is not None:self.after_cancel(self.projection_poll);self.projection_poll=None
         if self.warm_job is not None:self.after_cancel(self.warm_job)
         self.warm_job=self.after(120,self.warm_projection)
     def projection_camera(self):
@@ -305,9 +359,27 @@ class FacePaintStudio(EditorWindow):
         return cam,(cam.width,cam.height,cam.yaw,cam.pitch,cam.zoom,cam.x,cam.y,cam.z,cam.extent)
     def warm_projection(self):
         self.warm_job=None
-        if not self.drag and not self.painting and self.canvas.winfo_ismapped():
+        if not self.painting and self.canvas.winfo_ismapped():
             cam,key=self.projection_camera()
-            if key!=self.projection_key and self.projection_future is None:self.projection_future=(key,self.executor.submit(Projection,self.mesh,replace(cam),self.face_ids))
+            if key!=self.projection_key and self.projection_future is None:
+                self.projection_future=(key,self.executor.submit(Projection,self.mesh,replace(cam),self.face_ids))
+                self.projection_poll=self.after(20,self.finish_warm_projection)
+    def finish_warm_projection(self):
+        self.projection_poll=None
+        if self.projection_future is None:return
+        key,future=self.projection_future
+        if not future.done():
+            self.projection_poll=self.after(20,self.finish_warm_projection);return
+        self.projection_future=None
+        if key!=self.projection_camera()[1] or future.cancelled():return
+        try:projection=future.result()
+        except Exception:return # A later explicit paint hit can retry projection.
+        self.projection=projection;self.projection_key=key
+        self.projection_ready()
+    def projection_ready(self):
+        # Subclasses can present camera-dependent overlays as soon as the
+        # background ownership buffer is ready, without a new pointer hit.
+        pass
     def set_view(self,name):
         from ftt.materials.paint_turntable import view_angles
         self.finish_stroke()
@@ -488,7 +560,10 @@ class FacePaintStudio(EditorWindow):
             else:cam.yaw=(cam.yaw+dx*.45)%360;cam.pitch=max(-85,min(85,cam.pitch+dy*.35))
             self.invalidate_projection();self.view.draw()
         return 'break'
-    def release_nav(self,e=None):self.drag=None;return 'break'
+    def release_nav(self,e=None):
+        self.drag=None
+        if self.projection_key is None and self.projection_future is None and self.warm_job is None:self.warm_job=self.after_idle(self.warm_projection)
+        return 'break'
     def zoom(self,e):self.finish_stroke();self.invalidate_projection();return self.view.zoom(e)
     def schedule_preview(self):
         if self.redraw is None and self.winfo_exists():self.redraw=self.after(16,self.draw_preview)
@@ -576,7 +651,12 @@ class FacePaintStudio(EditorWindow):
         im=self.uv_display_image(); iw,ih=im.size;sx=iw/(r-l);sy=ih/(b-t)
         # Render only the visible canvas, even at 16x zoom.
         shown=im.convert('RGB').transform((w,h),Image.Transform.AFFINE,(sx,0,-l*sx,0,sy,-t*sy),resample=Image.Resampling.BILINEAR,fillcolor='#10151b')
-        buf=io.BytesIO();shown.save(buf,format='PPM');self.uv_photo=tk.PhotoImage(master=c,data=buf.getvalue(),format='PPM');c.delete('all');c.create_image(0,0,anchor='nw',image=self.uv_photo);self.restore_uv_cursor()
+        buf=io.BytesIO();shown.save(buf,format='PPM');self.uv_photo=tk.PhotoImage(master=c,data=buf.getvalue(),format='PPM')
+        # Texture refresh is not a selection reset. Keep the UV annotations
+        # and cursor on independent canvas layers, including during navigation.
+        if c.find_withtag('uv_background'):c.itemconfigure('uv_background',image=self.uv_photo)
+        else:c.create_image(0,0,anchor='nw',image=self.uv_photo,tags='uv_background')
+        c.tag_lower('uv_background');self.restore_uv_cursor()
     def update_buttons(self):
         ready=not self.job and not self.paint_jobs and not self.painting
         self.undo_btn.state(['!disabled'] if ready and self.doc.undo_stack else ['disabled']);self.redo_btn.state(['!disabled'] if ready and self.doc.redo_stack else ['disabled']);self.apply_btn.state(['!disabled'] if ready and self.doc.selection_layer() is None and self.doc.revision!=self.saved_revision else ['disabled'])
@@ -691,7 +771,7 @@ class FacePaintStudio(EditorWindow):
         self.destroy();return True
     def destroyed(self,event):
         if event.widget is not self:return
-        for job in (self.redraw,self.poll,self.paint_poll,self.uv_job,self.warm_job):
+        for job in (self.redraw,self.poll,self.paint_poll,self.uv_job,self.warm_job,self.projection_poll):
             if job is not None:
                 try:self.after_cancel(job)
                 except tk.TclError:pass

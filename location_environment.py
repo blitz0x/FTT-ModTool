@@ -58,13 +58,13 @@ def validate(w,types=None):
                 raise ValueError(f'{name}: missing or incompatible assigned environment record ({k}). Clear the assignment before removing its record.')
 
 def apply(nodes,w,slot,existing,lookup=None,m=None):
-    from multiworld import STRIDE
+    from world_allocation import local_id
     from multiworld_export import Group
     from ftt.projects.project_records import LOCAL_BASE
     edits={}
     for (world,cell),name,settings,schema in assignments(w):
         if not settings:continue
-        target=(slot<<24)|((0x800 if cell==-1 else 0x4000+cell)+world*STRIDE) if world!=-1 else ((lookup or {0:0})[cell>>24]<<24)|(cell&0xffffff)
+        target=(slot<<24)|local_id(w,world,0x800 if cell==-1 else 0x4000+cell) if world!=-1 else ((lookup or {0:0})[cell>>24]<<24)|(cell&0xffffff)
         change={}
         for key,n in settings.items():
             _,typ,tag=schema[key];fid=resolve(n,typ,slot,existing,lookup or {0:0},m)

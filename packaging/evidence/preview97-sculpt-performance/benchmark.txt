@@ -1,0 +1,11 @@
+CPU-only synthetic terrain sculpt preparation benchmark (Linux container)
+1200 x 800 top-down, camera fitted to each flat world; 24 x 24 vertex painted patch;
+Raise radius 8, power 4, nine successive dabs (first discarded).
+Timed brush, elevation bounds, terrain mesh, material passes and CPU normals.
+No GL calls, GPU transfers, Tk overlays, or native Windows/NVForever runtime.
+Original preview.96 mesh/brush functions were loaded from its build kit.
+4x4 preview96: median CPU sculpt+mesh+materials+normals 131.06 ms; dab+invalidation 0.26 ms; triangles 32768
+4x4 preview97: median CPU sculpt+mesh+materials+normals 5.43 ms; dab+invalidation 0.25 ms; triangles 2048
+16x16 preview96: median CPU sculpt+mesh+materials+normals 193.20 ms; dab+invalidation 1.65 ms; triangles 32768
+16x16 preview97: median CPU sculpt+mesh+materials+normals 8.17 ms; dab+invalidation 0.80 ms; triangles 2048
+The preview reduces geometry detail only during a stroke; underlying edits are identical.

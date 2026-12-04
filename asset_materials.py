@@ -62,7 +62,7 @@ def assign(entry,material,path,replace_color=False):
     if not replace_color and 'albedo' in entry:e['albedo']=entry['albedo']
     validate_entry(stem(e['diffuse']),e);return e
 
-def overlay(mesh,entries):
+def overlay(mesh,entries,library=None):
     """Preview only. Bind each saved material to its actual diffuse face ranges."""
     mesh.asset_pbr={}
     for start,count,path in mesh.parts:
@@ -71,7 +71,13 @@ def overlay(mesh,entries):
         except ValueError:continue
         if not e or normalize(e['diffuse'])!=normalize(path):continue
         if 'albedo' in e:mesh.textures[path]=decoded(e['albedo'])
-        if e['maps']:mesh.asset_pbr[start]=({k:decoded(v) for k,v in e['maps'].items()},e['scalars'])
+        if e['maps']:
+            maps={k:decoded(v) for k,v in e['maps'].items()}
+            normal=getattr(mesh,'normal_paths',{}).get(start)
+            if 'normal' not in maps and normal and library is not None:
+                try:maps['normal']=library.read_asset(normal)
+                except (ValueError,OSError):pass
+            mesh.asset_pbr[start]=(maps,e['scalars'])
     return mesh
 
 def paint_geometry(mesh,path,raw):

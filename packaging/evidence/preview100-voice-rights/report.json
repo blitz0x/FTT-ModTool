@@ -1,0 +1,96 @@
+{
+  "version": "0.9.6-preview.100",
+  "utc": "2026-12-04T17:36:11.508101+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "kind": "regression",
+  "state": "complete",
+  "planned_modules": [
+    "test_voice_rights",
+    "test_voice_clone",
+    "test_full_npc_voice",
+    "test_sound_studio",
+    "test_dialogue_voice",
+    "test_portable_release",
+    "test_background_publish"
+  ],
+  "scope": "Synthetic automated tests; not NVForever runtime or novice certification",
+  "modules": [
+    {
+      "module": "test_voice_rights",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.207,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_voice_rights.log"
+    },
+    {
+      "module": "test_voice_clone",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.447,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_voice_clone.log"
+    },
+    {
+      "module": "test_full_npc_voice",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.004,
+      "tests": 3,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_full_npc_voice.log"
+    },
+    {
+      "module": "test_sound_studio",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.325,
+      "tests": 6,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_sound_studio.log"
+    },
+    {
+      "module": "test_dialogue_voice",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.123,
+      "tests": 5,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_dialogue_voice.log"
+    },
+    {
+      "module": "test_portable_release",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.123,
+      "tests": 7,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_portable_release.log"
+    },
+    {
+      "module": "test_background_publish",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.445,
+      "tests": 13,
+      "skips": 0,
+      "callback_warnings": 0,
+      "log": "test_background_publish.log"
+    }
+  ],
+  "summary": {
+    "modules": 7,
+    "tests_reported": 45,
+    "skipped": 0,
+    "nonpassing_modules": []
+  }
+}

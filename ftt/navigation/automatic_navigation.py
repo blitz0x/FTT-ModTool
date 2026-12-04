@@ -92,14 +92,14 @@ def original_home_doors(blob, world):
     from core import walk,fields
     from ftt.travel.original_home_links import links
     from interiors import cell_id,object_id
-    from multiworld import STRIDE
+    from world_allocation import local_id
     from ftt.navigation.nav_doors import annotate,verify
     head=next(walk(blob));own=sum(k=='MAST' for k,_ in fields(head.data()));prefix=own<<24
     cells={};doors=set()
     for slot,_,c,o,_ in links(world):
         if not(c.get('navigation_export') and c.get('navigation_door_links')):continue
-        cells[prefix|((cell_id(c)&0xffffff)+slot*STRIDE)]=c
-        doors.add(prefix|((object_id(c,o)&0xffffff)+slot*STRIDE))
+        cells[prefix|local_id(world,slot,cell_id(c)&0xffffff)]=c
+        doors.add(prefix|local_id(world,slot,object_id(c,o)&0xffffff))
     if not doors:return blob,[]
     blob,warnings=annotate(blob,set(),cells,only_doors=doors)
     verify(blob)

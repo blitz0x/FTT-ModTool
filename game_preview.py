@@ -1,4 +1,5 @@
 """First-person editor preview. Shares the existing GL context, not the game engine."""
+from interiors import location_extent,extent
 from window_policy import EditorWindow
 from hitch_monitor import timed
 import math,time,tkinter as tk
@@ -56,9 +57,9 @@ def speed_value(value,default=300.):
 
 def start_camera(world,cell=None):
     if cell:
-        x,y,z,angle=cell['spawn'];return GameCamera(x=x,y=y,z=z+EYE_HEIGHT,yaw=(180+angle)%360,pitch=0,extent=8192,far=24000,exaggeration=1,background=(.045,.05,.065,1.))
+        x,y,z,angle=cell['spawn'];return GameCamera(x=x,y=y,z=z+EYE_HEIGHT,yaw=(180+angle)%360,pitch=0,extent=extent(cell),far=24000,exaggeration=1,background=(.045,.05,.065,1.))
     from ftt.travel.arrival import landing
-    x,y,z,a=landing(world);return GameCamera(x=x,y=y,z=z-8+EYE_HEIGHT,yaw=(-a if world.route else a)%360,pitch=0,extent=world.size*4096,far=max(16000,world.size*4096*2),exaggeration=1)
+    x,y,z,a=landing(world);return GameCamera(x=x,y=y,z=z-8+EYE_HEIGHT,yaw=(-a if world.route else a)%360,pitch=0,extent=max(world.extent),far=max(16000,max(world.extent)*2),exaggeration=1)
 
 
 class GamePreview(EditorWindow):
@@ -309,8 +310,8 @@ class GamePreview(EditorWindow):
                 if self.original_terrain:
                     _,o=self.original_terrain;cam.x=max(o['x'],min(o['x']+4095.99,cam.x));cam.y=max(o['y'],min(o['y']+4095.99,cam.y))
             else:
-                limit=8192 if self.cell_slot is not None else self.scene_world().size*4096
-                cam.x=max(0,min(limit-.01,cam.x));cam.y=max(0,min(limit-.01,cam.y))
+                limit=location_extent(self.scene_world(),self.cell_slot) if self.cell_slot is not None else self.scene_world().size*4096
+                cam.x=max(0,min(limit-.01,cam.x));cam.y=max(0,min((location_extent(self.scene_world(),self.cell_slot) if self.cell_slot is not None else self.scene_world().extent[1])-.01,cam.y))
                 if self.cell_slot is None and not self.fly.get():cam.z=self.scene_world().height(cam.x,cam.y)+EYE_HEIGHT
         if moving or old!=(cam.x,cam.y,cam.z) or (active and self.walker.note):self.schedule()
         if moving or (active and not self.walker.grounded and not self.walker.suspended):self.timer=self.after(33,self.tick)
@@ -365,7 +366,7 @@ class GamePreview(EditorWindow):
         w=self.scene_world();token=(id(w),id(w.heights),id(w.paint))
         if token!=self.terrain_token:
             self.terrain_token=token;self.terrain_cache.clear();self.water_key=None
-        lo,hi=self.app.view.elevation_bounds(w);cam=Camera(x=w.size*2048,y=w.size*2048,extent=w.size*4096,width=512,height=512,pitch=90,yaw=0,exaggeration=1,zoom=.7)
+        lo,hi=self.app.view.elevation_bounds(w);cam=Camera(x=w.size*2048,y=w.height_cells*2048,extent=max(w.extent),width=512,height=512,pitch=90,yaw=0,exaggeration=1,zoom=.7)
         def color(v):
             t=max(0,min(1,(v*8-lo)/max(1,hi-lo)));return '#%02x%02x%02x'%(int(70+90*t),int(80+80*t),int(62+60*t))
         m=terrain_mesh(w,cam,color,(lo,hi),self.terrain_cache,getattr(self.app.view,'paint_colors',{}));self.ground=m
@@ -519,10 +520,10 @@ class GamePreview(EditorWindow):
             h=axis_handles(cam,o,self.z(o)).get(axis);v=h[2] if h else None
             delta=axis_delta(v,dx,dy) if v and math.hypot(*v)>.001 else dx*max(1,cam.project(o['x'],o['y'],self.z(o))[2])/cam.focal
             if e.state&1:delta*=.1
-            limit=8192 if self.cell_slot is not None else self.scene_world().size*4096
+            limit=location_extent(self.scene_world(),self.cell_slot) if self.cell_slot is not None else self.scene_world().size*4096
             if self.is_original():
                 key='offset' if axis=='Z' else axis.lower();out[key]=o[key]+delta
-            elif axis in 'XY':out[axis.lower()]=max(0,min(limit-.01,o[axis.lower()]+delta));out['offset']=o['offset'] if self.cell_slot is not None else max(-100000,min(100000,self.z(o)-self.scene_world().height(out['x'],out['y'])))
+            elif axis in 'XY':out[axis.lower()]=max(0,min((limit if axis=='X' or self.cell_slot is not None else self.scene_world().extent[1])-.01,o[axis.lower()]+delta));out['offset']=o['offset'] if self.cell_slot is not None else max(-100000,min(100000,self.z(o)-self.scene_world().height(out['x'],out['y'])))
             else:out['offset']=max(-100000,min(100000,o['offset']+delta))
         elif mode=='Rotate':
             key={'X':'angle_x','Y':'angle_y','Z':'angle'}[axis];out[key]=(o.get(key,0)+dx*(.05 if e.state&1 else .5))%360
@@ -571,8 +572,8 @@ class GamePreview(EditorWindow):
                 from interiors import finite,validate as validate_interiors
                 from ftt.travel.door_network import validate as validate_doors
                 from multiworld import validate_cross
-                limit=live.size*4096 if self.cell_slot is None else 8192
-                if not all(finite(o.get(k,0)) for k in ('x','y','offset','angle','angle_x','angle_y','scale')) or not (0<=o['x']<limit and 0<=o['y']<limit and .01<=o['scale']<=10 and abs(o['offset'])<=100000):raise ValueError('Invalid object transform')
+                limit=live.size*4096 if self.cell_slot is None else location_extent(live,self.cell_slot)
+                if not all(finite(o.get(k,0)) for k in ('x','y','offset','angle','angle_x','angle_y','scale')) or not (0<=o['x']<limit and 0<=o['y']<(live.extent[1] if self.cell_slot is None else limit) and .01<=o['scale']<=10 and abs(o['offset'])<=100000):raise ValueError('Invalid object transform')
                 validate_interiors(live);validate_doors(live)
                 if self.app.world.cross_links:validate_cross(self.app.world)
             except Exception as exc:o.clear();o.update(old);self.app.history_pending=None;self.transition_note=str(exc)

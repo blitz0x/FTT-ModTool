@@ -1,0 +1,18 @@
+test_all_controls_unobscured_at_common_window_sizes (test_world_toolbar.WorldToolbarTests.test_all_controls_unobscured_at_common_window_sizes) ... ok
+test_tool_sizes_and_context (test_world_toolbar.WorldToolbarTests.test_tool_sizes_and_context) ... FAIL
+test_top_button_and_compact_scene_menu (test_world_toolbar.WorldToolbarTests.test_top_button_and_compact_scene_menu) ... ok
+test_view_toggles_and_diagnostics (test_world_toolbar.WorldToolbarTests.test_view_toggles_and_diagnostics) ... ok
+
+======================================================================
+FAIL: test_tool_sizes_and_context (test_world_toolbar.WorldToolbarTests.test_tool_sizes_and_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt99tests/test_world_toolbar.py", line 90, in test_tool_sizes_and_context
+    self.assertGreater(a.canvas.winfo_height(),100)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 81 not greater than 100
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.913s
+
+FAILED (failures=1)

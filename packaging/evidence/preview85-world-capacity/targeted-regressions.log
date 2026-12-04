@@ -1,0 +1,256 @@
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+test_cell_and_link (test_interiors.Interiors.test_cell_and_link) ... ok
+test_dlc (test_interiors.Interiors.test_dlc) ... ok
+test_existing_route_combined (test_interiors.Interiors.test_existing_route_combined) ... ok
+test_gui (test_interiors.Interiors.test_gui) ... ok
+test_invalid (test_interiors.Interiors.test_invalid) ... ok
+test_cross_world_roundtrip (test_multiworld.CrossPreviewTests.test_cross_world_roundtrip) ... ok
+test_project_graph_and_remove (test_multiworld.MultiWorldGraphTests.test_project_graph_and_remove) ... ok
+test_archive_name_and_validation (test_multiworld.MultiWorldTests.test_archive_name_and_validation) ... ok
+test_cross_interior_and_nav (test_multiworld.MultiWorldTests.test_cross_interior_and_nav) ... ok
+test_cross_world_teleports (test_multiworld.MultiWorldTests.test_cross_world_teleports) ... ok
+test_save_switch_and_stable_ids (test_multiworld.MultiWorldTests.test_save_switch_and_stable_ids) ... ok
+test_shared_original_cell (test_multiworld.MultiWorldTests.test_shared_original_cell) ... ok
+test_ui_switch_and_history (test_multiworld.MultiWorldTests.test_ui_switch_and_history) ... ok
+test_dependency_order_and_missing_master (test_multiworld_masters.ProjectMasterTests.test_dependency_order_and_missing_master) ... ok
+test_disjoint_dlc_union_cross_doors_interiors_landscape (test_multiworld_masters.ProjectMasterTests.test_disjoint_dlc_union_cross_doors_interiors_landscape) ... ok
+test_interior_native_navigation_master_remap (test_multiworld_masters.ProjectMasterTests.test_interior_native_navigation_master_remap) ... ok
+test_mo2_republish_mixed_master_project (test_multiworld_masters.ProjectMasterTests.test_mo2_republish_mixed_master_project) ... ok
+test_order_independent_of_table_order (test_multiworld_masters.ProjectMasterTests.test_order_independent_of_table_order) ... ok
+test_pinned_original_cell_takes_precedence_over_ordinary_dlc (test_multiworld_masters.ProjectMasterTests.test_pinned_original_cell_takes_precedence_over_ordinary_dlc) ... ok
+test_selective_export_retains_independent_interior (test_multiworld_masters.ProjectMasterTests.test_selective_export_retains_independent_interior) ... ok
+test_two_incompatible_opaque_contexts_fail_with_world_names (test_multiworld_masters.ProjectMasterTests.test_two_incompatible_opaque_contexts_fail_with_world_names) ... ok
+test_connectivity (test_navigation.NavTests.test_connectivity) ... ok
+test_dlc_remapping (test_navigation.NavTests.test_dlc_remapping) ... ok
+test_generation_and_obstacles (test_navigation.NavTests.test_generation_and_obstacles) ... ok
+test_gui (test_navigation.NavTests.test_gui) ... ok
+test_invalid (test_navigation.NavTests.test_invalid) ... ok
+test_islands (test_navigation.NavTests.test_islands) ... ok
+test_plugin_and_disabled_export (test_navigation.NavTests.test_plugin_and_disabled_export) ... ok
+test_chain_and_export (test_door_network.NetworkTests.test_chain_and_export) ... ok
+test_dlc_remapped_teleports (test_door_network.NetworkTests.test_dlc_remapped_teleports) ... ok
+test_legacy_unchanged_and_adoption (test_door_network.NetworkTests.test_legacy_unchanged_and_adoption) ... ok
+test_moderate_chain (test_door_network.NetworkTests.test_moderate_chain) ... ok
+test_replacement_and_delete (test_door_network.NetworkTests.test_replacement_and_delete) ... ok
+test_ui_pair_graph_and_focus (test_door_network.NetworkTests.test_ui_pair_graph_and_focus) ... ok
+test_array_atomicity_and_elevation (test_construction.ConstructionTests.test_array_atomicity_and_elevation) ... ok
+test_export_legacy_and_xyz (test_construction.ConstructionTests.test_export_legacy_and_xyz) ... ok
+test_gui_snap_rotate_and_array (test_construction.ConstructionTests.test_gui_snap_rotate_and_array) ... ok
+test_rotations (test_construction.ConstructionTests.test_rotations) ... ok
+test_generated_objects_match_preview (test_generated_door_edit.GeneratedEdit.test_generated_objects_match_preview) ... ok
+test_gl_and_native_scene (test_generated_door_edit.GeneratedEdit.test_gl_and_native_scene) ... ok
+test_list_select_and_numeric_transform (test_generated_door_edit.GeneratedEdit.test_list_select_and_numeric_transform) ... ok
+test_saved_transforms (test_generated_door_edit.GeneratedEdit.test_saved_transforms) ... ok
+test_software_render (test_generated_door_edit.GeneratedEdit.test_software_render) ... ok
+test_viewport_rotate_move_undo (test_generated_door_edit.GeneratedEdit.test_viewport_rotate_move_undo) ... ok
+test_generated_objects_match_preview (test_generated_gate_render.GeneratedGateRender.test_generated_objects_match_preview) ... ok
+test_gl_and_native_scene (test_generated_gate_render.GeneratedGateRender.test_gl_and_native_scene) ... ok
+test_software_render (test_generated_gate_render.GeneratedGateRender.test_software_render) ... ok
+test_browser_layout_and_open (test_original_workspace.Integration.test_browser_layout_and_open) ... ok
+test_metadata_add_no_full_snapshot_or_write (test_original_workspace.Integration.test_metadata_add_no_full_snapshot_or_write) ... ok
+test_reuse_encoded_world (test_original_workspace.Integration.test_reuse_encoded_world) ... ok
+test_tabs_npc_placement_and_undo (test_original_workspace.Integration.test_tabs_npc_placement_and_undo) ... ok
+test_gate_draft_guard_and_direct_landing (test_travel_npc_parity.Parity.test_gate_draft_guard_and_direct_landing) ... ok
+test_gate_identity_and_round_trip (test_travel_npc_parity.Parity.test_gate_identity_and_round_trip) ... ok
+test_generated_interior_entrance_roundtrip (test_travel_npc_parity.Parity.test_generated_interior_entrance_roundtrip) ... ok
+test_new_gate_presets_cell_and_unplace (test_travel_npc_parity.Parity.test_new_gate_presets_cell_and_unplace) ... ok
+test_shared_placement_validation (test_travel_npc_parity.Parity.test_shared_placement_validation) ... ok
+test_cycle_and_protected (test_record_actors.ActorRecordTests.test_cycle_and_protected) ... ok
+test_dlc_refs (test_record_actors.ActorRecordTests.test_dlc_refs) ... ok
+test_fields (test_record_actors.ActorRecordTests.test_fields) ... ok
+test_full_project (test_record_actors.ActorRecordTests.test_full_project) ... ok
+test_gui_relations (test_record_actors.ActorRecordTests.test_gui_relations) ... ok
+test_race_and_class (test_record_actors.ActorRecordTests.test_race_and_class) ... ok
+test_catalog_save_publish_and_rename (test_actor_placement.PlacementTests.test_catalog_save_publish_and_rename) ... ok
+test_dlc_relocation (test_actor_placement.PlacementTests.test_dlc_relocation) ... ok
+test_marker_and_registry_refresh (test_actor_placement.PlacementTests.test_marker_and_registry_refresh) ... ok
+test_mixed_custom_objects_and_archive (test_actor_placement.PlacementTests.test_mixed_custom_objects_and_archive) ... ok
+test_multiworld_and_deletion (test_actor_placement.PlacementTests.test_multiworld_and_deletion) ... ok
+test_generic_export (test_npc_design.NPCDesignTests.test_generic_export) ... ok
+test_invalid_designs (test_npc_design.NPCDesignTests.test_invalid_designs) ... ok
+test_template_clothing (test_npc_design.NPCDesignTests.test_template_clothing) ... ok
+test_template_gender_change_preserves_custom_clothing (test_npc_design.NPCDesignTests.test_template_gender_change_preserves_custom_clothing) ... ok
+test_template_identity_and_name (test_npc_design.NPCDesignTests.test_template_identity_and_name) ... ok
+test_ui_create (test_npc_design.NPCDesignTests.test_ui_create) ... ok
+test_appearance_preserves_latest_packages (test_npc_schedule.ScheduleTests.test_appearance_preserves_latest_packages) ... ok
+test_export_roundtrip_order_conditions (test_npc_schedule.ScheduleTests.test_export_roundtrip_order_conditions) ... ok
+test_invalid_atomic_and_remove (test_npc_schedule.ScheduleTests.test_invalid_atomic_and_remove) ... ok
+test_multiworld_dlc_targets (test_npc_schedule.ScheduleTests.test_multiworld_dlc_targets) ... ok
+test_ui_save_undo_reopen (test_npc_schedule.ScheduleTests.test_ui_save_undo_reopen) ... ok
+test_custom_exterior (test_arrival_destination.DestinationTests.test_custom_exterior) ... ERROR
+test_custom_interior (test_arrival_destination.DestinationTests.test_custom_interior) ... ERROR
+test_invalid_position_no_mutation (test_arrival_destination.DestinationTests.test_invalid_position_no_mutation) ... ok
+test_map_and_3d (test_arrival_destination.DestinationTests.test_map_and_3d) ... ok
+test_original_exterior (test_arrival_destination.DestinationTests.test_original_exterior) ... ERROR
+test_original_interior (test_arrival_destination.DestinationTests.test_original_interior) ... ERROR
+test_secondary_world (test_arrival_destination.DestinationTests.test_secondary_world) ... ERROR
+test_arrival_faces_door (test_map_markers.MapMarkers.test_arrival_faces_door) ... ok
+test_invalid_and_atomic (test_map_markers.MapMarkers.test_invalid_and_atomic) ... ok
+test_multiverse_and_exclusion (test_map_markers.MapMarkers.test_multiverse_and_exclusion) ... ok
+test_native_and_save (test_map_markers.MapMarkers.test_native_and_save) ... ok
+test_original_anchor (test_map_markers.MapMarkers.test_original_anchor) ... ok
+test_all_capacity_ids_are_unique_and_reserved (test_world_capacity.WorldCapacity.test_all_capacity_ids_are_unique_and_reserved) ... ok
+test_dense_objects_and_extended_interiors (test_world_capacity.WorldCapacity.test_dense_objects_and_extended_interiors) ... ok
+test_expand_and_export_preserves_world_and_handles_new_cells (test_world_capacity.WorldCapacity.test_expand_and_export_preserves_world_and_handles_new_cells) ... ok
+test_extended_cross_world_doors_and_world_slot (test_world_capacity.WorldCapacity.test_extended_cross_world_doors_and_world_slot) ... ok
+test_new_slots_from_scatter_and_construction (test_world_capacity.WorldCapacity.test_new_slots_from_scatter_and_construction) ... ok
+
+======================================================================
+ERROR: test_custom_exterior (test_arrival_destination.DestinationTests.test_custom_exterior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt_tests/test_arrival_destination.py", line 27, in test_custom_exterior
+    key=self.make((0,-1),dict(x=100,y=200,offset=520,angle=90));self.check(key,0x01000801,(100.,200.,520.))
+                                                                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt_tests/test_arrival_destination.py", line 25, in check
+    export(self.w,self.m,self.p);rs=list(walk(self.p.read_bytes()));ref=next(r for r in rs if r.fields().get('EDID')==z(key));self.assertEqual(ref.typ,'REFR');self.assertTrue(ref.flags&PERSIST);self.assertEqual(ref.path[-2:],((6,fid(owner)),(8,fid(owner))));self.assertEqual(U('<6f',ref.fields()['DATA'])[:3],xyz);self.assertIn(fid(ref.id),[b for r in rs if r.typ=='SCPT' for k,b in fields(r.data()) if k=='SCRO']);self.assertNotIn('XMRK',ref.fields());p=self.f.root/'Saved.ftt';self.w.save(p);self.assertIn(key,index(World.load(p)))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 303, in export
+    else:report=_export_impl(prepared,m,path,_skip_scenery=_skip_scenery,_voice_archive=_voice_archive,_skip_registry=_skip_registry)
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 362, in _export_impl
+    staged=Path(stage)/path.name;report=_export_impl(base,m,staged,_skip_scenery=True,_voice_archive=_voice_archive,_skip_registry=True);blob=staged.read_bytes()
+                                        ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 393, in _export_impl
+    slots,pinned=dependencies(w,m,with_prefix=True)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/dlc.py", line 114, in dependencies
+    ids.extend(condition_dependencies(world,master))
+               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/ftt/narrative/dialogue_conditions.py", line 81, in dependencies
+    if n not in catalog(kind,m):raise ValueError(f'Missing {kind} condition record {n:08X}. Load its official master or change the condition.')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Missing Quest stage condition record 00104C1C. Load its official master or change the condition.
+
+======================================================================
+ERROR: test_custom_interior (test_arrival_destination.DestinationTests.test_custom_interior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt_tests/test_arrival_destination.py", line 39, in test_custom_interior
+    before=signature(room);key=self.make((0,0),dict(x=100,y=200,offset=20,angle=90));self.assertEqual(signature(room),before);self.assertFalse(generate(room,lambda _:None,lambda _:'Unclassified statics')['missing']);self.check(key,0x01004000,(100.,200.,20.))
+                                                                                                                                                                                                                        ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt_tests/test_arrival_destination.py", line 25, in check
+    export(self.w,self.m,self.p);rs=list(walk(self.p.read_bytes()));ref=next(r for r in rs if r.fields().get('EDID')==z(key));self.assertEqual(ref.typ,'REFR');self.assertTrue(ref.flags&PERSIST);self.assertEqual(ref.path[-2:],((6,fid(owner)),(8,fid(owner))));self.assertEqual(U('<6f',ref.fields()['DATA'])[:3],xyz);self.assertIn(fid(ref.id),[b for r in rs if r.typ=='SCPT' for k,b in fields(r.data()) if k=='SCRO']);self.assertNotIn('XMRK',ref.fields());p=self.f.root/'Saved.ftt';self.w.save(p);self.assertIn(key,index(World.load(p)))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 303, in export
+    else:report=_export_impl(prepared,m,path,_skip_scenery=_skip_scenery,_voice_archive=_voice_archive,_skip_registry=_skip_registry)
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 362, in _export_impl
+    staged=Path(stage)/path.name;report=_export_impl(base,m,staged,_skip_scenery=True,_voice_archive=_voice_archive,_skip_registry=True);blob=staged.read_bytes()
+                                        ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 393, in _export_impl
+    slots,pinned=dependencies(w,m,with_prefix=True)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/dlc.py", line 114, in dependencies
+    ids.extend(condition_dependencies(world,master))
+               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/ftt/narrative/dialogue_conditions.py", line 81, in dependencies
+    if n not in catalog(kind,m):raise ValueError(f'Missing {kind} condition record {n:08X}. Load its official master or change the condition.')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Missing Quest stage condition record 00104C1C. Load its official master or change the condition.
+
+======================================================================
+ERROR: test_original_exterior (test_arrival_destination.DestinationTests.test_original_exterior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt_tests/test_arrival_destination.py", line 31, in test_original_exterior
+    key=self.make((-1,0x106),dict(x=100,y=200,offset=520,angle=90));self.check(key,0x105,(100.,200.,520.));self.assertIn('Arrival',display(self.w,self.m,key));self.assertFalse(any(r.typ=='WRLD' and r.id>>24 for r in walk(self.p.read_bytes())))
+                                                                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt_tests/test_arrival_destination.py", line 25, in check
+    export(self.w,self.m,self.p);rs=list(walk(self.p.read_bytes()));ref=next(r for r in rs if r.fields().get('EDID')==z(key));self.assertEqual(ref.typ,'REFR');self.assertTrue(ref.flags&PERSIST);self.assertEqual(ref.path[-2:],((6,fid(owner)),(8,fid(owner))));self.assertEqual(U('<6f',ref.fields()['DATA'])[:3],xyz);self.assertIn(fid(ref.id),[b for r in rs if r.typ=='SCPT' for k,b in fields(r.data()) if k=='SCRO']);self.assertNotIn('XMRK',ref.fields());p=self.f.root/'Saved.ftt';self.w.save(p);self.assertIn(key,index(World.load(p)))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 303, in export
+    else:report=_export_impl(prepared,m,path,_skip_scenery=_skip_scenery,_voice_archive=_voice_archive,_skip_registry=_skip_registry)
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 331, in _export_impl
+    report=_export_impl(v,m,staged,_skip_scenery=_skip_scenery,_voice_archive=_voice_archive)
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 362, in _export_impl
+    staged=Path(stage)/path.name;report=_export_impl(base,m,staged,_skip_scenery=True,_voice_archive=_voice_archive,_skip_registry=True);blob=staged.read_bytes()
+                                        ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 393, in _export_impl
+    slots,pinned=dependencies(w,m,with_prefix=True)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/dlc.py", line 114, in dependencies
+    ids.extend(condition_dependencies(world,master))
+               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/ftt/narrative/dialogue_conditions.py", line 81, in dependencies
+    if n not in catalog(kind,m):raise ValueError(f'Missing {kind} condition record {n:08X}. Load its official master or change the condition.')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Missing Quest stage condition record 00104C1C. Load its official master or change the condition.
+
+======================================================================
+ERROR: test_original_interior (test_arrival_destination.DestinationTests.test_original_interior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt_tests/test_arrival_destination.py", line 34, in test_original_interior
+    key=self.make((-1,0x103),dict(x=-100,y=200,offset=20,angle=90));self.check(key,0x103,(-100.,200.,20.))
+                                                                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt_tests/test_arrival_destination.py", line 25, in check
+    export(self.w,self.m,self.p);rs=list(walk(self.p.read_bytes()));ref=next(r for r in rs if r.fields().get('EDID')==z(key));self.assertEqual(ref.typ,'REFR');self.assertTrue(ref.flags&PERSIST);self.assertEqual(ref.path[-2:],((6,fid(owner)),(8,fid(owner))));self.assertEqual(U('<6f',ref.fields()['DATA'])[:3],xyz);self.assertIn(fid(ref.id),[b for r in rs if r.typ=='SCPT' for k,b in fields(r.data()) if k=='SCRO']);self.assertNotIn('XMRK',ref.fields());p=self.f.root/'Saved.ftt';self.w.save(p);self.assertIn(key,index(World.load(p)))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 303, in export
+    else:report=_export_impl(prepared,m,path,_skip_scenery=_skip_scenery,_voice_archive=_voice_archive,_skip_registry=_skip_registry)
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 362, in _export_impl
+    staged=Path(stage)/path.name;report=_export_impl(base,m,staged,_skip_scenery=True,_voice_archive=_voice_archive,_skip_registry=True);blob=staged.read_bytes()
+                                        ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 393, in _export_impl
+    slots,pinned=dependencies(w,m,with_prefix=True)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/dlc.py", line 114, in dependencies
+    ids.extend(condition_dependencies(world,master))
+               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/ftt/narrative/dialogue_conditions.py", line 81, in dependencies
+    if n not in catalog(kind,m):raise ValueError(f'Missing {kind} condition record {n:08X}. Load its official master or change the condition.')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Missing Quest stage condition record 00104C1C. Load its official master or change the condition.
+
+======================================================================
+ERROR: test_secondary_world (test_arrival_destination.DestinationTests.test_secondary_world)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt_tests/test_arrival_destination.py", line 43, in test_secondary_world
+    key=self.make((1,-1),dict(x=300,y=400,offset=520,angle=90));self.check(key,0x01000801+STRIDE,(300.,400.,520.))
+                                                                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt_tests/test_arrival_destination.py", line 25, in check
+    export(self.w,self.m,self.p);rs=list(walk(self.p.read_bytes()));ref=next(r for r in rs if r.fields().get('EDID')==z(key));self.assertEqual(ref.typ,'REFR');self.assertTrue(ref.flags&PERSIST);self.assertEqual(ref.path[-2:],((6,fid(owner)),(8,fid(owner))));self.assertEqual(U('<6f',ref.fields()['DATA'])[:3],xyz);self.assertIn(fid(ref.id),[b for r in rs if r.typ=='SCPT' for k,b in fields(r.data()) if k=='SCRO']);self.assertNotIn('XMRK',ref.fields());p=self.f.root/'Saved.ftt';self.w.save(p);self.assertIn(key,index(World.load(p)))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 303, in export
+    else:report=_export_impl(prepared,m,path,_skip_scenery=_skip_scenery,_voice_archive=_voice_archive,_skip_registry=_skip_registry)
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 362, in _export_impl
+    staged=Path(stage)/path.name;report=_export_impl(base,m,staged,_skip_scenery=True,_voice_archive=_voice_archive,_skip_registry=True);blob=staged.read_bytes()
+                                        ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 382, in _export_impl
+    return export_project(w,m,path)
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/multiworld_export.py", line 99, in export_project
+    blob,required,report=export(v,base,path,_canonical=True)
+                         ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 288, in export
+    if _canonical:return _export_impl(w,m,path,_canonical=True,_skip_scenery=_skip_scenery,_voice_archive=_voice_archive,_skip_registry=_skip_registry)
+                         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/core.py", line 393, in _export_impl
+    slots,pinned=dependencies(w,m,with_prefix=True)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/dlc.py", line 114, in dependencies
+    ids.extend(condition_dependencies(world,master))
+               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/ftt/FTT_ModTool_0.9.6-preview.84/ftt/narrative/dialogue_conditions.py", line 81, in dependencies
+    if n not in catalog(kind,m):raise ValueError(f'Missing {kind} condition record {n:08X}. Load its official master or change the condition.')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Missing Quest stage condition record 00104C1C. Load its official master or change the condition.
+
+----------------------------------------------------------------------
+Ran 106 tests in 19.338s
+
+FAILED (errors=5)

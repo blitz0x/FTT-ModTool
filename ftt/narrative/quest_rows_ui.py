@@ -9,7 +9,7 @@ class QuestRows(ttk.Frame):
     def __init__(self,parent,rows,stages=False,marker_choices=None):
         super().__init__(parent);self.rows=deepcopy(rows);self.stages=stages;self.marker_choices=marker_choices or {}
         columns=('index','flag','text') if stages else ('index','text');self.tree=ttk.Treeview(self,columns=columns,show='headings',selectmode='browse',height=4)
-        for col,title,width in [('index','ID',65),('flag','Outcome',80),('text','Journal text',250)]:
+        for col,title,width in [('index','ID',65),('flag','Outcome',80),('text','Quest journal text' if stages else 'Task shown in Pip-Boy',250)]:
             if col in columns:self.tree.heading(col,text=title);self.tree.column(col,width=width,stretch=col=='text')
         self.tree.pack(fill='x');self.tree.bind('<<TreeviewSelect>>',self.select)
         row=ttk.Frame(self);row.pack(fill='x',pady=4);self.index=tk.StringVar(self);self.flag=tk.StringVar(self,value='Normal');self.text=tk.StringVar(self)
@@ -19,7 +19,7 @@ class QuestRows(ttk.Frame):
         ttk.Entry(row,textvariable=self.text).pack(side='left',fill='x',expand=True,padx=4)
         bar=ttk.Frame(self);bar.pack(fill='x');ttk.Button(bar,text='+ Add',command=self.add).pack(side='left');ttk.Button(bar,text='Update selected',command=self.update_selected).pack(side='left',padx=4);ttk.Button(bar,text='Remove',command=self.remove).pack(side='right')
         if not stages:
-            marker=ttk.Frame(self);marker.pack(fill='x',pady=4);ttk.Label(marker,text='Objective markers').pack(anchor='w');self.marker_list=tk.Listbox(marker,selectmode='multiple',exportselection=False,height=4,bg=PANEL,fg=FG);self.marker_list.pack(fill='x');self.marker_keys=list(self.marker_choices.values())
+            marker=ttk.Frame(self);marker.pack(fill='x',pady=4);ttk.Label(marker,text='Compass markers (where the player should go)').pack(anchor='w');self.marker_list=tk.Listbox(marker,selectmode='multiple',exportselection=False,height=4,bg=PANEL,fg=FG);self.marker_list.pack(fill='x');self.marker_keys=list(self.marker_choices.values())
             for label in self.marker_choices:self.marker_list.insert('end',label)
             ttk.Label(marker,text='Select any markers, then Update selected or Add.',style='Hint.TLabel').pack(anchor='w')
         self.status=tk.StringVar(self);ttk.Label(self,textvariable=self.status,style='Hint.TLabel',wraplength=480).pack(anchor='w');self.refresh();self.reset()

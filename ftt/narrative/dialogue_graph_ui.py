@@ -7,6 +7,8 @@ from design_ui import BG, FG, PANEL
 from window_policy import EditorWindow
 from narrative import state, allocate, story_quests
 from ftt.narrative.dialogue_graph import links, entry, layout, warnings, remove_topic, next_stage
+from ftt.narrative.quest_visuals import stage_label
+from ftt.narrative.quest_stage_graph import nodes
 
 
 class DialogueGraph(EditorWindow):
@@ -15,7 +17,7 @@ class DialogueGraph(EditorWindow):
         super().__init__(owner)
         self.owner=owner; self.world=owner.app.world
         self.baseline=deepcopy(state(self.world)); self.s=deepcopy(self.baseline)
-        self.title('Dialogue graph • Project quests'); self.geometry('1260x790'); self.minsize(950,640); self.configure(bg=BG)
+        self.title('Quest conversations'); self.geometry('1260x790'); self.minsize(950,640); self.configure(bg=BG)
         self.quests={f"{v['name']} [{v['edid']}]":k for k,v in story_quests(self.s).items()}
         self.speakers={f"{v['name']} [{v['edid']}]":k for k,v in self.s['npcs'].items()}
         self.q=quest if quest in story_quests(self.s) else next(iter(story_quests(self.s)))
@@ -23,7 +25,7 @@ class DialogueGraph(EditorWindow):
         top=ttk.Frame(self,padding=8); top.pack(fill='x')
         ttk.Label(top,text='Quest').pack(side='left')
         self.quest_var=tk.StringVar(value=self.label_for(self.quests,self.q)); cb=ttk.Combobox(top,textvariable=self.quest_var,values=list(self.quests),state='readonly',width=37); cb.pack(side='left',padx=6); cb.bind('<<ComboboxSelected>>',self.change_quest); cb.bind('<MouseWheel>',lambda e:'break')
-        for title,fn in [('+ Entry topic',lambda:self.add_node(True)),('+ Linked choice',lambda:self.add_node(False)),('Connect topics',self.start_connect),('Auto layout',self.auto_layout)]:ttk.Button(top,text=title,command=fn).pack(side='left',padx=3)
+        for title,fn in [('+ Starting choice',lambda:self.add_node(True)),('+ Follow-up choice',lambda:self.add_node(False)),('Connect choices',self.start_connect),('Auto layout',self.auto_layout)]:ttk.Button(top,text=title,command=fn).pack(side='left',padx=3)
         tools=ttk.Frame(self,padding=(8,0,8,6)); tools.pack(fill='x')
         self.branch_button=ttk.Button(tools,text='+ Create branch…',command=self.create_branch);self.branch_button.pack(side='left',padx=3)
         ttk.Button(tools,text='Quest outcome…',command=self.create_outcome).pack(side='left',padx=3)
@@ -34,10 +36,10 @@ class DialogueGraph(EditorWindow):
         self.status=tk.StringVar(value=''); ttk.Label(bottom,textvariable=self.status,style='Hint.TLabel',wraplength=640).pack(side='left',padx=10)
         panes=ttk.Panedwindow(self,orient='horizontal'); panes.pack(fill='both',expand=True,padx=8,pady=(0,5))
         left=ttk.Frame(panes,padding=6); center=ttk.Frame(panes); right=ttk.Frame(panes,padding=8); panes.add(left,weight=1); panes.add(center,weight=5); panes.add(right,weight=2)
-        ttk.Label(left,text='Topics / search').pack(anchor='w'); self.search=tk.StringVar(); ttk.Entry(left,textvariable=self.search,width=23).pack(fill='x',pady=5)
+        ttk.Label(left,text='Find a conversation choice').pack(anchor='w'); self.search=tk.StringVar(); ttk.Entry(left,textvariable=self.search,width=23).pack(fill='x',pady=5)
         list_area=ttk.Frame(left); list_area.pack(fill='both',expand=True); self.list=ttk.Treeview(list_area,show='tree',selectmode='browse',height=10); self.list.column('#0',width=185,minwidth=100); sb=ttk.Scrollbar(list_area,orient='vertical',command=self.list.yview); sb.pack(side='right',fill='y'); self.list.configure(yscrollcommand=sb.set); self.list.pack(side='left',fill='both',expand=True); self.list.bind('<<TreeviewSelect>>',self.list_select); self.search.trace_add('write',lambda *_:self.refresh_list())
-        ttk.Button(left,text='Delete topic',command=self.delete).pack(fill='x',pady=6)
-        ttk.Label(center,text='Drag nodes to arrange • Connect topics, then click a destination • Middle-drag to pan • Ctrl+wheel to zoom',style='Hint.TLabel',wraplength=600).pack(fill='x')
+        ttk.Button(left,text='Delete choice',command=self.delete).pack(fill='x',pady=6)
+        ttk.Label(center,text='Drag nodes to arrange • Connect choices, then click the next choice • Middle-drag to pan • Ctrl+wheel to zoom',style='Hint.TLabel',wraplength=600).pack(fill='x')
         area=ttk.Frame(center); area.pack(fill='both',expand=True); area.rowconfigure(0,weight=1); area.columnconfigure(0,weight=1)
         self.canvas=tk.Canvas(area,bg='#10151c',highlightthickness=0,width=600,height=500); self.canvas.grid(row=0,column=0,sticky='nsew')
         for orient,method,rc in [('horizontal',self.canvas.xview,(1,0)),('vertical',self.canvas.yview,(0,1))]:
@@ -46,11 +48,13 @@ class DialogueGraph(EditorWindow):
         self.canvas.bind('<Control-MouseWheel>',lambda e:self.wheel_zoom(e))
         self.canvas.bind('<Control-Button-4>',lambda e:self.wheel_zoom(e,1));self.canvas.bind('<Control-Button-5>',lambda e:self.wheel_zoom(e,-1))
         self.edid=tk.StringVar(); self.name=tk.StringVar(); self.speaker=tk.StringVar(); self.stage=tk.StringVar(); self.root=tk.BooleanVar(); self.goodbye=tk.BooleanVar(); self.once=tk.BooleanVar()
-        ttk.Label(right,text='Selected topic').pack(anchor='w')
-        for label,var in [('Editor ID',self.edid),('Player choice text',self.name),('Speaker',self.speaker),('Quest stage (blank = any)',self.stage)]:
+        ttk.Label(right,text='Selected conversation choice').pack(anchor='w')
+        for label,var in [('Editor ID',self.edid),('Player choice text',self.name),('Speaker',self.speaker),('When can the player say this?',self.stage)]:
             ttk.Label(right,text=label).pack(anchor='w',pady=(6,0))
             if var is self.speaker:
                 cb=ttk.Combobox(right,textvariable=var,values=list(self.speakers),state='readonly',width=29); cb.bind('<MouseWheel>',lambda e:'break')
+            elif var is self.stage:
+                self.stage_display=tk.StringVar();self.stage_box=ttk.Combobox(right,textvariable=self.stage_display,state='readonly',width=29);self.stage_box.bind('<<ComboboxSelected>>',self.choose_stage);self.stage_box.bind('<MouseWheel>',lambda e:'break');cb=self.stage_box
             else:cb=ttk.Entry(right,textvariable=var,width=29)
             cb.pack(fill='x')
         ttk.Label(right,text='NPC response').pack(anchor='w',pady=(6,0)); self.response=tk.Text(right,height=6,width=30,wrap='word',bg=PANEL,fg=FG,insertbackground=FG,undo=True); self.response.pack(fill='both',expand=True)
@@ -60,8 +64,8 @@ class DialogueGraph(EditorWindow):
         voice_bar=ttk.Frame(right);voice_bar.pack(fill='x',pady=3)
         self.voice_button=ttk.Button(voice_bar,text='Voice…',command=self.edit_voice);self.voice_button.pack(side='left',fill='x',expand=True)
         self.inverse_button=ttk.Button(right,text='Create opposite branch',command=self.opposite_branch);self.inverse_button.pack(fill='x',pady=3)
-        ttk.Button(right,text='Apply topic edits',command=self.apply).pack(fill='x',pady=4)
-        ttk.Label(right,text='Outgoing choices (in order)').pack(anchor='w'); self.out=tk.Listbox(right,height=4,bg=PANEL,fg=FG,selectbackground='#39566e',exportselection=False); self.out.pack(fill='x')
+        ttk.Button(right,text='Apply choice edits',command=self.apply).pack(fill='x',pady=4)
+        ttk.Label(right,text='Next choices (in order)').pack(anchor='w'); self.out=tk.Listbox(right,height=4,bg=PANEL,fg=FG,selectbackground='#39566e',exportselection=False); self.out.pack(fill='x')
         buttons=ttk.Frame(right); buttons.pack(fill='x',pady=4)
         for label,fn in [('↑',lambda:self.reorder(-1)),('↓',lambda:self.reorder(1)),('Unlink',self.unlink)]:ttk.Button(buttons,text=label,command=fn,width=7).pack(side='left',padx=2)
         self.protocol('WM_DELETE_WINDOW',self.close); self.bind('<Escape>',self.escape); self.ensure_positions(); self.select(topic if topic in self.topics else next(iter(self.topics),None),flush=False); self.grab_set(); self.after_idle(self.fit_graph)
@@ -86,7 +90,15 @@ class DialogueGraph(EditorWindow):
         if flush and not self.flush():return False
         self.current=k; d=self.topics.get(k,{})
         for var,val in [(self.edid,d.get('edid','')),(self.name,d.get('name','')),(self.speaker,self.label_for(self.speakers,d.get('speaker'))),(self.stage,'' if d.get('stage') is None else str(d['stage'])),(self.root,entry(d)),(self.goodbye,d.get('goodbye',False)),(self.once,d.get('once',False))]:var.set(val)
-        self.response.delete('1.0','end'); self.response.insert('1.0',d.get('response','')); self.refresh();return True
+        self.response.delete('1.0','end'); self.response.insert('1.0',d.get('response','')); self.refresh_stage_choices();self.refresh();return True
+    def refresh_stage_choices(self):
+        q=self.s['quests'][self.q];self.stage_ids=['',*[str(i) for i in sorted(nodes(q))]]
+        self.stage_box.configure(values=['At any quest step',*[stage_label(q,int(i)) for i in self.stage_ids[1:]]])
+        if self.stage.get() in self.stage_ids:self.stage_box.current(self.stage_ids.index(self.stage.get()))
+        else:self.stage_display.set('Missing stage '+self.stage.get())
+    def choose_stage(self,event=None):
+        i=self.stage_box.current()
+        if i>=0:self.stage.set(self.stage_ids[i])
     def edit_conditions(self):
         if not self.current or not self.flush():return
         from ftt.narrative.dialogue_conditions_ui import ConditionEditor
@@ -137,13 +149,13 @@ class DialogueGraph(EditorWindow):
         return warnings(self.topics,self.q)+[msg for d in self.topics.values() for msg in condition_warnings(d,self.s,self.owner.app.game_master)]
     def refresh(self):
         count=sum(map(len,self.topics.get(self.current,{}).get('conditions',[])))
-        self.condition_button.configure(text=f'Conditions ({count})',state='normal' if self.current else 'disabled')
+        self.condition_button.configure(text=f'Requirements to appear ({count})',state='normal' if self.current else 'disabled')
         from ftt.narrative.quest_actions import ready
         d=self.topics.get(self.current,{})
         n=len(d.get("actions",[]))
         try: status=" • invalid" if n and not ready(d,self.s) else ""
         except ValueError:status=" • invalid"
-        self.action_button.configure(text=f"Quest actions ({n})"+status,state="normal" if self.current else "disabled")
+        self.action_button.configure(text=f"What happens after this ({n})"+status,state="normal" if self.current else "disabled")
         self.voice_button.configure(text="Voice • recorded" if "voice_audio" in d else "Voice…",state="normal" if self.current else "disabled")
         self.inverse_button.configure(state='normal' if count==1 else 'disabled')
         self.branch_button.configure(state='normal' if self.current and not d.get('goodbye') else 'disabled')
@@ -162,7 +174,7 @@ class DialogueGraph(EditorWindow):
         for k,d in self.topics.items():
             x,y=d['graph_pos'];tag='node_'+k; self.nodes[tag]=k
             c.create_rectangle(x,y,x+self.W,y+self.H,fill='#202c38',outline='#6bc2f4' if k==self.current else '#e2a45d' if d.get('conditions') else '#b17b9e' if d.get('goodbye') else '#526476',width=3 if k==self.current else 1,tags=tag)
-            c.create_text(x+10,y+9,anchor='nw',text=('ENTRY' if entry(d) else 'CHOICE')+(' • END' if d['goodbye'] else '')+(' • ACTION' if d.get('actions') else '')+(f' • {sum(map(len,d.get("conditions",[])))} CHECKS' if d.get('conditions') else ''),fill='#8fcef0',font=('TkDefaultFont',9,'bold'),tags=tag)
+            c.create_text(x+10,y+9,anchor='nw',text=('START' if entry(d) else 'FOLLOW-UP')+(' • ENDS' if d['goodbye'] else '')+(' • ACTIONS' if d.get('actions') else '')+(f' • {sum(map(len,d.get("conditions",[])))} RULES' if d.get('conditions') else ''),fill='#8fcef0',font=('TkDefaultFont',9,'bold'),tags=tag)
             title=d['name']; response=d['response']; c.create_text(x+10,y+29,anchor='nw',text=title[:56]+('…' if len(title)>56 else ''),width=self.W-20,fill=FG,font=('TkDefaultFont',10,'bold'),tags=tag)
             speaker=self.s['npcs'].get(d['speaker'],{}).get('name','Missing NPC'); c.create_text(x+10,y+65,anchor='nw',text=(speaker+': '+response)[:80]+('…' if len(speaker+': '+response)>80 else ''),width=self.W-20,fill='#b9c4d0',tags=tag)
         if self.zoom!=1:
@@ -216,11 +228,11 @@ class DialogueGraph(EditorWindow):
         self.topics[k]['graph_pos']=[x,y];self.select(k,False)
     def start_connect(self):
         if not self.current or not self.flush():return
-        if self.topics[self.current]['goodbye']:messagebox.showerror('Connect topics','An ending topic cannot have choices.',parent=self);return
+        if self.topics[self.current]['goodbye']:messagebox.showerror('Connect choices','An ending topic cannot have choices.',parent=self);return
         self.connect_from=self.current; self.refresh()
     def connect(self,target):
         source=self.connect_from;self.connect_from=None;d=self.topics[source]
-        if d['speaker']!=self.topics[target]['speaker']:messagebox.showerror('Connect topics','A conversation branch must use the same speaker.',parent=self)
+        if d['speaker']!=self.topics[target]['speaker']:messagebox.showerror('Connect choices','A conversation branch must use the same speaker.',parent=self)
         elif target not in links(d):d.setdefault('choices',[]).append(target)
         self.refresh()
     def unlink(self):

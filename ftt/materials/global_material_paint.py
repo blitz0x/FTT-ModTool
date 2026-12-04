@@ -108,6 +108,11 @@ def open_painter(owner,path,raw,library,entry,apply_color,apply_pbr):
     app=owner.app
     found=run_job(owner,app,'Finding 3D surface for material brush…',lambda c:find_model(library,path,c))
     model,mesh=found if found else (None,flat_mesh(path,raw))
+    from ftt.materials.reflection_tools import pack_entry
+    try:entry=pack_entry(library,path,entry)
+    except ValueError:
+        if path.startswith(('textures/interface/','textures/pipboy3000/')):pass
+        else:raise
     try:stem(path);full=bool(model)
     except ValueError:full=False
     # Existing full PBR material can still be edited in UV view if its model is unavailable.
@@ -131,6 +136,7 @@ def open_painter(owner,path,raw,library,entry,apply_color,apply_pbr):
         painter=MaterialPaintStudio(owner,mesh,SimpleNamespace(path=path+' • '+(model or 'UV preview')),ids,key,entry,raw,normal,apply_pbr,app.mesh_executor)
     else:
         class GlobalColorPaint(MaterialPaintStudio):
+            reflection_compatibility=True
             def build_layers(self,parent):
                 super().build_layers(parent)
                 from tkinter import ttk

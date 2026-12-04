@@ -58,3 +58,18 @@ def external_python():
         except (OSError, subprocess.SubprocessError):
             pass
     raise RuntimeError('Optional creative AI needs a separate 64-bit Python 3.10–3.13 installation with venv support. Set FTT_EXTERNAL_PYTHON to its executable. The core editor does not need it.')
+
+
+# PyInstaller changes the Windows DLL search directory process-wide. Native
+# optional runtimes need their own DLLs, not copies from the one-file bundle.
+import threading
+_EXTERNAL_LOCK = threading.Lock()
+
+def external_popen(args, **kwargs):
+    if os.name != 'nt' or not frozen():return subprocess.Popen(args, **kwargs)
+    import ctypes
+    with _EXTERNAL_LOCK:
+        kernel=ctypes.windll.kernel32
+        if not kernel.SetDllDirectoryW(None):raise OSError('Could not restore native DLL search path')
+        try:return subprocess.Popen(args, **kwargs)
+        finally:kernel.SetDllDirectoryW(str(sys._MEIPASS))

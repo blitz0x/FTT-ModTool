@@ -30,6 +30,8 @@ def candidate_script(baseline,key,name,edid,start,decl,body):
         if key not in s['quests']:raise ValueError('Quest no longer exists')
         # Existing quest metadata belongs to the quest editor. Preserve runtime identities.
         if is_background_script(s['quests'][key]):s['quests'][key]['background_script']=True
+    from ftt.gameplay.alternate_start import LEGACY_NAME
+    if name.strip()==LEGACY_NAME and not start and is_background_script(s['quests'][key]):s['quests'][key]['new_game_start']=True
     update_script(s,key,decl,body)
     return s,key
 
@@ -336,10 +338,10 @@ class GameplayStudio(EditorWindow):
         if not self.visual.graph.commit_inline():return False
         if self.world is not self.app.world or self.baseline!=state(self.world):raise ValueError('Project changed; reload before loading an example.')
         decl,body=build(example,actor);edid='FTT_Gameplay_'+str(self.baseline['next'])
-        updated,key=candidate_script(self.baseline,None,example.name,edid,True,decl,body)
+        updated,key=candidate_script(self.baseline,None,example.name,edid,example.start,decl,body)
         candidate=copy(self.world);candidate.narrative=updated;validate(candidate);validate_interactions(candidate,updated,self.app.game_master)
         if not self.discard():return False
-        self.load(None);self.name.set(example.name);self.visual.apply(decl,body);self.show('Events & actions');self.status.set('Example loaded as a new draft. Review, edit and save to project when ready.');return True
+        self.load(None);self.name.set(example.name);self.start.set(example.start);self.visual.apply(decl,body);self.show('Events & actions');self.status.set('Example loaded as a new draft. Review, edit and save to project when ready.' if example.start else 'New Game script: save it, build the project and select New Game. The project automatically configures startup; the player chooses SPECIAL in game.');return True
     def example(self):
         if self.text_value(self.body).strip() or self.text_value(self.decl).strip():
             self.status.set('Guarded example requires empty declarations and body.');return

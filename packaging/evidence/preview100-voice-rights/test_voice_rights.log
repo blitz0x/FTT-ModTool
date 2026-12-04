@@ -1,0 +1,10 @@
+test_distribution_readme (test_voice_rights.VoiceRightsTests.test_distribution_readme) ... ok
+test_existing_audio_paths_require_confirmation (test_voice_rights.VoiceRightsTests.test_existing_audio_paths_require_confirmation) ... ok
+test_no_audio_no_gate_even_with_assignment (test_voice_rights.VoiceRightsTests.test_no_audio_no_gate_even_with_assignment) ... ok
+test_ui_filtered_review (test_voice_rights.VoiceRightsTests.test_ui_filtered_review) ... ok
+test_ui_unfiltered_review (test_voice_rights.VoiceRightsTests.test_ui_unfiltered_review) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK

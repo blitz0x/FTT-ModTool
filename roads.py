@@ -26,7 +26,7 @@ def centerline(world, points, smooth=True):
     limit=world.size*4096
     path=[]
     for x,y in points:
-        if not (math.isfinite(x) and math.isfinite(y) and 0<=x<=limit and 0<=y<=limit):
+        if not (math.isfinite(x) and math.isfinite(y) and 0<=x<=limit and 0<=y<=world.extent[1]):
             raise ValueError('Road point is outside the world.')
         if not path or math.dist((x,y),path[-1][:2])>=1:
             path.append((x,y,world.height(x,y)))
@@ -72,7 +72,7 @@ def build_road(world, points, settings, texture=0, base=0):
         ax,ay,az=a;bx,by,bz=b;dx=bx-ax;dy=by-ay;den=dx*dx+dy*dy
         if den<=1e-12:continue
         i0=max(0,math.ceil((min(ax,bx)-outer)/128));i1=min(n-1,math.floor((max(ax,bx)+outer)/128))
-        j0=max(0,math.ceil((min(ay,by)-outer)/128));j1=min(n-1,math.floor((max(ay,by)+outer)/128))
+        j0=max(0,math.ceil((min(ay,by)-outer)/128));j1=min(world.ny-1,math.floor((max(ay,by)+outer)/128))
         work+=max(0,i1-i0+1)*max(0,j1-j0+1)
         if work>8_000_000:raise ValueError('Road is too large for one operation. Apply shorter sections or narrower shoulders.')
         for j in range(j0,j1+1):
@@ -127,7 +127,7 @@ def validate_saved_roads(world):
             for kind in ('height_patch','paint_patch'):
                 seen=set()
                 for k,before,after in r[kind]:
-                    if type(k) is not int or not 0<=k<world.n**2 or k in seen:raise ValueError('Invalid road patch vertex')
+                    if type(k) is not int or not 0<=k<world.n*world.ny or k in seen:raise ValueError('Invalid road patch vertex')
                     seen.add(k)
                     for v in (before,after):
                         if kind=='height_patch':

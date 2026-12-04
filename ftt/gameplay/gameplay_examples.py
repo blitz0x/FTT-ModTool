@@ -15,6 +15,7 @@ class Example:
     decl:str=''
     target_command:str|None=None
     recurring:bool=False
+    start:bool=True
 
 EXAMPLES=(
     Example('starter','Starting allowance','Player progression','A one-time starting allowance with two action nodes. Demonstrates a persistent guard and sequential execution.','On a disposable save, receive 50 caps and 25 XP once. Reload the save to verify that neither is granted again.','Player.AddItem Caps001 50\nRewardXP 25'),
@@ -35,6 +36,8 @@ EXAMPLES=(
     Example('exchange','Caps for experience','Inventory','Exchange a configurable amount of caps for experience once the player can afford it.','Start below 100 caps; acquire enough caps and verify that 100 caps are removed and 75 XP awarded once.','Player.RemoveItem Caps001 100\nRewardXP 75','Inventory threshold reached','Caps001',100),
     Example('resupply','Periodic travel stipend','Timing','Grant a small cap stipend at a configurable gameplay interval. This is deliberately repeatable.','On a disposable save, wait 120 active gameplay seconds and check for 10 caps. Repeat to verify another payment.','Player.AddItem Caps001 10','timer','Player',120),
     Example('combat_exit','Combat recovery bonus','Combat','Give a small experience reward on each transition out of combat. An initially out-of-combat player also qualifies.','Start out of combat and receive 10 XP, then enter and leave combat to verify another reward.','RewardXP 10','Player combat state','Player',0,recurring=True),
+    Example('skip_tutorial','Skip optional tutorial / alternate start','Scripted travel','Wait until Doc Mitchell completes character creation, then give starting caps and move the player once. Bypasses the optional Goodsprings training by leaving the area.','Finish Doc Mitchell normally; the script should wait until VCG01 is complete. Then verify travel and caps once, save and reload. Does not mark optional quests complete or interrupt character creation.','Player.AddItem Caps001 100\nPlayer.MoveTo {actor} 0 0 32','Character creation finished','VCG01',1,target_command='MoveTo'),
+    Example('new_game_start','Skip introduction — custom new game (experimental)','Scripted travel','Stop the original opening quests at New Game entry, travel away from the opening cell, open the SPECIAL review page, choose tagged skills and traits, grant caps, then restore controls. The saved script automatically becomes this project’s New Game quest when installed or playtested.','Save and build the project, then select New Game. No separate startup switch. Verify the character attributes page offers 40 total SPECIAL points, choose three tagged skills and up to two traits, then check controls, equipment and progression. Full character creation and main quest initialization still require runtime testing.','EnablePlayerControls\nPlayer.AddItem Caps001 100\nPlayer.MoveTo {actor} 0 0 32\nSetSPECIALPoints 40',target_command='MoveTo',start=False),
     Example('travel','Alternate starting location','Scripted travel','Move the player once to a chosen placed reference, using a 32-unit vertical offset. Demonstrates cross-cell travel and persistent execution.','Select a reference in a safe open area, preferably a marker, and adjust XYZ offsets if necessary. Publish to an isolated test profile and activate on a disposable save. This does not initialize the main quest or skip character creation.','Player.MoveTo {actor} 0 0 32',target_command='MoveTo'),
 )
 
@@ -47,6 +50,10 @@ def build(example,actor=None):
         if actor is None:raise ValueError('Choose a placed reference for this example.')
         from ftt.gameplay.script_references import token
         action=action.replace('{actor}',token(actor))
+    if example.key=='new_game_start':
+        from ftt.gameplay.alternate_start import phased_body
+        _,caps,move,special=action.splitlines()
+        return 'short FTT_Granted',phased_body('FTT_Granted',caps,move,special)
     if example.mode=='once':return once(example.decl,action)
     if example.mode in ('delay','timer'):return timer(example.decl,action,example.amount,example.mode)
     return event(example.decl,action,example.mode,example.target,example.amount,example.recurring)

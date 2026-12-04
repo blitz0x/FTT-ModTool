@@ -1,11 +1,14 @@
 """Project-wide NPC and quest authoring. FNV records: fopdoc QUST/DIAL/INFO/CTDA.
 Structured dialogue actions compile natively at publish time.
 """
+from interiors import location_extent
+from world_capacity import terrain_cell_id
 from copy import deepcopy
 import math
 from core import P,U,z,fid,record,fields,walk,group,node_count,string,COMP
 from records import valid_name,textbytes,ORDER
 from multiworld import worlds,STRIDE
+from world_allocation import local_id
 
 START=0xE00000
 LIMIT=0xF00000
@@ -86,8 +89,12 @@ def validate(w):
         validate_services(d,identity)
         from ftt.actors.npc_role_voice import validate as validate_role_voice
         validate_role_voice(d)
+        from ftt.narrative.voice_clone import validate_assignment
+        validate_assignment(d)
         from ftt.narrative.inherited_voice import validate as validate_inherited_voice
         validate_inherited_voice(d,identity)
+        from ftt.narrative.private_voice import validate as validate_private_voice
+        validate_private_voice(d,identity)
         from ftt.actors.npc_schedule import validate as validate_schedule
         validate_schedule(d,w,s,identity)
         if 'events' in d or d.get('companion_slots'):
@@ -194,7 +201,7 @@ def merge_into(blob,w,m):
                 n=int(k[len(ORIG_PREFIX):],16)
                 if n>>24 not in lookup:raise ValueError('Missing original script target master')
                 return (lookup[n>>24]<<24)|(n&0xffffff)
-            return reference_ids(ref_index[k],form)[0]
+            return reference_ids(ref_index[k],form,w)[0]
         if isinstance(k,str) and k.startswith('cell:'):
             from ftt.narrative.quest_targets import cell_form
             return cell_form(s,k,w,m,lookup,form)
@@ -225,7 +232,14 @@ def merge_into(blob,w,m):
         if r is None:raise ValueError('Base NPC missing: '+d['name'])
         actors[k]=form(k) if d['clone'] else r.id
         from original_npcs import override,parts as original_parts
-        if not d['clone'] and not override(d):continue
+        if not d['clone'] and not override(d):
+            if d.get('private_voice'):
+                from original_npcs import guard
+                from ftt.narrative.private_voice import actor_parts
+                guard(m,d['base'])
+                if r.id in ids:raise ValueError('Conflicting original NPC voice override')
+                ids.add(r.id);add('NPC_',[record('NPC_',r.id,actor_parts(list(fields(r.data())),d,m,form,add,add_name),r.flags&~COMP,r.version)])
+            continue
         from ftt.actors.npc_inventory import translate
         from ftt.actors.npc_stats import translate as translate_stats
         from ftt.actors.npc_behavior import translate as translate_behavior
@@ -243,6 +257,8 @@ def merge_into(blob,w,m):
         from ftt.actors.npc_record_links import apply as apply_links, packages as linked_packages,check_race
         check_race(w,d,r)
         parts=apply_links(parts,d,slot)
+        from ftt.narrative.private_voice import actor_parts
+        parts=actor_parts(parts,d,m,form,add,add_name)
         packages+=linked_packages(d,slot)
         if override(d):
             if r.id in ids:raise ValueError('Conflicting original NPC override')
@@ -269,12 +285,12 @@ def merge_into(blob,w,m):
             target=ensure_cell(nodes,m,c,x,y,zz,angle,lookup);cid=U('<I',target.label)[0]
         elif v is None:raise ValueError('NPC location removed: '+d['name'])
         elif c==-1:
-            if not 0<=x<v.size*4096 or not 0<=y<v.size*4096:raise ValueError('NPC outside exterior: '+d['name'])
-            local=0x1000+(int(y//4096)*16+int(x//4096))*2;zz+=v.height(x,y)
+            if not 0<=x<v.size*4096 or not 0<=y<v.height_cells*4096:raise ValueError('NPC outside exterior: '+d['name'])
+            local=terrain_cell_id(int(x//4096),int(y//4096))&0xffffff;zz+=v.height(x,y)
         else:
-            if not any(cell['slot']==c for cell in v.interiors) or not 0<=x<8192 or not 0<=y<8192:raise ValueError('NPC interior placement invalid: '+d['name'])
+            if not any(cell['slot']==c for cell in v.interiors) or not 0<=x<location_extent(v,c) or not 0<=y<location_extent(v,c):raise ValueError('NPC interior placement invalid: '+d['name'])
             local=0x4000+c
-        if p['world']!=-1:cid=form(local+p['world']*STRIDE);target=find_group(nodes,6,cid)
+        if p['world']!=-1:cid=form(local_id(w,p['world'],local));target=find_group(nodes,6,cid)
         if target is None:raise ValueError('NPC target cell group missing')
         temporary=next((g for g in target.children if isinstance(g,Group) and g.kind==9),None)
         if temporary is None:temporary=Group(9,fid(cid));target.children.append(temporary)
@@ -291,7 +307,7 @@ def merge_into(blob,w,m):
     targets=list(dict.fromkeys(t for q in s['quests'].values() for row in q['objectives'] for t in row.get('targets',[])))
     targets.extend(k for k,d in s['npcs'].items() if d.get('companion') and k not in targets)
     targets.extend(k for k,d in s['npcs'].items() if 'repair' in d.get('services',{}).get('entries',{}) and k not in targets)
-    for target in targets:promote(nodes,s,target,form,lookup,m)
+    for target in targets:promote(nodes,s,target,form,lookup,m,w)
     for k,q in s['quests'].items():
         add_name(q);qid=form(k);ver=getattr(m,'version',15)
         parts=[('EDID',textbytes(q['edid'])),('FULL',textbytes(q['name'])),('DATA',P('<BB2xf',1 if q['start'] else 0,q['priority'],0.))]
@@ -305,7 +321,7 @@ def merge_into(blob,w,m):
         for row in sorted(q['stages'],key=lambda x:x['index']):parts.extend([('INDX',P('<h',row['index'])),('QSDT',bytes([row['flag']])),('CNAM',textbytes(row['text'])),*script_parts(row if row.get('actions') else stage_rewards.get(row['index'],{}),s,script_form)])
         for row in sorted(q['objectives'],key=lambda x:x['index']):
             parts.extend([('QOBJ',P('<i',row['index'])),('NNAM',textbytes(row['text']))])
-            parts.extend(('QSTA',P('<IB3x',marker_ids(s,t,form,lookup)[0],0)) for t in row.get('targets',[]))
+            parts.extend(('QSTA',P('<IB3x',marker_ids(s,t,form,lookup,w)[0],0)) for t in row.get('targets',[]))
         add('QUST',[record('QUST',qid,parts,0,ver)])
         from ftt.narrative.dialogue_graph import entry,links
         for t,d in q['topics'].items():
@@ -320,8 +336,8 @@ def merge_into(blob,w,m):
             info.extend([*empty_script(),('NEXT',b''),*script_parts(topic_overrides.get(t,d),s,script_form),('ANAM',fid(speaker))]);add('DIAL',[dial,Group(7,fid(tid),[record('INFO',iid,info,0,ver)])])
     for key in sorted(ref_targets):
         if key.startswith(ORIG_PREFIX):continue
-        if key.startswith(NPC_PREFIX):promote_npc(nodes,key,npc_targets[key],form);continue
-        add_name({'edid':key});promote_reference(nodes,key,ref_index[key],form)
+        if key.startswith(NPC_PREFIX):promote_npc(nodes,key,npc_targets[key],form,w);continue
+        add_name({'edid':key});promote_reference(nodes,key,ref_index[key],form,w)
     # Shared wheel topics can have INFOs from multiple independent quests.
     # Preserve original quest associations and shared INFO metadata, adding
     # each generated quest once before the removed-quest / display fields.
@@ -329,8 +345,10 @@ def merge_into(blob,w,m):
     from ftt.narrative.inherited_voice import emit as emit_inherited_voice
     if any(d.get('inherited_voice') for d in s['npcs'].values()):emit_inherited_voice(s,m,form,add,{r.id for r in walk(b''.join(encode(n) for n in nodes))})
     link_wheel_quests(nodes)
+    from ftt.narrative.private_voice import remap_conditions
+    nextid=remap_conditions(nodes,s,m,form,add,add_name)
     body=b''.join(encode(n) for n in sorted(nodes[1:],key=lambda n:ORDER.index(n.label.decode()) if isinstance(n,Group) and n.kind==0 and n.label.decode() in ORDER else len(ORDER)))
-    h=[(k,P('<fII',U('<f',b)[0],node_count(body),max(U('<I',b,8)[0],s['next'])) if k=='HEDR' else b) for k,b in fields(head.data())]
+    h=[(k,P('<fII',U('<f',b)[0],node_count(body),max(U('<I',b,8)[0],nextid)) if k=='HEDR' else b) for k,b in fields(head.data())]
     final=record('TES4',0,h,head.flags&~1,head.version)+body
     result=[r.id for r in walk(final) if r.id]
     if len(result)!=len(set(result)):raise ValueError('Narrative FormID collision')

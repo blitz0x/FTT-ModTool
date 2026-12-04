@@ -1,0 +1,51 @@
+test_all_commands_and_templates (test_gameplay_picker_guidance.PickerGuidanceTests.test_all_commands_and_templates) ... ok
+test_empty_states_and_gallery (test_gameplay_picker_guidance.PickerGuidanceTests.test_empty_states_and_gallery) ... ok
+test_select_original_and_filter (test_gameplay_picker_guidance.PickerGuidanceTests.test_select_original_and_filter) ... ok
+test_shared_model_and_event_empty_states (test_gameplay_picker_guidance.PickerGuidanceTests.test_shared_model_and_event_empty_states) ... ok
+test_record_path_matching_not_local_id (test_asset_visuals.AssetVisualTests.test_record_path_matching_not_local_id) ... ok
+test_travel_thumbnails_and_filter (test_asset_visuals.AssetVisualTests.test_travel_thumbnails_and_filter) ... ok
+test_vanilla_browser_and_grab (test_asset_visuals.AssetVisualTests.test_vanilla_browser_and_grab) ... ok
+test_filter (test_home_visual_choices.HomeVisualChoices.test_filter) ... ok
+test_new_door_model_can_change_without_moving (test_home_visual_choices.HomeVisualChoices.test_new_door_model_can_change_without_moving) ... ok
+test_replace_existing_indoor_door_and_export (test_home_visual_choices.HomeVisualChoices.test_replace_existing_indoor_door_and_export) ... ok
+test_tile_preview_no_commit (test_home_visual_choices.HomeVisualChoices.test_tile_preview_no_commit) ... ok
+test_cancel (test_housing_copy.HousingCopy.test_cancel) ... ok
+test_preserve_transforms_and_export (test_housing_copy.HousingCopy.test_preserve_transforms_and_export) ... ok
+test_ui_preview_create_and_empty (test_housing_copy.HousingCopy.test_ui_preview_create_and_empty) ... ok
+test_actual_workflow_export_and_undo (test_player_home.PlayerHome.test_actual_workflow_export_and_undo) ... ok
+test_atomic_bad_door (test_player_home.PlayerHome.test_atomic_bad_door) ... ok
+test_no_exterior_cancel (test_player_home.PlayerHome.test_no_exterior_cancel) ... ok
+test_actual_workflow_export_and_undo (test_player_home.PlayerHome.test_actual_workflow_export_and_undo) ... ok
+test_atomic_bad_door (test_player_home.PlayerHome.test_atomic_bad_door) ... ok
+test_no_exterior_cancel (test_player_home.PlayerHome.test_no_exterior_cancel) ... ok
+test_optional_fields_and_preview_bindings (test_home_wizard_polish.HomeWizardPolish.test_optional_fields_and_preview_bindings) ... ok
+test_progress_and_revalidation (test_home_wizard_polish.HomeWizardPolish.test_progress_and_revalidation) ... ok
+test_ground_swatch_picker_and_grab (test_visual_selection_upgrade.VisualSelectionUpgrade.test_ground_swatch_picker_and_grab) ... ok
+test_item_model_icon_and_project_template (test_visual_selection_upgrade.VisualSelectionUpgrade.test_item_model_icon_and_project_template) ... ok
+test_item_picker_preview (test_visual_selection_upgrade.VisualSelectionUpgrade.test_item_picker_preview) ... ok
+test_multi_step_guidance (test_quest_polish.QuestPolishTests.test_multi_step_guidance) ... ok
+test_template_card_applies_and_retains_edits_on_cancel (test_quest_polish.QuestPolishTests.test_template_card_applies_and_retains_edits_on_cancel) ... ok
+test_validation_and_resize (test_quest_polish.QuestPolishTests.test_validation_and_resize) ... ok
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+test_cancel_and_unowned_sidecar (test_portable_release.PortableTests.test_cancel_and_unowned_sidecar) ... ok
+test_distribution_sidecars_and_verification (test_portable_release.PortableTests.test_distribution_sidecars_and_verification) ... ok
+test_protected_output_and_duplicate_members (test_portable_release.PortableTests.test_protected_output_and_duplicate_members) ... ok
+test_quest_reward_remains_in_guarded_dialogue_for_object_event (test_portable_release.PortableTests.test_quest_reward_remains_in_guarded_dialogue_for_object_event) ... ok
+test_reject_unsafe_paths_and_reserved_names (test_portable_release.PortableTests.test_reject_unsafe_paths_and_reserved_names) ... ok
+test_reserved_names_rejected_before_any_staging (test_portable_release.PortableTests.test_reserved_names_rejected_before_any_staging) ... ok
+test_rollback_preserves_previous_outputs (test_portable_release.PortableTests.test_rollback_preserves_previous_outputs) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 18.341s
+
+OK

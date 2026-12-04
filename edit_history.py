@@ -19,6 +19,9 @@ def clone(value):
 def clone_field(key,value):
     # Valid world terrain rows contain immutable ints, paint weights are flat dicts.
     # Avoid a Python recursion/type-check for every vertex when detaching autosaves.
+    if key=='heights':
+        from paged_terrain import PagedTerrain
+        if isinstance(value,PagedTerrain):return value.snapshot()
     if key=='heights' and isinstance(value,list):return [row.copy() if type(row) is list and all(type(v) is int for v in row[:1]) else clone(row) for row in value]
     if key=='paint' and isinstance(value,dict):return {k:v.copy() if type(v) is dict else clone(v) for k,v in value.items()}
     return clone(value)
@@ -116,7 +119,7 @@ class ProjectFieldsHistory:
         slots={w.world_slot,*map(int,w.other_worlds)}
         if w.world_slot!=candidate.world_slot or slots!={candidate.world_slot,*map(int,candidate.other_worlds)}:raise ValueError('Scoped edit cannot change the exterior structure.')
         fields={slot:[key for key,value in local(w,slot).items() if key not in META and value!=local(candidate,slot)[key]] for slot in slots}
-        shared=[key for key in META-{'world_slot','other_worlds'} if getattr(w,key)!=getattr(candidate,key)]
+        shared=[key for key in META-{'world_slot','other_worlds','world_allocations'} if getattr(w,key)!=getattr(candidate,key)]
         return cls.capture(w,{slot:keys for slot,keys in fields.items() if keys},shared)
 
     def changed(self,w):

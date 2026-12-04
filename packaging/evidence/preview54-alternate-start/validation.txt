@@ -1,0 +1,1 @@
+Linux/Xvfb synthetic master and profile tests. Upstream function registry confirms opcode 0x1245, misc.rs opens Vigor Tester with absolute point budget. Windows and live NVForever not tested.

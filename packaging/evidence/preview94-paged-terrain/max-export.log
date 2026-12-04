@@ -1,0 +1,27 @@
+{
+  "world_size": [
+    64,
+    64
+  ],
+  "terrain_cells": 4096,
+  "report_records": {
+    "TES4": 1,
+    "WRLD": 1,
+    "CELL": 4097,
+    "LAND": 4096,
+    "REFR": 3
+  },
+  "export_seconds": 12.269,
+  "near_edited_height": 65,
+  "far_edited_height": 66,
+  "cache": {
+    "total": 4096,
+    "resident": 128,
+    "capacity": 128,
+    "loads": 24974,
+    "evictions": 24842,
+    "dirty": 0,
+    "packed_edits": 8452
+  },
+  "result": "pass"
+}

@@ -61,7 +61,7 @@ def isolated_copy(world, master, index, root, base, key, expected):
     from multiworld import worlds
     if placement(world,key)!=expected or expected['base']!=base:raise ValueError('Placement changed; select it again.')
     row,existing=source_row(index,master,world,base)
-    lib=MeshLibrary(root,world.variant_assets,world.pbr_materials)
+    lib=MeshLibrary.for_project(root,world)
     if existing:
         item=world.custom_records[str(base)]
         variant=Variant.__new__(Variant);variant.index=index;variant.row=row;variant.library=lib;variant.replacements={};variant.token=uuid.uuid4().hex[:16]
@@ -260,7 +260,7 @@ def open_saved_texture(app,entry):
         def job(control):
             control.stage('Loading indexed game records…')
             index=app.record_index_service.request(paths).result()
-            library=MeshLibrary(root,world.variant_assets,world.pbr_materials)
+            library=MeshLibrary.for_project(root,world)
             return index,resolve_texture_source(index,library,entry,control)
         index,row=run_job(app,app,'Finding model for saved texture…',job)
         if app.world is not world or app.workspace_revision!=revision or getattr(app.game_master,'_project_base',app.game_master) is not master:raise PublishCancelled('Project or game source changed.')

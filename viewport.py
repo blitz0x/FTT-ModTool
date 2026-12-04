@@ -4,6 +4,7 @@ Camera and geometry are in Fallout game units. Mesh proxies are not NIFs.
 import math, time
 from landscape import vertex_color,preview_weights
 from dataclasses import dataclass
+from regional_view import RegionalView
 
 @dataclass
 class Camera:
@@ -20,8 +21,8 @@ class Camera:
     free_pitch: bool = False
 
     def fit(self, world):
-        self.extent = world.size * 4096
-        self.x = self.y = self.extent/2
+        self.extent = max(world.extent)
+        self.x,self.y = (v/2 for v in world.extent)
         self.z = world.height(self.x,self.y)
         self.zoom = 1
 
@@ -42,7 +43,7 @@ class Camera:
     def pick(self,world,sx,sy,bounds):
         """First terrain crossing along view ray, with bilinear height sampling."""
         o,d=self.ray(sx,sy); lo=-math.inf; hi=math.inf; limit=world.size*4096
-        for a,b,lower,upper in zip(o,d,(0,0,bounds[0]-1),(limit,limit,bounds[1]+1)):
+        for a,b,lower,upper in zip(o,d,(0,0,bounds[0]-1),(limit,world.extent[1],bounds[1]+1)):
             if abs(b)<1e-10:
                 if not lower<=a<=upper:return None
                 continue
@@ -66,7 +67,7 @@ class Camera:
                     if sign*sample(mid)>0:a=mid
                     else:b=mid
                 t=(a+b)/2
-                return min(limit-1e-5,max(0,o[0]+d[0]*t)),min(limit-1e-5,max(0,o[1]+d[1]*t))
+                return min(limit-1e-5,max(0,o[0]+d[0]*t)),min(world.extent[1]-1e-5,max(0,o[1]+d[1]*t))
             t=nxt;v=nv
         return None
     def pan(self,dx,dy):
@@ -98,15 +99,49 @@ class Camera:
         self.pitch=pitch if abs(pitch)>=.0001 else math.copysign(.0001,dy or self.pitch or 1)
     def magnify(self,factor): self.zoom=max(.45,min(32,self.zoom*factor))
 
+def terrain_sample_step(cam,world,span,budget,state=None):
+    """Do not change sampling solely because edited elevations change bounds.
+    Camera movement/zoom or world dimensions can choose a new sampling step.
+    """
+    key=(cam.x,cam.y,cam.z,cam.yaw,cam.pitch,cam.zoom,cam.width,cam.height,cam.extent,cam.exaggeration,world.n,world.ny,budget)
+    if state is not None and state.get('key')==key:return state['step']
+    step=1
+    while span/step>budget:step*=2
+    if state is not None:state.update(key=key,step=step)
+    return step
+
 class TerrainView:
-    def __init__(self): self.camera=Camera();self.bounds=(0,0);self.objects=[];self.world_token=None;self.mesh_for=lambda base:None;self.canvas=None;self.handles={};self.tool="Select";self.renderer=None;self.gpu_scene=None;self.gpu_error="";self.terrain_cache={};self.height_source=None;self.gpu_stats=None;self.active_backend="Not rendered";self.frame_ms=0;self.direct=None;self.direct_error="";self.present_ms=0;self.overlay_hook=lambda:None;self.selection=set()
-    def invalidate_terrain(self):self.terrain_cache.clear();self.height_source=None
-    def invalidate_paint(self):self.terrain_cache.clear()  # elevations are unchanged
+    def __init__(self): self.camera=Camera();self.bounds=(0,0);self.objects=[];self.world_token=None;self.mesh_for=lambda base:None;self.canvas=None;self.handles={};self.tool="Select";self.renderer=None;self.gpu_scene=None;self.gpu_error="";self.terrain_cache={};self.terrain_weights_cache={};self.terrain_layout_cache={};self.terrain_sampling={};self.software_sampling={};self.bounds_dirty=False;self.sculpting=False;self.sculpt_ms=0.;self.sculpt_pick_ms=0.;self.sculpt_vertices=0;self.height_source=None;self.gpu_stats=None;self.active_backend="Not rendered";self.frame_ms=0;self.direct=None;self.direct_error="";self.present_ms=0;self.overlay_hook=lambda:None;self.selection=set();self.region=RegionalView();self.frame_rows=[]
+    def invalidate_terrain(self):
+        self.terrain_cache.clear();self.terrain_weights_cache.clear();self.terrain_layout_cache.clear();self.height_source=None;self.bounds_dirty=False;self.sculpting=False
+    def invalidate_paint(self):
+        self.terrain_cache.clear();self.terrain_weights_cache.clear();self.terrain_layout_cache.clear()  # elevations are unchanged
+    def sculpt_changed(self,world,changed_bounds,area=None):
+        # During the stroke retain conservative bounds for ray picking. Exact
+        # bounds are restored once the gesture ends. Sampling stays stable.
+        self.elevation_bounds(world)
+        self.bounds=(min(self.bounds[0],changed_bounds[0]*8),max(self.bounds[1],changed_bounds[1]*8))
+        self.sculpting=True;self.terrain_cache.clear()
+        for layout in self.terrain_layout_cache.values():
+            # Each cached camera region retains its last immutable sampled
+            # vertices. Invalidate only the brush footprint, including regions
+            # not currently displayed. None means unknown/full invalidation.
+            if area is None:layout.pop('vertices',None);layout.pop('dirty',None)
+            elif 'vertices' in layout:
+                old=layout.get('dirty')
+                layout['dirty']=area if old is None else (min(old[0],area[0]),min(old[1],area[1]),max(old[2],area[2]),max(old[3],area[3]))
+    def end_sculpt(self):
+        if not self.sculpting:return False
+        self.sculpting=False;self.bounds_dirty=True;return True
     def elevation_bounds(self,world):
         if self.height_source is not world.heights:
-            self.terrain_cache.clear();self.height_source=world.heights;self.bounds=(min(map(min,world.heights))*8,max(map(max,world.heights))*8)
+            self.terrain_cache.clear();self.terrain_weights_cache.clear();self.terrain_layout_cache.clear();self.height_source=world.heights;self.bounds_dirty=True
+        if self.bounds_dirty:
+            exact=tuple(v*8 for v in __import__('paged_terrain').elevation_bounds(world.heights))
+            if exact!=self.bounds:self.terrain_cache.clear()
+            self.bounds=exact;self.bounds_dirty=False
         return self.bounds
-    def reset(self,world): self.camera.fit(world);self.world_token=id(world);self.invalidate_terrain()
+    def reset(self,world): self.region.active(world);self.camera.fit(world);self.world_token=id(world);self.terrain_sampling.clear();self.software_sampling.clear();self.invalidate_terrain()
     def pick(self,world,x,y): return self.camera.pick(world,x,y,self.bounds)
     def object_at(self,x,y):
         if self.canvas is not None:
@@ -126,6 +161,7 @@ class TerrainView:
         from mesh_view import projected_faces, world_vertices, axis_handles
         cam=self.camera;self.canvas=canvas;self.handles={};budget=12000
         self.active_selection=self.selection|({selected} if selected is not None else set())
+        self.frame_rows=self.region.rows(world,self.active_selection)
         if self.world_token!=id(world):self.reset(world)
         cam.width=max(1,canvas.winfo_width());cam.height=max(1,canvas.winfo_height())
         self.elevation_bounds(world)
@@ -158,7 +194,7 @@ class TerrainView:
                 self.gpu_error=str(e);self.gpu_scene=None;canvas.delete('all')
         from lighting import sources,ranked,preview_color
         ambient=getattr(self,'light_ambient',1.) if not wire else 1.
-        items=sources(getattr(self,'light_master',None),world.objects,lambda o:world.height(o['x'],o['y'])+o['offset'],getattr(self,'ghost',None)) if getattr(self,'light_enabled',False) and not wire else []
+        items=sources(getattr(self,'light_master',None),[o for _,o in self.frame_rows],lambda o:world.height(o['x'],o['y'])+o['offset'],getattr(self,'ghost',None)) if getattr(self,'light_enabled',False) and not wire else []
         lights,total=ranked(items,cam)
         self.light_status=f'Software lighting (approximate): {len(lights)}/{total}' if lights or ambient<1 else ''
         def lit(col,p):return preview_color(col,p,lights,ambient) if lights or ambient<1 else col
@@ -170,14 +206,13 @@ class TerrainView:
                 t=(z-o[2])/d[2];corners.append((o[0]+t*d[0],o[1]+t*d[1]))
         limit=world.n-1
         x0=max(0,math.floor(min(p[0] for p in corners)/128)-2);x1=min(limit,math.ceil(max(p[0] for p in corners)/128)+2)
-        y0=max(0,math.floor(min(p[1] for p in corners)/128)-2);y1=min(limit,math.ceil(max(p[1] for p in corners)/128)+2)
-        step=1
-        while max(x1-x0,y1-y0)/step>48:step*=2
-        def samples(a,b):
+        y0=max(0,math.floor(min(p[1] for p in corners)/128)-2);y1=min(world.ny-1,math.ceil(max(p[1] for p in corners)/128)+2)
+        step=terrain_sample_step(cam,world,max(x1-x0,y1-y0),48,self.software_sampling)
+        def samples(a,b,limit=limit):
             if b<a:return []
             a=max(0,(a//step)*step);b=min(limit,((b+step-1)//step)*step)
             return sorted(set(range(a,b+1,step))|{b})
-        xs,ys=samples(x0,x1),samples(y0,y1);h=world.heights
+        xs,ys=samples(x0,x1),samples(y0,y1,world.ny-1);h=world.heights
         pts={(i,j):cam.project(i*128,j*128,h[j][i]*8) for j in ys for i in xs}
         faces=[]
         for j,j2 in zip(ys,ys[1:]):
@@ -194,9 +229,9 @@ class TerrainView:
             for poly in wet_polygons(world,step=8):
                 q=[cam.project(*p) for p in poly];faces.append((sum(p[2] for p in q)/len(q),'water',q,'#397d9d'))
         # Selected object gets first claim on the render budget.
-        order=sorted(range(len(world.objects)),key=lambda i:i not in self.active_selection)
-        for i in order:
-            o=world.objects[i];z=world.height(o['x'],o['y'])+o['offset'];p=cam.project(o['x'],o['y'],z)
+        order=sorted(self.frame_rows,key=lambda row:row[0] not in self.active_selection)
+        for i,o in order:
+            z=world.height(o['x'],o['y'])+o['offset'];p=cam.project(o['x'],o['y'],z)
             if not (-100<=p[0]<=cam.width+100 and -100<=p[1]<=cam.height+100):continue
             mesh=self.mesh_for(o['base']);drawn=False
             if mesh and len(mesh.faces)<=min(12000,budget):
@@ -265,7 +300,7 @@ class TerrainView:
         from lighting import sources,marker,lookup
         ghost=getattr(self,'ghost',None)
         master=getattr(self,'light_master',None)
-        for i,o in enumerate(world.objects):
+        for i,o in self.frame_rows:
             light=lookup(master,o['base'])
             if light:marker(canvas,cam,o,light,(o['x'],o['y'],world.height(o['x'],o['y'])+o['offset']),tag=f'obj:{i}',selected=i in self.active_selection)
         if ghost and lookup(master,ghost['base']):
@@ -275,7 +310,7 @@ class TerrainView:
             o=self.ghost;ghost_overlay(canvas,cam,self.mesh_for(o['base']),o,world.height(o['x'],o['y'])+o['offset'],software=self.gpu_scene is None)
         from ftt.actors.actor_placement import marker as actor_marker,is_actor_id
         entries=getattr(master,"entries",{})
-        for i,o in enumerate(world.objects):
+        for i,o in self.frame_rows:
             if is_actor_id(o["base"]):actor_marker(canvas,cam,entries.get(o["base"]),(o["x"],o["y"],world.height(o["x"],o["y"])+o["offset"]),f"obj:{i}",i in self.active_selection)
         if ghost and is_actor_id(ghost["base"]):actor_marker(canvas,cam,entries.get(ghost["base"]),(ghost["x"],ghost["y"],world.height(ghost["x"],ghost["y"])+ghost["offset"]),"placement_ghost",ghost=True)
         # Keep the arrival marker visible as a navigational overlay.
@@ -284,6 +319,24 @@ class TerrainView:
         if 0<p[0]<cam.width and 0<p[1]<cam.height:
             x,y=p[:2];canvas.create_oval(x-5,y-5,x+5,y+5,fill=acc,outline='white');canvas.create_text(x+9,y-8,anchor='sw',text='Arrival',fill=fg)
         canvas.create_text(12,12,anchor='nw',text=f'{cam.zoom:.1f}× zoom  |  {backend}  |  {self.frame_ms:.1f} ms/last frame (~{1000/max(.1,self.frame_ms):.0f} FPS capacity)',fill=fg)
+        from terrain_sculpt import SCULPT_TOOLS
+        if self.tool in SCULPT_TOOLS:
+            # The displayed times are wall-clock stage measurements, not GPU utilization.
+            stage=f'Brush {self.sculpt_ms:.1f} ms ({self.sculpt_vertices:,} vertices)  |  Pick {self.sculpt_pick_ms:.1f} ms'
+            if self.gpu_stats:
+                a,b,c,d,_=self.gpu_stats
+                stage+=f'\nCPU prep {a:.1f} ms  |  GL submit {b:.1f} ms  |  Readback/Tk {c+d:.1f} ms'
+                if self.direct:stage+=f'  |  Last present {self.present_ms:.1f} ms'
+            if self.sculpting:stage+='\nSculpting • stable terrain detail'
+            # Native Windows overlays use a single-line bitmap font. Give each
+            # line its own canvas item so both presentation paths agree.
+            lines=stage.splitlines();labels=[canvas.create_text(12,cam.height-12-(len(lines)-1-i)*18,anchor='sw',text=line,fill='#e6edf4',tags='sculpt-timing') for i,line in enumerate(lines)]
+            bounds=canvas.bbox('sculpt-timing')
+            if bounds:
+                bg=canvas.create_rectangle(bounds[0]-5,bounds[1]-4,bounds[2]+5,bounds[3]+4,fill='#18222d',outline='',tags='sculpt-timing');canvas.tag_lower(bg,labels[0])
+        if self.region.active(world):
+            x0,y0,x1,y1=self.region.area
+            canvas.create_text(12,92,anchor='nw',text=f'Region ({x0},{y0})–({x1},{y1}) • {len(self.frame_rows):,}/{len(world.objects):,} references visible to renderer',fill='#ffd78b')
         if getattr(self,'light_status',''):canvas.create_text(12,72,anchor='nw',text=self.light_status,fill='#f8e4a3')
         if self.direct_error:canvas.create_text(12,52,anchor='nw',text='Native fallback: '+self.direct_error[:110],fill='#f1bb83')
         if self.gpu_error:canvas.create_text(12,32,anchor='nw',text='OpenGL fallback: '+self.gpu_error[:110],fill='#f1bb83')

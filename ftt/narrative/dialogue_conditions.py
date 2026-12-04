@@ -87,7 +87,8 @@ def required_refs(w):
     from narrative import state
     from ftt.narrative.quest_targets import used_cells
     s=state(w)
-    return {(r['kind'],r['ref']) for r in rows(w) if type(r['ref'])==int} | {('Inventory item',n) for n in used(state(w))} | {('Visit cell',d['target'][1]) for k,d in s.get('visit_cells',{}).items() if k in used_cells(s) and d['target'][0]=='original'}
+    from ftt.gameplay.alternate_start import OPENING_QUESTS
+    return {(r['kind'],r['ref']) for r in rows(w) if type(r['ref'])==int} | {('Quest stage' if n in OPENING_QUESTS.values() else 'Inventory item',n) for n in used(state(w))} | {('Visit cell',d['target'][1]) for k,d in s.get('visit_cells',{}).items() if k in used_cells(s) and d['target'][0]=='original'}
 
 def parts(topic,s,m,lookup,form):
     validate(topic,s);out=[]

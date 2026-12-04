@@ -160,6 +160,7 @@ class PublicShell:
             Action('Full screen location','Toggle full screen for the active location.',app.toggle_focus_view,'View','F11'),
             Action('Game Preview','Walk through the world in a first-person perspective; optionally edit objects.',app.open_game_preview,'View'),
             Action('License & attribution','Read the FTT ModTool Community License and third-party notices.',lambda:show_license(app),'Help'),
+            Action('Published PBR diagnostics','Inspect or validate the last isolated PBR build.',lambda:__import__('nvforever_playtest_ui').open_diagnostics(app),'Help'),
             Action('NVForever console','Inspect the locally compiled NVForever CLI and its diagnostics.',lambda:__import__('nvforever_console').open_console(app),'Help'),
             Action('Graphics info','Inspect GPU, rendering performance and fallback diagnostics.',app.graphics_details,'Help'),
             Action('Create debug dump…','Capture project settings and diagnostic logs for sharing.',app.create_debug_dump,'Help'),
@@ -366,7 +367,12 @@ class ScrollPanel(ttk.Frame):
         self.tag='ScrollPanel'+str(self);self.layout_job=None
         for seq in ('<MouseWheel>','<Button-4>','<Button-5>'):
             self.bind_class(self.tag,seq,self.wheel)
-        self.bind_class(self.tag,'<FocusIn>',self.reveal_focus)
+        # Only explicit keyboard traversal may reveal a focused control. A
+        # FocusIn event can occur during mouse press, window activation or
+        # programmatic focus, and must never move a click target.
+        self.focus_window=self.winfo_toplevel();self.focus_job=None
+        self.focus_bindings={seq:self.focus_window.bind(seq,self.keyboard_traversal,add='+')
+                             for seq in ('<<NextWindow>>','<<PrevWindow>>')}
         self.bind('<Destroy>',self.cleanup,add='+')
     def layout(self,event=None):
         w=max(1,self.canvas.winfo_width());h=max(self.canvas.winfo_height(),self.content.winfo_reqheight())
@@ -390,8 +396,15 @@ class ScrollPanel(ttk.Frame):
             if isinstance(widget,ScrollPanel):return widget is self
             widget=getattr(widget,'master',None)
         return False
-    def reveal_focus(self,e):
-        w=e.widget
+    def keyboard_traversal(self,e):
+        if self.focus_job is not None:self.after_cancel(self.focus_job)
+        previous=self.focus_get()
+        self.focus_job=self.after_idle(self.finish_keyboard_traversal,previous)
+    def finish_keyboard_traversal(self,previous):
+        self.focus_job=None
+        w=self.focus_get()
+        if w is not None and w is not previous:self.reveal_focus(w)
+    def reveal_focus(self,w):
         if not self.owns_scroll(w) or w in (self,self.canvas,self.content) or not w.winfo_viewable():return
         total=max(self.canvas.winfo_height(),self.content.winfo_reqheight())
         visible=self.canvas.winfo_height()
@@ -412,4 +425,8 @@ class ScrollPanel(ttk.Frame):
     def cleanup(self,e):
         if e.widget is self:
             if self.layout_job is not None:self.after_cancel(self.layout_job);self.layout_job=None
-            for seq in ('<MouseWheel>','<Button-4>','<Button-5>','<FocusIn>'):self.unbind_class(self.tag,seq)
+            if self.focus_job is not None:self.after_cancel(self.focus_job);self.focus_job=None
+            for seq,ident in self.focus_bindings.items():
+                try:self.focus_window.unbind(seq,ident)
+                except tk.TclError:pass
+            for seq in ('<MouseWheel>','<Button-4>','<Button-5>'):self.unbind_class(self.tag,seq)

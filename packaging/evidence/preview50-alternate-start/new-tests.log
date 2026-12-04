@@ -1,0 +1,9 @@
+test_experimental_start_profile (test_alternate_start.AlternateStartTests.test_experimental_start_profile) ... ok
+test_guarded_skip (test_alternate_start.AlternateStartTests.test_guarded_skip) ... ok
+test_invalid_controls (test_alternate_start.AlternateStartTests.test_invalid_controls) ... ok
+test_studio_and_launcher_ui (test_alternate_start.AlternateStartTests.test_studio_and_launcher_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.014s
+
+OK

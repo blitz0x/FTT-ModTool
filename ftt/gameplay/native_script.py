@@ -86,6 +86,8 @@ class ProgramCompiler:
             from ftt.narrative.persistent_quests import encode_variable
             return b' '+encode_variable(self.s,node,self)
         if kind=='number':return b' '+node[1].encode('ascii')
+        if node==['intro_completed']:
+            body=self.quest_args(0x00104C1C,[]);return b' X'+struct.pack('<HH',QUERIES['GetQuestCompleted'][0],len(body))+body
         if kind=='button_pressed' and node==['button_pressed']:return b' X'+struct.pack('<HH',0x101f,0)
         if kind=='project_record_query':
             return __import__('ftt.gameplay.script_record_calls', fromlist=["*"]).expression(node,self)

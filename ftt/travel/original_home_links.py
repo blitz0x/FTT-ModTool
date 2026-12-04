@@ -1,4 +1,5 @@
 """Direct original-world entrances for project interiors (optional per-door metadata)."""
+from interiors import extent
 import math
 from multiworld import worlds,STRIDE
 from ftt.travel.door_network import pairs
@@ -22,7 +23,7 @@ def validate(w):
         if (c['slot'],o['slot']) in pairs(v) or (slot,c['slot'],o['slot']) in cross or o.get('link'):raise ValueError('Home entrance is already connected.')
         if any(d.get(k,0) for d in (o,door) for k in ('angle_x','angle_y')):raise ValueError('Home entrance doors must remain upright.')
         outside,inside=arrivals(c,o,l,door)
-        if not all(map(math.isfinite,(*outside,*inside))) or not all(0<=n<8192 for n in inside[:2]):raise ValueError('Home door arrival is outside the interior.')
+        if not all(map(math.isfinite,(*outside,*inside))) or not all(0<=n<extent(c) for n in inside[:2]):raise ValueError('Home door arrival is outside the interior.')
         if tuple(math.floor(n/4096) for n in outside[:2])!=tuple(grid):raise ValueError('Keep the front door and its exit inside the selected outdoor cell, or reverse its exit side.')
         seen.add(key)
 

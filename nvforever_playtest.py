@@ -5,6 +5,7 @@ from pathlib import Path
 import hashlib, json, os, subprocess, tempfile, csv, stat, re, uuid
 from core import build_mod_files, HEADER, fields, string
 from dlc import OFFICIAL
+import texture_packs as packs
 from multiworld import project_edid, project_has_gates
 from mo2_resources import checked_path, digest, install, verify_assets, apply_operations
 from ftt.characters.character_exclusion import check_untracked, selection_stamp, audit
@@ -130,7 +131,7 @@ class DirectPlaytest:
         if plugin.casefold() in data:raise ValueError('Generated plugin name collides with a file in game Data.')
         # A clean project test home deliberately does not import unrelated profiles.
         for p in mods.iterdir():
-            if p!=folder and p.is_dir():raise ValueError('Additional mod folder in isolated test home: '+p.name+'. Use a separate test project or move it aside.')
+            if p!=folder and p.is_dir() and not packs.is_managed(p):raise ValueError('Additional mod folder in isolated test home: '+p.name+'. Use a separate test project or move it aside.')
         needed=required_masters(path)
         allowed={n.casefold() for n in OFFICIAL}
         missing=[n for n in needed if n.casefold() not in data or n.casefold() not in allowed]
@@ -157,10 +158,32 @@ class DirectPlaytest:
             if not seen:out+=['','[Game]','Path='+str(self.data.parent)]
             elif game and not path_set:out.append('Path='+str(self.data.parent))
         else:out=['[Game]','Path='+str(self.data.parent)]
-        return {ini:'\n'.join(out)+'\n',modlist:('+' if enabled else '-')+folder.name+'\n',plist:''.join('*'+n+'\n' for n in plugins),order:'\n'.join(plugins)+'\n'}
+        pack_ids=getattr(self,'_pack_ids',[])
+        stale=[p.name for p in folder.parent.iterdir() if p.is_dir() and p!=folder and packs.is_managed(p)]
+        rows=packs.ordered_rows([],folder.name,pack_ids,enabled,isolated=True,stale=stale)
+        text='\n'.join(rows)+'\n'
+        return {ini:'\n'.join(out)+'\n',modlist:text,checked_path(self.home,'mod-order.txt'):text,plist:''.join('*'+n+'\n' for n in plugins),order:'\n'.join(plugins)+'\n'}
 
-    def activate(self,folder,plugins,enabled=True):
+    def startup_files(self,folder,files,desired,owner=None):
+        from ftt.gameplay.alternate_start import activation
+        # Legacy switch existed only in isolated homes. Recognize the actual old
+        # plugin's non-auto-starting quest before clearing its untracked keys.
+        legacy=None
+        if owner and 'startup_quest' not in owner and (self.home/'.ftt-playtest-home.json').is_file():
+            from ftt.gameplay.alternate_start import ini_values
+            from core import walk
+            ini=self.home/'NVForever.ini'
+            if ini.is_file():
+                value=ini_values(ini.read_text(encoding='utf-8-sig')).get('schargenquest')
+                if value and any(r.typ=='QUST' and string(r.fields().get('EDID',b'')).casefold()==value.casefold() and r.fields().get('DATA') and not r.fields()['DATA'][0]&1 for r in walk((folder/owner['plugin']).read_bytes())):legacy=value
+        return activation(self.home,folder,files,desired,legacy)
+
+    def activate(self,folder,plugins,enabled=True,owner=None):
+        self._pack_ids=list(owner.get('texture_packs',[])) if owner else []
+        if enabled:
+            for n in self._pack_ids:packs.manifest(checked_path(folder.parent,n),verify=True)
         files=self.activation_files(folder,plugins,enabled)
+        files=self.startup_files(folder,files,owner.get('startup_quest') if enabled and owner else None,owner)
         with tempfile.TemporaryDirectory(prefix='ftt-activation-',dir=self.home) as tmp:
             stage=Path(tmp);operations=[]
             for i,(target,text) in enumerate(files.items()):
@@ -169,9 +192,12 @@ class DirectPlaytest:
 
     def publish(self,w,m,control=None):
         idle();data,mods=self.prepare();folder,plugin=self.target(w,mods);owner=self.owner(folder,plugin,w,allow_transition=True)
+        self._pack_ids=list(w.texture_packs)
         old_plugin=owner.get('plugin');archive=None
         if old_plugin and old_plugin!=plugin:
             archive=checked_path(self.home,'ftt-previous-builds/'+uuid.uuid4().hex)
+        from ftt.gameplay.alternate_start import startup_quest
+        desired=startup_quest(w)
         revision=project_revision(w)
         if control:control.stage('Building full project for native NVForever…')
         with tempfile.TemporaryDirectory(prefix='ftt-native-',dir=self.home) as temp:
@@ -181,10 +207,15 @@ class DirectPlaytest:
             if recovery:
                 staged.write_bytes(blob);audit(w,blob,assets);report['character_restoration_notices']=restoration_notices(recovery,owner)
             plugins=self.plan(staged,data,m,folder,plugin,mods)
-            activation=self.activation_files(folder,plugins)
+            if desired:
+                from core import walk
+                records=[r for r in walk(staged.read_bytes()) if r.typ=='QUST' and string(r.fields().get('EDID',b''))==desired]
+                if len(records)!=1 or not records[0].fields().get('DATA') or records[0].fields()['DATA'][0]&1:raise ValueError('The project New Game quest was not included in the compiled mod.')
+            pack_operations=packs.prepare_deploy(self._pack_ids,mods,stage,control)
+            activation=self.startup_files(folder,self.activation_files(folder,plugins),desired,owner)
             idle()
-            if control:control.stage('Installing owned mod and activating isolated native load order…',commit=True)
-            count,removed=install(folder,plugin,staged,assets,owner,stage,project_edid(w),export_selection=selection_stamp(w),scope='full',restoration_epochs=epochs,character_restorations=recovery,project_revision=revision,activation_files=activation,transition_archive=archive)
+            if control:control.stage('Installing owned mod and activating native load order…',commit=True)
+            count,removed=install(folder,plugin,staged,assets,owner,stage,project_edid(w),export_selection=selection_stamp(w),scope='full',restoration_epochs=epochs,character_restorations=recovery,project_revision=revision,activation_files=activation,transition_archive=archive,startup_quest=desired,track_startup=True,texture_packs=self._pack_ids,pack_operations=pack_operations)
         from native_quest_source import warnings as native_script_warnings
         report.update(published_resources=count,removed_resources=removed,plugins=plugins,script_warnings=native_script_warnings(w),project_revision=revision,plugin_sha256=digest(folder/plugin))
         if archive is not None:report.update(previous_plugin=old_plugin,previous_build_archive=str(archive))
@@ -203,7 +234,7 @@ class DirectPlaytest:
         plugins=self.plan(folder/plugin,data,m,folder,plugin,mods)
         idle()
         if control:control.stage('Disabling isolated project mod…',commit=True)
-        self.activate(folder,[n for n in plugins if n!=plugin],enabled=False)
+        self.activate(folder,[n for n in plugins if n!=plugin],enabled=False,owner=owner)
         return plugin
 
     def executable(self,mode):
@@ -213,7 +244,7 @@ class DirectPlaytest:
         if p.is_relative_to(self.data.parent):raise ValueError('NVForever executable must live outside the game installation.')
         return p
 
-    def launch(self,w,m,mode='launcher',control=None,pbr_view=None):
+    def launch(self,w,m,mode='launcher',control=None,pbr_view=None,stored_tangents=None):
         if pbr_view not in (None,'authored','roughness','metallic','occlusion','normal','height','reflection') or (pbr_view and mode!='engine'):
             raise ValueError('PBR diagnostic views require direct engine launch and a supported view.')
         exe=self.executable(mode);idle();data,mods=self.prepare();folder,plugin=self.target(w,mods);owner=self.owner(folder,plugin,w)
@@ -223,11 +254,25 @@ class DirectPlaytest:
         revision=project_revision(w);built=owner.get('project_revision','Unknown (older build)')
         idle()
         if control:control.stage('Starting native NVForever '+mode+'…',commit=True)
-        self.activate(folder,plugins)
-        env=os.environ.copy();env['NVFOREVER_HOME']=str(self.home.resolve());env.pop('NVFOREVER_DATA',None);env.pop('NVF_PBR_VIEW',None)
+        if 'startup_quest' not in owner:
+            from ftt.gameplay.alternate_start import startup_quest
+            if startup_quest(w):raise ValueError('Rebuild this older custom New Game mod once to install the corrected startup script.')
+        self.activate(folder,plugins,owner=owner)
+        env=os.environ.copy();env['NVFOREVER_HOME']=str(self.home.resolve());env.pop('NVFOREVER_DATA',None);env.pop('NVF_PBR_VIEW',None);env.pop('NVF_PLAY_SCRIPT_TRACE',None);env.pop('NVF_PLAY_TEST_GAME_START',None)
         if pbr_view:env['NVF_PBR_VIEW']=pbr_view
+        if stored_tangents is not None:env['NVF_STORED_TANGENTS']='1' if stored_tangents else '0'
         logs=checked_path(self.home,'ftt-launch-logs');logs.mkdir(exist_ok=True)
         with tempfile.NamedTemporaryFile(prefix='launch-',suffix='.log',dir=logs,delete=False) as out:
-            logfile=Path(out.name);out.write((f'Executable: {exe_path}\nLaunch mode: {mode}\nExecutable SHA-256: {exe_hash}\nPlugin SHA-256: {owner["sha256"]}\nBuilt project revision: {built}\nCurrent project revision: {revision}\nRevision matches: {built==revision}\nRuntime verification: not performed\nNVFOREVER_HOME: {self.home}\nPlugins: {plugins}\nPBR view: {pbr_view or "normal rendering"}\n\n').encode('utf-8'));out.flush()
-            process=subprocess.Popen([str(exe)],cwd=str(exe.parent),env=env,shell=False,stdin=subprocess.DEVNULL,stdout=out,stderr=subprocess.STDOUT)
+            logfile=Path(out.name)
+            if owner.get('startup_quest'):
+                trace=logfile.with_suffix('.script.jsonl')
+                env['NVF_PLAY_SCRIPT_TRACE']=str(trace)
+                out.write(f'Alternate start script trace: {trace}\n'.encode('utf-8'))
+                from ftt.gameplay.alternate_start import ini_values
+                out.write(f'Startup settings: {ini_values((self.home/"NVForever.ini").read_text(encoding="utf-8-sig"))}\n'.encode('utf-8'))
+            out.write((f'Executable: {exe_path}\nLaunch mode: {mode}\nExecutable SHA-256: {exe_hash}\nPlugin SHA-256: {owner["sha256"]}\nBuilt project revision: {built}\nCurrent project revision: {revision}\nRevision matches: {built==revision}\nRuntime verification: not performed\nNVFOREVER_HOME: {self.home}\nPlugins: {plugins}\nPBR view: {pbr_view or "normal rendering"}\n\n').encode('utf-8'));out.flush()
+            args=[str(exe)]+(packs.engine_layer_args(self.home) if mode=='engine' else [])
+            if stored_tangents is not None:out.write(('Stored NIF tangents: '+str(stored_tangents)+'\n').encode('utf-8'))
+            out.write(('Resource layers: '+str(args[1:])+'\n').encode('utf-8'));out.flush()
+            process=subprocess.Popen(args,cwd=str(exe.parent),env=env,shell=False,stdin=subprocess.DEVNULL,stdout=out,stderr=subprocess.STDOUT)
         return process,logfile,plugins

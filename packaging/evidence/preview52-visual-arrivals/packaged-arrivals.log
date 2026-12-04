@@ -1,0 +1,17 @@
+test_custom_exterior (test_arrival_destination.DestinationTests.test_custom_exterior) ... ok
+test_custom_interior (test_arrival_destination.DestinationTests.test_custom_interior) ... ok
+test_invalid_position_no_mutation (test_arrival_destination.DestinationTests.test_invalid_position_no_mutation) ... ok
+test_map_and_3d (test_arrival_destination.DestinationTests.test_map_and_3d) ... ok
+test_original_exterior (test_arrival_destination.DestinationTests.test_original_exterior) ... ok
+test_original_interior (test_arrival_destination.DestinationTests.test_original_interior) ... ok
+test_secondary_world (test_arrival_destination.DestinationTests.test_secondary_world) ... ok
+test_arrival_faces_door (test_map_markers.MapMarkers.test_arrival_faces_door) ... ok
+test_invalid_and_atomic (test_map_markers.MapMarkers.test_invalid_and_atomic) ... ok
+test_multiverse_and_exclusion (test_map_markers.MapMarkers.test_multiverse_and_exclusion) ... ok
+test_native_and_save (test_map_markers.MapMarkers.test_native_and_save) ... ok
+test_original_anchor (test_map_markers.MapMarkers.test_original_anchor) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.043s
+
+OK

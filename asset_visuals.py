@@ -124,7 +124,7 @@ class SelectionVisual(ttk.Frame):
 def choose_asset(owner,app,entries,callback,title='Choose door appearance',initial='',selected_id=None):
     """Visual modal selector. Preserve the caller's existing modal grab."""
     d=EditorWindow(owner);d.title(title);d.geometry('900x600');d.minsize(680,420);d.transient(owner);previous=owner.grab_current()
-    root=ttk.Frame(d,padding=14);root.pack(fill='both',expand=True);ttk.Label(root,text=title,style='Title.TLabel').pack(anchor='w');ttk.Label(root,text='Search by name or asset ID, then select a model to inspect it.',style='Hint.TLabel').pack(anchor='w',pady=(3,6));q=tk.StringVar(d,value=initial);search=ttk.Entry(root,textvariable=q);search.pack(fill='x',pady=(0,6));footer=ttk.Frame(root);footer.pack(side='bottom',fill='x',pady=(8,0));body=ttk.Frame(root);body.pack(fill='both',expand=True);left=ttk.Frame(body);left.pack(side='left',fill='both',expand=True)
+    root=ttk.Frame(d,padding=14);root.pack(fill='both',expand=True);ttk.Label(root,text=title,style='Title.TLabel').pack(anchor='w');ttk.Label(root,text='Search by name, then select a model to see its preview.',style='Hint.TLabel').pack(anchor='w',pady=(3,6));q=tk.StringVar(d,value=initial);searchrow=ttk.Frame(root);searchrow.pack(fill='x',pady=(0,6));ttk.Label(searchrow,text='Search').pack(side='left',padx=(0,6));search=ttk.Entry(searchrow,textvariable=q);search.pack(side='left',fill='x',expand=True);ttk.Button(searchrow,text='Clear',command=lambda:q.set('')).pack(side='left',padx=(6,0));footer=ttk.Frame(root);footer.pack(side='bottom',fill='x',pady=(8,0));body=ttk.Frame(root);body.pack(fill='both',expand=True);left=ttk.Frame(body);left.pack(side='left',fill='both',expand=True)
     t=ttk.Treeview(left,show='tree',selectmode='browse');scroll=ttk.Scrollbar(left,command=t.yview);t.configure(yscrollcommand=scroll.set);scroll.pack(side='right',fill='y');t.pack(fill='both',expand=True);t.column('#0',width=340,minwidth=150)
     data={str(a.id):a for a in entries};t.visuals=RowVisuals(t,app,data.get)
     def selected():
@@ -143,11 +143,11 @@ def choose_asset(owner,app,entries,callback,title='Choose door appearance',initi
         for a in sorted(data.values(),key=lambda a:(a.name or a.edid).casefold()):
             if all(w in f'{a.name} {a.edid} {a.id:08X} {a.model}'.casefold() for w in words):t.insert('','end',iid=str(a.id),text=f'{a.name} · {a.edid}' if a.name and a.name!=a.edid else a.edid)
         if sel and t.exists(sel[0]):t.selection_set(sel[0]);t.see(sel[0])
-        count.set(f'{len(t.get_children()):,} matching models');update_selection()
-    count=tk.StringVar(d);ttk.Label(footer,textvariable=count,style='Hint.TLabel').pack(side='left');ttk.Button(footer,text='Cancel',command=close).pack(side='right');use=ttk.Button(footer,text='Use selected',style='Accent.TButton',command=accept);use.pack(side='right',padx=5)
+        n=len(t.get_children());count.set(f'{n:,} matching models — select one to continue.' if n else 'No matches. Clear the search or try another name.' if data else 'No eligible models. Check game setup or try another asset category.');update_selection()
+    count=tk.StringVar(d);ttk.Label(footer,textvariable=count,style='Hint.TLabel',wraplength=400).pack(side='left',fill='x',expand=True);ttk.Button(footer,text='Cancel',command=close).pack(side='right');use=ttk.Button(footer,text='Use selected model',style='Accent.TButton',command=accept);use.pack(side='right',padx=5)
     t.bind('<<TreeviewSelect>>',update_selection,add='+');q.trace_add('write',refresh);refresh()
     if selected_id is not None and t.exists(str(selected_id)):t.selection_set(str(selected_id));t.see(str(selected_id))
-    update_selection();t.bind('<Double-Button-1>',accept);t.bind('<Return>',accept);d.bind('<Escape>',lambda e:close());d.protocol('WM_DELETE_WINDOW',close);from window_policy import center_dialog
+    update_selection();t.bind('<Double-Button-1>',lambda e:accept() if t.identify_row(e.y) else None);t.bind('<Return>',accept);d.bind('<Escape>',lambda e:close());d.protocol('WM_DELETE_WINDOW',close);from window_policy import center_dialog
     center_dialog(d,owner);d.lift();d.grab_set();search.focus_set();return d
 
 

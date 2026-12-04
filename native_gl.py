@@ -99,7 +99,7 @@ class LiveTexture:
 class Renderer:
     def __init__(self):
         self.context=Context();g=self.context.gl
-        sigs={'ClipPlane':(None,U,P),'GetString':(C.c_char_p,U),'GetError':(U,), 'Viewport':(None,I,I,I,I),'Scissor':(None,I,I,I,I),'ClearColor':(None,F,F,F,F),'Clear':(None,U),'Enable':(None,U),'Disable':(None,U),'DepthFunc':(None,U),'BlendFunc':(None,U,U),'DepthMask':(None,C.c_ubyte),'MatrixMode':(None,U),'LoadIdentity':(None,), 'Ortho':(None,D,D,D,D,D,D),'Frustum':(None,D,D,D,D,D,D),'LoadMatrixd':(None,P),'PushMatrix':(None,), 'PopMatrix':(None,), 'Translated':(None,D,D,D),'Rotated':(None,D,D,D,D),'Scaled':(None,D,D,D),'EnableClientState':(None,U),'DisableClientState':(None,U),'VertexPointer':(None,I,U,I,P),'ColorPointer':(None,I,U,I,P),'TexCoordPointer':(None,I,U,I,P),'DrawElements':(None,U,I,U,P),'Color3f':(None,F,F,F),'Color4f':(None,F,F,F,F),'PolygonMode':(None,U,U),'ReadPixels':(None,I,I,I,I,U,U,P),'PixelStorei':(None,U,I),'GenTextures':(None,I,P),'DeleteTextures':(None,I,P),'BindTexture':(None,U,U),'TexParameteri':(None,U,U,I),'TexParameterf':(None,U,U,F),'GetFloatv':(None,U,P),'TexImage2D':(None,U,I,I,I,I,I,U,U,P),'TexSubImage2D':(None,U,I,I,I,I,I,U,U,P),'AlphaFunc':(None,U,F),'TexEnvi':(None,U,U,I),'ReadBuffer':(None,U)}
+        sigs={'ClipPlane':(None,U,P),'GetString':(C.c_char_p,U),'GetError':(U,), 'Viewport':(None,I,I,I,I),'Scissor':(None,I,I,I,I),'ClearColor':(None,F,F,F,F),'Clear':(None,U),'Enable':(None,U),'Disable':(None,U),'DepthFunc':(None,U),'BlendFunc':(None,U,U),'DepthMask':(None,C.c_ubyte),'MatrixMode':(None,U),'LoadIdentity':(None,), 'Ortho':(None,D,D,D,D,D,D),'Frustum':(None,D,D,D,D,D,D),'LoadMatrixd':(None,P),'PushMatrix':(None,), 'PopMatrix':(None,), 'Translated':(None,D,D,D),'Rotated':(None,D,D,D,D),'Scaled':(None,D,D,D),'EnableClientState':(None,U),'DisableClientState':(None,U),'VertexPointer':(None,I,U,I,P),'NormalPointer':(None,U,I,P),'ColorPointer':(None,I,U,I,P),'TexCoordPointer':(None,I,U,I,P),'DrawElements':(None,U,I,U,P),'Color3f':(None,F,F,F),'Color4f':(None,F,F,F,F),'PolygonMode':(None,U,U),'ReadPixels':(None,I,I,I,I,U,U,P),'PixelStorei':(None,U,I),'GenTextures':(None,I,P),'DeleteTextures':(None,I,P),'BindTexture':(None,U,U),'TexParameteri':(None,U,U,I),'TexParameterf':(None,U,U,F),'GetFloatv':(None,U,P),'TexImage2D':(None,U,I,I,I,I,I,U,U,P),'TexSubImage2D':(None,U,I,I,I,I,I,U,U,P),'AlphaFunc':(None,U,F),'TexEnvi':(None,U,U,I),'ReadBuffer':(None,U)}
         for name,(ret,*args) in sigs.items():setattr(self,name,bind(g,'gl'+name,ret,*args))
         self.driver=(self.GetString(0x1F01) or b'Unknown').decode(errors='replace');self.vendor=(self.GetString(0x1F00) or b'Unknown').decode(errors='replace');self.version=(self.GetString(0x1F02) or b'Unknown').decode(errors='replace');self.software=any(x in (self.vendor+' '+self.driver).lower() for x in ('llvmpipe','softpipe','swrast','gdi generic','swiftshader','software rasterizer','software renderer','microsoft basic render'));self.backend='CPU OpenGL' if self.software else ('NVIDIA OpenGL' if 'nvidia' in (self.vendor+' '+self.driver).lower() else 'OpenGL (driver reported)');self.textures=OrderedDict();self.texture_sizes={};self.geometry=OrderedDict();self.error='';self.textured=True;self.light_shader=None;self.light_error=None;self.lit_scene=False;self.character_shader=None;self.character_shader_error=None;self.closed=False;self.last_draw_textures={};self.texture_uploads=0;self.texture_evictions=0
         self.land_anisotropy=1.0
@@ -269,6 +269,10 @@ class Renderer:
             return [lighting_shade(n,preview) for n in vertex_normals(source)]
         cached=getattr(source,'_lighting_shades',None)
         if cached is not None:return cached
+        if hasattr(source,'_terrain_layout'):
+            from terrain_render_fast import terrain_shades
+            fast=terrain_shades(source)
+            if fast is not None:source._lighting_shades=fast;return fast
         norm=[[0.,0.,0.] for _ in source.vertices]
         for a,b,c in source.faces:
             p,q,r=(source.vertices[i] for i in (a,b,c));ux,uy,uz=(q[j]-p[j] for j in range(3));vx,vy,vz=(r[j]-p[j] for j in range(3));nx,ny,nz=uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx
@@ -282,9 +286,16 @@ class Renderer:
         exposure=2 if preview is not None and int(preview[1][:-1])>100 else 1
         key=(id(mesh),preview) if preview is not None else id(mesh);cached=self.geometry.get(key)
         if cached is None or cached[0] is not mesh:
-            pos=array('f',(x for v in mesh.vertices for x in v));uv=array('f',(x for v in (mesh.uvs or [(0.,0.)]*len(mesh.vertices)) for x in v))
             shades=self.lighting(mesh,preview)
-            cols=array('f',(v for shade,rgb,a in zip(shades,getattr(mesh,'colors',[(.9,.9,.9)]*len(shades)),getattr(mesh,'alphas',[1.]*len(shades))) for v in (*[shade*c/exposure for c in rgb],a)));indices=array('I',(i for face in mesh.faces for i in face));cached=(mesh,pos,uv,cols,indices);self.geometry[key]=cached
+            fast=None
+            if terrain and hasattr(mesh,'_terrain_arrays'):
+                from terrain_render_fast import client_arrays
+                fast=client_arrays(mesh,shades,exposure)
+            if fast is not None:pos,uv,cols,indices=fast
+            else:
+                pos=array('f',(x for v in mesh.vertices for x in v));uv=array('f',(x for v in (mesh.uvs or [(0.,0.)]*len(mesh.vertices)) for x in v))
+                cols=array('f',(v for shade,rgb,a in zip(shades,getattr(mesh,'colors',[(.9,.9,.9)]*len(shades)),getattr(mesh,'alphas',[1.]*len(shades))) for v in (*[shade*c/exposure for c in rgb],a)));indices=array('I',(i for face in mesh.faces for i in face))
+            cached=(mesh,pos,uv,cols,indices);self.geometry[key]=cached
             while len(self.geometry)>192 or (len(self.geometry)>1 and sum(len(x[1])+len(x[4]) for x in self.geometry.values())>12000000):self.release_buffers(self.geometry.popitem(last=False)[0])
         else:self.geometry.move_to_end(key)
         _,pos,uv,col,idx=cached
@@ -321,15 +332,33 @@ class Renderer:
                 self.character_shader_error=str(e);material=None
                 if self.character_shader:self.character_shader.finish(self)
         asset_material=None
-        if getattr(mesh,'asset_pbr',None) and pick is None and transform is None and not terrain and not ghost and not shader:
+        if (getattr(mesh,'asset_pbr',None) or getattr(mesh,'reflection_preview',None)) and pick is None and transform is None and not terrain and not ghost and not shader:
             try:
                 if getattr(self,'asset_pbr_shader',None) is None:
                     from asset_pbr_shader import AssetPBRShader
                     self.asset_pbr_shader=AssetPBRShader(self)
-                asset_material=self.asset_pbr_shader;asset_material.setup();mesh.asset_pbr_error=None
+                asset_material=self.asset_pbr_shader;asset_material.setup(getattr(mesh,'reflection_preview',None));mesh.asset_pbr_error=None
             except Exception as e:
                 mesh.asset_pbr_error=str(e);asset_material=None
             if asset_material and material:material=None
+        normal_array=None;frame_array=None;client_active=None
+        if asset_material:
+            # gl_Normal is interpolated by the material shader, like the game's vertex normals.
+            from ftt.materials.mesh_uv_diagnostics import preview_normals
+            normal_array=getattr(mesh,'_asset_normal_array',None)
+            if normal_array is None:
+                normal_array=array('f',preview_normals(mesh).ravel());mesh._asset_normal_array=normal_array
+            if self.vbo:self.BindBuffer(0x8892,0)
+            self.EnableClientState(0x8075);self.NormalPointer(0x1406,0,P(normal_array.buffer_info()[0]))
+            addr=self.context.getproc(b'glClientActiveTexture')
+            if addr and addr not in (1,2,3,C.c_void_p(-1).value):
+                client_active=self.context.fn(None,U)(addr)
+                from ftt.materials.mesh_uv_diagnostics import stored_frames
+                frame_array=getattr(mesh,'_asset_frame_array',None)
+                if frame_array is None:
+                    frame_array=array('f',stored_frames(mesh).ravel());mesh._asset_frame_array=frame_array
+                client_active(0x84C1);self.EnableClientState(0x8078);self.TexCoordPointer(4,0x1406,0,P(frame_array.buffer_info()[0]));client_active(0x84C0)
+            else:asset_material.int(asset_material.locations['useStored'],0)
         ranges=mesh.parts or [(0,len(mesh.faces),None)]
         blend=getattr(mesh,'blend_ranges',{}) if transform is None and pick is None and not terrain and not ghost and not shader else {}
         if blend:
@@ -381,7 +410,7 @@ class Renderer:
             else:self.Disable(0x0DE1);self.Disable(0x0BC0)
             if shader:shader.part(tex,terrain)
             if material:material.material(self,tex,normal if tex else 0,start in getattr(mesh,'material_skin_ranges',()))
-            if asset_material:asset_material.part(self,path or '',tex,mesh.asset_pbr.get(start),getattr(mesh,'asset_pbr_live',{}).get(start))
+            if asset_material:asset_material.part(self,path or '',tex,getattr(mesh,'asset_pbr',{}).get(start),getattr(mesh,'asset_pbr_live',{}).get(start))
             if blended and count<=50000:
                 # Transparent hair is drawn after opaque skin, with depth test on
                 # and depth writes off. Sort triangles within each bounded range.
@@ -393,7 +422,9 @@ class Renderer:
             if blended:self.Disable(0x0BE2);self.DepthMask(1)
         if shader:shader.use(0)
         if material:material.finish(self)
-        if asset_material:asset_material.finish(self)
+        if asset_material:
+            if client_active:client_active(0x84C1);self.DisableClientState(0x8078);client_active(0x84C0)
+            asset_material.finish(self);self.DisableClientState(0x8075)
         if overlay or ghost:self.Disable(0x0BE2);self.DepthMask(1)
         if exposure>1:self.TexEnvi(0x2300,0x8573,1)
         self.Disable(0x0DE1);self.Disable(0x0BC0);self.TexEnvi(0x2300,0x2200,0x2100);self.PopMatrix()

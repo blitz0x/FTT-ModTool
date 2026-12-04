@@ -1,0 +1,32 @@
+test_boundaries_selection_and_world_switch (test_regional_view.RegionalViewTests.test_boundaries_selection_and_world_switch) ... ok
+test_large_scene_candidate_reduction (test_regional_view.RegionalViewTests.test_large_scene_candidate_reduction) ... ok
+test_software_planner_isolation_and_select_all (test_regional_view.RegionalViewTests.test_software_planner_isolation_and_select_all) ... ok
+test_all_previous_terrain_ids_unchanged (test_cell_planner.CellPlannerTests.test_all_previous_terrain_ids_unchanged) ... ok
+test_expansion_remaps_paint_and_road_history (test_cell_planner.CellPlannerTests.test_expansion_remaps_paint_and_road_history) ... ok
+test_region_indices_and_focus (test_cell_planner.CellPlannerTests.test_region_indices_and_focus) ... ok
+test_undo_roundtrip_preserves_stride (test_cell_planner.CellPlannerTests.test_undo_roundtrip_preserves_stride) ... ok
+test_planner_focus_selection_and_world_switch (test_cell_planner_ui.PlannerUI.test_planner_focus_selection_and_world_switch) ... ok
+test_flat_surface_roundtrip (test_viewport.CameraTests.test_flat_surface_roundtrip) ... ok
+test_miss (test_viewport.CameraTests.test_miss) ... ok
+test_pan_and_zoom (test_viewport.CameraTests.test_pan_and_zoom) ... ok
+test_interactive_edit_and_export (test_viewport.EditorTests.test_interactive_edit_and_export) ... ok
+test_sculpt_keeps_encodable_slopes (test_viewport.EditorTests.test_sculpt_keeps_encodable_slopes) ... ok
+test_cross_world_roundtrip (test_multiworld.CrossPreviewTests.test_cross_world_roundtrip) ... ok
+test_project_graph_and_remove (test_multiworld.MultiWorldGraphTests.test_project_graph_and_remove) ... ok
+test_archive_name_and_validation (test_multiworld.MultiWorldTests.test_archive_name_and_validation) ... ok
+test_cross_interior_and_nav (test_multiworld.MultiWorldTests.test_cross_interior_and_nav) ... ok
+test_cross_world_teleports (test_multiworld.MultiWorldTests.test_cross_world_teleports) ... ok
+test_save_switch_and_stable_ids (test_multiworld.MultiWorldTests.test_save_switch_and_stable_ids) ... ok
+test_shared_original_cell (test_multiworld.MultiWorldTests.test_shared_original_cell) ... ok
+test_ui_switch_and_history (test_multiworld.MultiWorldTests.test_ui_switch_and_history) ... ok
+test_all_capacity_ids_are_unique_and_reserved (test_world_capacity.WorldCapacity.test_all_capacity_ids_are_unique_and_reserved) ... ok
+test_dense_objects_and_extended_interiors (test_world_capacity.WorldCapacity.test_dense_objects_and_extended_interiors) ... ok
+test_expand_and_export_preserves_world_and_handles_new_cells (test_world_capacity.WorldCapacity.test_expand_and_export_preserves_world_and_handles_new_cells) ... ok
+test_extended_cross_world_doors_and_world_slot (test_world_capacity.WorldCapacity.test_extended_cross_world_doors_and_world_slot) ... ok
+test_maximum_size_and_dense_export (test_world_capacity.WorldCapacity.test_maximum_size_and_dense_export) ... ok
+test_new_slots_from_scatter_and_construction (test_world_capacity.WorldCapacity.test_new_slots_from_scatter_and_construction) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 16.383s
+
+OK

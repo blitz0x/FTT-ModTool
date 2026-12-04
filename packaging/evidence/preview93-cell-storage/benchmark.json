@@ -1,0 +1,150 @@
+{
+  "version": "0.9.6-preview.93",
+  "size": 64,
+  "cells": 4096,
+  "vertices": 4198401,
+  "runs": 5,
+  "scope": "Synthetic flat exterior; storage transactions only; no validation, cloning, UI, runtime or asset timing",
+  "baseline": {
+    "initial_bytes": 12656640,
+    "samples_ms": [
+      179.253,
+      168.437,
+      167.891,
+      166.18,
+      178.969
+    ],
+    "median_ms": 168.437,
+    "stats": [
+      {
+        "hashed": 0,
+        "reused": 0,
+        "binary_bytes_written": 0,
+        "sections_written": 1,
+        "metadata_reads": 1,
+        "sections_encoded": 1
+      },
+      {
+        "hashed": 0,
+        "reused": 0,
+        "binary_bytes_written": 0,
+        "sections_written": 1,
+        "metadata_reads": 1,
+        "sections_encoded": 1
+      },
+      {
+        "hashed": 0,
+        "reused": 0,
+        "binary_bytes_written": 0,
+        "sections_written": 1,
+        "metadata_reads": 1,
+        "sections_encoded": 1
+      },
+      {
+        "hashed": 0,
+        "reused": 0,
+        "binary_bytes_written": 0,
+        "sections_written": 1,
+        "metadata_reads": 1,
+        "sections_encoded": 1
+      },
+      {
+        "hashed": 0,
+        "reused": 0,
+        "binary_bytes_written": 0,
+        "sections_written": 1,
+        "metadata_reads": 1,
+        "sections_encoded": 1
+      }
+    ],
+    "metadata_only_ms": 7.573,
+    "metadata_only_stats": {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1,
+      "metadata_reads": 1,
+      "sections_encoded": 1
+    }
+  },
+  "cell_storage": {
+    "initial_bytes": 16957440,
+    "samples_ms": [
+      43.405,
+      41.912,
+      40.621,
+      40.811,
+      40.396
+    ],
+    "median_ms": 40.811,
+    "stats": [
+      {
+        "hashed": 0,
+        "reused": 0,
+        "binary_bytes_written": 0,
+        "sections_written": 1,
+        "metadata_reads": 1,
+        "sections_encoded": 1,
+        "cell_sections_written": 1,
+        "cell_sections_encoded": 1,
+        "cell_sections_deleted": 0
+      },
+      {
+        "hashed": 0,
+        "reused": 0,
+        "binary_bytes_written": 0,
+        "sections_written": 1,
+        "metadata_reads": 1,
+        "sections_encoded": 1,
+        "cell_sections_written": 1,
+        "cell_sections_encoded": 1,
+        "cell_sections_deleted": 0
+      },
+      {
+        "hashed": 0,
+        "reused": 0,
+        "binary_bytes_written": 0,
+        "sections_written": 1,
+        "metadata_reads": 1,
+        "sections_encoded": 1,
+        "cell_sections_written": 1,
+        "cell_sections_encoded": 1,
+        "cell_sections_deleted": 0
+      },
+      {
+        "hashed": 0,
+        "reused": 0,
+        "binary_bytes_written": 0,
+        "sections_written": 1,
+        "metadata_reads": 1,
+        "sections_encoded": 1,
+        "cell_sections_written": 1,
+        "cell_sections_encoded": 1,
+        "cell_sections_deleted": 0
+      },
+      {
+        "hashed": 0,
+        "reused": 0,
+        "binary_bytes_written": 0,
+        "sections_written": 1,
+        "metadata_reads": 1,
+        "sections_encoded": 1,
+        "cell_sections_written": 1,
+        "cell_sections_encoded": 1,
+        "cell_sections_deleted": 0
+      }
+    ],
+    "metadata_only_ms": 30.246,
+    "metadata_only_stats": {
+      "hashed": 0,
+      "reused": 0,
+      "binary_bytes_written": 0,
+      "sections_written": 1,
+      "metadata_reads": 1,
+      "sections_encoded": 1,
+      "cell_sections_written": 0,
+      "cell_sections_encoded": 0,
+      "cell_sections_deleted": 0
+    }
+  }
+}

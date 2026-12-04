@@ -290,7 +290,7 @@ class Workflows:
         self.request=('saved_wait',key);self.status.set('Preparing saved character…');self.advance_browser()
     def refresh(self):
         a=self.app;w=a.world
-        label=f'{a.project.stem if a.project else "No named project yet"}  •  '+('Unsaved changes' if a.dirty else 'Project saved' if a.project else 'Create or open a project')
+        label=f'{a.project.stem if a.project else "Untitled project"}  •  '+('Unsaved changes' if a.dirty else 'Project saved' if a.project else 'Not yet saved')
         if self.project_status.get()!=label:self.project_status.set(label)
         self.refresh_resume()
         if self.active==HOME:

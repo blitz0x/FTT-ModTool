@@ -1,0 +1,5 @@
+458 Python files compiled successfully.
+95 tests passed in broad source regression before the final shared map wording change.
+12 arrival-module and 4 picker-guidance test executions passed using bundled TestSuite.zip after final changes.
+Smoke checks passed.
+Earlier fixture failures are retained in ftt52-first.log and ftt52-reg.log. No live NVForever or Windows packaged build verification.

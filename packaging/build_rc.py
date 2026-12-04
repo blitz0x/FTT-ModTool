@@ -97,7 +97,7 @@ def freeze(windows):
     make_icon()
     # Explicit hidden imports cover dynamic project/editor module loading.
     modules=[p.stem for p in ROOT.glob('*.py') if p.stem not in ('rc_entry','creative_worker')]
-    modules += ['.'.join(p.relative_to(ROOT).with_suffix('').parts[:-1] if p.name=='__init__.py' else p.relative_to(ROOT).with_suffix('').parts) for p in (ROOT/'ftt').rglob('*.py')]
+    modules += ['.'.join(p.relative_to(ROOT).with_suffix('').parts[:-1] if p.name=='__init__.py' else p.relative_to(ROOT).with_suffix('').parts) for p in (ROOT/'ftt').rglob('*.py') if p.name!='clone_worker.py']
     cmd=[sys.executable,'-m','PyInstaller','--noconfirm','--clean','--noupx','--name','FTTModTool','--distpath',WORK/'frozen','--workpath',WORK/'pyinstaller','--specpath',WORK,'--paths',ROOT,'--onefile' if windows else '--onedir','--console']
     if windows:cmd += ['--icon',WORK/'ftt-modtool.ico']
     for module in sorted(set(modules).union(TEST_HIDDEN_IMPORTS)):

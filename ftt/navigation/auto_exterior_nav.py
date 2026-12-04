@@ -31,11 +31,12 @@ def prepare(project, world, master, cancel=lambda:False):
         if not excluded(project,'npcs:'+k):
             for row in d.get('schedule',[]):
                 t=row.get('target',[]) if isinstance(row,dict) else []
-                if isinstance(t,list) and len(t)==4 and t[0]=='exterior' and t[1]==world.world_slot and all(type(i)==int and 0<=i<world.size for i in t[2:]):
+                if isinstance(t,list) and len(t)==4 and t[0]=='exterior' and t[1]==world.world_slot and all(type(i)==int and 0<=i<bound for i,bound in zip(t[2:],world.dimensions)):
                     points.append(((t[2]+.5)*4096,(t[3]+.5)*4096,0))
     from ftt.actors.actor_placement import catalog
     actor_ids=set(catalog(project.record_registry))
     for o in world.objects:
+        if o.get('arrival_marker'):continue
         if o.get('disabled'):continue
         typ=getattr(master.entries.get(o['base']),'typ',None)
         if typ in ('NPC_','CREA','LVLN','LVLC') or o['base'] in actor_ids:points.append((o['x'],o['y'],0))
@@ -47,7 +48,7 @@ def prepare(project, world, master, cancel=lambda:False):
         # surrounding cell where available. Unused distant land is not meshed.
         xs,ys=zip(*seeds)
         targets={(x,y) for x in range(max(0,min(xs)-1),min(world.size,max(xs)+2))
-                       for y in range(max(0,min(ys)-1),min(world.size,max(ys)+2))}
+                       for y in range(max(0,min(ys)-1),min(world.height_cells,max(ys)+2))}
     missing={p for p in targets if key(*p) not in cells}
     notes=[];warnings=[];label=world.name
     if missing:
@@ -82,5 +83,5 @@ def prepare(project, world, master, cancel=lambda:False):
     stale,_=provenance(world)
     if stale:warnings.append(f'{label}: {len(stale)} saved exterior navigation drafts are stale after scene changes; review them in Navigation. Painting has been preserved.')
     candidate.update(export=True,spatial_grid=True,door_links=True)
-    notes.append(f'{label}: finalized {active} exterior cells with spatial grids and door links; {world.size**2-active} cells have no exported mesh.')
+    notes.append(f'{label}: finalized {active} exterior cells with spatial grids and door links; {(world.size*world.height_cells)-active} cells have no exported mesh.')
     return candidate,notes,warnings,active

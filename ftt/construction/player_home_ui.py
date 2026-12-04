@@ -196,7 +196,7 @@ class PlayerHomeWizard(EditorWindow):
             self.set_house(o)
             if advance and not self.door:self.choose_door()
         if self.original_cell is not None:return self.pick_model(self.house,'Place your house',accepted,initial=self.house_pose,original=True)
-        if w.size>3 and self.house_pose is None:return RegionChoice(self,w,lambda p:self.pick_model(self.house,'Place your house',accepted,w,initial=p))
+        if max(w.dimensions)>3 and self.house_pose is None:return RegionChoice(self,w,lambda p:self.pick_model(self.house,'Place your house',accepted,w,initial=p))
         return self.pick_model(self.house,'Place your house',accepted,w,initial=self.house_pose)
     def set_house(self,o):self.house_pose=o;self.door_pose=None;self.refresh();self.status.set('House position confirmed.')
     def place_door(self):
@@ -254,7 +254,7 @@ class PlayerHomeWizard(EditorWindow):
         scale=placement_scale(initial) if isinstance(initial,dict) and initial.get('base')==entry.id else 1.
         if isinstance(initial,dict):x,y,z,angle=(initial[k] for k in ('x','y','offset','angle'));z+=w.height(x,y) if w else 0
         else:
-            x,y,z=initial or (w.size*2048,w.size*2048,0);z+=w.height(x,y) if w else 0;angle=0
+            x,y,z=initial or (w.size*2048,w.height_cells*2048,0);z+=w.height(x,y) if w else 0;angle=0
         if w:refs,terrain=project_scene(w,(-1,None),(x,y,z))
         else:refs,terrain=[],None
         for i,o in enumerate(extra):
@@ -267,7 +267,9 @@ class PlayerHomeWizard(EditorWindow):
                 from original_locations import validate_position
                 validate_position(self.master_data,cid,p['x'],p['y'],p['offset'],p['angle'])
                 result=dict(base=entry.id,x=p['x'],y=p['y'],offset=p['offset'],angle=p['angle']%360,scale=placement_scale(p),angle_x=0.,angle_y=0.)
-            else:result=transform(entry.id,p,w)
+            else:
+                from interiors import required_extent
+                result=transform(entry.id,p,w,interior_extent=required_extent(self.layout.objects,self.layout.spawn) if w is None and self.layout else 8192)
             self.after_idle(lambda:callback(result) if self.winfo_exists() else None)
         vals={k:tk.StringVar(self,value=str(v)) for k,v in dict(x=x,y=y,z=z,angle=angle,distance=96,turn=0,scale=scale).items()};route=SimpleNamespace(manager=self,app=self.app,npc_mode=True,asset_mode=True,placement_title=title,npc_name=entry.name or entry.edid,values=vals,labels={'cell':tk.StringVar(self,value=w.name if w else self.location.get() if original else 'Indoor layout')},moves={},manual_landing=None,accept_position=accept,focus_initial=True)
         win=VanillaInteriorPicker(route,cid,entry.id,mojave=xy,project_scene=None if original else (refs,terrain));

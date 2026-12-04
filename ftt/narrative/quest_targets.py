@@ -1,6 +1,7 @@
 """Project-native quest targets and interior visit script references."""
 from core import P, U, fid, walk, record, fields, PERSIST, string
 from multiworld import worlds, STRIDE
+from world_allocation import local_id
 from records import valid_name
 
 
@@ -48,7 +49,7 @@ def validate_cell(w,d):
 
 def cell_form(s,key,w,m,lookup,form):
     d=s['visit_cells'][key];validate_cell(w,d);t=d['target']
-    if t[0]=='interior':return form(0x4000+t[2]+t[1]*STRIDE)
+    if t[0]=='interior':return form(local_id(w,t[1],0x4000+t[2]))
     n=t[1];r=getattr(m,'interiors',{}).get(n)
     if r is None or n>>24 not in lookup or string(r.fields().get('EDID',b''))!=d['edid']:raise ValueError('Missing or changed original visit cell')
     return (lookup[n>>24]<<24)|(n&0xffffff)
@@ -67,19 +68,19 @@ def validate_markers(row,s,w):
         raise ValueError('Objective marker needs a placed project NPC or created interior')
 
 
-def marker_ids(s,key,form,lookup=None):
+def marker_ids(s,key,form,lookup=None,w=None):
     if key in s['npcs']:
         p=s['npcs'][key]['placement']
         if p['world']==-1:
             n=p['cell'];return form(int(key)+1),((lookup or {0:0})[n>>24]<<24)|(n&0xffffff),False,-1
         local=0x801 if p['cell']==-1 else 0x4000+p['cell']
-        return form(int(key)+1),form(local+p['world']*STRIDE),p['cell']==-1,p['world']
-    t=s['visit_cells'][key]['target'];return form(0x4100+t[2]+t[1]*STRIDE),form(0x4000+t[2]+t[1]*STRIDE),False,t[1]
+        return form(int(key)+1),form(local_id(w,p['world'],local)),p['cell']==-1,p['world']
+    t=s['visit_cells'][key]['target'];return form(local_id(w,t[1],0x4100+t[2])),form(local_id(w,t[1],0x4000+t[2])),False,t[1]
 
 
-def promote(nodes,s,key,form,lookup,m):
+def promote(nodes,s,key,form,lookup,m,w=None):
     from multiworld_export import find_group,take_record,Group
-    n,cid,exterior,slot=marker_ids(s,key,form,lookup)
+    n,cid,exterior,slot=marker_ids(s,key,form,lookup,w)
     original_exterior=slot==-1 and s['npcs'][key]['placement']['cell'] not in getattr(m,'interiors',{})
     g=None
     if original_exterior:
@@ -90,7 +91,7 @@ def promote(nodes,s,key,form,lookup,m):
     if raw is None:raise ValueError('Quest marker reference missing from exported world')
     r=next(walk(raw));g=g or find_group(nodes,6,cid)
     if g is None and exterior:
-        parent=find_group(nodes,1,form(0x800+slot*STRIDE))
+        parent=find_group(nodes,1,form(local_id(w,slot,0x800)))
         if parent is None:raise ValueError('Missing quest marker worldspace')
         g=Group(6,fid(cid));parent.children.insert(1,g)
     if g is None:raise ValueError('Missing quest marker cell group')

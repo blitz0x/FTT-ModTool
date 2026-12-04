@@ -67,9 +67,19 @@ def compile_script(key,s):
     # The shared compiler returns a whole-body inert fallback for source scripts,
     # retaining the stable references and declaration slots for the engine compiler.
     name=script_name(key);body=result.code+struct.pack('<HH',0x11,0)
-    code=struct.pack('<HH',0x1d,0)+struct.pack('<HHHI',0x10,6,0,len(body))+body
+    code=struct.pack('<HH',0x1d,0)
+    pre=[]
+    from ftt.gameplay.alternate_start import is_start,opening_guard
+    if is_start(q) and not result.engine_source and (guard:=opening_guard(source)):
+        from ftt.narrative.quest_actions import parse_source
+        early,compiled=compile_topic({'actions':parse_source(guard,s,scope=key)},s,scope=key,refs=result.refs)
+        if compiled.refs!=result.refs:raise ValueError('New Game guard introduced unexpected references')
+        block=compiled.code+struct.pack('<HH',0x11,0)
+        code+=struct.pack('<HHHI',0x10,6,1,len(block))+block
+        pre=['Begin MenuMode',*['    '+line for line in early.splitlines()],'End']
+    code+=struct.pack('<HHHI',0x10,6,0,len(body))+body
     if len(code)>65535:raise ValueError('Quest script exceeds native size limit')
-    src='\r\n'.join(['scn '+name,*[r['type']+' '+r['name'] for r in rows],'Begin GameMode',*['    '+line for line in source.splitlines()],'End'])
+    src='\r\n'.join(['scn '+name,*[r['type']+' '+r['name'] for r in rows],*pre,'Begin GameMode',*['    '+line for line in source.splitlines()],'End'])
     header=struct.pack('<4sIIIHH',b'\0'*4,len(result.refs),len(code),len(rows),1,1)
     return [('EDID',z(name)),('SCHR',header),('SCDA',code),('SCTX',src.encode('ascii')),*[part for i,r in enumerate(rows,1) for part in [('SLSD',struct.pack('<I12xB7x',i,{'float':0,'short':1,'long':1,'string_var':2,'array_var':3}[r['type']])),('SCVR',z(r['name']))]],*[( 'SCRO',ref) for ref in result.refs]]
 

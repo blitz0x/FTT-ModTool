@@ -22,11 +22,18 @@ CHANNELS=('Base Color','Ambient Occlusion','Roughness','Metallic','Normal','Heig
 ROLES={'Base Color':'albedo','Ambient Occlusion':'orm','Roughness':'orm','Metallic':'orm','Normal':'normal','Height':'height'}
 DEFAULT={'orm':(255,166,0,255),'normal':(128,128,255,255),'height':(128,128,128,255)}
 
-def read(raw):
-    with Image.open(io.BytesIO(raw)) as im:return im.convert('RGBA')
+def read(raw,normal=False):
+    with Image.open(io.BytesIO(raw)) as im:out=im.convert('RGBA')
+    if normal:
+        from ftt.materials.mesh_uv_diagnostics import is_two_channel_normal
+        if is_two_channel_normal(raw):
+            a=np.array(out);xy=a[...,:2].astype(np.float32)/127.5-1
+            a[...,2]=np.rint((np.sqrt(np.maximum(0,1-np.sum(xy*xy,axis=-1)))*.5+.5)*255).astype(np.uint8)
+            out=Image.fromarray(a,'RGBA')
+    return out
 
 def maps(entry):
-    return {k:read(am.decoded(v)) for k,v in {**entry['maps'],**({'albedo':entry['albedo']} if 'albedo' in entry else {})}.items()}
+    return {k:read(am.decoded(v),k=='normal') for k,v in {**entry['maps'],**({'albedo':entry['albedo']} if 'albedo' in entry else {})}.items()}
 
 def normal_unit(a):
     n=a[...,:3].astype(np.float32)/127.5-1
@@ -50,9 +57,9 @@ def sample(im,size,box,scale,rotation,role,source_pixels=None):
 
 class Brush:
     def __init__(self,entry,source,legacy_normal=None):
-        self.entry=deepcopy({k:v for k,v in entry.items() if k!='paint_layers'});self.layers=[];self.active_opacity=100;self.blend_mode='Normal';self.source=source;self.legacy_normal=legacy_normal;self.base=maps(entry)
+        self.entry=deepcopy({k:v for k,v in entry.items() if k!='paint_layers'});self.layers=[];self.above=[];self.edit_template=None;self.work_areas={};self.active_opacity=100;self.blend_mode='Normal';self.source=source;self.legacy_normal=legacy_normal;self.base=maps(entry)
         if 'albedo' not in self.base:self.base['albedo']=read(source)
-        if 'normal' not in self.base and legacy_normal:self.base['normal']=read(legacy_normal)
+        if 'normal' not in self.base and legacy_normal:self.base['normal']=read(legacy_normal,True)
         self.size=self.base['albedo'].size;self.committed_roles=set();self.stamp={};self.channels=set();self.scale=1.;self.rotation=0.
         if max(self.size)>8192:raise ValueError('Target texture exceeds 8192 pixels.')
     def select(self,entry):
@@ -101,18 +108,37 @@ class Brush:
         if self.blend_mode!='Normal':record['blend']=self.blend_mode
         return record
     def document(self,layers):
-        return dict(version=1,base=self.entry,source=am.encoded(self.source),legacy_normal=am.encoded(self.legacy_normal) if self.legacy_normal else None,size=list(self.size),layers=layers)
+        return dict(version=1,base=self.entry,source=am.encoded(self.source),legacy_normal=am.encoded(self.legacy_normal) if self.legacy_normal else None,size=list(self.size),layers=layers,**({'work_areas':deepcopy(self.work_areas)} if self.work_areas else {}))
     @classmethod
     def restore(cls,data):
         from ftt.materials.material_layers import mask_image
         b=cls(data['base'],am.decoded(data['source']),am.decoded(data['legacy_normal']) if data['legacy_normal'] else None)
         if list(b.size)!=data['size']:raise ValueError('Material layer base dimensions changed.')
+        b.work_areas=deepcopy(data.get('work_areas',{}))
         for l in data['layers']:
+            if not l.get('visible',True):continue
             b.select(l['stamp']);b.settings(l['channels'],l['scale'],l['rotation'])
             b.active_opacity=l['opacity'];b.blend_mode=l.get('blend','Normal');mask=mask_image(l['mask'],b.size)
             changed=b.composite_pass(mask);b.base={**b.base,**changed};b.committed_roles|=set(changed)
         b.layers=list(data['layers']);b.active_opacity=100;b.blend_mode='Normal';return b
+    def begin_edit(self,index):
+        """Keep layers above the edited mask in their original order."""
+        layer=self.layers[index]
+        if layer.get('locked',False) or not layer.get('visible',True):raise ValueError('Unlock and show the layer before editing its mask.')
+        b=Brush.restore(self.document(self.layers[:index]));b.above=list(self.layers[index+1:]);b.edit_template=layer
+        b.select(layer['stamp']);b.settings(layer['channels'],layer['scale'],layer['rotation']);b.active_opacity=layer['opacity'];b.blend_mode=layer.get('blend','Normal')
+        return b
+    def finish_edit(self,mask,name):
+        from ftt.materials.material_layers import png
+        if self.edit_template is None:return self
+        l={**self.edit_template,'name':name[:120],'stamp':self.stamp_entry,'mask':png(mask.convert('L')),'channels':sorted(self.channels),'scale':self.scale,'rotation':self.rotation,'opacity':self.active_opacity}
+        if self.blend_mode!='Normal':l['blend']=self.blend_mode
+        else:l.pop('blend',None)
+        b=Brush.restore(self.document(self.layers+[l]+self.above));b.select(self.stamp_entry);b.settings(self.channels,self.scale,self.rotation);b.blend_mode=self.blend_mode
+        return b
     def next_pass(self,mask,entry,name='Material'):
+        if self.edit_template is not None:
+            b=self.finish_edit(mask,name);b.select(entry);return b
 
         # Share immutable base images; changed roles get new image buffers.
         from ftt.materials.material_layers import MAX_LAYERS
@@ -123,6 +149,8 @@ class Brush:
         next_brush.base={**self.base,**changed};next_brush.committed_roles=self.committed_roles|set(changed)
         return next_brush
     def bake(self,mask,name=None):
+        if self.edit_template is not None:
+            return self.finish_edit(mask,name or self.edit_template['name']).bake(Image.new('L',self.size),name)
         changed=self.composite_pass(mask)
         roles=self.committed_roles|set(changed)
         if not roles and name is None:raise ValueError('Paint at least one enabled material channel before applying.')
@@ -145,22 +173,34 @@ class Brush:
             layers=self.layers+([record] if record else [])
             if len(layers)>MAX_LAYERS:raise ValueError('Maximum 24 material layers.')
             if not e['maps'] and 'albedo' not in e:e['albedo']=am.encoded(self.source)
-            if layers:e['paint_layers']=self.document(layers)
+            if layers or self.work_areas:e['paint_layers']=self.document(layers)
         validate_entry(stem(e['diffuse']),e);return e
 
 class Preview:
     def __init__(self,mesh,path,brush):
-        self.mesh=mesh;self.brush=brush;self.selected={a for a,n,p in mesh.parts if p==path};self.original=dict(getattr(mesh,'asset_pbr',{}));self.live={};self.stamps={};self.bases={};self.key=None;self.mask_view=False
+        self.mesh=mesh;self.brush=brush;self.selected={a for a,n,p in mesh.parts if p==path};self.original=dict(getattr(mesh,'asset_pbr',{}));self.live={};self.stamps={};self.bases={};self.key=None;self.mask_view=False;self.before_pass=False;self.scalar_override=None;self.upper=[]
     def configure(self,key,mask,show_mask=False):
         from native_gl import LiveTexture
         self.key=key;self.mask_view=show_mask;size=mask.image.size;brush=self.brush;roles=brush.roles();all_roles=roles|{'albedo'}|set(brush.entry['maps'])|brush.committed_roles
+        self.upper=[]
+        from ftt.materials.material_layers import mask_image
+        for layer in brush.above:
+            if not layer.get('visible',True):continue
+            upper=copy(brush);upper.select(layer['stamp']);upper.settings(layer['channels'],layer['scale'],layer['rotation']);upper.blend_mode=layer.get('blend','Normal')
+            coverage=mask_image(layer['mask'],brush.size).resize(size,Image.Resampling.BILINEAR).point(lambda x:round(x*layer['opacity']/100))
+            stamps={}
+            for role in upper.roles():
+                source=upper.stamp[role].copy();source.thumbnail((2048,2048),Image.Resampling.BILINEAR);stamps[role]=sample(source,size,(0,0,*size),upper.scale,upper.rotation,role)
+            self.upper.append((upper,coverage,stamps));all_roles|=upper.roles()
+        if 'normal' in brush.base and {'orm','height'}&all_roles:all_roles.add('normal')
         if 'normal' in all_roles and not {'orm','height'}&all_roles:all_roles.add('orm')
         self.stamps={};self.bases={}
         for role in all_roles:
             base=brush.destination(role,size);self.bases[role]=base
             if role in roles:
-                source=brush.stamp[role].copy();source.thumbnail((2048,2048),Image.Resampling.BILINEAR);stamp=sample(source,size,(0,0,*size),brush.scale,brush.rotation,role);self.stamps[role]=stamp;im=brush.blend(role,base,stamp,mask.image.convert('L').point(lambda x:round(x*brush.active_opacity/100)))
+                source=brush.stamp[role].copy();source.thumbnail((2048,2048),Image.Resampling.BILINEAR);stamp=sample(source,size,(0,0,*size),brush.scale,brush.rotation,role);self.stamps[role]=stamp;im=brush.blend(role,base,stamp,mask.image.convert('L').point(lambda x:0 if self.before_pass else round(x*brush.active_opacity/100)))
             else:im=base.copy()
+            im=self.composite_upper(role,im,(0,0,*size))
             if role in self.live:self.live[role].update(im)
             else:self.live[role]=LiveTexture(im)
         m=self.mesh;m.asset_pbr=dict(self.original);m.asset_pbr_live={};m.live_textures={key:mask if show_mask else self.live['albedo']}
@@ -168,12 +208,16 @@ class Preview:
             if show_mask or all_roles=={'albedo'}:m.asset_pbr.pop(a,None)
             else:
                 from ftt.materials.pbr_materials import NEW_SCALARS
-                m.asset_pbr[a]=({r:self.live[r] for r in all_roles if r!='albedo'},brush.entry['scalars'] if brush.entry['maps'] else NEW_SCALARS)
+                m.asset_pbr[a]=({r:self.live[r] for r in all_roles if r!='albedo'},self.scalar_override if self.scalar_override is not None else brush.entry['scalars'] if brush.entry['maps'] else NEW_SCALARS)
+    def composite_upper(self,role,image,box):
+        for upper,coverage,stamps in self.upper:
+            if role in stamps:image=upper.blend(role,image,stamps[role].crop(box),coverage.crop(box))
+        return image
     def update(self,mask,box=None):
-        if self.mask_view:return
+        if self.mask_view or self.before_pass:return
         box=box or (0,0,*mask.size);coverage=mask.crop(box).convert('L').point(lambda x:round(x*self.brush.active_opacity/100))
         for role,stamp in self.stamps.items():
-            live=self.live[role];live.image.paste(self.brush.blend(role,self.bases[role].crop(box),stamp.crop(box),coverage),box);live.update(live.image,box)
+            live=self.live[role];live.image.paste(self.composite_upper(role,self.brush.blend(role,self.bases[role].crop(box),stamp.crop(box),coverage),box),box);live.update(live.image,box)
     def forget(self,renderer):
         if renderer and self.key:
             for role in self.live:

@@ -1,4 +1,6 @@
 """Project-owned perspective editing. Uses shared scene history and native asset previews."""
+from interiors import location_extent
+from world_capacity import MAX_EXTERIOR_OBJECTS, MAX_INTERIOR_OBJECTS
 from copy import deepcopy
 import math
 import tkinter as tk
@@ -66,14 +68,14 @@ def edit(preview, action, obj=None, base=None, point=None):
     if action!='place':
         current=next((v for v in rows if v['slot']==obj['slot']),None)
         if current!=obj:raise ValueError('Object changed in another editor; select it again.')
-    limit=live.size*4096 if cell is None else 8192
+    limit=live.size*4096 if cell is None else location_extent(live,cell)
     if action!='delete':
         if action=='duplicate':
             data['x']+=128 if data['x']+128<limit else -128
-        if not 0<=data['x']<limit or not 0<=data['y']<limit:raise ValueError('Keep the asset inside the location.')
+        if not 0<=data['x']<limit or not 0<=data['y']<(live.extent[1] if cell is None else limit):raise ValueError('Keep the asset inside the location.')
         if action=='place' and cell is None:data['offset']-=live.height(data['x'],data['y'])
         if abs(data['offset'])>100000 or not .01<=data['scale']<=10:raise ValueError('Invalid placement height or scale.')
-        data['slot']=free_slot(rows,4096 if cell is None else 1024)
+        data['slot']=free_slot(rows,MAX_EXTERIOR_OBJECTS if cell is None else MAX_INTERIOR_OBJECTS)
     app.snapshot_scene(label,slot)
     before=app.history_pending[1]
     try:

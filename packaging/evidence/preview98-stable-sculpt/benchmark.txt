@@ -1,0 +1,7 @@
+CPU-only benchmark: fitted top-down 1200x800, 24x24 painted patch, 8-vertex radius Raise at power 4. Median of 8 warmed updates. Includes dab, bounds, sampled mesh, material layers and CPU normals; no GL/Tk/FPS.
+97-coarse 4x4: median 8.552 ms, 2,048 triangles
+97-coarse 16x16: median 9.536 ms, 2,048 triangles
+97-full 4x4: median 133.723 ms, 32,768 triangles
+97-full 16x16: median 139.369 ms, 32,768 triangles
+98 4x4: median 10.697 ms, 32,768 triangles
+98 16x16: median 11.645 ms, 32,768 triangles

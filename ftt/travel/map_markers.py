@@ -23,7 +23,7 @@ def validate(w):
         if not all(type(d.get(k)) in (int,float) and math.isfinite(d[k]) and abs(d[k])<1e8 for k in ('x','y','z','angle')):raise ValueError('Invalid map marker position')
         if cid is None:
             v=ws[slot]
-            if v.draft_anchor or not all(0<=d[k]<v.size*4096 for k in ('x','y')):raise ValueError('Fast travel arrival must be inside an outdoor area.')
+            if v.draft_anchor or not v.contains(d['x'],d['y']):raise ValueError('Fast travel arrival must be inside an outdoor area.')
         else:
             a=w.original_areas.get(str(cid),{})
             if type(cid)!=int or tuple(a.get('grid') or ())!=tuple(math.floor(d[k]/4096) for k in ('x','y')):raise ValueError('Fast travel arrival must stay inside its selected original exterior cell.')
@@ -65,7 +65,7 @@ def heading_base(m):
 def merge_into(blob,w,m):
     from core import walk,fields,record,z,string,P,U,fid,PERSIST,node_count
     from multiworld_export import parse,Group,find_group,encode
-    from multiworld import STRIDE
+    from world_allocation import local_id
     from dlc import master_names
     from original_locations import ensure_persistent_cell
     items=active(w)
@@ -74,11 +74,11 @@ def merge_into(blob,w,m):
     lookup={s:masters.index(name.casefold()) for s,name in master_names(m).items() if name.casefold() in masters}
     nodes=parse(blob);used={r.id for r in walk(blob) if r.id};nextid=U('<I',head.fields()['HEDR'],8)[0]
     for key,d in items:
-        slot=d['world'];base=0xA00+2*int(key)+slot*STRIDE;mid=prefix|base;hid=mid+1
+        slot=d['world'];base=local_id(w,slot,0xA00+2*int(key));mid=prefix|base;hid=mid+1
         if mid in used or hid in used:raise ValueError('Fast travel FormID collision; report this project to FTT support.')
         used.update((mid,hid));nextid=max(nextid,base+2)
         if d['cell'] is None:
-            cid=prefix|(0x801+slot*STRIDE);parent=find_group(nodes,1,prefix|(0x800+slot*STRIDE))
+            cid=prefix|local_id(w,slot,0x801);parent=find_group(nodes,1,prefix|local_id(w,slot,0x800))
             if parent is None:raise ValueError('Fast travel worldspace is missing from export.')
             target=find_group(nodes,6,cid)
             if target is None:target=Group(6,fid(cid));parent.children.insert(1,target)

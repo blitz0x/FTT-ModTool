@@ -1,0 +1,1 @@
+FTT ModTool preview.85 upgrade for preview.84 source installations. Close FTT, back up your source and project files, then extract this ZIP directly into the existing source folder (where app.py is located), replacing matching files. Run Launch.bat or rebuild with Build_Windows_RC.bat. This is not a precompiled Windows executable or a user-data migration. See WORLD_CAPACITY.md.

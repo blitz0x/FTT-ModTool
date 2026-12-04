@@ -36,6 +36,7 @@ def plan(source,selection):
                 from ftt.gameplay.script_references import index
                 hit=index(source).get(n)
                 if not hit:raise ValueError('Missing placed-object dependency: '+n)
+                if hit[0]==-1:raise ValueError('Scripts with private arrival points in original locations cannot be transferred yet. Recreate the script and destination in the receiving project.')
                 add(('location',hit[0],hit[1]))
     def conditions(d):
         for g in d.get('conditions',[]):

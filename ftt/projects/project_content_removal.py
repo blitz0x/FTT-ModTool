@@ -35,7 +35,7 @@ def remove_location(world, slot, cell=-1):
         # Preserve the namespace, interior identities and shared base definitions.
         # This also preserves the legacy root plugin name and project identity.
         blank=World(name=v.name,edid=v.edid,size=1,relief=0,draft_anchor=True)
-        for k in ('size','seed','relief','heights','objects','texture','route','paint','roads','water','navigation','arrival','extra_gates','environment','draft_anchor'):
+        for k in ('size','size_y','seed','relief','heights','objects','texture','route','paint','roads','water','navigation','arrival','extra_gates','environment','draft_anchor'):
             setattr(v,k,getattr(blank,k))
         for c in v.interiors:
             for o in c['objects']:

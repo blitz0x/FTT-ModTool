@@ -2,6 +2,7 @@
 UVs are world-space so repeated textures do not restart at cell boundaries.
 """
 from meshes import Mesh
+from copy import copy
 from landscape import swatch
 
 TILE_UNITS=256  # measured against vanilla: NVForever docs/spec-notes/world.md
@@ -14,8 +15,15 @@ def material_meshes(mesh,world,base,materials,colors):
         mesh.material_ids={int(t) for x,y,z in mesh.vertices for t in world.paint.get(str(int(y/128)*world.n+int(x/128)),{})}
     ids=sorted(mesh.material_ids-{base})
     # Per visible region and material readiness; brush edits invalidate the parent mesh.
-    key=(base,tuple((t,materials.get(t,(None,None))[0],id(materials.get(t,(None,None))[1])) for t in [base]+ids))
+    key=(base,tuple((t,materials.get(t,(None,None))[0],id(materials.get(t,(None,None))[1]),tuple(colors.get(t) or swatch(t))) for t in [base]+ids))
     if getattr(mesh,'material_key',None)==key:return mesh.material_passes
+    layout=getattr(mesh,'_terrain_layout',None)
+    if layout is not None and layout.get('material_key')==key:
+        passes=[]
+        for template in layout['material_templates']:
+            m=copy(template);m.vertices=mesh.vertices;m.lighting_source=mesh;passes.append(m)
+        mesh.material_key=key;mesh.material_passes=passes
+        return passes
     weights=getattr(mesh,'paint_weights',None)
     if weights is None:weights=[world.paint.get(str(int(y/128)*world.n+int(x/128)),{}) for x,y,z in mesh.vertices]
     uv=[(x/TILE_UNITS,-y/TILE_UNITS) for x,y,z in mesh.vertices]
@@ -36,7 +44,14 @@ def material_meshes(mesh,world,base,materials,colors):
             # triangle touching a painted vertex for exact interpolated edges.
             m.faces=[f for f in mesh.faces if any(m.alphas[i]>0 for i in f)]
             if raw:m.parts=[(0,len(m.faces),path)]
+        if layout is not None:m._terrain_arrays={}
         passes.append(m)
+    if layout is not None:
+        # Templates contain only immutable topology/material data; never retain a prior height mesh.
+        templates=[]
+        for m in passes:
+            t=copy(m);t.vertices=[];t.lighting_source=None;templates.append(t)
+        layout.update(material_key=key,material_templates=templates)
     mesh.material_key=key;mesh.material_passes=passes
     return passes
 

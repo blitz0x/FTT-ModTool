@@ -1,4 +1,7 @@
 from __future__ import annotations
+import construction_layers as layers
+from construction_layers_ui import open_layers
+from world_capacity import MAX_EXTERIOR_OBJECTS, decode_generated_door, expand_terrain
 from branding import PRODUCT_NAME, CURRENT_GAME
 from window_policy import EditorWindow,enable_maximize,dark_titlebar
 import tkinter as tk
@@ -32,6 +35,7 @@ from tooltips import Tooltips, TIPS
 from hotkeys import tool_tip, show_reference, alt_pressed
 from geck_controls import GeckControls
 from brush_slider import BrushSlider
+from terrain_sculpt import SCULPT_TOOLS, BRUSH_TOOLS, dab as sculpt_dab
 from landscape import dab, paint_ids, swatch, vertex_color, MAX_LAYERS
 from dataclasses import asdict
 from placement import reset_rotation, rotate_preview, preview_shape, exterior_snap, ghost_label
@@ -80,7 +84,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         self.bind('<Map>',lambda e:dark_titlebar(self) if e.widget is self else None,add='+')
         self.loading=StartupStatus(self,relay=True);self.loading.set('settings','Loading','Reading preferences and initializing editor state.')
         self.init_roads();self.interior_window=None;self.travel_window=None
-        self.preferences_path=Path(preferences_path) if preferences_path is not None else settings_path(); self.master_loading=False; self.world=__import__('ftt.projects.project_start', fromlist=["*"]).blank_world(); self.game_master=None; self.project=None; self.dirty=False; self.events=queue.Queue(); self.asset_results=[]; self.pending=None; self.undo=[]; self.redo=[]; self.history_pending=None; self.selected=None; self.mapbox=None; self.view=TerrainView(); self.camera_drag=None; self.stroke=False; self.flatten_height=None
+        self.preferences_path=Path(preferences_path) if preferences_path is not None else settings_path(); self.master_loading=False; self.world=__import__('ftt.projects.project_start', fromlist=["*"]).blank_world(); self.game_master=None; self.project=None; self.dirty=False; self.events=queue.Queue(); self.asset_results=[]; self.pending=None; self.undo=[]; self.redo=[]; self.history_pending=None; self.selected=None; self.mapbox=None; self.view=TerrainView(); self.camera_drag=None; self.stroke=False; self.flatten_height=None;self.sculpt_anchor=None
         self.mesh_master=None; self.mesh_library=None; self.mesh_cache=SceneMeshCache(); self.mesh_deferred=set(); self.mesh_pending=set();self.land_cache={};self.land_pending=set();self.view.land_for=self.land_for;self.view.npc_models=lambda w,cam:self.locations.npcs.prepare_models(w,(w.world_slot,-1),cam);self.mesh_epoch=0;self.mesh_executor=ThreadPoolExecutor(max_workers=1,thread_name_prefix='NIF');self.view.mesh_for=lambda base:self.scene_mesh_for(base,base==getattr(self,'priority_mesh_base',None) or (self.tool.get()=='Place' and self.pending is not None and self.pending.id==base));self.transform_drag=None;self.group_drag=None;self.group_grab=(0,0)
         from ftt.records.record_index_service import RecordIndexService
         self.record_index_service=RecordIndexService();self.direct_character_window=None
@@ -144,18 +148,20 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
     def selected(self):return self._selected
     @selected.setter
     def selected(self,index):
+        if index is not None and hasattr(self,"world") and (not 0<=index<len(self.world.objects) or not layers.editable(self.world,self.world.objects[index])):index=None
         self.generated_selection=None;self._selected=index;self.selection=set() if index is None else {index}
     def select_many(self,indices,primary=None):
-        self.generated_selection=None;self.selection={i for i in indices if 0<=i<len(self.world.objects)}
+        self.generated_selection=None;self.selection={i for i in indices if 0<=i<len(self.world.objects) and layers.editable(self.world,self.world.objects[i])}
         self._selected=primary if primary in self.selection else min(self.selection,default=None)
-    def selected_indices(self):return sorted(i for i in self.selection if 0<=i<len(self.world.objects))
+    def selected_indices(self):return sorted(i for i in self.selection if 0<=i<len(self.world.objects) and layers.editable(self.world,self.world.objects[i]))
     def selected_items(self):return [self.world.objects[i] for i in self.selected_indices()]
     def selection_pivot(self):return pivot(self.world,self.selected_items())
     def toggle_selection(self,index):
         if index is None:return
         ids=self.selection^{index};self.select_many(ids,index if index in ids else None)
     def all_objects(self,e=None):
-        self.select_many(range(len(self.world.objects)));self.refresh_objects();self.redraw();return 'break'
+        indices=(i for i,_ in self.view.region.rows(self.world)) if self.mode.get()=='3D terrain' and self.view.region.active(self.world) else range(len(self.world.objects))
+        self.select_many(indices);self.refresh_objects();self.redraw();return 'break'
     def clear_selection(self,e=None):
         self.selected=None;self.refresh_objects();self.redraw();return 'break'
     def maximize_window(self):
@@ -175,6 +181,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         if r:lines.extend([f'Vendor: {r.vendor}',f'Renderer: {r.driver}',f'OpenGL version: {r.version}',f'GPU buffers: {len(r.buffers)} cached meshes' if r.vbo else 'GPU buffers unavailable; using client arrays',f'Render target: {v.camera.width} × {v.camera.height}'])
         if r:lines.append(f'GPU texture cache: {len(r.textures)} entries / {sum(r.texture_sizes.values())/1048576:.1f} MiB estimated • {r.texture_uploads:,} uploads / {r.texture_evictions:,} evictions')
         if v.gpu_error or self.renderer_error:lines.append('Fallback reason: '+(v.gpu_error or self.renderer_error))
+        lines.append(f'Last terrain dab: {v.sculpt_ms:.1f} ms / {v.sculpt_vertices:,} changed vertices; terrain picking: {v.sculpt_pick_ms:.1f} ms')
         lines.append(f'Last viewport frame: {v.frame_ms:.1f} ms (render-time estimate, not continuous FPS)')
         if v.gpu_stats:
             a,b,c,d,n=v.gpu_stats;lines.extend([f'Terrain/scene preparation: {a:.1f} ms',f'OpenGL submission: {b:.1f} ms',f'GPU sync/readback: {c:.1f} ms',f'Tk image transfer: {d:.1f} ms',f'Native present (blit + overlays + swap): {v.present_ms:.1f} ms',f'Triangles submitted: {n:,}'])
@@ -258,7 +265,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         ttk.Label(left,text='Location settings',style='Section.TLabel').pack(anchor='w')
         self.exterior_label=tk.StringVar(self,value='');ttk.Label(left,textvariable=self.exterior_label,style='Hint.TLabel',wraplength=205).pack(anchor='w',pady=(3,0))
         ttk.Label(left,text='Set up the landscape and travel connections for this world.',style='Hint.TLabel',wraplength=205).pack(anchor='w',pady=(2,4))
-        heading(left,'WORLDSPACE'); field(left,'Display name',self.name); field(left,'Editor ID',self.edid); field(left,'Size (1–16 cells per side)',self.size); field(left,'Seed',self.seed); field(left,'Relief (0–3000 units)',self.relief); self.button(left,'Generate terrain',self.generate).pack(fill='x',pady=8); self.button(left,'Choose ground texture',self.texture_dialog).pack(fill='x'); ttk.Label(left,textvariable=self.texture_text,wraplength=205,foreground=MUTED).pack(anchor='w',pady=5)
+        heading(left,'WORLDSPACE'); self.button(left,'Cell planner…',self.open_cell_planner).pack(fill='x',pady=(0,4)); field(left,'Display name',self.name); field(left,'Editor ID',self.edid); field(left,'Size (width x height, 1–64)',self.size); field(left,'Seed',self.seed); field(left,'Relief (0–3000 units)',self.relief); self.button(left,'Generate terrain (replace)',self.generate).pack(fill='x',pady=(8,2)); self.button(left,'Heightmaps & generation…',self.open_heightmap_tools).pack(fill='x',pady=(0,2)); self.button(left,'Expand terrain (keep edits)',self.expand_world).pack(fill='x',pady=(0,8)); self.button(left,'Choose ground texture',self.texture_dialog).pack(fill='x'); ttk.Label(left,textvariable=self.texture_text,wraplength=205,foreground=MUTED).pack(anchor='w',pady=5)
         self.button(left,'Environment records…',lambda:__import__('ftt.projects.project_record_ui', fromlist=["*"]).open_environment(self)).pack(fill='x',pady=4)
         heading(left,'OBJECT MOVEMENT');ground=ttk.Checkbutton(left,text='Snap moved objects to ground',variable=self.surface_snap,command=self.save_construction_prefs);ground.pack(anchor='w');self.tooltips.attach(ground,'Horizontal moves snap objects to terrain height. Leave off to retain elevated placement; Alt temporarily bypasses snapping.');
         heading(left,'TRAVEL'); ttk.Label(left,textvariable=self.route_text,wraplength=205).pack(anchor='w'); self.button(left,'Travel & connections',self.open_door_network).pack(fill='x',pady=4); self.button(left,'World entry & exit',self.open_arrival).pack(fill='x',pady=(0,4)); heading(left,'WORLD DETAILS'); ttk.Label(left,textvariable=self.info,wraplength=205,justify='left',foreground=MUTED).pack(anchor='w')
@@ -273,6 +280,10 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
             ('Wireframe',self.wire,self.redraw,'Show mesh edges instead of shaded surfaces.'),
             ('Doors',self.show_door_markers,self.redraw,'Show door and travel connection markers.'),
         ),self.undo_action,self.redo_action,mode=self.mode)
+        self.region_button=self.button(modebar.group(),'Cell planner…',self.open_cell_planner,width=0,style='Compact.TButton');self.region_button.pack(side='left',padx=1)
+        self.region_clear_button=self.button(modebar.group(),'Show all references',self.clear_region,width=0,style='Compact.TButton');self.region_clear_button.pack(side='left',padx=1);self.region_clear_button.state(['disabled'])
+        self.tooltips.attach(self.region_clear_button,'Turn off regional reference isolation. No project data changes.')
+        self.button(modebar.group(),'Layers…',lambda:open_layers(self),width=0,style='Compact.TButton').pack(side='left',padx=1)
         self.update_history()
         for keys,action in (('<Control-z>',self.undo_action),('<Control-y>',self.redo_action),('<Control-Shift-Z>',self.redo_action)):
             self.bind(keys,lambda e,a=action:self.history_shortcut(e,a))
@@ -284,24 +295,29 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
             if name in ('Paint','Erase'):self.paint_dialog()
             elif name=='Road':self.road_dialog()
             self.canvas.focus_set()
-        tools,self.tool_buttons,brushbar=build_world_toolbar(center,self,self.tool,select_tool,TIPS);tools.pack(fill='x',pady=(1,0))
+        tools,self.tool_buttons,brushbar=build_world_toolbar(center,self,self.tool,select_tool,TIPS,on_terrain_close=self.reset_height_view);tools.pack(fill='x',pady=(1,0))
         self.tool_hint=tk.StringVar();self.active_tool_text=tk.StringVar()
         terrain_drawer=brushbar.terrain_drawer
         radius_group=terrain_drawer.group(False);power_group=terrain_drawer.group(False)
         brushbar.break_before(radius_group)
         self.radius_slider=self.brush_slider(radius_group,'Radius',self.brush,64)
         self.power_slider=self.brush_slider(power_group,'Power',self.strength,20)
+        self.ramp_heading=tk.StringVar(value='0');self.ramp_grade=tk.StringVar(value='10');self.terrace_step=tk.StringVar(value='128')
+        ramp_group=terrain_drawer.group(False);terrace_group=terrain_drawer.group(False)
+        for group,label,var,values in ((ramp_group,'Heading ° (0=N)',self.ramp_heading,('0','45','90','135','180','225','270','315')),(ramp_group,'Grade %',self.ramp_grade,('-100','-50','-25','-10','0','10','25','50','100')),(terrace_group,'Step (units)',self.terrace_step,('32','64','128','256','512','1024','2048'))):
+            ttk.Label(group,text=label).pack(side='left',padx=(4,2));ttk.Combobox(group,textvariable=var,values=values,width=5,state='readonly').pack(side='left',padx=2)
         def update_tool_controls(*_):
             name=self.tool.get();self.active_tool_text.set('Active: '+name)
             self.tool_hint.set(tool_tip(name,TIPS.get(name,name+' tool')))
-            brush=name in ('Raise','Lower','Flatten','Smooth','Paint','Erase')
-            terrain_drawer.visible(radius_group,brush);terrain_drawer.visible(power_group,brush)
+            brush=name in BRUSH_TOOLS
+            terrain_drawer.visible(radius_group,brush);terrain_drawer.visible(power_group,brush);terrain_drawer.visible(ramp_group,name=='Ramp');terrain_drawer.visible(terrace_group,name=='Terrace')
         self.tool.trace_add('write',update_tool_controls);update_tool_controls()
         camera_tools=FlowBar(center);camera_tools.pack(fill='x')
         build_camera_controls(camera_tools,self,self.fit_view,self.focus_object,self.focus_arrival,self.toggle_top_view,self.open_door_network,self.open_navigation,camera=lambda:self.view.camera,redraw=self.request_redraw)
         camera_group=terrain_drawer.group()
+        ttk.Label(camera_group,text='Height exaggeration').pack(side='left',padx=(4,2))
         self.height_view=tk.StringVar(value='1×');self.view.camera.exaggeration=1;hbox=ttk.Combobox(camera_group,textvariable=self.height_view,values=['1×','2×','4×'],state='readonly',width=4);hbox.pack(side='left',padx=2);hbox.bind('<<ComboboxSelected>>',self.change_height);self.tooltips.attach(hbox,'Terrain height exaggeration in the editor preview.')
-        for label,action in [('Generate terrain',self.generate),('Ground texture',self.texture_dialog),('Terrain palette',self.paint_dialog)]:
+        for label,action in [('Heightmaps',self.open_heightmap_tools)]:
             self.button(terrain_drawer.group(),label,action,width=0,style='Compact.TButton').pack(side='left',padx=1)
         build_construction(camera_tools,self,self.rotate_axis,self.grid_snap,self.grid_step,self.angle_snap,self.angle_step,self.redraw,self.save_construction_prefs)
         from scene_toolbar import add_edge_snap
@@ -421,7 +437,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         return win
     def connect_selected_door(self):
         if (o:=self.generated_object()):
-            slot=o['slot'];return self.open_arrival(slot-1000000) if slot>=1000000 else self.open_travel((slot-4096)//1024,(slot-4096)%1024)
+            slot=o['slot'];return self.open_arrival(slot-1000000) if slot>=1000000 else self.open_travel(*decode_generated_door(slot))
         from ftt.travel.door_network import is_door
         o=self.world.objects[self.selected] if self.selected is not None else None
         if not is_door(self.game_master,o):self.status.set('Select a placed door first, or open Travel to browse all project doors.');return
@@ -535,6 +551,8 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         if records is not None and records.winfo_exists():records.reconcile_project()
         self.workspace_revision=getattr(self,'workspace_revision',0)+1
         w=self.world
+        from paged_terrain import page_world
+        page_world(w)
         if hasattr(self,'locations'):
             self.locations.refresh()
             d=self.interior_window
@@ -543,7 +561,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         try:self.refresh_project_assets()
         except (ValueError,TypeError,KeyError) as e:
             self.game_master=getattr(self.game_master,'_project_base',self.game_master);self.catalog_master=None;self.pending=None;self.refresh_assets();self.status.set('Custom objects need attention: '+str(e))
-        for var,val in [(self.name,w.name),(self.edid,w.edid),(self.size,w.size),(self.seed,w.seed),(self.relief,w.relief)]: var.set(str(val))
+        for var,val in [(self.name,w.name),(self.edid,w.edid),(self.size,w.size if w.size_y is None else f'{w.size} x {w.height_cells}'),(self.seed,w.seed),(self.relief,w.relief)]: var.set(str(val))
         self.refresh_travel_summary(); self.texture_text.set(f'LTEX {w.texture:08X}' if w.texture else 'Automatic vanilla ground texture'); self.refresh_objects(); self.refresh_paint_panel(); self.refresh_water_panel()
         if draw:self.redraw()
         elif self.view.world_token!=id(w):self.view.reset(w)
@@ -562,7 +580,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         if road and road.winfo_exists():
             self.road_cancel()
             if self.road_window:return False
-        for key in ('game_preview_window','navigation_window','interior_navigation_window','interior_window','water_window'):
+        for key in ('game_preview_window','navigation_window','interior_navigation_window','interior_window','water_window','heightmap_window'):
             win=getattr(self,key,None)
             if win and win.winfo_exists():
                 if key=='interior_window' and getattr(win,'embedded',False):win.close(save=False)
@@ -576,6 +594,8 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         if not hasattr(self,'exterior_cameras'):self.exterior_cameras={}
         cam=self.view.camera;keys=('yaw','pitch','zoom','x','y','z','exaggeration')
         self.exterior_cameras[self.world.world_slot]={k:getattr(cam,k) for k in keys}
+        from paged_terrain import PagedTerrain
+        if isinstance(self.world.heights,PagedTerrain):self.world.heights.release_cache()
         self.world=w;
         # Tool traces may redraw and commit history before sync completes.
         # Update identity fields first so settings() cannot rename this world.
@@ -586,7 +606,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         self.view.reset(w)
         for k,v in self.exterior_cameras.get(w.world_slot,{}).items():
             if k in keys and isinstance(v,(int,float)) and math.isfinite(v):setattr(self.view.camera,k,v)
-        self.view.camera.set_free_pitch(self.free_orbit.get());self.tool.set('Select');self.sync();self.status.set('Editing exterior: '+w.name)
+        self.view.camera.set_free_pitch(self.free_orbit.get());self.tool.set('Select');self.sync_height_view();self.sync();self.status.set('Editing exterior: '+w.name)
     def switch_exterior(self,slot):
         if slot==self.world.world_slot:return True
         if not self.prepare_location_change():return False
@@ -601,6 +621,8 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         return list(dict.fromkeys(v for v in value if type(v) is int and 0<=v<=0xffffffff)) if isinstance(value,list) else []
     def session_data(self):
         self.settings()
+        from world_allocation import ensure
+        ensure(self.world,strict=False)
         cam=self.view.camera
         return dict(version=1,world=self.world.__dict__,project=str(self.project) if self.project else None,project_stamp=self.project_stamp,
                     exterior_cameras=getattr(self,'exterior_cameras',{}),
@@ -614,12 +636,14 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         if not source.exists():return
         legacy=source!=self.session_path
         try:
-            d,raw=read_session(source);self._recovery_stamp=stamp(self.session_path);w=World(**d['world']);(w if w.other_worlds else replace(w,name='Recovery',edid='Recovery')).validate()
+            d,raw=read_session(source,paged_terrain=True);self._recovery_stamp=stamp(self.session_path);w=World(**d['world']);(w if w.other_worlds else replace(w,name='Recovery',edid='Recovery')).validate()
+            from paged_terrain import release_world_caches
+            release_world_caches(w)
             project=Path(d['project']) if d.get('project') else None
             expected=d.get('project_stamp'); self.exterior_cameras={int(k):v for k,v in d.get('exterior_cameras',{}).items() if str(k).isdigit() and isinstance(v,dict)}; self.world=w;self.project=project;self.project_stamp=expected
             if project and stamp(project)==expected:
                 try:
-                    disk=World.load(project);disk_content=project_content(disk.__dict__);live_content=project_content(w.__dict__)
+                    disk=World.load(project,paged_terrain=True);disk_content=project_content(disk.__dict__);live_content=project_content(w.__dict__)
                     self._saved_project_content=live_content if live_content==disk_content else disk_content
                     # Detach the baseline before any interactive edits.
                     if live_content==disk_content:self._saved_project_content=project_content(clone_world(w.__dict__))
@@ -639,7 +663,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
             for k in ('yaw','pitch','zoom','x','y','z','exaggeration'):
                 if isinstance(cam.get(k),(int,float)) and math.isfinite(cam[k]):setattr(self.view.camera,k,cam[k])
             self._restoring_view=True
-            c=self.view.camera;c.pitch=max(15,min(85,c.pitch));c.zoom=max(.45,min(2048,c.zoom));c.exaggeration=c.exaggeration if c.exaggeration in (1,2,4) else 2;self.height_view.set(f'{c.exaggeration:g}×');self.wire.set(bool(v.get('wire',False)));self.mode.set(v.get('mode') if v.get('mode') in ('Map','3D terrain') else '3D terrain')
+            c=self.view.camera;c.pitch=max(15,min(85,c.pitch));c.zoom=max(.45,min(2048,c.zoom));self.sync_height_view();self.wire.set(bool(v.get('wire',False)));self.mode.set(v.get('mode') if v.get('mode') in ('Map','3D terrain') else '3D terrain')
             a=d.get('assets',{});self.kind.set(a.get('category') if a.get('category') in CATEGORIES else 'Search all');self.query.set(str(a.get('query','')));self.show_helpers.set(bool(a.get('helpers',False)))
             self._saved_session_state=None if legacy else clone_session(d);self.last_session=None;self.auto_status.set('Recovered last session' + (' • project file missing' if project and not project.is_file() else ' • project changed on disk' if project and stamp(project)!=expected else ''))
             if self.project and self.project.is_file():self.remember_recent_project()
@@ -792,6 +816,16 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         try:owner.lift()
         except tk.TclError:pass
         return False
+    def save_world_allocations_for_publish(self):
+        """Do not publish new FormIDs that could disappear on restart."""
+        from world_allocation import ensure
+        ensure(self.world)
+        table=self.world.world_allocations
+        if not table:return True
+        saved=(self._saved_project_content or {}).get('shared',{}).get('world_allocations',{})
+        if self.project and stamp(self.project)==self.project_stamp and saved==table:return True
+        return self.save()
+
     def publish_ready(self):
         if not self.character_save_ready():return False
         records=getattr(self,'record_window',None)
@@ -837,7 +871,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         if not self.autosave():self.error('Could not save recovery. Current project was not replaced.');return False
         try:backup_recovery(self.session_path,self.session_path.with_name('session.previous.ftt'))
         except OSError as e:self.error(e);return False
-        for win in (getattr(self,'problems_window',None),getattr(self.shell,'palette',None),getattr(self,'project_navigator',None),getattr(self,'task_guide',None),getattr(self,'task_tutorial',None),getattr(self,'sound_studio',None)):
+        for win in (getattr(self,'problems_window',None),getattr(self.shell,'palette',None),getattr(self,'project_navigator',None),getattr(self,'task_guide',None),getattr(self,'task_tutorial',None),getattr(self,'sound_studio',None),getattr(self,'texture_pack_window',None)):
             if win is not None and win.winfo_exists():win.destroy()
         if hasattr(self,'navigation_history'):self.navigation_history.reset()
         return True
@@ -893,7 +927,9 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
             except (OSError,ValueError):log.warning('Could not update recent projects',exc_info=True)
     @staticmethod
     def read_project(path):
-        before=stamp(path);w=World.load(path);w.validate();after=stamp(path)
+        before=stamp(path);w=World.load(path,paged_terrain=True);w.validate()
+        from paged_terrain import release_world_caches
+        release_world_caches(w);after=stamp(path)
         if before is None or before!=after:raise OSError('Project changed while reading; please reopen it.')
         return w,after
     def save(self):
@@ -906,7 +942,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         from narrative_persistence import write_explicit
         try:
             self._finish_narrative_autosave(wait=True)
-            self.settings();p=Path(p).resolve();disk_stamp=stamp(p)
+            self.settings();__import__("world_allocation").ensure(self.world,strict=False);p=Path(p).resolve();disk_stamp=stamp(p)
             from project_store import is_container
             legacy=bool(self.project and disk_stamp is not None and not is_container(p))
             unchanged=bool(self.project and not legacy and disk_stamp==self.project_stamp and disk_stamp is not None and project_content(self.world.__dict__)==self._saved_project_content)
@@ -1239,14 +1275,15 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         self.workspace_revision=getattr(self,'workspace_revision',0)+1
         self._narrative_autosave_pending=True;self.update_history();self.queue_project_autosave();self.workflows.refresh()
     def confirm_export_selection(self,parent):
-        if not self.world.export_exclusions:return True
+        from ftt.narrative.voice_rights import review_audio
+        if not self.world.export_exclusions:return review_audio(self.world,parent,messagebox.askyesno)
         from export_selection import plan
         from background_publish import run_project_check,PublishCancelled
-        try:_,warnings,errors=run_project_check(parent,self,"Checking export dependencies…",plan)
+        try:selected,warnings,errors=run_project_check(parent,self,"Checking export dependencies…",plan)
         except PublishCancelled:return False
         if errors:messagebox.showerror('Export dependencies','\n'.join(errors),parent=parent);return False
-        if not warnings:return True
-        return messagebox.askyesno('Selective mod export','\n\n'.join(warnings)+'\n\nPublish selected content?',parent=parent)
+        if warnings and not messagebox.askyesno('Selective mod export','\n\n'.join(warnings)+'\n\nPublish selected content?',parent=parent):return False
+        return review_audio(selected,parent,messagebox.askyesno)
 
     def set_original_area_included(self,cid,included):
         """Only original-area membership changes, never terrain or actor data."""
@@ -1329,6 +1366,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
             self.workspace_revision=getattr(self,'workspace_revision',0)+1
             fields={data.field} if isinstance(data,TerrainStrokeHistory) else set(data.fields)
             if fields & {'paint','heights','texture','roads'} and data.slot==self.world.world_slot:self.view.invalidate_terrain()
+            if 'size' in fields and data.slot==self.world.world_slot:self.view.reset(self.world)
             # Terrain-only history avoids rebuilding the asset catalog and tabs.
             if not getattr(data,'shared',{}) and fields <= {'paint','heights','water','texture','roads','navigation'}:
                 if data.slot==self.world.world_slot:
@@ -1379,7 +1417,9 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         current=self.history_state()
         restored=World(**clone_world(data))
         restored.runtime_results=self.world.runtime_results
-        old_size=self.world.size;old_slot=self.world.world_slot
+        from world_allocation import preserve_history
+        preserve_history(restored,self.world)
+        old_size=self.world.dimensions;old_slot=self.world.world_slot
         if restored.world_slot!=old_slot:
             if self.grab_current() not in (None,self):
                 self.status.set('Finish the active dialog before undoing an edit in another exterior.');return
@@ -1394,17 +1434,37 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         self.world=restored;self.selected=None;self.brush_p=None
         self.view.invalidate_terrain()
         # Keep the camera in place for normal edits; reframe only if map dimensions change.
-        if old_size==restored.size and old_slot==restored.world_slot:self.view.world_token=id(restored)
+        if old_size==restored.dimensions and old_slot==restored.world_slot:self.view.world_token=id(restored)
         else:self.view.reset(restored)
         self.sync();self.update_history();self.queue_project_autosave();self.status.set(f'{verb}: {label}')
         if self.workflows.active=='World Builder' and not self.workflows.travel_visible() and (self.locations.empty_active() or self.locations.empty.winfo_ismapped()):self.locations.resume()
         if self.locations.visible_original() and self.locations.original_editor:self.locations.original_editor.reconcile()
     def undo_action(self):self.restore_history(self.undo,self.redo,'Undo')
     def redo_action(self):self.restore_history(self.redo,self.undo,'Redo')
+    def open_heightmap_tools(self):
+        from terrain_heightmaps_ui import open_tools
+        return open_tools(self)
+    def open_cell_planner(self):
+        from cell_planner_ui import open_planner
+        return open_planner(self)
+    def clear_region(self):
+        self.view.region.clear();self.status.set('Showing all exterior references.');self.redraw()
+    def expand_world(self):
+        try:
+            from world_capacity import parse_dimensions
+            size,size_y=parse_dimensions(self.size.get())
+            if self.road_window is not None and not self.road_can_discard():return
+            candidate=expand_terrain(self.world,size,size_y)
+            if not messagebox.askyesno('Expand terrain',f'Expand to {size} × {size_y} cells? Existing terrain and objects will be retained. New land extends north and east from the existing border.',parent=self):return
+            self.snapshot_fields('Expand terrain',('size','size_y','heights','paint','roads')); self.world.size=candidate.size; self.world.size_y=candidate.size_y; self.world.heights=candidate.heights; self.world.paint=candidate.paint; self.world.roads=candidate.roads
+            if self.road_window is not None:self.road_reset_draft()
+            self.view.invalidate_terrain();self.view.reset(self.world);self.finish_edit();self.sync();self.status.set(f'Expanded to {size} × {size_y} cells; existing edits retained.')
+        except Exception as e:self.error(e)
     def generate(self):
         if self.world.draft_anchor:self.status.set('Create an outdoor area first.');return
         try:
-            s=int(self.size.get()); seed=int(self.seed.get()); relief=int(self.relief.get()); self.settings(); nw=World(self.world.name,self.world.edid,s,seed,relief,texture=self.world.texture,route=copy.deepcopy(self.world.route),extra_gates=copy.deepcopy(self.world.extra_gates),arrival=copy.deepcopy(self.world.arrival),interiors=copy.deepcopy(self.world.interiors),custom_records=copy.deepcopy(self.world.custom_records),door_links=copy.deepcopy([l for l in self.world.door_links if l['a'][0]!=-1 and l['b'][0]!=-1]),world_slot=self.world.world_slot,other_worlds=self.world.other_worlds,cross_links=self.world.cross_links,next_world_slot=self.world.next_world_slot,project_characters=self.world.project_characters,shared_bodies=self.world.shared_bodies,narrative=self.world.narrative,original_areas=self.world.original_areas,export_exclusions=list(self.world.export_exclusions),runtime_results=self.world.runtime_results,pbr_materials=self.world.pbr_materials,variant_assets=self.world.variant_assets,global_textures=self.world.global_textures,record_registry=self.world.record_registry,environment=copy.deepcopy(self.world.environment),navi_export=self.world.navi_export)
+            from world_capacity import parse_dimensions
+            s,sy=parse_dimensions(self.size.get()); seed=int(self.seed.get()); relief=int(self.relief.get()); self.settings(); nw=World(self.world.name,self.world.edid,s,seed,relief,size_y=None if s==sy else sy,texture=self.world.texture,route=copy.deepcopy(self.world.route),extra_gates=copy.deepcopy(self.world.extra_gates),arrival=copy.deepcopy(self.world.arrival),interiors=copy.deepcopy(self.world.interiors),custom_records=copy.deepcopy(self.world.custom_records),door_links=copy.deepcopy([l for l in self.world.door_links if l['a'][0]!=-1 and l['b'][0]!=-1]),world_slot=self.world.world_slot,other_worlds=self.world.other_worlds,cross_links=self.world.cross_links,next_world_slot=self.world.next_world_slot,world_allocations=self.world.world_allocations,project_characters=self.world.project_characters,shared_bodies=self.world.shared_bodies,narrative=self.world.narrative,original_areas=self.world.original_areas,export_exclusions=list(self.world.export_exclusions),runtime_results=self.world.runtime_results,pbr_materials=self.world.pbr_materials,variant_assets=self.world.variant_assets,global_textures=self.world.global_textures,texture_packs=self.world.texture_packs,record_registry=self.world.record_registry,environment=copy.deepcopy(self.world.environment),navi_export=self.world.navi_export)
             if (self.world.objects or self.world.paint or self.world.roads or self.world.water or self.world.navigation.get('cells')) and not messagebox.askyesno('Regenerate','Regenerating removes placed objects, landscape paint, water, saved roads and navigation meshes. Continue?',parent=self):return
             from interiors import validate as validate_interiors
             validate_interiors(nw)
@@ -1433,15 +1493,19 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
     def current_asset(self):
         sel=self.assets.curselection();return self.asset_results[sel[0]] if sel and sel[0]<len(self.asset_results) else None
     def ensure_mesh_library(self):
-        variant_refs=(self.world.variant_assets,self.world.pbr_materials) if self.world.variant_assets else (None,None)
-        old_refs=getattr(self,'_variant_mesh_refs',(None,None))
+        variant_refs=(self.world.variant_assets if self.world.variant_assets else None,self.world.pbr_materials if self.world.variant_assets else None,self.world.texture_packs,self.world.global_textures)
+        old_refs=getattr(self,'_variant_mesh_refs',(None,None,None,None))
         if self.game_master is self.mesh_master and all(a is b for a,b in zip(variant_refs,old_refs)):return
         self._variant_mesh_refs=variant_refs
         self.mesh_master=self.game_master;self.mesh_epoch+=1;self.mesh_cache.clear();self.mesh_deferred.clear();self.mesh_pending.clear();self.land_cache.clear();self.land_pending.clear();self.view.invalidate_terrain()
         data_dir=getattr(self.game_master,'data_dir',None)
         master_path=getattr(self.game_master,'path',None)
         if data_dir is None and master_path is not None:data_dir=Path(master_path).parent
-        self.mesh_library=MeshLibrary(data_dir,self.world.variant_assets,self.world.pbr_materials) if data_dir is not None else None
+        from texture_packs import catalog as pack_catalog
+        try:sources=pack_catalog(self.world.texture_packs)
+        except (ValueError,OSError) as exc:
+            sources={};self.status.set(str(exc))
+        self.mesh_library=MeshLibrary(data_dir,self.world.variant_assets,self.world.pbr_materials,sources,self.world.global_textures) if data_dir is not None else None
     def land_for(self,tex):
         self.ensure_mesh_library()
         if tex in self.land_cache:return self.land_cache[tex]
@@ -1525,11 +1589,13 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         from asset_visuals import open_selection_visual
         return open_selection_visual(self,self,lambda:entry_for(self,o['base']) if (o:=self.generated_object() or (self.world.objects[self.selected] if self.selected is not None and 0<=self.selected<len(self.world.objects) else None)) else None)
     def refresh_objects(self):
+        if self.generated_selection is None and (set(self.selected_indices())!=self.selection or (self.selected is not None and self.selected not in self.selected_indices())):self.select_many(self.selected_indices(),self.selected)
         rows=[]
         from ftt.travel.door_network import pairs,is_door
         linked=set(pairs(self.world))|{tuple(l[s][1:]) for l in self.world.cross_links for s in ('a','b') if l[s][0]==self.world.world_slot}
         for i,o in enumerate(self.world.objects):
-            e=self.game_master.entries.get(o['base']) if self.game_master else None;rows.append((('object',o['slot']),f'{o["slot"]:03} | {e.edid if e else hex(o["base"])}'+(' [linked]' if (-1,o['slot']) in linked else ' [unlinked door]' if is_door(self.game_master,o) else '')))
+            if not layers.editable(self.world,o):continue
+            e=self.game_master.entries.get(o['base']) if self.game_master else None;rows.append((('object',o['slot']),f'{o["slot"]:03} | {e.edid if e else hex(o["base"])}'+(f' [{layers.name(o)}]' if layers.name(o)!=layers.DEFAULT else '')+(' [linked]' if (-1,o['slot']) in linked else ' [unlinked door]' if is_door(self.game_master,o) else '')))
         from world_gates import generated_exterior_objects
         generated=list(generated_exterior_objects(self.world))
         self.generated_rows=[o['slot'] for o in generated]
@@ -1566,6 +1632,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
             else:
                 if self.tool.get()=='Place':self.tool.set('Select')
                 self.right_tabs.select(0);self.status.set('Select an asset in the library first.');return
+        elif name in SCULPT_TOOLS and name not in self.tool_buttons:self.tool.set(name)
         else:self.tool_buttons[name].invoke()
         self.canvas.focus_set()
     def shortcut_reference(self):show_reference(self)
@@ -1579,7 +1646,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
     def placement_tool_changed(self,*_):
         mark_editor_priority(self)
         if self.tool.get()!='Road' and self.road_window is not None and self.right_tabs.select()==str(self.road_window):
-            self.right_tabs.select(self.paint_panel if self.tool.get() in ('Paint','Erase','Raise','Lower','Flatten','Smooth') else self.placed_panel if self.tool.get() in ('Select','Move','Rotate','Scale') else 0)
+            self.right_tabs.select(self.paint_panel if self.tool.get() in BRUSH_TOOLS else self.placed_panel if self.tool.get() in ('Select','Move','Rotate','Scale') else 0)
         if self.tool.get()!='Place':self.reference_group=None;self.reference_prefab=None
         if hasattr(self,'locations') and self.locations.npcs.active() and not self.locations.changing and self.tool.get()!='Select':self.locations.npcs.close()
         if self.tool.get()!='Place':self.placement_point=None
@@ -1593,7 +1660,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
     def placement_candidate(self,p,alt=False):
         if not p or not self.pending:return None
         lim=self.world.size*4096-1e-4
-        x,y=tuple(max(0,min(lim,v)) for v in p) if alt else self.snap_xy(p)
+        x,y=tuple(max(0,min(bound-1e-4,v)) for v,bound in zip(p,self.world.extent)) if alt else self.snap_xy(p)
         o=dict(base=self.pending.id,x=x,y=y,angle=self.placement_angle,offset=128. if self.pending.typ=='LIGH' else 0.,**preview_shape(self,self.pending.id))
         if not alt and not getattr(self,'reference_group',None):
             o['x'],o['y'],_=self.resolve_object_snap(o,*p)
@@ -1640,7 +1707,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         self.canvas.delete('placement_ghost')
         o=self.view.ghost
         if o and self.mapbox:
-            a,b,s=self.mapbox;x=a+o['x']/(self.world.size*4096)*s;y=b+s-o['y']/(self.world.size*4096)*s
+            a,b,s=self.mapbox;x=a+o['x']/(self.world.size*4096)*s;y=b+s-o['y']/(self.world.height_cells*4096)*s
             self.canvas.create_oval(x-8,y-8,x+8,y+8,outline='#82c5f4',width=2,dash=(3,2),tags='placement_ghost')
             self.canvas.create_text(x+12,y-10,text=ghost_label(o),fill='#82c5f4',anchor='w',tags='placement_ghost')
     def draw_scene_overlays(self):
@@ -1668,34 +1735,43 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         if hasattr(self,'workflows') and (self.workflows.active!='World Builder' or self.workflows.travel_visible() or self.locations.visible_interior() or self.locations.visible_original() or self.locations.empty_active()):
             if self.view.world_token!=id(self.world):self.view.reset(self.world)
             return
+        region_active=self.mode.get()=='3D terrain' and self.view.region.active(self.world)
+        if hasattr(self,'region_clear_button'):self.region_clear_button.state(['!disabled'] if region_active else ['disabled'])
         self.priority_mesh_base=self.world.objects[self.selected]['base'] if self.selected is not None and 0<=self.selected<len(self.world.objects) else None
         self.view.ghost=self.placement_candidate(self.placement_point,self.placement_alt) if self.tool.get()=='Place' else None
         if self.world.water:self.refresh_water_panel()
         c=self.canvas;c.delete('all'); w=self.world; cw=max(1,c.winfo_width()); ch=max(1,c.winfo_height()); h=w.heights; lo,hi=(v/8 for v in self.view.elevation_bounds(w));lo=int(lo);hi=int(hi);span=max(1,hi-lo)
-        self.info.set(f'{w.size*w.size} exterior cells\n{w.n} × {w.n} height vertices\n{w.size*4096:,} × {w.size*4096:,} game units\nElevation: {lo*8:,} – {hi*8:,}\n{len(w.objects)} placed objects\nArrival: {w.edid}_Arrival')
+        self.info.set(f'{w.size*w.height_cells} exterior cells\n{w.n} × {w.ny} height vertices\n{w.size*4096:,} × {w.height_cells*4096:,} game units\nElevation: {lo*8:,} – {hi*8:,}\n{len(w.objects)} placed objects\nArrival: {w.edid}_Arrival')
         def color(v,shade=1):
             t=(v-lo)/span; return '#%02x%02x%02x'%tuple(max(0,min(255,int(x*shade))) for x in (58+135*t,72+103*t,66+65*t))
+        color.terrain_range=(lo,span)
         if self.mode.get()=='3D terrain':
             if self.use_direct.get() and not self.view.direct and not self.view.direct_error:self.configure_direct()
             self.mapbox=None; self.view.light_master=self.game_master;self.view.light_enabled=self.light_preview.get();self.view.light_ambient=.15 if self.night_lighting.get() else 1.;self.view.land_base=w.texture or getattr(self.game_master,'terrain_texture',0) or 0;self.view.land_textured=self.land_textured.get(); self.view.show_water=self.water_visible.get(); self.view.tool=self.tool.get(); self.view.rotate_axis=self.rotate_axis.get(); self.view.selection=set(self.selected_indices()); self.view.generated_selection=self.generated_selection; self.view.draw(c,w,self.selected,color,FG,ACC,self.wire.get()); label=self.view.active_backend+(' | '+self.renderer.driver if self.renderer and self.view.renderer and self.view.gpu_scene is not None else '');
             if self.render_label.get()!=label:self.render_label.set(label)
+            from paged_terrain import PagedTerrain
+            if isinstance(w.heights,PagedTerrain):
+                stats=w.heights.stats();self.info.set(self.info.get()+f'\nTerrain cache: {stats["resident"]:,}/{stats["total"]:,} cells (max {stats["capacity"]})')
             self.land_status.set(getattr(self.view,'land_status','Landscape material colors') if self.view.gpu_scene is not None else 'Material colors (software viewport)')
             return
+        self.view.region.clear()
         if self.view.direct:self.view.direct.hide()
         self.land_status.set('Material colors (map view)')
-        margin=24; side=max(1,min(cw,ch)-2*margin); x0=(cw-side)/2;y0=(ch-side)/2; self.mapbox=(x0,y0,side); samples=min(64,w.n-1)
+        margin=24; side=max(1,min(cw,ch)-2*margin); x0=(cw-side)/2;y0=(ch-side)/2; self.mapbox=(x0,y0,side); samples=min(64,max(w.n,w.ny)-1)
         from landscape import preview_weights
         for y in range(samples):
             for x in range(samples):
-                iy=round(y*(w.n-1)/samples); ix=round(x*(w.n-1)/samples); v=h[iy][ix]; c.create_rectangle(x0+x*side/samples,y0+(samples-y-1)*side/samples,x0+(x+1)*side/samples+1,y0+(samples-y)*side/samples+1,fill=vertex_color(w,ix,iy,color(v),self.paint_colors,weights=preview_weights(w,ix,iy,max(1,math.ceil((w.n-1)/samples)))),outline='')
+                iy=round(y*(w.ny-1)/samples); ix=round(x*(w.n-1)/samples); v=h[iy][ix]; c.create_rectangle(x0+x*side/samples,y0+(samples-y-1)*side/samples,x0+(x+1)*side/samples+1,y0+(samples-y)*side/samples+1,fill=vertex_color(w,ix,iy,color(v),self.paint_colors,weights=preview_weights(w,ix,iy,max(1,math.ceil((max(w.n,w.ny)-1)/samples)))),outline='')
         for i in range(w.size+1):
-            t=i*side/w.size;c.create_line(x0+t,y0,x0+t,y0+side,fill='#83918a',stipple='gray50');c.create_line(x0,y0+t,x0+side,y0+t,fill='#83918a',stipple='gray50')
-        def pos(x,y):return x0+x/(w.size*4096)*side,y0+side-y/(w.size*4096)*side
+            t=i*side/w.size;c.create_line(x0+t,y0,x0+t,y0+side,fill='#83918a',stipple='gray50')
+        for i in range(w.height_cells+1):
+            t=i*side/w.height_cells;c.create_line(x0,y0+t,x0+side,y0+t,fill='#83918a',stipple='gray50')
+        def pos(x,y):return x0+x/(w.size*4096)*side,y0+side-y/(w.height_cells*4096)*side
         if self.water_visible.get():
             for poly in wet_polygons(w,step=8 if w.size>4 else 4):c.create_polygon(*[v for x,y,z in poly for v in pos(x,y)],fill='#397d9d',outline='',tags='water')
         from ftt.travel.arrival import landing
         ax,ay=pos(*landing(w)[:2]);c.create_oval(ax-6,ay-6,ax+6,ay+6,fill=ACC,outline='white');c.create_text(ax+10,ay-10,text='Arrival',anchor='w',fill='white')
-        for i,o in enumerate(w.objects):
+        for i,o in layers.rows(w):
             x,y=pos(o['x'],o['y']);c.create_rectangle(x-4,y-4,x+4,y+4,fill='#ffd78b' if i in self.selection else '#f1eee6',outline='#191e22')
         c.create_text(x0,y0-8,text='N ↑',anchor='sw',fill=FG);self.draw_scene_overlays();self.map_ghost()
     def travel_marker_click(self,event):
@@ -1713,7 +1789,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
                 if not link:continue
                 x,y=link['x'],link['y']
                 if self.mapbox:
-                    a,b,side=self.mapbox;px=a+x/(self.world.size*4096)*side;py=b+side-y/(self.world.size*4096)*side
+                    a,b,side=self.mapbox;px=a+x/(self.world.size*4096)*side;py=b+side-y/(self.world.height_cells*4096)*side
                 else:px,py,_=self.view.camera.project(x,y,self.world.height(x,y)+link['offset'])
                 d=math.hypot(event.x-px,event.y-py)
                 if d<=12 and (best is None or d<best[0]):best=(d,cell['slot'],o['slot'])
@@ -1735,30 +1811,31 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
             from ftt.travel.door_network import vanilla_name
             x,y,off,_,_=anchor(gw);lx,ly,lz,la=landing(gw)
             if self.mapbox:
-                a,b,side=self.mapbox;lim=w.size*4096;sx=a+x/lim*side;sy=b+side-y/lim*side;px=a+lx/lim*side;py=b+side-ly/lim*side
+                a,b,side=self.mapbox;lim=w.size*4096;sx=a+x/lim*side;sy=b+side-y/w.extent[1]*side;px=a+lx/lim*side;py=b+side-ly/w.extent[1]*side
             else:
                 sx,sy,_=self.view.camera.project(x,y,w.height(x,y)+off);px,py,_=self.view.camera.project(lx,ly,lz)
             if 0<sx<c.winfo_width() and 0<sy<c.winfo_height():
                 from ftt.travel.landing_visual import draw_marker
                 def gate_project(xx,yy,zz):
-                    return (a+xx/lim*side,b+side-yy/lim*side) if self.mapbox else self.view.camera.project(xx,yy,zz)
+                    return (a+xx/lim*side,b+side-yy/w.extent[1]*side) if self.mapbox else self.view.camera.project(xx,yy,zz)
                 draw_marker(c,gate_project,(x,y,w.height(x,y)+off),(lx,ly,lz,0,0,math.radians(la)),tag=f'gate-slot:{slot}');col='#e8c081';c.create_rectangle(sx-6,sy-9,sx+6,sy+9,outline=col,width=2,tags=('vanilla-gate',f'gate-slot:{slot}'));c.create_text(sx+10,sy+12,text='↔ '+vanilla_name(gw,self.game_master),anchor='w',fill=col,tags=('vanilla-gate',f'gate-slot:{slot}'))
         if not self.show_door_markers.get():return
         from ftt.travel.door_network import pairs,is_door,name,endpoint_landing
         from ftt.travel.landing_visual import draw_marker,transform
         def project(x,y,z):
             if self.mapbox:
-                a,b,side=self.mapbox;lim=w.size*4096;return a+x/lim*side,b+side-y/lim*side
+                a,b,side=self.mapbox;lim=w.size*4096;return a+x/lim*side,b+side-y/w.extent[1]*side
             return self.view.camera.project(x,y,z)
         from ftt.travel.map_markers import draw as draw_map_markers
         draw_map_markers(c,project,w)
         from multiworld import endpoint
         linked=pairs(w)
-        for o in w.objects:
+        rows=layers.rows(w) if self.mapbox else self.view.frame_rows
+        for _,o in rows:
             if not is_door(self.game_master,o):continue
             x,y=o['x'],o['y'];key=(-1,o['slot']);peer=linked.get(key);cross=endpoint(w,key)
             if self.mapbox:
-                a,b,side=self.mapbox;sx=a+x/(w.size*4096)*side;sy=b+side-y/(w.size*4096)*side
+                a,b,side=self.mapbox;sx=a+x/(w.size*4096)*side;sy=b+side-y/(w.height_cells*4096)*side
             else:sx,sy,_=self.view.camera.project(x,y,w.height(x,y)+o['offset'])
             if 0<sx<c.winfo_width() and 0<sy<c.winfo_height():
                 col='#91d9ae' if peer or cross else '#e8c081';tag='door-slot:'+str(o['slot']);c.create_rectangle(sx-6,sy-9,sx+6,sy+9,outline=col,width=2,tags=('interior_door',tag));c.create_text(sx+10,sy-9,anchor='w',text=('↔ '+name(w,peer[0][0]) if peer else '↔ '+cross[0] if cross else 'Unlinked door'),fill=col,tags=('interior_door',tag))
@@ -1770,7 +1847,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
                 if not l:continue
                 x,y=l['x'],l['y']
                 if self.mapbox:
-                    a,b,side=self.mapbox;sx=a+x/(w.size*4096)*side;sy=b+side-y/(w.size*4096)*side
+                    a,b,side=self.mapbox;sx=a+x/(w.size*4096)*side;sy=b+side-y/(w.height_cells*4096)*side
                 else:sx,sy,_=self.view.camera.project(x,y,w.height(x,y)+l['offset'])
                 if 0<sx<c.winfo_width() and 0<sy<c.winfo_height():
                     c.create_rectangle(sx-5,sy-8,sx+5,sy+8,outline='#d6b4f4',width=2,tags='interior_door');c.create_text(sx+9,sy-8,anchor='w',text=l.get('label') or cell['name'],fill='#d6b4f4',tags='interior_door');z=w.height(x,y)+l['offset'];draw_marker(c,project,(x,y,z),transform(x,y,z,l['angle'],-l['distance'] if l.get('reverse_outside') else l['distance'],l.get('turn_outside',0)))
@@ -1778,9 +1855,9 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         if self.mode.get()!='3D terrain':self.mode.set('3D terrain')
         self.view.camera.toggle_top();self.request_redraw();self.canvas.focus_set()
     def fit_view(self):
-        self.view.reset(self.world); self.mode.set('3D terrain'); self.redraw()
+        self.view.region.clear();self.view.reset(self.world); self.mode.set('3D terrain'); self.redraw()
     def focus(self,x,y):
-        self.mode.set('3D terrain'); self.view.camera.x=x; self.view.camera.y=y; self.view.camera.z=self.world.height(x,y); self.view.camera.zoom=max(1,self.world.size*1.2); self.redraw()
+        self.mode.set('3D terrain'); self.view.camera.x=x; self.view.camera.y=y; self.view.camera.z=self.world.height(x,y); self.view.camera.zoom=max(1,max(self.world.dimensions)*1.2); self.redraw()
     def focus_arrival(self):
         from ftt.travel.arrival import landing
         self.focus(*landing(self.world)[:2])
@@ -1795,7 +1872,18 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
                 b=mesh.bounds;span=max(12,*(hi-lo for lo,hi in b))*o['scale'];cx,cy,cz=rotate_vertex(tuple((lo+hi)/2*o['scale'] for lo,hi in b),o.get('angle_x',0),o.get('angle_y',0),o['angle']);cam.x+=cx;cam.y+=cy;cam.z+=cz;cam.zoom=max(1,min(2048,cam.extent/span*.85))
             else:cam.zoom=max(cam.zoom,min(256,cam.extent/600))
             self.redraw()
-    def change_height(self,e=None): self.view.camera.exaggeration=float(self.height_view.get().rstrip('×')); self.redraw()
+    def sync_height_view(self):
+        # Recovered cameras and location tabs cannot leave a hidden multiplier active.
+        cam=self.view.camera
+        if not self.focus_view.brush.terrain_drawer.opened or cam.exaggeration not in (1,2,4):cam.exaggeration=1
+        self.height_view.set(f'{cam.exaggeration:g}×')
+    def reset_height_view(self):
+        changed=self.view.camera.exaggeration!=1
+        self.view.camera.exaggeration=1;self.height_view.set('1×')
+        if changed:self.request_redraw()
+    def change_height(self,e=None):
+        self.view.camera.exaggeration=float(self.height_view.get().rstrip('×'))
+        self.sync_height_view();self.redraw()
     def camera_start(self,e,kind):
         if self.mode.get()=='3D terrain': self.camera_drag=(kind,e.x,e.y); self.clear_brush()
     def camera_motion(self,e):
@@ -1816,21 +1904,23 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         self.request_redraw(); return 'break'
     def coords(self,e):
         if self.mode.get()=='3D terrain':
-            self.view.elevation_bounds(self.world);return self.view.pick(self.world,e.x,e.y)
+            started=time.perf_counter();self.view.elevation_bounds(self.world);point=self.view.pick(self.world,e.x,e.y)
+            if self.tool.get() in SCULPT_TOOLS:self.view.sculpt_pick_ms=(time.perf_counter()-started)*1000
+            return point
         if not self.mapbox:return None
         x0,y0,s=self.mapbox; a=(e.x-x0)/s;b=1-(e.y-y0)/s
-        if 0<=a<1 and 0<=b<1:return a*self.world.size*4096,b*self.world.size*4096
+        if 0<=a<1 and 0<=b<1:return a*self.world.size*4096,b*self.world.height_cells*4096
     def brush_outline(self,p):
         self.canvas.delete('brush')
-        if not p or self.tool.get() not in ('Raise','Lower','Flatten','Smooth','Scatter','Paint','Erase'):return
+        if not p or self.tool.get() not in BRUSH_TOOLS+('Scatter',):return
         try:r=max(1,min(64,int((self.scatter_radius if self.tool.get()=='Scatter' else self.brush).get())))*128
         except ValueError:return
         points=[]; lim=self.world.size*4096
         for i in range(49):
-            a=i*math.tau/48;x=max(0,min(lim,p[0]+r*math.cos(a)));y=max(0,min(lim,p[1]+r*math.sin(a)))
+            a=i*math.tau/48;x=max(0,min(lim,p[0]+r*math.cos(a)));y=max(0,min(self.world.extent[1],p[1]+r*math.sin(a)))
             if self.mode.get()=='3D terrain':points.extend(self.view.camera.project(x,y,self.world.height(x,y)+12)[:2])
             elif self.mapbox:
-                x0,y0,s=self.mapbox;points.extend((x0+x/lim*s,y0+s-y/lim*s))
+                x0,y0,s=self.mapbox;points.extend((x0+x/lim*s,y0+s-y/self.world.extent[1]*s))
         if len(points)>=4:self.canvas.create_line(*points,fill='#f2d19a',width=2,tags='brush')
     def clear_brush(self,e=None):
         old=self.brush_p;self.brush_p=None;old_water=self.water_hover_point;self.water_hover_point=None
@@ -1840,7 +1930,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
     def hover(self,e):
         if hasattr(self,"locations") and self.locations.npcs.active():return
         if self.camera_drag or self.transform_drag:return
-        p=self.coords(e); old=self.brush_p; self.brush_p=p if self.tool.get() in ('Raise','Lower','Flatten','Smooth','Scatter','Paint','Erase') else None; self.brush_outline(p)
+        p=self.coords(e); old=self.brush_p; self.brush_p=p if self.tool.get() in BRUSH_TOOLS+('Scatter',) else None; self.brush_outline(p)
         if self.view.direct and (old is not None or self.brush_p is not None):self.request_redraw()
         if self.tool.get()=='Prefab':self.placement_alt=alt_pressed(getattr(e,'state',0));self.prefab_preview(p)
         old_water=self.water_hover_point;self.water_hover_point=p if self.tool.get() in ('Water','Dry','Sample water','Water height') else None
@@ -1852,10 +1942,12 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         if p:self.status.set(f'Cell {int(p[0]//4096)}, {int(p[1]//4096)}  |  X {p[0]:.0f}  Y {p[1]:.0f}  Z {self.world.height(*p):.0f}  |  {self.tool.get()}')
     def hit_object(self,e,p):
         if self.mode.get()=='3D terrain':
-            hit=self.view.object_at(e.x,e.y);return hit if hit is not None and 0<=hit<len(self.world.objects) else None
+            hit=self.view.object_at(e.x,e.y);return hit if hit is not None and 0<=hit<len(self.world.objects) and layers.editable(self.world,self.world.objects[hit]) else None
         if not p or not self.world.objects or not self.mapbox:return None
-        x,y=p;i=min(range(len(self.world.objects)),key=lambda i:math.hypot(self.world.objects[i]['x']-x,self.world.objects[i]['y']-y));o=self.world.objects[i]
-        return i if math.hypot(o['x']-x,o['y']-y)<self.world.size*4096*12/self.mapbox[2] else None
+        x,y=p;i=min((i for i,o in enumerate(self.world.objects) if layers.editable(self.world,o)),key=lambda i:math.hypot(self.world.objects[i]['x']-x,self.world.objects[i]['y']-y),default=None)
+        if i is None:return None
+        o=self.world.objects[i]
+        return i if math.hypot(o['x']-x,o['y']-y)<max(self.world.extent)*12/self.mapbox[2] else None
     def click(self,e):
         # Picking needs the current scene; terrain brush clicks do not need to
         # synchronously flush a pending expensive render before applying a dab.
@@ -1868,7 +1960,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
                           and getattr(self.view,'active_selection',set())==set(self.selected_indices())
                           and any(math.hypot(e.x-a[0],e.y-a[1])>10 and segment_distance(e.x,e.y,a,b)<MOVE_HANDLE_HIT
                                   for a,b,v,col in self.view.handles.values()))
-        if self.redraw_timer is not None and not visible_handle and self.tool.get() not in ('Paint','Erase','Raise','Lower','Flatten','Smooth','Water','Dry','Scatter'):self.redraw()
+        if self.redraw_timer is not None and not visible_handle and self.tool.get() not in BRUSH_TOOLS+('Water','Dry','Scatter'):self.redraw()
         self.canvas.focus_set();self.end_stroke()
         if hasattr(self,"locations") and self.locations.npcs.click(e):return "break"
         p=self.coords(e); tool=self.tool.get()
@@ -1880,7 +1972,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
             for item in reversed(self.canvas.find_overlapping(e.x-4,e.y-4,e.x+4,e.y+4)):
                 tags=self.canvas.gettags(item);tag=next((t for t in tags if t.startswith('door-slot:')),None)
                 if tag:
-                    hit=next((i for i,o in enumerate(self.world.objects) if o['slot']==int(tag.split(':')[1])),hit);break
+                    hit=next((i for i,o in enumerate(self.world.objects) if o['slot']==int(tag.split(':')[1]) and layers.editable(self.world,o)),hit);break
             if getattr(e,'state',0)&5:self.toggle_selection(hit)
             else:self.selected=hit
             self.refresh_objects(); self.redraw();
@@ -1909,7 +2001,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
                     cx,cy,_=self.group_drag[2];self.group_grab=(cx-p[0],cy-p[1])
             return
         if not p:
-            if tool in ('Paint','Erase','Raise','Lower','Flatten','Smooth'):self.status.set('Brush must be over visible terrain. Zoom in or use Top view (T).')
+            if tool in BRUSH_TOOLS:self.status.set('Brush must be over visible terrain. Zoom in or use Top view (T).')
             return
         x,y=self.snap_xy(p)
         if tool=='Prefab':self.prefab_place(p,alt_pressed(getattr(e,'state',0)));return
@@ -1919,15 +2011,15 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
                 try:place_group(self,self.placement_candidate(p,alt_pressed(getattr(e,'state',0))),'exterior')
                 except ValueError as exc:self.status.set(str(exc))
                 return 'break'
-            used={o['slot'] for o in self.world.objects}; slot=next((i for i in range(4096) if i not in used),None)
+            used={o['slot'] for o in self.world.objects}; slot=next((i for i in range(MAX_EXTERIOR_OBJECTS) if i not in used),None)
             if slot is None:return self.error('Object limit reached')
             candidate=self.placement_candidate(p,alt_pressed(getattr(e,'state',0)));self.snapshot_scene('Place object');self.world.objects.append(dict(slot=slot,**candidate)); self.record_used(self.pending); self.selected=len(self.world.objects)-1; self.refresh_objects(); self.redraw()
         elif tool=='Scatter':
             self.start_scatter(p)
         elif tool in ('Paint','Erase'):
             self.start_paint(p)
-        elif tool in ('Raise','Lower','Flatten','Smooth'):
-            self.snapshot_terrain_stroke(tool+' terrain','heights'); self.stroke=True; self.flatten_height=round(self.world.height(*p)/8); self.sculpt(p)
+        elif tool in SCULPT_TOOLS:
+            self.snapshot_terrain_stroke(tool+' terrain','heights'); self.stroke=True; self.flatten_height=round(self.world.height(*p)/8); self.sculpt_anchor=(*p,self.flatten_height); self.sculpt(p)
     def begin_group_drag(self):
         self.group_drag=(self.selected_indices(),[dict(o) for o in self.selected_items()],self.selection_pivot()) if len(self.selection)>1 else None
     def apply_group(self,translation=(0,0,0),rotation=(0,0,0),factor=1.,follow_ground=False,drag=False):
@@ -1946,13 +2038,14 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         self.show_object();self.request_redraw() if drag else self.redraw();return True
     def end_stroke(self,e=None,commit=True):
         painted=self.stroke and self.history_pending is not None and isinstance(self.history_pending[1],TerrainStrokeHistory) and self.history_pending[1].field=='paint'
+        sculpted=self.view.end_sculpt()
         self.road_pointer_up()
         if hasattr(self,'geck_gesture'):self.geck_gesture=None
-        self.stroke=False; self.generated_drag=None; self.flatten_height=None;self.transform_drag=None;self.group_drag=None;self.group_grab=(0,0);self.scatter_stroke=None;self.scatter_saved=False;self.paint_previous=None;self.water_previous=None
+        self.stroke=False; self.generated_drag=None; self.flatten_height=None;self.sculpt_anchor=None;self.transform_drag=None;self.group_drag=None;self.group_grab=(0,0);self.scatter_stroke=None;self.scatter_saved=False;self.paint_previous=None;self.water_previous=None
         if commit:
             self.finish_edit()
             if painted:self.refresh_paint_panel()
-            if self.redraw_timer is not None:self.request_redraw()
+            if sculpted or self.redraw_timer is not None:self.request_redraw()
     def move_selected(self,p,alt=False):
         if self.selected is None:return
         if len(self.selection)>1:
@@ -1995,7 +2088,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         if p and self.tool.get() in ('Water','Dry'):self.water_dab(p)
         elif p and self.tool.get()=='Scatter':self.paint_scatter(p)
         elif p and self.tool.get() in ('Paint','Erase'):self.paint_dab(p)
-        elif p and self.tool.get() in ('Raise','Lower','Flatten','Smooth'): self.sculpt(p)
+        elif p and self.tool.get() in SCULPT_TOOLS: self.sculpt(p)
         elif p and self.tool.get()=='Move':self.move_selected(p,alt_pressed(getattr(e,'state',0)))
     def save_scatter_prefs(self):
         try:update_settings(self.preferences_path,scatter_assets=self.scatter_ids,scatter_settings=asdict(self.scatter_settings),scatter_radius=self.scatter_radius.get(),scatter_power=self.scatter_power.get())
@@ -2022,36 +2115,25 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         batch=self.scatter_stroke.paint(p,max(1,min(64,int(self.scatter_radius.get())))*128,max(1,min(20,int(self.scatter_power.get()))))
         if batch:
             if not self.scatter_saved:self.snapshot_scene('Scatter objects');self.scatter_saved=True;self.selected=None
-            self.world.objects.extend(batch);self.refresh_objects();self.brush_p=p;self.request_redraw();self.status.set(f'Scatter: +{len(batch)} objects • {len(self.world.objects)}/4096 placed')
+            self.world.objects.extend(batch);self.refresh_objects();self.brush_p=p;self.request_redraw();self.status.set(f'Scatter: +{len(batch)} objects • {len(self.world.objects)}/{MAX_EXTERIOR_OBJECTS:,} placed')
         else:self.status.set('Scatter: object limit reached' if not self.scatter_stroke.remaining else 'Scatter: no additional valid positions')
     @timed("Terrain sculpt dab")
     def sculpt(self,p):
-        try:r=max(1,min(64,int(self.brush.get()))); power=max(1,min(20,int(self.strength.get())))
-        except ValueError:return
-        x,y=[v/128 for v in p]; h=self.world.heights; n=self.world.n; target=self.flatten_height if self.flatten_height is not None else round(self.world.height(*p)/8); tool=self.tool.get(); changes=[]
-        for j in range(max(0,int(y-r)),min(n,int(y+r)+1)):
-            for i in range(max(0,int(x-r)),min(n,int(x+r)+1)):
-                a=max(0,1-math.hypot(i-x,j-y)/r)
-                if not a:continue
-                if tool=='Smooth':
-                    neighbors=[h[jj][ii] for jj in range(max(0,j-1),min(n,j+2)) for ii in range(max(0,i-1),min(n,i+2))]; delta=round((sum(neighbors)/len(neighbors)-h[j][i])*a*min(1,power/10))
-                elif tool=='Flatten':delta=round((target-h[j][i])*a*min(1,power/10))
-                else:delta=round(a*power)*(1 if tool=='Raise' else -1)
-                changes.append((i,j,delta))
-        # Keep neighboring vertex deltas legal for LAND export. Sequential clamp
-        # preserves validity even where adjacent brush updates overlap.
-        for i,j,delta in changes:
-            low=-100000;high=100000
-            for ii,jj in ((i-1,j),(i,j-1),(i+1,j),(i,j+1)):
-                if 0<=ii<n and 0<=jj<n:
-                    v=h[jj][ii];low=max(low,v-127);high=min(high,v+127)
-            if low<=high:
-                value=max(low,min(high,h[j][i]+delta))
-                if value!=h[j][i]:
-                    journal=self.history_pending[1] if self.history_pending else None
-                    if isinstance(journal,TerrainStrokeHistory):journal.remember((j,i),h[j][i])
-                    h[j][i]=value
-        self.view.invalidate_terrain();self.brush_p=p;self.request_redraw()
+        try:
+            started=time.perf_counter();changed_bounds=[]
+            journal=self.history_pending[1] if self.history_pending else None
+            count=sculpt_dab(self.world,p,self.tool.get(),int(self.brush.get()),int(self.strength.get()),
+                anchor=self.sculpt_anchor,heading=float(self.ramp_heading.get()),grade=float(self.ramp_grade.get()),
+                terrace=float(self.terrace_step.get()),remember=journal.remember if isinstance(journal,TerrainStrokeHistory) else None,changed_bounds=changed_bounds)
+        except ValueError as exc:self.status.set(str(exc));return
+        if count:
+            if self.stroke:
+                r=max(1,min(64,int(self.brush.get())));x,y=(v/128 for v in p)
+                self.view.sculpt_changed(self.world,changed_bounds,(math.floor(x-r),math.floor(y-r),math.ceil(x+r),math.ceil(y+r)))
+            else:self.view.invalidate_terrain()
+            self.request_redraw()
+        self.view.sculpt_ms=(time.perf_counter()-started)*1000;self.view.sculpt_vertices=count
+        self.brush_p=p
     def object_select(self,e=None):
         sel=self.placed_objects.selection();generated=[key[1] for key in sel if key[0]=='gate']
         if generated:
@@ -2088,7 +2170,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
     def snap_value(self,v,alt=False):return snapped(v,self.snap_step(self.grid_step)) if self.grid_snap.get() and not alt else v
     def snap_xy(self,p,alt=False):
         lim=self.world.size*4096-1e-4
-        return tuple(max(0,min(lim,self.snap_value(v,alt))) for v in p)
+        return tuple(max(0,min(bound-1e-4,self.snap_value(v,alt))) for v,bound in zip(p,self.world.extent))
     def add_copies(self,count,dx,dy,dz,turn=0,follow_ground=True):
         if self.selected is None:return False
         multiple=len(self.selection)>1
@@ -2140,7 +2222,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         if not o or self.locations.visible_original() or self.locations.visible_interior():return
         try:
             vals={k:float(v.get()) for k,v in self.inline_vars.items()};lim=self.world.size*4096
-            if not all(map(math.isfinite,vals.values())) or not (0<=vals['x']<lim and 0<=vals['y']<lim and .01<=vals['scale']<=10):raise ValueError('Invalid transform')
+            if not all(map(math.isfinite,vals.values())) or not (0<=vals['x']<lim and 0<=vals['y']<self.world.extent[1] and .01<=vals['scale']<=10):raise ValueError('Invalid transform')
             if all(vals[k]==o.get(k,0) for k in vals):return
             self.snapshot_scene('Object transform');old=dict(o);o.update(vals)
             try:self.validate_door_transforms()
@@ -2171,7 +2253,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         def apply():
             try:
                 vals={k:float(v.get()) for k,v in vs.items()}; lim=self.world.size*4096
-                if not all(map(math.isfinite,vals.values())) or not(0<=vals['x']<lim and 0<=vals['y']<lim and .01<=vals['scale']<=10):raise ValueError('Invalid transform')
+                if not all(map(math.isfinite,vals.values())) or not(0<=vals['x']<lim and 0<=vals['y']<self.world.extent[1] and .01<=vals['scale']<=10):raise ValueError('Invalid transform')
                 self.snapshot_scene('Object transform');previous=dict(o);o.update(vals)
                 try:self.validate_door_transforms()
                 except ValueError:o.clear();o.update(previous);self.history_pending=None;raise
@@ -2342,6 +2424,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
             try:
                 c=connection();self.end_stroke();self.finish_edit();self.settings()
                 if publish and not self.confirm_export_selection(d):return
+                if publish and not self.save_world_allocations_for_publish():return
                 if launch:validate_executable(entries,c.title)
                 def preflight(w,m):
                     if not publish:c.check_published_selection(w)
@@ -2370,7 +2453,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
                         if (folder/plugin).is_file():
                             from core import walk
                             if any(r.typ in ('WRLD','CELL','QUST','DIAL','INFO','ACHR','REFR') for r in walk((folder/plugin).read_bytes())) and not messagebox.askyesno('Replace full project test build?', 'Character-only deployment replaces the previous development build and omits world and quest/dialogue records. Your project is unchanged. Continue?',parent=d):return
-                    frozen=World(**clone_world(self.world.__dict__));master=self.game_master
+                    __import__("world_allocation").ensure(self.world);frozen=World(**clone_world(self.world.__dict__));master=self.game_master
                     def publish_job(control):
                         result=c.publish(frozen,master,adopt=adopt,character_paths=character_paths,control=control)
                         control.stage('Activating verified mod in MO2 profile…',commit=True)
@@ -2393,11 +2476,11 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
                     if report.get("voice_warnings"):messagebox.showwarning("Dialogue voice", "\n".join(report["voice_warnings"][:10]),parent=d)
                     if report.get("npc_placement_warnings"):messagebox.showwarning("Published — NPC placement review", "\n".join(report["npc_placement_warnings"][:10]),parent=d)
                 if not publish:
-                    frozen=World(**clone_world(self.world.__dict__))
+                    __import__("world_allocation").ensure(self.world);frozen=World(**clone_world(self.world.__dict__))
                     backup=run_job(d,self,'Updating MO2 profile…',lambda control:(control.stage('Activating existing mod…',commit=True),c.activate(frozen))[1])
                 refresh()
                 if launch:
-                    frozen=World(**clone_world(self.world.__dict__));master=self.game_master
+                    __import__("world_allocation").ensure(self.world);frozen=World(**clone_world(self.world.__dict__));master=self.game_master
                     run_job(d,self,'Verifying published assets and launching…',lambda control:c.launch(frozen,master,control=control))
                     state.set('Launch requested through MO2. Verify the game window opens.')
                 elif publish:
@@ -2425,6 +2508,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
         try:
             self.end_stroke();self.finish_edit();self.settings()
             if not self.confirm_export_selection(self):return
+            if not self.save_world_allocations_for_publish():return
             from multiworld import project_has_gates,project_edid
             ext='.esp' if self.world.other_worlds or project_has_gates(self.world) or self.world.project_characters or self.world.record_registry or __import__("location_environment").has_assignments(self.world) or __import__("narrative").populated(self.world) or __import__("original_scenery").edits(self.world) else '.esm'
             suffix='.zip' if package else ext
@@ -2435,7 +2519,7 @@ class App(tk.Tk, RoadUI, PrefabUI, WaterUI, GeckControls, GeneratedDoorEdit):
             if not p:return
             if Path(p).resolve()==self.game_master.path.resolve() or Path(p).name.lower() in {'falloutnv.esm','deadmoney.esm','honesthearts.esm','oldworldblues.esm','lonesomeroad.esm','gunrunnersarsenal.esm','caravanpack.esm','classicpack.esm','mercenarypack.esm','tribalpack.esm'}:raise ValueError('Refusing to overwrite a game master')
             from background_publish import run_job,PublishCancelled
-            frozen=World(**clone_world(self.world.__dict__));master=self.game_master
+            __import__("world_allocation").ensure(self.world);frozen=World(**clone_world(self.world.__dict__));master=self.game_master
             from portable_release import export_bundle
             protected=(self.project,self.session_path,self.preferences_path)
             def export_job(control):

@@ -1,0 +1,10 @@
+test_editor_selection_and_undo (test_construction_layers.EditorLayers.test_editor_selection_and_undo) ... ok
+test_export_is_identical (test_construction_layers.LayerTests.test_export_is_identical) ... ok
+test_lifecycle (test_construction_layers.LayerTests.test_lifecycle) ... ok
+test_reject_invalid_metadata (test_construction_layers.LayerTests.test_reject_invalid_metadata) ... ok
+test_world_and_room_roundtrip (test_construction_layers.LayerTests.test_world_and_room_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.230s
+
+OK

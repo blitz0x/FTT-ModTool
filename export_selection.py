@@ -110,7 +110,7 @@ def plan(w,m=None):
             if root_off or (slot,g) in gate_off or f'gate:{slot}:{g}' in off:put(a,g,None,arr);disconnected+=1
         a.interiors=[c for c in a.interiors if not excluded(w,location_key(slot,c['slot']))]
         if root_off:
-            a.objects=[];a.size=1;a.heights=[[64]*33 for _ in range(33)];a.paint={};a.roads=[];a.water={};a.navigation={};a.arrival={};a.texture=0
+            a.objects=[];a.size=1;a.size_y=None;a.heights=[[64]*33 for _ in range(33)];a.paint={};a.roads=[];a.water={};a.navigation={};a.arrival={};a.texture=0
         if slot and (not root_off or a.interiors):v.other_worlds[str(slot)]=local_data(a)
         elif slot:v.other_worlds.pop(str(slot),None)
     v.custom_records=all_custom
@@ -136,13 +136,13 @@ def selected(w,m=None):
     return v,warnings
 
 
-def strip_exteriors(blob,report,slots):
+def strip_exteriors(blob,report,slots,w=None):
     """Remove omitted worldspaces while retaining independently included CELL groups."""
     from core import walk,fields,record,P,U,node_count,fid
     from multiworld_export import parse,Group,encode
     from collections import Counter
-    nodes=parse(blob);head=next(walk(blob));slot=sum(k=='MAST' for k,b in fields(head.data()));from multiworld import STRIDE
-    forms={(slot<<24)|(0x800+s*STRIDE) for s in slots}
+    nodes=parse(blob);head=next(walk(blob));slot=sum(k=='MAST' for k,b in fields(head.data()));from world_allocation import local_id
+    forms={(slot<<24)|local_id(w,s,0x800) for s in slots}
     for n in nodes[1:]:
         if isinstance(n,Group) and n.kind==0 and n.label==b'WRLD':
             n.children=[x for x in n.children if not (isinstance(x,Group) and x.kind==1 and x.label in {fid(form) for form in forms}) and not (not isinstance(x,Group) and U('<I',x,12)[0] in forms)]

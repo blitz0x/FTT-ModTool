@@ -1,4 +1,5 @@
 """Stable gate slots; slot zero retains the legacy arrival and FormIDs."""
+from world_capacity import generated_door_slot
 import copy, math
 MAX_GATES=128
 
@@ -50,7 +51,7 @@ def exterior_gate_object(w,slot,q,arrival):
 
 def linked_exterior_object(cell,o):
     l=o['link']
-    return dict(slot=4096+cell['slot']*1024+o['slot'],base=o['base'],x=l['x'],y=l['y'],offset=l['offset'],angle=l['angle'],scale=o['scale'])
+    return dict(slot=generated_door_slot(cell['slot'],o['slot']),base=o['base'],x=l['x'],y=l['y'],offset=l['offset'],angle=l['angle'],scale=o['scale'])
 
 
 def generated_exterior_objects(w):

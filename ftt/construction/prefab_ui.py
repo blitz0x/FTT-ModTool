@@ -1,4 +1,5 @@
 """Prefab library and placement UI; world changes use the existing history system."""
+from world_capacity import MAX_EXTERIOR_OBJECTS
 import tkinter as tk
 from tkinter import ttk
 from dark_dialogs import filedialog
@@ -130,7 +131,7 @@ class PrefabUI:
         if not p or self.tool.get()!='Prefab' or not self.prefab_pending:return
         try:angle,scale,lift=self.prefab_options();x,y=self.snap_xy(p,self.placement_alt);z=self.world.height(x,y)+lift
         except (ValueError,TypeError):return
-        lim=self.world.size*4096;pts=list(positions(self.prefab_pending,x,y,z,angle,scale));valid=len(pts)<=4096-len(self.world.objects) and all(0<=a<lim and 0<=b<lim and abs(d-self.world.height(a,b))<=1000000 and .01<=o['scale']*scale<=10 for (a,b,d),o in zip(pts,self.prefab_pending['objects']));color='#79b7d6' if valid else '#ef7474'
+        lim=self.world.size*4096;pts=list(positions(self.prefab_pending,x,y,z,angle,scale));valid=len(pts)<=MAX_EXTERIOR_OBJECTS-len(self.world.objects) and all(0<=a<lim and 0<=b<self.world.extent[1] and abs(d-self.world.height(a,b))<=1000000 and .01<=o['scale']*scale<=10 for (a,b,d),o in zip(pts,self.prefab_pending['objects']));color='#79b7d6' if valid else '#ef7474'
         for a,b,d in pts[:512]:
             if self.mode.get()=='3D terrain':u,v=self.view.camera.project(a,b,d)[:2]
             elif self.mapbox:

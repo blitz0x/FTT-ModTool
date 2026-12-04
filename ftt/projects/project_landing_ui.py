@@ -1,4 +1,5 @@
 """Shared 3D construction viewport for draft arrivals at placed project doors."""
+from interiors import location_extent
 import math
 import tkinter as tk
 from tkinter import ttk
@@ -18,9 +19,9 @@ def project_scene(world,key,pose):
     terrain=None
     if exterior:
         # Full-resolution LAND in a bounded 3x3 cell neighborhood around arrival.
-        cx,cy=(max(0,min(world.size-1,int(v//4096))) for v in pose[:2])
+        cx,cy=(max(0,min(bound-1,int(v//4096))) for v,bound in zip(pose[:2],world.dimensions))
         x0,y0=max(0,cx-1)*32,max(0,cy-1)*32
-        x1,y1=min(world.size,cx+2)*32,min(world.size,cy+2)*32
+        x1,y1=min(world.size,cx+2)*32,min(world.height_cells,cy+2)*32
         stride=x1-x0+1
         vertices=[((x-x0)*128,(y-y0)*128,8*world.heights[y][x]) for y in range(y0,y1+1) for x in range(x0,x1+1)]
         faces=[]
@@ -47,7 +48,7 @@ class ProjectLandingMixin:
             from preview_travel import original_cell_scene
             refs,terrain,_,_=original_cell_scene(parent.app.world,cid,parent.app.game_master);scene=([dict(o,movable=False) for o in refs if oid is None or o['ref']!=-int(oid)],terrain)
         else:
-            self.fixed_door=dict(fixed if fixed is not None else resolve(self.world,key));self.limit=self.world.size*4096 if key[0]==EXTERIOR else 8192
+            self.fixed_door=dict(fixed if fixed is not None else resolve(self.world,key));self.limit=self.world.size*4096 if key[0]==EXTERIOR else location_extent(self.world,key[0])
             if key[0]==EXTERIOR:self.fixed_door['offset']+=self.world.height(self.fixed_door['x'],self.fixed_door['y'])
             cid=key[0];title=name(self.world,key[0]);scene=project_scene(self.world,key,pose)
         d=self.fixed_door
@@ -85,7 +86,7 @@ class ProjectLandingMixin:
             if self.inline:self.tool.set('Arrival');self.schedule()
     def valid_position(self,x,y,z,a):
         if not all(math.isfinite(v) for v in (x,y,z,a)):return False
-        valid_xy=(math.floor(x/4096),math.floor(y/4096))==self.grid if self.original else 0<=x<self.limit and 0<=y<self.limit
+        valid_xy=(math.floor(x/4096),math.floor(y/4096))==self.grid if self.original else 0<=x<self.limit and 0<=y<(self.world.extent[1] if self.key[0]==EXTERIOR else self.limit)
         return valid_xy and abs(z)<1e8
     def reset_landing(self):
         super().reset_landing()

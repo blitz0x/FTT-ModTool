@@ -1,6 +1,8 @@
 """World-space bounds, numeric pivots and atomic rectangular/radial arrays.
 Only positive uniform scale is supported by REFR; reflection is positions-only.
 """
+from interiors import extent
+from world_capacity import MAX_EXTERIOR_OBJECTS
 import math
 from itertools import product
 from copy import deepcopy
@@ -97,7 +99,7 @@ def create_array(editor,mode,*,pivot='Selection center',custom=(0,0,0),rotate_ob
     positions=points(items,height);steps=array_steps(mode,**options)
     if k=='original':start=int(allocate(app.world));capacity=min(4096,LIMIT-start)
     else:
-        objects=app.world.objects if k=='exterior' else editor.cell()['objects'];used={o['slot'] for o in objects};free=[i for i in range(4096 if k=='exterior' else MAX_OBJECTS) if i not in used];capacity=len(free)
+        objects=app.world.objects if k=='exterior' else editor.cell()['objects'];used={o['slot'] for o in objects};free=[i for i in range(MAX_EXTERIOR_OBJECTS if k=='exterior' else MAX_OBJECTS) if i not in used];capacity=len(free)
     if len(steps)*len(items)>capacity:raise ValueError('Not enough free object slots for the entire array.')
     boxes=world_boxes(items,positions,lambda b:mesh_bounds(editor,b)) if pivot=='Bounds center' and mode=='Radial' else None
     center=pivot_point(positions,pivot,primary_index(editor,items),custom,boxes) if mode=='Radial' else (0,0,0)
@@ -112,8 +114,8 @@ def create_array(editor,mode,*,pivot='Selection center',custom=(0,0,0),rotate_ob
             if not allowed_base(app.game_master,n['base']) or not all(abs(n[f])<1e8 for f in KEYS) or not .01<=n['scale']<=100:raise ValueError('An asset cannot be duplicated safely.')
             position(app.game_master,editor.cell_id,n);n['disabled']=False
         else:
-            limit=app.world.size*4096 if k=='exterior' else EXTENT
-            if not (0<=n['x']<limit and 0<=n['y']<limit and abs(n['offset'])<=(1000000 if k=='exterior' else 100000) and .01<=n['scale']<=10):raise ValueError('Array exceeds location, elevation or scale limits.')
+            limit=app.world.size*4096 if k=='exterior' else extent(editor.cell())
+            if not (0<=n['x']<limit and 0<=n['y']<(app.world.extent[1] if k=='exterior' else limit) and abs(n['offset'])<=(1000000 if k=='exterior' else 100000) and .01<=n['scale']<=10):raise ValueError('Array exceeds location, elevation or scale limits.')
     if k=='original':
         table=deepcopy(editor.area().get('objects',{}));table.update({str(start+i):o for i,o in enumerate(new)})
         if not commit_area(app,editor.cell_id,label,objects=table,next_object=start+len(new)):return False

@@ -293,6 +293,8 @@ class ProjectExplorer(ttk.Frame):
         from ftt.materials.global_textures import GROUPS
         ttk.Label(f,text='Shared game appearance',style='Section.TLabel').pack(anchor='w',pady=(8,4))
         ttk.Label(f,text='Shared texture replacements and material brushes, included in the full mod. Original game files stay untouched.',style='Hint.TLabel',wraplength=420).pack(anchor='w')
+        from ftt.materials.texture_pack_ui import open_packs
+        ttk.Button(f,text='Texture Packs…',style='Accent.TButton',command=lambda:open_packs(self.app)).pack(fill='x',pady=4)
         for group in GROUPS:
             ttk.Button(f,text=group+'…',command=lambda g=group:self.open_global_texture(group=g)).pack(fill='x',pady=2)
     def open_global_texture(self,group=None,path=None):

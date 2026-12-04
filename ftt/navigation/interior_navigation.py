@@ -7,7 +7,7 @@ from collections import defaultdict
 from ftt.construction.interior_floor import clip_plane
 from mesh_view import world_vertices
 
-EXTENT=8192
+from interiors import EXTENT, MAX_EXTENT, extent as cell_extent
 MAX_FACES=16384
 STEPS=(32,64,128)
 STEP_HEIGHT=24
@@ -42,19 +42,20 @@ def navigation_category(entry):
 
 
 def signature(cell):
-    rows=[(o['slot'],o['base'],o['x'],o['y'],o['offset'],o['scale'],o['angle'],o.get('angle_x',0),o.get('angle_y',0)) for o in cell['objects']]
+    rows=[(o['slot'],o['base'],o['x'],o['y'],o['offset'],o['scale'],o['angle'],o.get('angle_x',0),o.get('angle_y',0)) for o in cell['objects'] if not o.get('arrival_marker')]
     return hashlib.sha256(json.dumps(sorted(rows),separators=(',',':')).encode()).hexdigest()
 
 
-def validate(data):
+def validate(data, *, extent=None):
     if not isinstance(data,dict) or data.get('step') not in STEPS or not isinstance(data.get('source'),str) or len(data['source'])!=64:raise ValueError('Invalid interior navigation draft')
+    boundary=cell_extent(data) if extent is None else cell_extent({'extent':extent})
     faces=data.get('faces');missing=data.get('missing',[])
     if not isinstance(faces,list) or len(faces)>MAX_FACES or not isinstance(missing,list) or len(missing)>1024 or any(type(n)!=int or n<=0 for n in missing):raise ValueError('Invalid interior navigation count')
     seen=set()
     for f in faces:
         if not isinstance(f,list) or len(f)!=4 or type(f[3])!=int or f[3] not in (0,1,2):raise ValueError('Invalid interior navigation face')
         for p in f[:3]:
-            if not isinstance(p,list) or len(p)!=3 or not all(type(v) in (int,float) and math.isfinite(v) for v in p) or not 0<=p[0]<=EXTENT or not 0<=p[1]<=EXTENT or abs(p[2])>200000:raise ValueError('Invalid interior navigation vertex')
+            if not isinstance(p,list) or len(p)!=3 or not all(type(v) in (int,float) and math.isfinite(v) for v in p) or not 0<=p[0]<=boundary or not 0<=p[1]<=boundary or abs(p[2])>200000:raise ValueError('Invalid interior navigation vertex')
         a,b,c=f[:3];area=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
         if area<=0:raise ValueError('Invalid interior navigation winding')
         k=tuple(sorted(tuple(p) for p in f[:3]))
@@ -147,7 +148,7 @@ def repair_layer_conflicts(data,cancel=lambda:False,conflicts_only=False):
 
 def generate(cell,load,category,step=64,clearance=DEFAULT_CLEARANCE,slope=45,cancel=lambda:False,support_slots=(),kit_floors=False,report=None,linked_slots=()):
     if step not in STEPS or not 0<=clearance<=64 or not 0<=slope<=60:raise ValueError('Invalid navigation settings')
-    limit=math.tan(math.radians(slope));n=EXTENT//step;support=defaultdict(list);geometry=defaultdict(list);missing=[];models={};entries=0
+    limit=math.tan(math.radians(slope));boundary=cell_extent(cell);n=boundary//step;support=defaultdict(list);geometry=defaultdict(list);missing=[];models={};entries=0
     def check():
         if cancel():raise InterruptedError('Interior navigation canceled')
     def tiles(t,pad=0):
@@ -158,7 +159,9 @@ def generate(cell,load,category,step=64,clearance=DEFAULT_CLEARANCE,slope=45,can
     spawn=cell.get('spawn');floor_hint=spawn[2]-8 if spawn and len(spawn)>=3 and math.isfinite(spawn[2]) else None
     raised_faces=0;material_count=0
     for o in cell['objects']:
-        check();base=o['base'];cat=category(base)
+        check()
+        if o.get('arrival_marker'):continue
+        base=o['base'];cat=category(base)
         if cat in ('Lights','Actors & encounters'):continue
         # Linked doors are dynamic, not floor supports or fixed obstacles.
         # Their unavailable visual mesh must not invalidate otherwise valid floors.
@@ -254,6 +257,7 @@ def generate(cell,load,category,step=64,clearance=DEFAULT_CLEARANCE,slope=45,can
     # A stair sample can resolve to the same triangle at more than one center height.
     unique={tuple(tuple(p) for p in f[:3]):f for f in faces}
     result=dict(step=step,source=signature(cell),faces=list(unique.values()),missing=sorted(set(missing)))
+    if boundary!=EXTENT:result['extent']=boundary
     result,repaired=repair_layer_conflicts(result,cancel=cancel)
     validate(result)
     if report is not None:
@@ -312,26 +316,35 @@ def _geometry(encoded):
     try:rows=json.loads(encoded)
     except (ValueError,TypeError,RecursionError) as e:raise ValueError('Invalid saved interior navigation geometry') from e
     if not isinstance(rows,list) or len(rows)>MAX_FACES:raise ValueError('Invalid saved interior navigation geometry')
-    validate(dict(step=64,source='0'*64,faces=[p+[1] if isinstance(p,list) else p for p in rows],missing=[]))
+    validate(dict(step=64,source='0'*64,faces=[p+[1] if isinstance(p,list) else p for p in rows],missing=[]),extent=MAX_EXTENT)
     return tuple(tuple(tuple(p) for p in f) for f in rows)
+
+
+@lru_cache(maxsize=8)
+def _geometry_extent(encoded):
+    return max((max(p[:2]) for f in _geometry(encoded) for p in f),default=0)
 
 
 def pack_draft(data):
     validate(data)
-    return dict(step=data['step'],source=data['source'],missing=list(data['missing']),geometry=json.dumps([f[:3] for f in data['faces']],separators=(',',':')),states=''.join(str(f[3]) for f in data['faces']))
+    return dict(**({'extent':data['extent']} if 'extent' in data else {}),step=data['step'],source=data['source'],missing=list(data['missing']),geometry=json.dumps([f[:3] for f in data['faces']],separators=(',',':')),states=''.join(str(f[3]) for f in data['faces']))
 
 
-def validate_saved(data):
+def validate_saved(data, *, extent=None):
     if not isinstance(data,dict) or data.get('step') not in STEPS or not isinstance(data.get('source'),str) or len(data['source'])!=64:raise ValueError('Invalid saved interior navigation draft')
     geometry=data.get('geometry');states=data.get('states');missing=data.get('missing',[])
     if not isinstance(geometry,str) or len(geometry)>4_000_000 or not isinstance(states,str) or len(states)>MAX_FACES or any(ch not in '012' for ch in states):raise ValueError('Invalid saved interior navigation geometry')
     if not isinstance(missing,list) or len(missing)>1024 or any(type(n)!=int or n<=0 for n in missing):raise ValueError('Invalid missing-model list')
-    if len(_geometry(geometry))!=len(states):raise ValueError('Interior navigation face-state count mismatch')
+    rows=_geometry(geometry)
+    if len(rows)!=len(states):raise ValueError('Interior navigation face-state count mismatch')
+    boundary=cell_extent(data)
+    if extent is not None and boundary>extent:raise ValueError('Navigation draft exceeds interior construction area')
+    if _geometry_extent(geometry)>boundary:raise ValueError('Navigation vertices exceed saved construction area')
 
 
 def unpack_draft(data):
     validate_saved(data)
-    return dict(step=data['step'],source=data['source'],missing=list(data['missing']),faces=[[list(p) for p in f]+[int(s)] for f,s in zip(_geometry(data['geometry']),data['states'])])
+    return dict(**({'extent':data['extent']} if 'extent' in data else {}),step=data['step'],source=data['source'],missing=list(data['missing']),faces=[[list(p) for p in f]+[int(s)] for f,s in zip(_geometry(data['geometry']),data['states'])])
 
 
 def _area(poly):
@@ -372,7 +385,7 @@ def move_vertex(data,old,new):
     """
     old=tuple(old);new=tuple(new)
     if len(new)!=3 or any(type(v) not in (int,float) or not math.isfinite(v) for v in new):raise ValueError('Enter finite X, Y and Z coordinates')
-    if not 0<=new[0]<=EXTENT or not 0<=new[1]<=EXTENT or abs(new[2])>200000:raise ValueError('Vertex outside interior navigation bounds')
+    if not 0<=new[0]<=cell_extent(data) or not 0<=new[1]<=cell_extent(data) or abs(new[2])>200000:raise ValueError('Vertex outside interior navigation bounds')
     faces=data['faces'];incident=[i for i,f in enumerate(faces) if old in map(tuple,f[:3])]
     if not incident:raise ValueError('Selected vertex is no longer present')
     if old==new:return data

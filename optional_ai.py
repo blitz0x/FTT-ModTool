@@ -24,8 +24,7 @@ def _command(name,args):
 def hardware_report(path=None):
     path=Path(path or settings_path()).parent
     lines=[f'{platform.system()} / {platform.machine()} • Python {platform.python_version()} ({64 if sys.maxsize>2**32 else 32}-bit)']
-    if not ((3,10)<=sys.version_info[:2]<=(3,13)) or sys.maxsize<=2**32:
-        lines.append('Creative runtime setup needs 64-bit Python 3.10–3.13.')
+    lines.append('Optional AI setup provisions compatible 64-bit Python 3.12 if needed; the editor does not need system Python.')
     gpu=_command('nvidia-smi',['--query-gpu=name,memory.total,driver_version,compute_cap','--format=csv,noheader'])
     if not gpu:gpu=_command('nvidia-smi',['--query-gpu=name,memory.total,driver_version','--format=csv,noheader'])
     lines.append('NVIDIA driver report (VRAM MiB, driver, compute capability if available):\n'+gpu[:1800] if gpu else 'NVIDIA CUDA hardware not verified (nvidia-smi unavailable or failed). This is not proof that a GPU is absent.')
@@ -52,4 +51,6 @@ def installation_report(path=None):
     except (ValueError,OSError,TypeError):prepared=False
     state='Model preparation recorded (inference untested).' if prepared else 'Model not prepared.'
     runtimes=', '.join(b for b in BACKENDS if runtime_ready(b)) or 'None found'
-    return f'Real-ESRGAN: {up}\n\nCreative runtimes found: {runtimes}\nSelected: {fam} / {backend}. {state}'
+    from ai_management import components
+    managed='\n'.join(f'{name}: '+('Files present' if folder.exists() else 'Not installed') for name,folder in components().items())
+    return f'Managed components (files only):\n{managed}\n\nReal-ESRGAN: {up}\n\nCreative runtimes found: {runtimes}\nSelected: {fam} / {backend}. {state}'

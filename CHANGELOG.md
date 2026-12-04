@@ -1,3 +1,326 @@
+# 0.9.6-preview.100 — Optional voice cloning and responsible use
+
+- Clarify optional installation and recording/speaker permissions in Sound Studio and voice setup. Require explicit confirmation before all UI synthesis tasks, including test voice.
+- Review custom dialogue audio before full-project export and deployment, including older unmarked generated recordings; no stored acceptance or automatic legal verification. Use filtered selection when available. Private saves remain unaffected.
+- Add redistribution and AI disclosure guidance to export README sidecars, documentation and release notes. No project schema, model runtime or LOD changes.
+- Verification: 45 targeted synthetic regression tests passed across seven modules under Linux/Xvfb, including five new rights tests. See `packaging/evidence/preview100-voice-rights/`. Windows native binary, live NVForever, full inference and legal compliance remain unverified.
+
+# 0.9.6-preview.99 — Terrain height control
+
+- Label the terrain preview multiplier Height exaggeration. Closing the Terrain drawer resets the control and camera to 1× and requests a redraw, without editing terrain data. Existing stroke-close safeguards remain. Recovered cameras and exterior tab switches keep the dropdown and camera synchronized; a closed drawer cannot restore an exaggerated view. No project schema or LOD changes.
+- Verification: 16 targeted tests passed under Linux/Xvfb. Three of four toolbar layout tests passed; the fourth reproduces the baseline 81 px compact viewport height assertion. Windows and NVForever runtime not tested.
+
+# 0.9.6-preview.98 — Stable terrain sculpt preview
+
+- Remove the mouse-down/up mesh-resolution and padding switch from OpenGL and software World Builder previews. Sampling stays stable for a stationary camera while sculpting and on release; the normal camera-dependent detail policy remains. Only real terrain edits change sampled elevations.
+- Cache terrain topology, sampled vertices, paint weights and material-layer topology. Update sampled vertices only in the brush footprint; reuse unchanged UV/index arrays. Recalculate area-weighted lighting and elevation colors with the optional NumPy path (scalar fallback retained). Release obsolete GPU terrain geometry; retain conservative bounds until release and avoid clearing caches if exact bounds are unchanged.
+- CPU-only benchmark with 32,768 triangles: median 10.697 ms (4×4) and 11.645 ms (16×16) compared with preview.97 at full detail (133.723 and 139.369 ms); preview.97's coarse stroke path took 8.552 and 9.536 ms at 2,048 triangles. No measured Windows FPS. See `packaging/evidence/preview98-stable-sculpt/` for reproducible benchmark and test logs. 63 regression tests and six final targeted tests passed under Linux/Xvfb, including an actual OpenGL editor stroke with undo/redo. No project schema or LOD changes.
+
+# 0.9.6-preview.97 — Terrain sculpt responsiveness
+
+- Keep conservative elevation bounds across a terrain stroke; recompute exact bounds on release. Avoid full dense elevation scans and dirty-page finalization per pointer event. Use direct paged height reads/writes.
+- Temporarily reduce the visible terrain preview mesh and padding while sculpting, retain exact underlying edits, reuse unchanged paint sampling and restore normal mesh detail on release. No project schema or LOD changes.
+- Show live brush, picking, CPU scene preparation, GL submission and readback/presentation wall-clock timings in the 3D viewport; extend Graphics diagnostics. These are stage timings rather than continuous FPS or GPU utilization.
+- CPU-only benchmark and regression evidence: `packaging/evidence/preview97-sculpt-performance/`. Native Windows and NVForever runtime not tested.
+
+# 0.9.6-preview.96 — Project creation routing and advanced terrain sculpting
+
+- Remove the shared task dispatch redirect to New Project or Save As when an in-memory project has no file path. Content creation adds to the current project, whether named or unnamed. Explicit New Project remains separate. Show the current project in location creation; preserve tutorial progress when first saving an unnamed project.
+- Add thermal-style erosion, deterministic noise, anchored slope ramps and terraces to the existing exterior Terrain drawer (Advanced…). Share brush radius/power, pointer handling, sparse history and native LAND slope guards with the previous brushes. Ramp exposes heading and grade; terrace exposes step height. No hydraulic simulation or project schema changes.
+- Keep the toolbar compact by consolidating duplicate generation/ground-material shortcuts into the existing location settings and Paint workflow; Heightmaps remains on the Terrain toolbar. No separate studio and no LOD changes.
+- Verification: ten new tests passed; broader 60-test run had one pre-existing compact-window assertion (baseline and final compact layout both 81 px viewport height against 100 px requirement). Guided workflow run passed 29 tests including the new tests and existing fixtures. Native export uses synthetic master; Windows executable and NVForever runtime not tested. See `packaging/evidence/preview96-creation-sculpt/`.
+
+# 0.9.6-preview.95 — World Builder landscape tools
+
+- Add World Builder heightmap import and 16-bit PNG export, including embedded minimum/maximum elevation metadata, explicit north/south orientation, rectangular resampling and LAND slope validation.
+- Add deterministic rolling hills, mountain ranges, canyon, plateau and flat terrain presets, with seed, elevation range, frequency, detail, roughness and initial arrival-pad controls. Procedural steep slopes are smoothed when necessary to satisfy LAND encoding; invalid imported cliffs are rejected rather than altered silently.
+- Replace the height surface through scoped undo; retain project dimensions, paint, objects, water, construction layers and travel identities. Warn before removing saved road definitions and exterior navigation drafts, whose earlier height data is no longer appropriate. Actual ground-relative heights may change. No project schema or LOD change.
+- Improve inline creation failure reporting and log original exceptions. Prevent repeated submission when a new location was already committed but opening it failed. The reported Windows popup could not be reproduced; synthetic Home-page creation tests passed for default, paged and rectangular worlds.
+- Verification: synthetic Linux/Xvfb tests; see `packaging/evidence/preview95-landscape/`. Windows executable and NVForever runtime not tested.
+
+# 0.9.6-preview.94 — Live terrain-cell paging
+
+- Automatically page large (64+ cell) custom exterior height grids into a private temporary backing file. Read, sculpt and render through a bounded 128-decoded-cell cache; Cell Planner focus/isolation prefetches small selected regions and neighboring cells. Switching worlds releases the previous active world's decoded terrain cache. The viewport displays resident terrain-cell counts.
+- Freeze dirty cells into immutable packed values before eviction or history/save snapshots; detached snapshots share the unchanged backing pages. Terrain strokes, regional reads, undo/redo, incremental named saves, recovery, native LAND seams/normals and full-project export retain all terrain, including cells not currently resident. Temporary staging failure falls back to dense data without altering the project file. No change to the preview.93 v3/v4 project schema or FormIDs.
+- A 64 × 64 synthetic terrain snapshot took a median 0.849 ms versus 14.805 ms, with 148,552 versus 33,720,232 newly traced Python allocation bytes. Initial project data read took 727.783 versus 704.575 ms. See `TERRAIN_PAGING.md` for measurement scope and commands. These are not FPS or total app-memory measurements.
+- Verification: 11 new paging tests, a 163-test broad regression run (including the first eight paging tests), a final 69-test run, and a full 4,096-LAND paged export with edits preserved at opposite ends of the world all passed. Synthetic masters and Linux/Xvfb; no Windows executable or NVForever runtime verification. Object payloads, paint, other metadata and undo/redo costs for those fields remain resident. Initial opening still stages and validates the complete world; whole-world operations can read all cells. LOD untouched.
+
+# 0.9.6-preview.93 — Cell-addressed exterior storage
+
+- Store custom exterior terrain, sparse paint and ordinary placed references by persistent world slot and cell; preserve shared vertices, reference ordering, coordinates, FormIDs and the single-file project model.
+- Write changed cell payloads independently, retain unchanged payloads and binary assets, and keep cell keys stable across active-world switches. Upgrade earlier `.ftt` containers to v3/v4 transactionally on save, including recovery files. Earlier builds cannot reopen upgraded containers; retain a pre-upgrade backup.
+- Add direct read-only regional cell access for future selective loading. Dense editor memory, undo snapshots, interiors, water, roads and navigation metadata retain their current layout. No LOD changes.
+- Synthetic 64 × 64 terrain benchmark: median one-vertex SQLite save 168.437 → 40.811 ms (4.13×); initial terrain-only file 12,656,640 → 16,957,440 bytes; one name-only save 7.573 → 30.246 ms. Storage transaction only, not end-to-end application timing.
+- Verification: 24 targeted tests passed (10 new cell-storage tests and 14 existing persistence/performance/compression tests); 145 broader regression tests passed under Linux/Xvfb. See `CELL_STORAGE.md` and `packaging/evidence/preview93-cell-storage/` for evidence. Windows and NVForever runtime are unverified.
+
+# 0.9.6-preview.92 — Persistent construction layers
+
+- Add named, per-location construction layers with independent visibility and selection locking, persistent assignments, rename/remove, layer object selection and undo/redo. Ordinary placed objects retain their record identities; layer removal does not delete objects.
+- Apply visibility to custom interior and exterior construction previews, including regional isolation and the exterior map. Hidden/locked ordinary objects are excluded from ordinary construction selection.
+- Layer settings are editor-only; a synthetic plugin was byte-identical before and after layer changes. Original-location editing, generated references and separate gameplay/terrain tools remain outside the layer system. LOD untouched.
+- Verification: five new tests passed; 61 of 64 broader regressions passed (two pre-existing layout failures reproduced on preview.91; one native Windows graphics test skipped). Final 21-test run passed. No Windows executable or NVForever runtime verification.
+
+# 0.9.6-preview.91 — Expandable interiors
+
+- Add per-interior construction extent and an undoable **Expand construction area…** action in World Builder → Location settings. Legacy rooms retain the 8,192-unit default; each room may expand independently to 262,144 units per horizontal axis in increments of 128. Existing object/arrival coordinates and FormIDs are preserved.
+- Use the saved extent in placement, transforms, snapping, arrays, prefab assembly, guide grids, camera framing, NPC and scripted arrival placement, reciprocal doors, and Game Preview movement/collision. Larger copied layouts can create an expanded interior without scaling their contents.
+- Extend sparse navigation generation and manual draft validation to the actual room extent. Existing navigation geometry is preserved when expanding; native navigation face/vertex budgets remain unchanged. Large rooms still export as one interior CELL, not as a grid of outdoor cells.
+- Verification: eight new expansion tests passed (including exported NPC, door, marker and NAVM coordinates, save/reload and GUI undo/redo); broader 157-test run passed 152, with five missing quest-condition fixture errors also reproduced on preview.90. No Windows executable or NVForever runtime testing. LOD untouched.
+
+# 0.9.6-preview.90 — Rectangular worldspaces
+
+- Create custom exteriors with independent east/west and north/south cell counts (1–64 each). Enter a single number for a square or `12 x 4` for a rectangle in advanced creation or Worldspace settings.
+- Expand either or both axes without shrinking or replacing existing terrain. Preserve coordinates, paint and road patch indexing, saved water, placed references, travel and navigation drafts; undo/redo includes both dimensions.
+- Use actual rectangular terrain rows, bounds, LAND/CELL export loops, navigation, 3D terrain, regional isolation, cell planning, placement, travel and quest/NPC coordinate validation. Existing cell/reference allocation formulas are unchanged.
+- Normalize older square world data on load; rectangular saves require preview.90 or newer. The legacy 2D map and vanilla travel overview still fit both axes into a square; Cell Planner and 3D views retain true geometry. Dense storage and the 64-cell per-axis limit remain. No LOD changes.
+- Verification: 7 new rectangular tests, 83 core/editor/allocator regression tests, 57 additional construction/terrain/transfer regression tests passed on Linux/Xvfb. Synthetic masters only; no Windows build or NVForever runtime verification.
+
+# 0.9.6-preview.89 — Persistent reference overflow allocation
+
+- Increase ordinary exterior editing capacity to 100,000 references, interior locations to 192 per world and ordinary interior references to 4,096 per room. The existing 64 × 64 terrain and 8,192-unit indoor extent are unchanged.
+- Use persistent shared-pool pages for new reference IDs even within the first 18 legacy worlds. All previously valid reference, CELL, marker, navigation, generated-door and extended-world allocation identities are preserved. Newly introduced room CELL/marker/NAVM slots use unused legacy offsets or existing extended-world page allocation. Newly generated overflow door pages are reserved only when a linked exterior door exists and retained afterward.
+- Route single-world overflow exports through the verified canonical relocation pipeline for ESP and ESM (existing original-route and multi-world ESP rules still apply). Correct references from unchanged IDs to relocated targets. Keep the user-facing publication save safeguard and pool-exhaustion behavior.
+- Fix two construction/copy bounds that confused object count with the 4,096-unit cell extent; keep generated entrance render identities separate from ordinary objects. Update the Cell Planner shared capacity label.
+- Verification: 104 export/allocation tests (including 13 new overflow tests) and 65 editor tests passed under Linux/Xvfb. The gameplay suite had 63 passing tests and five arrival-fixture errors also reproduced in preview.88 (missing synthetic quest condition records). Full 100,000-reference export and 192 rooms with one fully populated 4,096-object room passed. Windows and NVForever runtime are unverified. The pool is finite; local editor identity bounds, deleted-slot reuse, square terrain, dense storage and non-streaming regional editing remain. No LOD changes.
+
+# 0.9.6-preview.88 — Persistent worldspace allocation
+
+- Retain the first 18 legacy world ranges and all their existing FormIDs. Additional worlds reserve 100-ID pages as their terrain, placed references, rooms, generated entrances and map markers require them. Pool: 6,116 pages / 611,600 IDs from formerly unused world-range tails and the gap before project records. No fixed 18-world project ceiling; capacity is shared and finite.
+- Store reservations at project level (`world_allocations`); carry them across world tabs, save/recovery, undo, deletion and terrain expansion. Do not recycle reserved pages on deletion. Existing canonical local reference-slot reuse within a world is unchanged.
+- Route world ID resolution through exporter merging, doors, native navigation, NPC placements and schedules, quest targets, script references, environment/actor encounter assignments, map markers, original-home links and selective export. Keep legacy grouping and adjacent record pairs intact, including after DLC master relocation.
+- Explicit save before publication when extended allocations differ from the saved project; an exhausted pool blocks publishing additional content but still permits saving the project. Cell planner displays project world count and reserved page usage.
+- 12 new allocation tests pass; broader 110-test Linux/Xvfb regression run passed. See evidence for additional focused checks. Synthetic tests, not Windows executable or NVForever runtime certification. Previous previews cannot read the new allocation metadata; keep backups. Per-world terrain/reference/interior limits and dense storage remain unchanged; LOD untouched.
+
+# 0.9.6-preview.87 — Regional reference isolation
+
+- Add a Cell planner shortcut to the exterior view toolbar and an explicit **Isolate selected cells in 3D** action. The **Show all references** toolbar action exits regional isolation.
+- Filter ordinary exterior reference render candidates before mesh requests, projection, lighting and object overlays, using original list indices for picking. Explicitly selected references remain visible when moved outside the region or selected from the full placed-object list. Ctrl+A in isolated 3D selects references whose origins are within the region.
+- Map view, Fit view and world switching clear isolation. Focus/selection actions in the planner return to the whole-world reference view. Isolation is session-only, not an edit lock; terrain, water, generated entrances, separately placed narrative NPCs and travel overlays remain available. Save/export still use all references.
+- Synthetic 32,768-reference scene: one evenly populated cell out of 64 passes 512 ordinary reference candidates to the renderer. This is not an FPS benchmark; the filter still scans the in-memory reference list.
+- 27 targeted tests plus 7 OpenGL/material tests passed under Linux/Xvfb, including actual OpenGL rendering, original picking ID preservation, maximum-size export and world switching. Windows/NVForever runtime not tested. Fixed FormID reservations, square terrain, world capacity ceilings and dense storage unchanged. No LOD changes.
+
+# 0.9.6-preview.86 — Regional worldspaces and cell planner
+
+- Support square outdoor areas up to 64 × 64 cells (4,096 cells); preserve every preview.85 terrain CELL, LAND and NAVM ID. Outer ring uses previously unallocated space within the existing reserved world stride.
+- Add modeless Cell planner under World Builder → Location settings → Worldspace. Browse custom worlds, choose density/elevation/saved navigation/water display, drag-select cells, inspect and search placed references, select all ordinary references in a region, and focus in 3D. Selection is not a data edit.
+- Fix expansion of sparse terrain paint and reversible road patch indices when the vertex-grid width changes; include paint and roads in undo/redo and reset the camera extent on terrain-size undo/redo.
+- Batch listbox insertion for large placed-object lists. LOD untouched.
+- Targeted Xvfb regression: 42 tests passed, including a 64 × 64 world export with 32,768 references and integrated planner navigation. This does not certify Windows binaries or NVForever runtime performance.
+- Remaining: fixed world slots and reference ceilings, square-only terrain, no cell streaming/storage migration, no dynamic FormID allocator. The planner is a read-only spatial overview and selection tool rather than an isolated rendering mode.
+
+# 0.9.6-preview.85 — Expanded world-building capacity
+
+- Expand new and existing square exteriors from 16 to 32 cells per side, 256 to 1,024 cells. Add an undoable **Expand terrain (keep edits)** action to World Builder location settings.
+- Increase outdoor references from 4,096 to 32,768, interiors per exterior group from 32 to 48, and references per interior from 1,024 to 2,048. Allow 18 reserved world slots rather than 16.
+- Centralize canonical cell, NAVM and reference ID calculation. Preserve legacy FormIDs and saved project schema; reserve separate render-only generated-door identities. Update actor placement, schedules, script references through the shared door mapping, prefab placement, copying, scatter, arrival creation and multi-world export.
+- Preserve original terrain, assets, routes and authored navigation on growth; extend border heights north/east. Tracked exterior navigation may need regeneration after expansion.
+- Optimize multi-world group merging. LOD generation is out of scope; no LOD changes.
+- Six new capacity regressions pass, including a synthetic 32 × 32 world with all 32,768 outdoor references. The broader 106-test run had 101 passes and five arrival-destination fixture failures reproduced on preview.84. No NVForever engine or Windows EXE certification.
+
+# 0.9.6-preview.84 — Windows-safe voice model download
+
+- Download Qwen weights into an ordinary local directory; no cache symlinks or offline-first fallback.
+- Revalidate and reuse a partially installed runtime when only model setup failed.
+
+# 0.9.6-preview.83 — Automatic hardware-compatible voice setup
+
+- Single Install voice support action. Query the NVIDIA driver API without nvidia-smi, choose a compatible pinned PyTorch 2.9.1 wheel automatically, and verify actual CUDA execution before activation. No manual CUDA version choices.
+- If the driver or GPU is unsupported or unavailable, explain why and offer explicitly confirmed CPU-only setup. A failed GPU installation does not silently fall back to CPU. AMD/Intel GPU acceleration is not included.
+- Correct the texture installer’s automatic backend detection separately so its existing wheel mapping cannot mistake a voice CUDA channel for CPU.
+- Tested simulated driver/device combinations, installer transactions and voice catalogue/batch regressions. Actual Windows installation and GPU inference remain unverified.
+
+# 0.9.6-preview.82 — Remove unreliable NVIDIA installer gate
+
+- NVIDIA setup installs the explicitly selected CUDA wheel without querying `nvidia-smi`. Default CUDA 13.0; optional CUDA 12.8 and 11.8 for compatible older drivers and GPUs. No automatic CPU fallback.
+- Retain exact wheel constraints, clean isolated setup, model cache and real CUDA kernel verification. If the real GPU test fails, report the error and do not activate the installation.
+- Windows GPU inference has not been tested in this environment.
+
+# 0.9.6-preview.81 — Clean independent voice installation
+
+- Use a new FTT-managed voice environment, ignoring old interpreter/model selections. Explicit setup removes previous managed dependency folders only. Model cache, registered voices and project audio remain intact.
+- Install Torch and torchaudio from the official selected CUDA wheel channel, lock exact wheel versions during Qwen dependency installation, and validate the final CUDA build and real kernel. No implicit CPU fallback. Mark ready only after model download and validation.
+- Remove all cross-application configuration, detection, reuse and UI references. Single NVIDIA setup action; optional explicit CPU install remains available.
+
+# 0.9.6-preview.79 — Voice generation recovery
+
+- Show actual inference device, current line, completed count and elapsed time. Bound speech generation token budgets. A stalled worker times out after five minutes without generation progress (ten minutes during startup), restarts once in single-line mode and resumes verified recordings.
+- Checkpoint generated PCM WAV files atomically per exact NPC batch, voice reference and model in the local VoiceAI/pending-batches folder. Cancel or failure preserves completed files; run the same batch again to resume. Commit only after all files validate, keeping undo/export behavior. Clean checkpoint after successful commit. Preview jobs stay temporary.
+- Actual Windows GPU inference and NVForever playback not verified here.
+
+# 0.9.6-preview.78 — Restore the complete inherited voice library
+
+- Discover the selected voice type’s original recordings using the real BSA/loose file paths and INFO/response identities, independent of filename-prefix differences and current NPC faction or quest eligibility. Recover missing INFO quest links from their parent topic. Retain authored companion/service/quest lines alongside all recorded inherited lines; include unindexed/non-verbal archive entries for listening.
+- Use the actual original archive stem for generated private voice paths. No original game audio is copied into published mods. Unsupported non-verbal and other-plugin recordings may still be silent with a private voice type.
+- Restore manual line recording where the legacy exporter supports it, prioritize the original sound browser, and put cloning controls below the list. Add voice archive status, an archive-folder locator, and a clear incomplete-coverage warning instead of calling project-only generation the full NPC library.
+- Regression fixture: five authored companion lines, twelve inherited greeting/combat responses with mismatched filename prefixes and incompatible faction/actor conditions, a real synthetic voice BSA, one unmatched grunt and generated WAV/LIP export. Actual FalloutNV/NVForever archives and runtime playback remain unverified.
+
+# 0.9.6-preview.77 — Entire NPC voice generation
+
+- Replace the single-response INFO editing restriction with a full actor voice pack: include matching base-game voice files, explicitly scoped responses, multi-response/scripted dialogue and authored project lines. Register one sample and approve one generation job, without selecting individual lines.
+- Publish a private VTYP and per-response WAV/LIP paths using the original INFO identities; adapt base-game dialogue voice conditions using compatibility form lists rather than duplicating scripts. Support independent existing FalloutNV NPCs and newly created NPCs; preserve legacy manual voice packs until regeneration.
+- Display the complete batch count and progress; allow restoring the original-game voice pack and individual retakes after a full pack exists. Add one-click UI and export regression tests. DLC/third-party dialogue, sound-form overrides and non-verbal audio conversion are not covered. NVForever runtime playback and dialogue condition compatibility remain unverified.
+
+# 0.9.6-preview.76 — Self-contained optional AI setup
+
+- Provision compatible private CPython 3.12 from a pinned, checksum-verified portable distribution when needed by the compiled EXE. No system Python or administrator installation required.
+- Install Qwen3-TTS and its Base model in one action, automatically selecting a supported CUDA or CPU backend. Retain external environment reuse and keep project voices independent of optional packages.
+- Use the same private Python bootstrap for creative texture generation; retain standalone Real-ESRGAN and add progress, repair and managed uninstall controls. Prevent removal during active AI jobs.
+- Add targeted runtime-provisioning and uninstall tests. See OPTIONAL_AI_SETUP.md. Clean Windows EXE installation and real inference remain unverified.
+
+# 0.9.6-preview.75 — Single-sample voice cloning
+
+- Add reusable local Qwen3-TTS cloned voices to Sound Studio. Register a WAV and optional transcript, assign a voice to a character, preview it and replace selected or all eligible spoken lines.
+- Install optional local Qwen voice support. Batch generation is cancellable and commits once through the existing game WAV and lip-sync pipeline.
+- Preserve read-only and non-verbal original lines. See VOICE_CLONING.md.
+
+# 0.9.6-preview.74 — Always-visible material and brush preview
+
+- Add a draggable floating Active material panel over the 3D painting viewport. It remains visible across tool tabs, sidebar hiding, fullscreen, camera redraws and surface switching.
+- Show the actual selected material stamp, including saved, sampled, cloned and reflection brushes. Preview enabled channels individually using the same UV scale and rotation as the active brush; show the brush pattern and live radius, opacity, hardness, mirror, blend and layer opacity settings.
+- Drag the header to move the panel; double-click it to return to the upper-right corner. Click the channel button to cycle enabled maps. No material baking, project format or game export changes.
+
+# 0.9.6-preview.73 — 3D projected material fills
+
+- Add model-space triplanar material fills baked into existing UVs, with selectable scale and rotation, reusable layer masks, and the existing NVForever DDS export.
+- Preserve normal maps, protect overlapping UV texels, honor face/island/polygon selection, and extend projected values into unused UV gutters.
+- Current projection targets are limited to 4096 pixels; normal projection and live projected strokes are not implemented. See TRIPLANAR_PROJECTION.md.
+
+# 0.9.6-preview.72 — Material sampling, cloning and gradients
+
+- Add a material eyedropper that samples the visible texture channels, including active and upper layers. Add aligned UV cloning with a frozen PBR stamp and source reselection.
+- Add a two-point linear gradient fill with full-resolution polygon/face/island restriction and mask undo/redo. Integrate all three into the Material tab and active tool indicator.
+- Existing editable stamp/layer schema and native DDS export unchanged. Clone stamps use existing compressed DDS and can increase project storage; gradients are rasterized, not editable vector objects. See MATERIAL_TRANSFER_TOOLS.md.
+
+# 0.9.6-preview.71 — Advanced material work areas
+
+- Add, subtract and intersect saved polygon areas with snapshot-based, reusable selection recipes. Preserve primary draggable handles and show combined protection in UV and 3D views.
+- Expand, contract and feather inward using original texture pixel distances. Clip mirrored strokes and fills at full resolution; retain existing face/island restrictions and layer order.
+- Save and recall compound areas and edge settings. Existing polygon records remain readable. No engine or DDS format changes; new metadata requires preview.71 or later.
+- 32 targeted regression tests passed. See ADVANCED_WORK_AREAS.md. Windows and live game verification outstanding.
+
+# 0.9.6-preview.70 — Docked material layer workspace
+
+- Replace the separate material layers dialog with a persistent top-to-bottom layer stack and resizable properties dock. Keep the 3D/UV viewports and Apply footer available; separate reflection tools from mesh diagnostics.
+- Edit any visible unlocked layer mask in place. Live previews composite the upper layers over the active mask, and Apply retains the original ordering. Add hide/show, lock, duplicate, rename, opacity, blend, and new paint/fill actions.
+- Save and recall named polygon work areas per texture; retain them in editable project layer records. Older records remain readable. New optional layer metadata requires preview.70 or later for editing.
+- 29 targeted automated tests passed, including smaller workspace layout, layer editing, native material export, and camera/mask regressions. Windows and live game verification outstanding. See MATERIAL_LAYER_WORKSPACE.md.
+
+# 0.9.6-preview.69 — Rebuild painted texture edges for native export
+
+- Apply material paint now pads empty UV gutters of the loaded mesh by four pixels before baking all edited layers into DDS maps. Occupied texel masks and existing painted coverage are unchanged; disable Protect painted edges on Apply for intentionally shared texture gutters.
+- Material tab: Repair saved painted edges & apply rebuilds previously saved editable layers from original inputs without repainting. The operation is project-undoable and does not rewrite NIFs. Rebuild/install the project after applying; simply republishing preview.68 textures does not repair them.
+- Fix current-material native comparison rejecting a clean restored layer stack because it had committed roles. Scalar-only edits retain original DDS bytes.
+- This targets an identified coverage/export gap; actual native reflection artifacts remain unconfirmed. Shared textures may be used by other meshes, so padding is not a global atlas safety guarantee.
+
+# 0.9.6-preview.68 — Native mesh and UV diagnostics
+
+- Preserve original static vertex normals and NIF tangent/bitangent streams in the PBR preview; respect NVForever tangent handedness and DirectX normal convention. Reconstruct BC5 normal Z; retain existing explicit material scalars, with 12x gain for new materials.
+- Add UV checker, overlap inspection, normal/tangent views, uniform chrome, normal-map and tangent comparison controls, and explicit undoable material coverage padding.
+- Compare the actual game in an isolated diagnostic profile with checker, chrome or current material and stored/generated tangents. No original mesh rewrites. See MESH_UV_DIAGNOSTICS.md.
+- 57 targeted automated tests passed; live game verification outstanding.
+
+# 0.9.6-preview.67 — Active material painting tool indicator
+
+- Persistent active-tool label above the mesh viewport, including when tools are hidden.
+- Highlight the active face, island or polygon editing button using the existing accent style. Synchronize all mode changes with the actual tool variable, including rejected switches during unfinished polygons.
+- No change to material painting, masks or camera behavior.
+
+# 0.9.6-preview.66 — Persistent material face/island selection highlights
+
+- Camera ownership projection is now collected on the UI thread when the background calculation completes, with a redraw notification for material selections.
+- Reproject visible face/island highlights after orbit, pan, zoom, resize and camera preset changes; no new click required. Debounced updates avoid expensive projection per mouse event; stale projections are discarded.
+- Preserve the selected face IDs and UV coverage. Cache the overlay image for the current camera/selection, and cancel pending projection callbacks on invalidation or close.
+- Added camera interaction regression coverage for both selection tools, including holding and releasing the right button.
+
+# 0.9.6-preview.65 — Material painting workspace and preview point light
+
+- Material painting opens maximized with a scrollable right-side tool notebook (Brush, Material, Reflect, Mask), two resizable work views and an always-visible Apply/Close footer. F11 toggles fullscreen; F10 hides/restores tools. Scrollbars belong only to the inspector; no mouse focus auto-scroll.
+- Added an enabled-by-default, model-relative point light with XYZ positioning, power and viewport marker. GPU preview uses distance attenuation and GGX specular highlights; the light position remains fixed relative to the model during orbit. It affects preview only, not exported materials or game lighting. Environment presets are secondary.
+- Preserve fullscreen, tool visibility, selected tool tab and preview lighting on surface switches. Existing painting, layers and polygon selection logic retained.
+- Regression coverage includes a 1000x650 viewport layout, footer visibility, sidebar and fullscreen toggles and moving the actual GPU preview light. Windows runtime verification pending.
+
+# 0.9.6-preview.64 — Reflection Studio and authored texture-pack materials
+
+- Material Painting now includes a dedicated Reflection Studio panel, built-in material reflection brushes and independent polish/dull/metallic controls. The active polygon, UV islands, brush coverage and editable layer workflow apply to these presets.
+- Added live texture-wide NVForever scalar controls, selectable approximate studio/Mojave/interior/neutral/sunset/night environments, before-active-pass comparison and diagnostic channel views. Scalar-only edits retain the baked map bytes and layer history.
+- Selected texture packs supply authored ORM, normal, height and TOML material members as paint sources; project replacements take priority. PBR-only pack diffuse candidates are discoverable in Globals. The source packs remain read-only. Assets use the mesh's normal map for preview when there is no authored replacement.
+- Added direct access to the published native PBR diagnostic window and Build & inspect. Preview environments remain approximations, not an NVForever runtime renderer.
+- See REFLECTION_STUDIO.md for workflow, verified format, pack ordering, attribution and limitations. No third-party dataset files are included.
+
+# 0.9.6-preview.63 — Camera-safe material work areas
+
+- Refresh the UV background independently from the polygon and cursor annotations. Preserve polygon coordinates and material clipping through orbit, pan, zoom and preset views.
+- Show an active polygon indicator in the 3D viewport during navigation; after the camera settles, display the protected area projected onto the visible paintable surface. Reject stale camera overlays and keep projection work off the UI thread.
+- Prevent automatic texture switches while a polygon exists, even when temporarily disabled or unfinished. Explicit texture selection still works.
+- 26 targeted regression tests passed, including actual Tk camera input and depth-aware mask projection. Windows/GPU verification pending; the original reported disappearance did not reproduce in the software-rendered fixture.
+
+# 0.9.6-preview.62 — Polygon work areas for material painting
+
+- Material Brush: draw editable UV polygon boundaries, drag vertices, insert or delete points, paint inside or protect inside, temporarily disable or clear.
+- Clip paint, erase, mirror, fill and weathering coverage at the actual texture resolution, including full-resolution worker replay. Combine with existing UV island/face selections and brush patterns.
+- Display protected areas dimmed; work areas remain active across material passes on the same texture. They are temporary editor selections, not stored in project data. Select another surface explicitly while a polygon is active.
+- The ordinary color painter and project format are unchanged. Existing material layers remain editable. Live Windows and GPU rendering verification pending.
+
+# 0.9.6-preview.61 — Texture pack sources and project overrides
+
+- Install loose DDS packs from a ZIP or extracted folder into a reusable local library. Select and order packs in Globals → Texture Packs. Browse, preview, paint, import replacements and reset to the selected source.
+- Native publishing installs packs in separate mod folders, transactionally alongside the project; only modified project resources are exported. Preserve unrelated normal mods; selected pack dependencies participate in isolated playtests.
+- Write NVForever’s actual `mod-order.txt` plus the legacy mirror; pass explicit low-to-high `--mod-layer` arguments on direct launches. Keep the project above selected packs.
+- Preserve pack references through project saving, undo and exterior switching. Distribution notes list texture dependencies.
+- Scope: loose DDS and PBR TOML import; no automatic FOMOD, 7z/RAR, plugins or model installation. Direct global editing is for ordinary DDS textures. Live NVForever/Windows verification pending.
+
+# 0.9.6-preview.60 — Non-scrolling playtest actions
+
+- Remove the scrolling canvas from the entire playtest/installation dialog; size to actual widget metrics and enforce a minimum.
+- Replace automatic FocusIn scrolling in shared inspectors with explicit keyboard Tab traversal only. Wheel and scrollbar input remain supported.
+- Surface blocked build status directly in the playtest dialog. Keep preview.59 startup behavior unchanged.
+
+# 0.9.6-preview.59 — Tagged skills, traits and stable playtest controls
+
+- Preserve the verified early intro guard; add native tag-skill and trait menus in separate gameplay passes.
+- Upgrade exact preview.58 and older startup templates, preserving custom location, caps and SPECIAL budget.
+- Prevent pointer-triggered focus scrolling and reserve fixed playtest status space.
+
+# 0.9.6-preview.58 — Native SPECIAL review and early startup guard
+
+The full-intro skip now uses SetSPECIALPoints (native opcode 0x1218) to open the character attributes review page rather than the Vigor Tester, with travel before selection. The exact initial StopQuest guard also runs in the selected startup quest’s MenuMode event before gameplay; it shares the same persistent latch with the GameMode fallback. Exact preview.56/57 and older templates migrate, preserving settings; manually edited bodies are not rewritten. Save startup diagnostics collects recent normal and isolated launch/engine logs and matching script traces into a user-selected ZIP. The exact cause of the observed late wake-up remains unconfirmed until runtime evidence is examined.
+
+# 0.9.6-preview.57 — Normal startup parity and evidence
+
+Normal play can now start the same configured engine used for direct isolated playtests without rebuilding or changing the regular mod list. Both normal launch paths record startup configuration, plugin identity, enabled mods and native script trace for installed alternate starts. Direct normal launch refuses known inconsistent startup settings or disabled/missing/changed project plugins. Launcher launches report problems without blocking access to its settings. No change to the preview.56 quest graph; the reported regular-profile-only wake-up recurrence needs runtime evidence.
+
+# 0.9.6-preview.56 — Stop competing vanilla intro quests
+
+The custom startup template now stops VCG00 and VCG01 before SPECIAL selection and again before releasing controls, without marking them complete or overriding the original records. Existing exact three-phase and older guarded templates migrate; customized graphs remain untouched. Isolated custom-start runs enable the engine script trace and log its path. This targets the delayed get-up/visual-effects sequence; runtime verification remains necessary.
+
+# 0.9.6-preview.55 — Alternate start control handoff
+
+Custom startup now separates SPECIAL selection, grant/travel, and control restoration into three GameMode passes. The final command uses the native no-argument EnablePlayerControls call. Both previous unmodified startup template shapes migrate without changing caps, target or SPECIAL budget; old completed saves do not replay rewards. The template gallery previews the phased graph. This targets the reported movement lock, but live NVForever validation is still required.
+
+# 0.9.6-preview.54 — Project-owned alternate start and SPECIAL allocation
+
+Removed New game startup from the playtest dialog. A saved custom New Game template selects the starting quest automatically during isolated publishing and normal installation. Profile settings and ownership are committed with the published plugin; disabling or excluding the script restores prior keys, and conflicting startup projects are rejected. Opening the last test build uses its published startup identity. The custom start graph includes an editable Let player choose SPECIAL action, default 40 total points, using NVForever’s implemented Vigor Tester command (0x1245). The exact legacy template shape is repaired on project open/build while preserving custom caps and destination; manually edited scripts are not rewritten. Portable distribution notes document the profile keys because external mod managers do not apply them automatically. Existing saves and full vanilla initialization remain outside this repair. See ALTERNATE_START.md.
+
+# 0.9.6-preview.53 — Player-facing quest flow
+
+Quest Studio shows an interactive player-journey diagram for selected project quests. Template Gallery previews all 18 templates, including both branching routes. The multi-step wizard can preview the stored task order; the review page and branching review display diagrams. Quest flow shows matching Pip-Boy objectives first, with internal stage IDs retained, readable conversation triggers, quick navigation, path checks and a scrollable inspector. Editing a step no longer silently loses changes when selecting another step or saving; invalid edits block navigation, and Cancel discards the draft. Conversation availability is selected by readable quest-step names instead of typing stage numbers. The raw stage and objective lists clarify their roles. No changes to quest compilation, export, project format, or dependencies. Diagrams show detected or planned connections, not a runtime simulation; unknown script origins remain unknown. Existing automatic triggers remain editable in their existing editors. See QUEST_STAGE_GRAPH.md.
+
+# 0.9.6-preview.52 — Visual arrival placement
+
+All Gameplay Studio MoveTo templates and action nodes now select a location and an exact 3D arrival point, using the shared Mojave map and placement viewport. Confirming creates an undoable private persistent heading marker, including supported original cells, without modifying master files. Original reference lists remain an advanced option. NPC map selection explicitly continues in 3D. Private arrival markers are excluded from automatic navigation obstacles; transfer of scripts using original-cell private markers is blocked with an explanation. Discarding a graph does not remove an already confirmed marker; undo the marker edit if unused. The runtime arrival and collision behavior are not certified.
+
+# 0.9.6-preview.51 — Contextual picker usability
+
+Gameplay templates and visual nodes now share purpose-specific selection instructions, useful empty states, search labels, compatible source choices, and selection confirmation. Travel templates explicitly ask for a destination; actor templates ask for a character. Internal reference IDs are hidden in normal selection views. Shared item and model selectors explain empty results and require a selection. Event dialogs explain missing interiors and quests. No changes to scripting, reference compatibility rules or project format.
+
+# 0.9.6-preview.50 — One-time alternate starts
+
+Gameplay Studio includes a guarded **Skip optional tutorial / alternate start** template that waits for the original VCG01 quest to report completion before granting editable starting caps and moving to a chosen reference. The native compiler supports the original quest completion query read-only, validates its official identity on export, and does not write original quest overrides. The managed event persists its latch before acting. Also includes an experimental **Skip introduction — custom new game** template with automatic startup OFF, an explicit native enable-controls action, caps and travel. Select it as the isolated profile's startup quest through Playtest → New game startup after building. The explicit profile action verifies the current published quest and changes only the isolated INI's General startup keys; restoring the vanilla opening removes those keys. Neither route certifies vanilla character initialization, tutorial cleanup, or in-game persistence. Full introduction bypass is experimental: verify controls, Pip-Boy, stats, main quest and DLC initialization on a disposable new game. No automatic regular-profile changes, mandatory dependencies or new project file format. See ALTERNATE_START.md.
+
+# 0.9.6-preview.49 — Simplified NVForever launcher workflow
+
+Normal installation and isolated testing now have distinct sections. Open normal launcher starts the configured launcher with the regular NVForever home without saving, rebuilding, installing or activating a project. The isolated section explains its project-path-specific home, independent in-game mod list and saves; Profile details shows the two resolved locations. Setup fields are removed from the dialog; published PBR inspection and validation remain under Help → Published PBR diagnostics. Automatic publish-time checks remain unchanged. Status and Close controls remain visible when the action area scrolls. No project format changes. Native NVForever/Windows operation remains unverified.
+
 # 0.9.6-preview.48 — Windows reserved-name build gate fix
 
 Validate generated plugin names before creating staging files, including the portable archive and full-mod file builder. Windows previously rejected the reserved device name CON.esm before the portable-release regression could receive its expected validation error. Mandatory source and packaged tests remain enabled; new regression checks reject reserved names before staging or plugin export and preserve existing archives. No project format changes.

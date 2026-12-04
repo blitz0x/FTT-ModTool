@@ -13,12 +13,12 @@ class CollisionTiles:
         self.world=world;self.clearance=clearance;self.tiles=defaultdict(set);self.missing=set();self.loaded=0;self.models={}
         targets=set(targets) if targets is not None else None
         limit=world.size*N; heights={}
-        def indices(a,b):return range(max(0,math.floor((a-clearance)/STEP)),min(limit-1,math.floor((b+clearance)/STEP))+1)
+        def indices(a,b,limit=limit):return range(max(0,math.floor((a-clearance)/STEP)),min(limit-1,math.floor((b+clearance)/STEP))+1)
         def allowed(i,j):return targets is None or (i//N,j//N) in targets
         def mark(i,j):self.tiles[i//N,j//N].add((j%N)*N+i%N)
         for o in objects:
             if cancel():raise InterruptedError("Generation canceled")
-            if ignore(o):continue
+            if o.get('arrival_marker') or ignore(o):continue
             base=o['base']
             if base not in self.models:
                 try:self.models[base]=load(base)
@@ -27,7 +27,7 @@ class CollisionTiles:
             if not mesh or not mesh.faces:
                 self.missing.add(base);r=max(128,clearance)*max(1,o.get('scale',1));x,y=o['x'],o['y']
                 for i in indices(x-r,x+r):
-                    for j in indices(y-r,y+r):
+                    for j in indices(y-r,y+r,world.height_cells*N):
                         if allowed(i,j) and math.hypot(max(i*STEP-x,0,x-(i+1)*STEP),max(j*STEP-y,0,y-(j+1)*STEP))<=r:mark(i,j)
                 continue
             self.loaded+=1
@@ -36,7 +36,7 @@ class CollisionTiles:
                 if index%1024==0 and cancel():raise InterruptedError("Generation canceled")
                 p=tuple(verts[k] for k in face);(x0,x1),(y0,y1),(z0,z1)=tuple((min(a),max(a)) for a in zip(*p))
                 for i in indices(x0,x1):
-                    for j in indices(y0,y1):
+                    for j in indices(y0,y1,world.height_cells*N):
                         if not allowed(i,j) or (j%N)*N+i%N in self.tiles.get((i//N,j//N),()):continue
                         x,y=i*STEP,j*STEP
                         # 3x3 height sampling matches the existing terrain grid.

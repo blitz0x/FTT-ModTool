@@ -1,0 +1,11 @@
+test_all_previous_terrain_ids_unchanged (test_cell_planner.CellPlannerTests.test_all_previous_terrain_ids_unchanged) ... ok
+test_expansion_remaps_paint_and_road_history (test_cell_planner.CellPlannerTests.test_expansion_remaps_paint_and_road_history) ... ok
+test_region_indices_and_focus (test_cell_planner.CellPlannerTests.test_region_indices_and_focus) ... ok
+test_undo_roundtrip_preserves_stride (test_cell_planner.CellPlannerTests.test_undo_roundtrip_preserves_stride) ... ok
+test_all_capacity_ids_are_unique_and_reserved (test_world_capacity.WorldCapacity.test_all_capacity_ids_are_unique_and_reserved) ... ok
+test_expand_and_export_preserves_world_and_handles_new_cells (test_world_capacity.WorldCapacity.test_expand_and_export_preserves_world_and_handles_new_cells) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.200s
+
+OK

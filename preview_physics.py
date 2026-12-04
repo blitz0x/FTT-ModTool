@@ -1,6 +1,7 @@
 """Editor-only walk simulation using visible triangles, never Havok collision.
 All coordinates are game units. Rendering and camera visibility are irrelevant.
 """
+from interiors import location_extent
 import math
 from dataclasses import dataclass
 from collections import defaultdict
@@ -166,10 +167,10 @@ class CollisionCache:
         epoch=(id(w),location,app.mesh_epoch)
         if epoch!=self.epoch:self.clear();self.epoch=epoch
         active={};self.missing=0;models={};terrain=None;limits=None
-        if location==EXTERIOR:terrain=w.height;limits=(0,w.size*4096,0,w.size*4096)
+        if location==EXTERIOR:terrain=w.height;limits=(0,w.size*4096,0,w.height_cells*4096)
         elif preview.original_terrain:
             mesh,o=preview.original_terrain;key=('land',id(mesh));active[key]=self.cache.get(key) or Geometry(mesh,world_vertices(mesh,o,o['offset']));limits=(o['x'],o['x']+4096,o['y'],o['y']+4096)
-        elif preview.original_location is None and getattr(preview,'original_cell_id',None) is None:limits=(0,8192,0,8192)
+        elif preview.original_location is None and getattr(preview,'original_cell_id',None) is None:limits=(0,location_extent(w,location),0,location_extent(w,location))
         items=preview.objects()+[p.obj for p in (preview.portal_candidates() if hasattr(preview,"portal_candidates") else portals(w,location,app.game_master)) if p.generated]
         for o in sorted(items,key=lambda o:(o['x']-cam.x)**2+(o['y']-cam.y)**2):
             # Prefer nearby missing models; loaded large meshes can extend beyond their origins.

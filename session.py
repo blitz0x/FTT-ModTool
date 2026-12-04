@@ -41,10 +41,10 @@ def load_session(path):
     return read_session(path)[0]
 
 
-def read_session(path):
+def read_session(path,*,paged_terrain=False):
     """Return parsed recovery without retaining a second serialized copy."""
     from project_store import is_container,read
-    if is_container(path):data=read(path,'session');text=None
+    if is_container(path):data=read(path,'session',paged_terrain=paged_terrain);text=None
     else:
         data=json.loads(Path(path).read_text(encoding='utf-8'));text=None
     if not isinstance(data,dict) or data.get('version')!=1: raise ValueError('Unsupported recovery session')

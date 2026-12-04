@@ -1,4 +1,5 @@
 """Visual placement of project NPC references, independent of scenery tools."""
+from interiors import location_extent
 import math
 from copy import copy,deepcopy
 import tkinter as tk
@@ -20,8 +21,8 @@ def placement_record(world,location,xyz,angle=0,master=None):
     else:
         w=worlds(world).get(slot)
         if w is None or (cell==-1 and w.draft_anchor) or (cell!=-1 and not any(c['slot']==cell for c in w.interiors)):raise ValueError('Select a saved project location first.')
-        extent=w.size*4096 if cell==-1 else 8192
-        if not (0<=x<extent and 0<=y<extent):raise ValueError('Position is outside the editable location.')
+        extent=w.size*4096 if cell==-1 else location_extent(w,cell)
+        if not (0<=x<extent and 0<=y<(w.extent[1] if cell==-1 else extent)):raise ValueError('Position is outside the editable location.')
     return p
 
 
@@ -265,7 +266,7 @@ class NPCPlacement:
         a=self.app;self.refresh();loc=(a.world.world_slot,editor.cell_slot if editor else -1)
         if editor:project=editor.camera.project
         elif a.mapbox:
-            ox,oy,side=a.mapbox;lim=a.world.size*4096;project=lambda x,y,z:(ox+x/lim*side,oy+side-y/lim*side)
+            ox,oy,side=a.mapbox;lim=a.world.size*4096;project=lambda x,y,z:(ox+x/lim*side,oy+side-y/a.world.extent[1]*side)
         else:project=a.view.camera.project
         # Only use a model hitbox when the renderer actually presented that mesh.
         if (editor and not getattr(editor,'npc_models_rendered',False)) or (not editor and (a.mapbox or a.view.gpu_scene is None)):

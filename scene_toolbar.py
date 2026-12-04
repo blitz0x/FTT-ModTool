@@ -96,7 +96,8 @@ class FlowBar(ttk.Frame):
         if int(self.cget('height'))!=height:self.configure(height=height)
 
 
-TERRAIN_TOOLS=('Raise','Lower','Flatten','Smooth','Paint','Erase','Road')
+from terrain_sculpt import BRUSH_TOOLS, ADVANCED_TOOLS
+TERRAIN_TOOLS=BRUSH_TOOLS+('Road',)
 
 
 class ToolDrawer:
@@ -121,7 +122,7 @@ class ToolDrawer:
     def toggle(self):return self.set_open(not self.opened)
 
 
-def build_world_toolbar(parent,app,variable,command,descriptions,disabled=()):
+def build_world_toolbar(parent,app,variable,command,descriptions,disabled=(),*,on_terrain_close=None):
     bar=ttk.Frame(parent);flow=FlowBar(bar);flow.pack(fill='x')
     names=('Select','Move','Rotate','Scale','Place')
     buttons=add_tool_groups(flow,app,variable,command,tuple((name,descriptions.get(name,name+' tool')) for name in names),disabled)
@@ -135,11 +136,23 @@ def build_world_toolbar(parent,app,variable,command,descriptions,disabled=()):
             if getattr(app,'stroke',False) or getattr(app,'road_drag_index',None) is not None:return False
             variable.set('Select')
             if hasattr(app,'clear_brush'):app.clear_brush()
+        if on_terrain_close:on_terrain_close()
         return True
     drawer=flow.terrain_drawer=ToolDrawer(flow,app,'Terrain','Show terrain sculpting, painting and roads.',close)
     for name in TERRAIN_TOOLS:
+        if name in ADVANCED_TOOLS:continue
         buttons[name]=tool_button(drawer.group(),app,variable,command,name,descriptions.get(name,name+' tool'),name in disabled)
+    advanced=tuple(name for name in ADVANCED_TOOLS if name not in disabled)
+    if advanced:
+        group=drawer.group();choice=tk.StringVar(group,value='Advanced…')
+        combo=ttk.Combobox(group,textvariable=choice,values=advanced,state='readonly',width=11)
+        combo.pack(side='left',padx=2);flow.advanced_sculpt=combo
+        def select_advanced(_event):
+            if choice.get() in advanced:variable.set(choice.get());command()
+        combo.bind('<<ComboboxSelected>>',select_advanced)
+        app.tooltips.attach(combo,'Choose an advanced sculpting brush: erosion, noise, ramp or terrace.')
     def changed(*_):
+        if advanced:choice.set(variable.get() if variable.get() in advanced else 'Advanced…')
         if variable.get() in TERRAIN_TOOLS and variable.get() not in disabled:drawer.set_open(True)
     trace=variable.trace_add('write',changed)
     def cleanup(event):

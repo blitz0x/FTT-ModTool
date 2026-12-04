@@ -143,7 +143,7 @@ def copy_items(source,dest,selection,master=None):
             for f in ('texture','base'):official(road[f],name)
             for _,before,after in road['paint_patch']:
                 for tex in set(before)|set(after):official(int(tex),name)
-        result=add(result,name,'FTT_Copy_'+uuid4().hex[:20],v.size,v.seed,v.relief,v.texture);newslot=result.world_slot
+        result=add(result,name,'FTT_Copy_'+uuid4().hex[:20],v.size,v.seed,v.relief,v.texture,**({'size_y':v.size_y} if v.size_y is not None else {}));newslot=result.world_slot
         # Keep destination namespace and shared definitions, never source globals.
         for field in ('heights','objects','paint','roads','water','arrival','environment'):
             setattr(result,field,data[field])
@@ -283,6 +283,9 @@ def copy_items(source,dest,selection,master=None):
             elif t[0]=='original':official(t[1],name)
         if 'event_script_id' in d:d['event_script_id']=allocate(s)
         for row in d.get('inherited_voice',{}).values():row['id']=allocate(s)
+        if d.get('private_voice'):
+            import uuid
+            d['private_voice']['id']=allocate(s);d['private_voice']['token']=uuid.uuid4().hex
         if d.get('merchant'):
             for field in ('container','quest','topic'):d['merchant'][field]=allocate(s)
         if d.get('companion'):

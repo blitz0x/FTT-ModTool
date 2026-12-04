@@ -25,12 +25,12 @@ class Function:
 
 def builtin():
     descriptions={
-        'StartQuest':'Start a project quest.', 'StopQuest':'Stop a project quest.',
+        'StartQuest':'Start a project quest.', 'StopQuest':'Stop a project quest, or the original VCG00/VCG01 opening quests for a custom New Game.',
         'CompleteAllObjectives':'Complete all objectives of a project quest.',
         'SetStage':'Set a project quest to an existing stage.', 'SetObjectiveDisplayed':'Show or hide an existing objective (0 or 1).',
         'SetObjectiveCompleted':'Mark an objective complete or incomplete (0 or 1).',
         'GetQuestRunning':'Test whether a quest is running.', 'GetStage':'Read the current quest stage.', 'GetStageDone':'Test whether a quest stage has run.',
-        'GetObjectiveCompleted':'Test whether an objective is complete.', 'GetObjectiveDisplayed':'Test whether an objective is displayed.', 'GetQuestCompleted':'Test whether a quest is complete.'}
+        'GetObjectiveCompleted':'Test whether an objective is complete.', 'GetObjectiveDisplayed':'Test whether an objective is displayed.', 'GetQuestCompleted':'Test whether a project quest is complete. VCG01 is also supported as a read-only original character-creation trigger.'}
     rows=[]
     for name,(op,n) in {**FUNCTIONS,**QUERIES}.items():
         args=' QuestEditorID'+(' ObjectiveIndex' if 'Objective' in name and n else ' StageIndex' if n else '')+(' 0|1' if n==2 else '')
@@ -42,10 +42,17 @@ def builtin():
         ('Player.GetInCell','World queries','Player.GetInCell CellEditorID','Test a registered cell in an expression.',0x1043),
         ('Player.IsInCombat','Combat','If Player.IsInCombat == 1\nEndIf','True while enemies fight or actively hunt the player; a polled state, not a callback.',0x1121),
         ('RewardXP','Player','RewardXP 100','Grant experience. Guard against repeat rewards.',0x1177),
+        ('SetSPECIALPoints','Player','SetSPECIALPoints 40','Open the character attributes review page (not the Vigor Tester); distribute the absolute SPECIAL budget.',0x1218),
+        ('SetTagSkills','Player','SetTagSkills 3','Open the native tag skills menu; choose the specified total number of tagged skills (normally three).',0x121A),
+        ('ShowTraitMenu','Player','ShowTraitMenu','Open the native trait selection menu, including Wild Wasteland when available.',0x1268),
+        ('ShowLoveTesterMenuParams','Player','ShowLoveTesterMenuParams 40','Open the Vigor Tester to allocate the total SPECIAL budget (40 for a normal new game).',0x1245),
+        ('EnablePlayerControls','Player','EnablePlayerControls','Enable all seven standard player control flags (no arguments). Intended for explicit startup/recovery actions; does not initialize vanilla quests or grant a Pip-Boy.',0x1060),
         ('Set','Language','Set VariableName to Expression','Assign a declared numeric quest variable.',None),
         ('If','Language','If Expression\n    ; actions\nEndIf','Run actions conditionally; ElseIf and Else are supported.',None),
         ('Return','Language','Return','Exit this script body.',None)]:
-        rows.append(Function(name,cat,sig,desc,'Vanilla',True,opcode=op))
+        verified=name in ('SetTagSkills','ShowTraitMenu')
+        rows.append(Function(name,cat,sig,desc,'Vanilla',True,'implemented' if verified else 'unknown',op,
+            'NVForever crates/fnv-game/src/functions/{mod,misc}.rs; local binary untested' if verified else 'FTT native_script.py / quest_actions.py'))
     for name,sig,desc,op in [
         ('GetSecondsPassed','Let Elapsed := GetSecondsPassed','Read gameplay seconds since the previous script pass; declare a float and enable NVForever source mode.',0x100C),
         ('Ar_List','Let Rewards := Ar_List 10, 20, 30','Create an array from integer values. Declare array_var Rewards.',0x1567),

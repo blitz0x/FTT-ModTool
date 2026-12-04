@@ -95,16 +95,26 @@ class Mesh:
     material_skin_ranges: set = field(default_factory=set) # preview-only identified skin material ranges
     skin_weights: list = field(default_factory=list) # preview-only named vertex influences
     skin_bindings: list = field(default_factory=list) # preview-only source skin bind records
+    # Authored NIF normals in the same coordinate frame as vertices.
+    source_normals: list = field(default_factory=list)
+    source_tangents: list = field(default_factory=list)
+    source_bitangents: list = field(default_factory=list)
     @cached_property
     def bounds(self):return tuple((min(v[i] for v in self.vertices),max(v[i] for v in self.vertices)) for i in range(3))
 
 IDENTITY=(1.,0.,0.,0.,1.,0.,0.,0.,1.)
 def transformed(v,t,m,s):return tuple(t[i]+s*sum(m[i+3*j]*v[j] for j in range(3)) for i in range(3))
-def geom(blob,typ,with_alpha=False):
+def geom(blob,typ,with_alpha=False,frames=None):
     r=Reader(blob);r.skip(4);n=r.get('H');r.skip(2)
     if not r.get('B') or n==0:return ([],[],[],[]) if with_alpha else ([],[],[])
     v=[r.get('3f') for _ in range(n)];flags=r.get('H')
-    if r.get('B'):r.skip(n*12*(3 if flags&4096 else 1))
+    if r.get('B'):
+        if frames is None:r.skip(n*12*(3 if flags&4096 else 1))
+        else:
+            frames["normals"]=[r.get("3f") for _ in range(n)]
+            if flags&4096:
+                frames["tangents"]=[r.get("3f") for _ in range(n)]
+                frames["bitangents"]=[r.get("3f") for _ in range(n)]
     r.skip(16)
     alpha=[]
     if r.get('B'):
@@ -214,7 +224,7 @@ def parse_nif(data,character_preview=False,bind_candidates=True,vertex_morph=Non
     strings=r.count();r.skip(4)
     names=[r.string().decode('cp1252',errors='replace') for _ in range(strings)]
     r.skip(4*r.count());blocks=[r.take(n) for n in sizes];kinds=[types[i] for i in ids]
-    roots=r.refs(); vertices=[];faces=[];uvs=[];parts=[];notes=[];alpha_modes={};blend_ranges={};bind_vertices=[];has_bind=False;vertex_alpha=[];shader_flags={};normal_paths={};weights=[];skin_bindings=[]
+    roots=r.refs(); vertices=[];source_normals=[];source_tangents=[];source_bitangents=[];faces=[];uvs=[];parts=[];notes=[];alpha_modes={};blend_ranges={};bind_vertices=[];has_bind=False;vertex_alpha=[];shader_flags={};normal_paths={};weights=[];skin_bindings=[]
     def diffuse(props,slot=0):
         for idx in props:
             if not 0<=idx<num or kinds[idx] not in ('BSShaderPPLightingProperty','Lighting30ShaderProperty','BSShaderNoLightingProperty'):continue
@@ -296,7 +306,14 @@ def parse_nif(data,character_preview=False,bind_candidates=True,vertex_morph=Non
             if character_preview and (character_gore_name(name) or character_gore_texture(tex)):
                 reason=' / '.join(x for x in (name,tex) if x)
                 notes.append(f'Hidden gore/dismemberment preview shape: {reason}');return
-            v,f,uv,va=geom(blocks[ref],kinds[ref],True);start=len(vertices)
+            frames={};v,f,uv,va=geom(blocks[ref],kinds[ref],True,frames);start=len(vertices)
+            # Keep original normals for static PBR preview. Missing or invalid rows use
+            # computed smooth normals in the renderer; do not change NIF bytes.
+            if not character_preview:
+                for field,dest in (("normals",source_normals),("tangents",source_tangents),("bitangents",source_bitangents)):
+                    for direction in frames.get(field,[(0.,0.,0.)]*len(v)):
+                        for _,mat,sc in chain:direction=transformed(direction,(0.,0.,0.),mat,1. if sc>=0 else -1.)
+                        dest.append(direction if all(math.isfinite(x) for x in direction) else (0.,0.,0.))
             if character_preview and 0<=skin_ref<num and kinds[skin_ref]=='BSDismemberSkinInstance':
                 try:
                     q=Reader(blocks[skin_ref]);q.skip(4);partition_ref=q.get('i')
@@ -343,10 +360,14 @@ def parse_nif(data,character_preview=False,bind_candidates=True,vertex_morph=Non
             for child in children:walk(child,chain,seen|{idx},props if character_preview else ())
     for root in roots:walk(root,[],set())
     if not faces:raise ValueError('No supported visible static triangles in NIF')
-    return Mesh(vertices,faces,uvs,parts,preview_notes=notes,alpha_modes=alpha_modes,blend_ranges=blend_ranges,bind_vertices=bind_vertices if has_bind else [],vertex_alpha=vertex_alpha,shader_flags=shader_flags,normal_paths=normal_paths,skin_weights=weights,skin_bindings=skin_bindings)
+    return Mesh(vertices,faces,uvs,parts,preview_notes=notes,alpha_modes=alpha_modes,blend_ranges=blend_ranges,bind_vertices=bind_vertices if has_bind else [],vertex_alpha=vertex_alpha,shader_flags=shader_flags,normal_paths=normal_paths,skin_weights=weights,skin_bindings=skin_bindings,source_normals=source_normals,source_tangents=source_tangents,source_bitangents=source_bitangents)
 
 class MeshLibrary:
-    def __init__(self,data_dir,variant_assets=None,project_materials=None):self.root=Path(data_dir);self.archives=None;self.errors=[];self.variant_assets=variant_assets or {};self.project_materials=project_materials or {}
+    def __init__(self,data_dir,variant_assets=None,project_materials=None,texture_sources=None,global_textures=None):self.root=Path(data_dir);self.archives=None;self.errors=[];self.variant_assets=variant_assets or {};self.project_materials=project_materials or {};self.texture_sources=texture_sources or {};self.global_textures=global_textures or {}
+    @classmethod
+    def for_project(cls,root,world):
+        from texture_packs import catalog
+        return cls(root,world.variant_assets,world.pbr_materials,catalog(world.texture_packs),world.global_textures)
     def index(self):
         self.archives=[]
         # Prioritize original mesh archives, but accept other archives containing NIFs.
@@ -380,7 +401,15 @@ class MeshLibrary:
             if entry.get('diffuse')==key and 'albedo' in entry:return decoded(entry['albedo'])
             raise ValueError('Missing embedded variant texture: '+key)
         if key.startswith('meshes/ftt_variants/'):raise ValueError('Missing embedded variant model: '+key)
-        for part in key.split('/'):
+        if key in self.global_textures:
+            from ftt.materials.global_textures import decode
+            return decode(self.global_textures[key])
+        if key in self.texture_sources:
+            from mo2_resources import checked_path
+            source=checked_path(self.texture_sources[key],key)
+            if source.stat().st_size>MAX_TEXTURE_BYTES:raise ValueError('Loose texture too large')
+            return source.read_bytes()
+        for part in key.split('/') :
             candidate=p/part
             if not candidate.exists() and p.is_dir():candidate=next((x for x in p.iterdir() if x.name.lower()==part),candidate)
             p=candidate

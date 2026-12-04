@@ -1,6 +1,7 @@
 """Editable starter room shells assembled from real game static meshes.
 Bounds are visual, not collision. No inferred door links or navigation.
 """
+from interiors import extent
 import math
 import re
 from itertools import product
@@ -76,8 +77,8 @@ def plan_shell(cell,master,size,parts,mesh_for):
         if not .1<=k<=4:raise ValueError('This piece is too small or large for the selected room size. Choose another piece or room size.')
         r=_rotated(b,angle);mid=[(a+c)/2 for a,c in r]
         o=dict(slot=len(out),base=base,x=x-k*mid[0],y=y-k*mid[1],offset=h-k*r[2][1 if top else 0],scale=k,angle=float(angle),angle_x=0.,angle_y=0.)
-        if not (0<=o['x']<EXTENT and 0<=o['y']<EXTENT):raise ValueError('The room would extend outside the editable interior. Move its arrival point closer to the center.')
-        if any(not 0<=o[key]+k*t<EXTENT for key,i in (('x',0),('y',1)) for t in r[i]):raise ValueError('The room would extend outside the editable interior. Move its arrival point closer to the center.')
+        if not (0<=o['x']<extent(cell) and 0<=o['y']<extent(cell)):raise ValueError('The room would extend outside the editable interior. Move its arrival point closer to the center.')
+        if any(not 0<=o[key]+k*t<extent(cell) for key,i in (('x',0),('y',1)) for t in r[i]):raise ValueError('The room would extend outside the editable interior. Move its arrival point closer to the center.')
         out.append(o)
     def tiles(base,h,top):
         b=check_piece(mesh_for(base),'Floor tile' if top else 'Ceiling tile',size);dx,dy,dz=[hi-lo for lo,hi in b]

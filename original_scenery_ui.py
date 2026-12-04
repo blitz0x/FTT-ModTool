@@ -264,7 +264,7 @@ class OriginalSceneryScene(LocationAssemblyUI,LocationPrefabUI,EmbeddedOriginalS
         try:
             position(self.app.game_master,self.cell_id,data)
             if o['ref']<0:
-                table=deepcopy(self.area().get('objects',{}));table[str(-o['ref'])]=dict(data,base=o['base']);self.commit('Transform placed object',objects=table)
+                table=deepcopy(self.area().get('objects',{}));table[str(-o['ref'])]=dict(table[str(-o['ref'])],**data,base=o['base']);self.commit('Transform placed object',objects=table)
             else:
                 table=deepcopy(self.area().get('overrides',{}));old=self.originals[o['ref']]
                 if all(abs(old.get(k,0)-data[k])<1e-5 for k in KEYS) and old.get('disabled',False)==data['disabled']:table.pop(str(o['ref']),None)
@@ -277,7 +277,7 @@ class OriginalSceneryScene(LocationAssemblyUI,LocationPrefabUI,EmbeddedOriginalS
         try:
             for o in self.selected_items():
                 data={k:o[k] for k in KEYS};data['disabled']=o.get('disabled',False);position(self.app.game_master,self.cell_id,data)
-                if o['ref']<0:objects[str(-o['ref'])]=dict(data,base=o['base'])
+                if o['ref']<0:objects[str(-o['ref'])]=dict(objects[str(-o['ref'])],**data,base=o['base'])
                 else:
                     old=self.originals[o['ref']];key=str(o['ref'])
                     if all(abs(old.get(k,0)-data[k])<1e-5 for k in KEYS) and old.get('disabled',False)==data['disabled']:overrides.pop(key,None)
@@ -543,7 +543,9 @@ class OriginalSceneryScene(LocationAssemblyUI,LocationPrefabUI,EmbeddedOriginalS
             return
         if not messagebox.askyesno('Remove object','Remove this project object?' if o['ref']<0 else 'Disable this original object in the exported mod?',parent=self):return
         if o['ref']<0:
-            t=deepcopy(self.area().get('objects',{}));t.pop(str(-o['ref']),None);self.commit('Remove placed object',objects=t);self.selected=None;self.sync_from_project()
+            t=deepcopy(self.area().get('objects',{}));t.pop(str(-o['ref']),None)
+            try:self.commit('Remove placed object',objects=t);self.selected=None;self.sync_from_project()
+            except ValueError as exc:self.note.set(str(exc))
         else:self.update_target({'disabled':True})
     def restore(self):
         o=self.target()

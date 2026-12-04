@@ -1,0 +1,23 @@
+test_assignment_and_replace_all_ignores_search_filter (test_voice_clone.CloneStudioTests.test_assignment_and_replace_all_ignores_search_filter) ... ok
+test_batch_uses_existing_game_export_and_preserves_unsafe_originals (test_voice_clone.VoiceCloneTests.test_batch_uses_existing_game_export_and_preserves_unsafe_originals) ... ok
+test_filter_read_only_nonverbal_and_retained_outside_filter (test_voice_clone.VoiceCloneTests.test_filter_read_only_nonverbal_and_retained_outside_filter) ... ok
+test_registration_copies_one_sample_and_optional_transcript (test_voice_clone.VoiceCloneTests.test_registration_copies_one_sample_and_optional_transcript) ... ok
+test_subprocess_cancellation (test_voice_clone.VoiceCloneTests.test_subprocess_cancellation) ... ok
+test_worker_reuses_prompt_and_writes_individual_wavs (test_voice_clone.VoiceCloneTests.test_worker_reuses_prompt_and_writes_individual_wavs) ... DIAGNOSTIC:{"ok": true, "gpu": "Mock GPU", "cuda_build": "13.0"}
+DEVICE:Mock GPU (CUDA 13.0)
+STATUS:Loading Qwen3-TTS on Mock GPU (CUDA 13.0)…
+STATUS:Encoding the reference voice once…
+STATUS:Generating line(s) 1, 2, 3, 4 of 5: Line 0
+PROGRESS:1/5
+PROGRESS:2/5
+PROGRESS:3/5
+PROGRESS:4/5
+STATUS:Generating line(s) 5 of 5: Line 4
+PROGRESS:5/5
+STATUS:Generated all requested lines.
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.480s
+
+OK

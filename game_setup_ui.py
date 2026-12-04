@@ -211,7 +211,7 @@ def open_setup(app):
                 app.start_master_load(str(game))
                 if not app.master_loading:status.set('Game folder change cancelled. No setup changes saved.');return False
             update_settings(app.preferences_path,**values)
-            for name in ('native_playtest_window','nvforever_console'):
+            for name in ('native_playtest_window','native_pbr_window','nvforever_console'):
                 window=getattr(app,name,None)
                 if window and window.winfo_exists() and hasattr(window,'refresh_setup'):window.refresh_setup()
             if getattr(app.workflows,'setup',None):app.workflows.setup.refresh(force=True)

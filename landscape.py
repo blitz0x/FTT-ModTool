@@ -11,7 +11,7 @@ def validate_paint(world):
     if not isinstance(p,dict):raise ValueError('Invalid landscape paint data')
     ids=set()
     for k,weights in p.items():
-        if not isinstance(k,str) or not k.isdigit() or str(int(k))!=k or not 0<=int(k)<world.n**2:raise ValueError('Invalid painted vertex')
+        if not isinstance(k,str) or not k.isdigit() or str(int(k))!=k or not 0<=int(k)<world.n*world.ny:raise ValueError('Invalid painted vertex')
         if not isinstance(weights,dict) or not weights:raise ValueError('Invalid paint weights')
         for tex,v in weights.items():
             if not isinstance(tex,str) or not tex.isdigit() or str(int(tex))!=tex or not 0<int(tex)<=0x18ffffff or type(v) is not int or not 1<=v<=255:raise ValueError('Invalid paint material')
@@ -30,7 +30,7 @@ def dab(world,point,radius,power,texture,*,remember=None,ids=None):
     ids=(paint_ids(world) if texture else set()) if ids is None else ids
     if texture and texture not in ids and len(ids)>=MAX_LAYERS:raise ValueError(f'Paint material limit ({MAX_LAYERS}) reached. Erase a material or clear paint first.')
     x,y=(v/128 for v in point);r=max(1,radius/128);n=world.n;power=max(1,min(20,power));target=str(texture);changed=0
-    for j in range(max(0,math.ceil(y-r)),min(n,math.floor(y+r)+1)):
+    for j in range(max(0,math.ceil(y-r)),min(world.ny,math.floor(y+r)+1)):
         for i in range(max(0,math.ceil(x-r)),min(n,math.floor(x+r)+1)):
             d=math.hypot(i-x,j-y)/r
             if d>=1:continue
@@ -92,7 +92,7 @@ def preview_weights(world,i,j,step=1):
     # Sample the footprint around this coarse vertex instead of dropping
     # all painted vertices which don't happen to fall on the coarse grid.
     lo_i=max(0,i-step//2);hi_i=min(world.n,i+(step+1)//2)
-    lo_j=max(0,j-step//2);hi_j=min(world.n,j+(step+1)//2)
+    lo_j=max(0,j-step//2);hi_j=min(world.ny,j+(step+1)//2)
     area=(hi_i-lo_i)*(hi_j-lo_j);totals={}
     for y in range(lo_j,hi_j):
         for x in range(lo_i,hi_i):

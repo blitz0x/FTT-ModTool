@@ -1,17 +1,43 @@
 """Project-owned interior cells and stable, reciprocal exterior door references."""
+from world_capacity import MAX_INTERIORS, MAX_INTERIOR_OBJECTS, interior_reference_id
 import math,re
 from collections import defaultdict
-MAX_CELLS=32; MAX_OBJECTS=1024; EXTENT=8192
+MAX_CELLS=MAX_INTERIORS; MAX_OBJECTS=MAX_INTERIOR_OBJECTS; EXTENT=8192  # legacy/default guide area, not a universal coordinate limit
+MAX_EXTENT=262144
+
+def extent(cell=None):
+    value=cell.get('extent',EXTENT) if cell is not None else EXTENT
+    if type(value)!=int or not EXTENT<=value<=MAX_EXTENT or value%128:
+        raise ValueError('Interior extent must be 8192–262144 units in increments of 128.')
+    return value
+
+def location_extent(world,slot):
+    cell=next((c for c in world.interiors if c['slot']==slot),None)
+    if cell is None:raise ValueError('Interior no longer exists.')
+    return extent(cell)
+
+def expand(cell,value):
+    current=extent(cell);new=extent({'extent':value})
+    if new<current:raise ValueError('Interior expansion cannot shrink the existing construction area.')
+    if new==current:return False
+    cell['extent']=new
+    if cell.get('navigation') is not None:cell['navigation']=dict(cell['navigation'],extent=new)
+    # Existing coordinates, navigation geometry and FormIDs do not change.
+    return True
+
+def required_extent(objects,spawn):
+    largest=max([0,*spawn[:2],*(o[k] for o in objects for k in ('x','y'))])
+    return extent({'extent':max(EXTENT,(math.floor(largest/128)+1)*128)})
 
 def cell_id(c):return 0x01004000+c['slot']
 def marker_id(c):return 0x01004100+c['slot']
-def object_id(c,o):return 0x01010000+c['slot']*MAX_OBJECTS+o['slot']
-def exterior_id(c,o):return 0x01020000+c['slot']*MAX_OBJECTS+o['slot']
+def object_id(c,o):return interior_reference_id(c['slot'],o['slot'])
+def exterior_id(c,o):return interior_reference_id(c['slot'],o['slot'],generated=True)
 def free_slot(items,limit):
     used={o['slot'] for o in items}
     for i in range(limit):
         if i not in used:return i
-    raise ValueError('Interior limit reached')
+    raise ValueError(f'No free editing slots remain (capacity {limit:,}).')
 def new_cell(world,name):
     slot=free_slot(world.interiors,MAX_CELLS)
     return dict(slot=slot,name=name,edid=f'{world.edid}_Interior{slot+1:02}',objects=[],spawn=[4096.,4096.,8.,0.],ambient=96)
@@ -19,9 +45,9 @@ def finite(v):return type(v) in (int,float) and math.isfinite(v)
 def validate(world):
     if not isinstance(world.interiors,list) or len(world.interiors)>MAX_CELLS:raise ValueError('Invalid interior list')
     used=set(); names={world.edid.lower(),(world.edid+'_Arrival').lower()}
-    names.update(f'{world.edid}_C{x:02}_{y:02}'.lower() for x in range(world.size) for y in range(world.size))
+    names.update(f'{world.edid}_C{x:02}_{y:02}'.lower() for x in range(world.size) for y in range(world.height_cells))
     for c in world.interiors:
-        s=c['slot']; ed=c['edid']; name=c['name']
+        s=c['slot']; ed=c['edid']; name=c['name']; boundary=extent(c)
         if type(s)!=int or not 0<=s<MAX_CELLS or s in used:raise ValueError('Invalid interior slot')
         used.add(s)
         if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,63}',ed) or ed.lower() in names:raise ValueError('Invalid or duplicate interior Editor ID')
@@ -29,11 +55,11 @@ def validate(world):
         if not isinstance(name,str) or not name.strip() or len(name)>255:raise ValueError('Invalid interior name')
         if type(c['ambient'])!=int or not 0<=c['ambient']<=255:raise ValueError('Invalid interior ambient light')
         sp=c['spawn'];
-        if len(sp)!=4 or not all(map(finite,sp)) or not all(0<=v<EXTENT for v in sp[:2]) or abs(sp[2])>100000:raise ValueError('Invalid interior arrival')
+        if len(sp)!=4 or not all(map(finite,sp)) or not all(0<=v<boundary for v in sp[:2]) or abs(sp[2])>100000:raise ValueError('Invalid interior arrival')
         if any(type(c.get(k,False)) is not bool for k in ('navigation_export','navigation_door_links')):raise ValueError('Invalid interior navigation export option')
         if 'navigation' in c:
             from ftt.navigation.interior_navigation import validate_saved as validate_nav
-            validate_nav(c['navigation'])
+            validate_nav(c['navigation'],extent=boundary)
         if len(c['objects'])>MAX_OBJECTS:raise ValueError('Too many interior objects')
         slots=set()
         for o in c['objects']:
@@ -41,15 +67,15 @@ def validate(world):
             if type(s)!=int or not 0<=s<MAX_OBJECTS or s in slots or type(b)!=int or not 0<b<=0xffffffff:raise ValueError('Invalid interior object identity')
             slots.add(s)
             vals=[o['x'],o['y'],o['offset'],o['scale'],o['angle'],o.get('angle_x',0),o.get('angle_y',0)]
-            if not all(map(finite,vals)) or not(0<=vals[0]<EXTENT and 0<=vals[1]<EXTENT and abs(vals[2])<=100000 and .01<=vals[3]<=10):raise ValueError('Invalid interior transform')
+            if not all(map(finite,vals)) or not(0<=vals[0]<boundary and 0<=vals[1]<boundary and abs(vals[2])<=100000 and .01<=vals[3]<=10):raise ValueError('Invalid interior transform')
             if o.get('link') is not None:
                 l=o['link'];vs=[l[k] for k in ('x','y','offset','angle','distance')]
-                if not all(map(finite,vs)) or not(0<=vs[0]<world.size*4096 and 0<=vs[1]<world.size*4096 and abs(vs[2])<=100000 and 16<=vs[4]<=2048):raise ValueError('Invalid exterior door location')
-                for xx,yy,aa,limit,side in [(o['x'],o['y'],o['angle'],EXTENT,'inside'),(l['x'],l['y'],l['angle'],world.size*4096,'outside')]:
+                if not all(map(finite,vs)) or not(0<=vs[0]<world.size*4096 and 0<=vs[1]<world.height_cells*4096 and abs(vs[2])<=100000 and 16<=vs[4]<=2048):raise ValueError('Invalid exterior door location')
+                for xx,yy,aa,limit,side in [(o['x'],o['y'],o['angle'],boundary,'inside'),(l['x'],l['y'],l['angle'],world.size*4096,'outside')]:
                     reverse=l.get('reverse_'+side,False);turn=l.get('turn_'+side,0)
                     if type(reverse)!=bool or type(turn) not in (int,float) or turn not in (0,180):raise ValueError('Invalid generated door arrival settings')
                     a=math.radians(aa);d=-l['distance'] if reverse else l['distance']
-                    if not(0<=xx+d*math.sin(a)<limit and 0<=yy-d*math.cos(a)<limit):raise ValueError('Door arrival offset extends beyond the editable area')
+                    if not(0<=xx+d*math.sin(a)<limit and 0<=yy-d*math.cos(a)<(world.extent[1] if side=='outside' else limit)):raise ValueError('Door arrival offset extends beyond the editable area')
                 if o.get('angle_x',0) or o.get('angle_y',0):raise ValueError('Linked doors must remain upright')
 
 def base_ids(world):return [o['base'] for c in world.interiors for o in c['objects']]
@@ -75,7 +101,7 @@ def build(world,master,r,persistent,route_parts,door_fields=None):
                 j=exterior_id(c,o); ex,ey=link['x'],link['y'];eh=world.height(ex,ey)+link['offset'];ea=math.radians(link['angle']);d=link['distance']
                 from ftt.travel.landing_visual import transform
                 arr=transform(ex,ey,eh,link['angle'],-d if link.get('reverse_outside') else d,link.get('turn_outside',0));inside=transform(x,y,h,o['angle'],-d if link.get('reverse_inside') else d,link.get('turn_inside',0))
-                if not(0<=arr[0]<world.size*4096 and 0<=arr[1]<world.size*4096 and 0<=inside[0]<EXTENT and 0<=inside[1]<EXTENT):raise ValueError('Door arrival offset extends beyond the editable area')
+                if not(0<=arr[0]<world.size*4096 and 0<=arr[1]<world.height_cells*4096 and 0<=inside[0]<extent(c) and 0<=inside[1]<extent(c)):raise ValueError('Door arrival offset extends beyond the editable area')
                 parts.append(('XTEL',P('<I6fI',j,*arr,0)))
                 persistent.append(r('REFR',j,[('NAME',fid(o['base'])),('XSCL',P('<f',o['scale'])),('XTEL',P('<I6fI',i,*inside,0)),('DATA',P('<6f',ex,ey,eh,0,0,ea))],PERSIST))
             xtel=door_fields.get((c['slot'],o['slot']))

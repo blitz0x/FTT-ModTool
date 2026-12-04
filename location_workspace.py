@@ -3,6 +3,7 @@
 The active world remains the sole mutable project context. Tabs store viewport
 state, never copies of editable project records.
 """
+from world_capacity import MAX_WORLD_SIZE, decode_generated_door
 import tkinter as tk
 from tkinter import ttk, font
 import json, os
@@ -317,6 +318,7 @@ class LocationWorkspace:
                     slots={o['slot']:i for i,o in enumerate(a.world.objects)}
                     a.select_many([slots[k] for k in state.get('selected',[]) if k in slots],slots.get(state.get('primary')))
                     a.generated_selection=state.get('generated');a.tool.set(state.get('tool','Select'));restore_vars(a,state);a.refresh_objects()
+                a.sync_height_view()
             else:
                 d=self.ensure_editor()
                 if d is None:self.show_exterior();return False
@@ -389,7 +391,7 @@ class LocationWorkspace:
         return self.new_location('Interior')
     def create_interior(self,name,objects=None,*,spawn=None,ambient=None):
         from copy import copy
-        from interiors import new_cell
+        from interiors import new_cell,required_extent,expand
         from processing import processing
         a=self.app
         if self.busy() or not a.require_master():return False
@@ -398,18 +400,19 @@ class LocationWorkspace:
             c=new_cell(a.world,name.strip());c['objects']=list(objects or [])
             if spawn is not None:c['spawn']=list(spawn)
             if ambient is not None:c['ambient']=ambient
+            expand(c,required_extent(c['objects'],c['spawn']))
             from ftt.navigation.auto_interior_nav import seed
             nav_note=seed(c,a.game_master,a.world) if objects else ''
             candidate=copy(a.world);candidate.interiors=[*a.world.interiors,c];candidate.validate()
             self.capture();a.snapshot_scene('Create interior');a.world.interiors.append(c);a.finish_edit();a.dirty=True
             opened=self.open((a.world.world_slot,c['slot']))
         a.status.set('Created interior: '+c['name']+('' if opened else ' · Open from Locations')+(' · '+nav_note if nav_note else ''));return True
-    def create_exterior(self,name,edid,size,seed,relief,texture=None):
+    def create_exterior(self,name,edid,size,seed,relief,texture=None,*,size_y=None):
         from multiworld import add
         from processing import processing
         a=self.app
         if self.busy():return False
-        if not 1<=size<=16 or not 0<=relief<=3000:raise ValueError('Size must be 1–16 cells and relief 0–3000 units.')
+        if not 1<=size<=MAX_WORLD_SIZE or not 0<=relief<=3000:raise ValueError('Size must be 1–64 cells and relief 0–3000 units.')
         if texture is None:
             from location_creation import ground_materials
             _,preferred=ground_materials(a.game_master);texture=preferred.id if preferred else 0
@@ -417,7 +420,7 @@ class LocationWorkspace:
             raise ValueError('The selected ground texture is no longer available. Choose another material.')
         a.end_stroke();a.finish_edit();a.settings()
         with processing(a,'Creating exterior…'):
-            candidate=add(a.world,name,edid,size,seed,relief,texture=texture)
+            candidate=add(a.world,name,edid,size,seed,relief,texture=texture,**({'size_y':size_y} if size_y is not None else {}))
             if not a.prepare_location_change():return False
             a.snapshot('Create exterior');a.activate_exterior(candidate);a.finish_edit();a.dirty=True
             if texture:a.land_textured.set(True);a.switch_landscape()
@@ -458,7 +461,7 @@ class LocationWorkspace:
                 if editor.actor is not None and not editor.explore():return False
                 editor.select_gate(world_slot,gate)
                 scene=editor.scene;scene.camera.x,scene.camera.y,scene.camera.z=(route[k] for k in ('x','y','z'));scene.schedule();return True
-            cell=(slot-4096)//1024;door=(slot-4096)%1024
+            cell,door=decode_generated_door(slot)
             if self.open((a.world.world_slot,cell)):a.focus_door((cell,door));return True
             return False
         if self.visible_interior() and len(d.selection_keys())>1:a.status.set('Select one connected door first.');return False

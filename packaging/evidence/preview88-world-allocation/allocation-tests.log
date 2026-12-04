@@ -1,0 +1,17 @@
+test_export_cross_world_nav_interior_links_and_exclusions (test_world_allocation.AllocationTests.test_export_cross_world_nav_interior_links_and_exclusions) ... ok
+test_extended_dlc_relocation (test_world_allocation.AllocationTests.test_extended_dlc_relocation) ... ok
+test_extended_original_environment_assignment (test_world_allocation.AllocationTests.test_extended_original_environment_assignment) ... ok
+test_extended_script_reference (test_world_allocation.AllocationTests.test_extended_script_reference) ... ok
+test_map_marker_extended_world (test_world_allocation.AllocationTests.test_map_marker_extended_world) ... ok
+test_pool_disjoint_legacy (test_world_allocation.AllocationTests.test_pool_disjoint_legacy) ... ok
+test_pool_exhaustion_keeps_existing_reservations_and_allows_save (test_world_allocation.AllocationTests.test_pool_exhaustion_keeps_existing_reservations_and_allows_save) ... ok
+test_publish_reservations_must_be_saved (test_world_allocation.AllocationTests.test_publish_reservations_must_be_saved) ... ok
+test_quest_in_extended_world (test_world_allocation.AllocationTests.test_quest_in_extended_world) ... ok
+test_save_reload_growth_and_retired_slots (test_world_allocation.AllocationTests.test_save_reload_growth_and_retired_slots) ... ok
+test_schedule_in_extended_world (test_world_allocation.AllocationTests.test_schedule_in_extended_world) ... ok
+test_undo_keeps_pages_and_rejects_corruption (test_world_allocation.AllocationTests.test_undo_keeps_pages_and_rejects_corruption) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.578s
+
+OK

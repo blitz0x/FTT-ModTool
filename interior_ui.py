@@ -1,4 +1,6 @@
 """Separate indoor construction workspace; guide grid is never exported."""
+import construction_layers as layers
+from construction_layers_ui import open_layers
 from ftt.construction.assembly_ui import LocationAssemblyUI
 from ftt.construction.prefab_ui import LocationPrefabUI
 from placement import reset_rotation,rotate_preview,preview_shape,rotation_label
@@ -9,7 +11,7 @@ from tkinter import ttk
 from dark_dialogs import messagebox, simpledialog
 import math,copy,sys
 from core import BASE_TYPES
-from interiors import new_cell,free_slot,MAX_OBJECTS,EXTENT,validate
+from interiors import new_cell,free_slot,MAX_OBJECTS,EXTENT,validate,extent,expand,MAX_EXTENT
 from viewport import Camera
 from interior_assets import INTERIOR_CATEGORIES,InteriorCatalog,interior_category
 from ftt.construction.interior_floor import floor_alignment
@@ -30,7 +32,7 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
         if not embedded:
             self.title('Interior construction');self.geometry('1160x760');self.minsize(1000,650);self.protocol('WM_DELETE_WINDOW',self.close)
         self.ghost=None;self.ghost_target=None;self.ghost_pointer=None;self.placement_angle=0.;self.placement_alt=False;self.alt_held=False;self.closing=False;self.gallery=None;self.fullscreen=False;self.catalog=InteriorCatalog.cached(app.game_master);prefs=read_settings(app.preferences_path);self.favorites=app.read_ids(prefs.get('interior_favorites'));self.recent=app.read_ids(prefs.get('interior_recent'));self.show_helpers=tk.BooleanVar(self,value=False);self.cell_slot=None;self.obj_slot=None;self.group_slots=();self.group_cell=None;self.asset=None;self.results=[];self.drag=None;self.redraw_id=None;self.camera=Camera(x=4096,y=4096,z=0,extent=EXTENT,exaggeration=1,zoom=12);self.scene=[];self.proxies=[];self.photo=None;self.held=set();self.motion_pos=None
-        self.light_preview=tk.BooleanVar(self,value=bool(prefs.get('interior_light_preview',True)));self.light_info=tk.StringVar(self,value='');self.grid_snap=tk.BooleanVar(self,value=bool(prefs.get('interior_grid_snap',app.grid_snap.get())));self.edge_snap=tk.BooleanVar(self,value=bool(prefs.get('interior_edge_snap',False)));self.grid_step=tk.StringVar(self,value=str(prefs.get('interior_grid_step',app.grid_step.get())));self.edge_step=tk.StringVar(self,value=str(prefs.get('interior_edge_step',32)));self.kit_fit=tk.BooleanVar(self,value=bool(prefs.get('interior_kit_fit',True)));self.snap_hint=None;self.snap_text=tk.StringVar(self,value='');self.query=tk.StringVar();self.category=tk.StringVar(value=prefs.get('interior_category') if prefs.get('interior_category') in INTERIOR_CATEGORIES else 'Floors');self.tool=tk.StringVar(value='Select');self.rotate_axis=tk.StringVar(value='Z');self.angle_snap=tk.BooleanVar(value=bool(prefs.get('interior_angle_snap',True)));self.angle_step=tk.StringVar(value=str(prefs.get('interior_angle_step',90)));self.handles={};self.plane=tk.StringVar(value='0');self.info=tk.StringVar(value='Create or select an interior.');self.vars={k:tk.StringVar() for k in ('x','y','offset','angle_x','angle_y','angle','scale')};self.cell_name=tk.StringVar();self.cell_edid=tk.StringVar();self.ambient=tk.StringVar();self.page=0
+        self.light_preview=tk.BooleanVar(self,value=bool(prefs.get('interior_light_preview',True)));self.light_info=tk.StringVar(self,value='');self.grid_snap=tk.BooleanVar(self,value=bool(prefs.get('interior_grid_snap',app.grid_snap.get())));self.edge_snap=tk.BooleanVar(self,value=bool(prefs.get('interior_edge_snap',False)));self.grid_step=tk.StringVar(self,value=str(prefs.get('interior_grid_step',app.grid_step.get())));self.edge_step=tk.StringVar(self,value=str(prefs.get('interior_edge_step',32)));self.kit_fit=tk.BooleanVar(self,value=bool(prefs.get('interior_kit_fit',True)));self.snap_hint=None;self.snap_text=tk.StringVar(self,value='');self.query=tk.StringVar();self.category=tk.StringVar(value=prefs.get('interior_category') if prefs.get('interior_category') in INTERIOR_CATEGORIES else 'Floors');self.tool=tk.StringVar(value='Select');self.rotate_axis=tk.StringVar(value='Z');self.angle_snap=tk.BooleanVar(value=bool(prefs.get('interior_angle_snap',True)));self.angle_step=tk.StringVar(value=str(prefs.get('interior_angle_step',90)));self.handles={};self.plane=tk.StringVar(value='0');self.info=tk.StringVar(value='Create or select an interior.');self.vars={k:tk.StringVar() for k in ('x','y','offset','angle_x','angle_y','angle','scale')};self.cell_name=tk.StringVar();self.cell_edid=tk.StringVar();self.ambient=tk.StringVar();self.extent_label=tk.StringVar();self.page=0
         bar=ttk.Frame(self,padding=(8,5));bar.pack(fill='x')
         ttk.Label(bar,text='Interior',style='Section.TLabel').pack(side='left',padx=(0,6));self.cell_choice=ttk.Combobox(bar,state='readonly',width=28);self.cell_choice.pack(side='left',fill='x',expand=True);self.cell_choice.bind('<<ComboboxSelected>>',self.choose_cell)
         for text,fn,width in [('New location…',lambda:app.locations.new_location('Interior'),14),('Delete interior',self.delete_cell,14),('Exterior' if embedded else 'Close',lambda:app.locations.open((app.world.world_slot,-1)) if embedded else self.close(),9)]:app.button(bar,text,fn,width=width).pack(side='left',padx=2)
@@ -99,6 +101,9 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
         ttk.Label(cell_panel,text='Location settings',style='Section.TLabel').pack(anchor='w')
         for label,var in [('Display name',self.cell_name),('Editor ID',self.cell_edid),('Ambient (0–255)',self.ambient)]:ttk.Label(cell_panel,text=label).pack(anchor='w');ttk.Entry(cell_panel,textvariable=var,width=24).pack(fill='x')
         app.button(cell_panel,'Apply cell properties',self.cell_properties).pack(fill='x',pady=4)
+        ttk.Label(cell_panel,textvariable=self.extent_label,style='Hint.TLabel',wraplength=190).pack(anchor='w',pady=(6,2))
+        app.button(cell_panel,'Expand construction area…',self.expand_area).pack(fill='x',pady=3)
+        app.button(cell_panel,'Construction layers…',lambda:open_layers(self,True)).pack(fill='x',pady=3)
         app.button(cell_panel,'Environment records…',lambda:__import__('ftt.projects.project_record_ui', fromlist=["*"]).open_environment(app,self.cell_slot) if self.cell() else None).pack(fill='x',pady=4)
         app.button(cell_panel,'Copy teleport command',self.copy_coc).pack(fill='x',pady=3)
         if embedded:app.button(cell_panel,'Delete interior',self.delete_cell).pack(fill='x',pady=3)
@@ -208,18 +213,31 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
         from ftt.navigation.interior_navigation_ui import open_editor
         return open_editor(self.app,self)
     def cell(self):return next((c for c in self.app.world.interiors if c['slot']==self.cell_slot),None)
+    def extent(self):return extent(self.cell())
+    def expand_area(self):
+        c=self.cell()
+        if not c or self.drag or self._nav_brush:return
+        current=extent(c)
+        raw=simpledialog.askstring('Expand interior',f'Current area: {current:,} × {current:,} game units.\nEnter a larger side length (multiple of 128, max {MAX_EXTENT:,}). Existing objects and arrivals stay in place.',initialvalue=str(min(MAX_EXTENT,current*2)),parent=self)
+        if raw is None:return
+        try:value=int(raw.replace(',', '').strip())
+        except ValueError:self.app.error(ValueError('Enter a whole number of game units.'));return
+        if value==current:return
+        if self.commit('Expand interior construction area',lambda:expand(c,value)):
+            self.info.set(f'Interior expanded to {value:,} × {value:,} units. Existing content preserved.')
     def obj(self):
-        c=self.cell();return next((o for o in c['objects'] if o['slot']==self.obj_slot),None) if c else None
+        c=self.cell();return next((o for o in c['objects'] if o['slot']==self.obj_slot and layers.editable(c,o)),None) if c else None
     def selection_keys(self):
-        c=self.cell();valid={o['slot'] for o in c['objects']} if c else set()
+        c=self.cell();valid={o['slot'] for o in c['objects'] if layers.editable(c,o)} if c else set()
         if self.group_cell!=self.cell_slot or self.obj_slot not in self.group_slots:
             self.group_slots=(self.obj_slot,) if self.obj_slot in valid else ()
         self.group_cell=self.cell_slot;self.group_slots=tuple(k for k in self.group_slots if k in valid)
+        if self.obj_slot not in valid:self.obj_slot=next(iter(self.group_slots),None)
         return self.group_slots
     def selected_items(self):
         c=self.cell();keys=set(self.selection_keys());return [o for o in c['objects'] if o['slot'] in keys] if c else []
     def select_many(self,keys,primary=None):
-        c=self.cell();valid={o['slot'] for o in c['objects']} if c else set()
+        c=self.cell();valid={o['slot'] for o in c['objects'] if layers.editable(c,o)} if c else set()
         self.group_slots=tuple(k for k in dict.fromkeys(keys) if k in valid);self.group_cell=self.cell_slot
         self.obj_slot=primary if primary in self.group_slots else (self.group_slots[0] if self.group_slots else None)
     def selection_anchor(self):
@@ -239,11 +257,16 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
         cells=self.app.world.interiors;self.cell_choice['values']=[c['name']+' · '+c['edid'] for c in cells]
         if not self.cell():self.cell_slot=cells[0]['slot'] if cells else None;self.obj_slot=None
         c=self.cell();self.cell_choice.set('');rows=[]
+        boundary=extent(c);cam=self.camera
+        if cam.extent!=boundary:
+            cam.zoom=max(.45,min(128*boundary/EXTENT,cam.zoom*boundary/cam.extent));cam.extent=boundary
+        self.extent_label.set(f'Construction area: {boundary:,} × {boundary:,} units' if c else '')
         if c:
             links=self.door_pairs()
             self.cell_choice.current(cells.index(c));self.cell_name.set(c['name']);self.cell_edid.set(c['edid']);self.ambient.set(str(c['ambient']))
             for i,o in enumerate(c['objects']):
-                e=self.app.game_master.entries.get(o['base']);rows.append((o['slot'],f"{o['slot']:03} | {e.edid if e else hex(o['base'])}"+(' [linked]' if o.get('link') or o.get('original_home_link') or (c['slot'],o['slot']) in links else '')))
+                if not layers.editable(c,o):continue
+                e=self.app.game_master.entries.get(o['base']);rows.append((o['slot'],f"{o['slot']:03} | {e.edid if e else hex(o['base'])}"+(f' [{layers.name(o)}]' if layers.name(o)!=layers.DEFAULT else '')+(' [linked]' if o.get('link') or o.get('original_home_link') or (c['slot'],o['slot']) in links else '')))
             self.info.set(f"{c['name']} · {len(c['objects'])} objects · coc {c['edid']}")
         else:
             for v in (self.cell_name,self.cell_edid,self.ambient):v.set('')
@@ -377,7 +400,7 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
     def fit(self):
         c=self.cell();cam=self.camera
         if not c or not c['objects']:
-            cam.x,cam.y,cam.z=(c['spawn'][:3] if c else (4096,4096,0));cam.zoom=12
+            cam.x,cam.y,cam.z=(c['spawn'][:3] if c else (4096,4096,0));cam.zoom=12*cam.extent/EXTENT
         else:
             boxes=[]
             for o in c['objects']:
@@ -385,7 +408,7 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
                 r=max(100,max((abs(v) for p in mesh.bounds for v in p),default=100)*o['scale']*1.73) if mesh else 180*o['scale']
                 p=(o['x'],o['y'],o['offset']);boxes.append([(v-r,v+r) for v in p])
             lo=[min(b[i][0] for b in boxes) for i in range(3)];hi=[max(b[i][1] for b in boxes) for i in range(3)]
-            cam.x,cam.y,cam.z=[(a+b)/2 for a,b in zip(lo,hi)];cam.zoom=max(.45,min(128,EXTENT/max(256,*(b-a for a,b in zip(lo,hi)))))
+            cam.x,cam.y,cam.z=[(a+b)/2 for a,b in zip(lo,hi)];cam.zoom=max(.45,min(128*cam.extent/EXTENT,cam.extent/max(256,*(b-a for a,b in zip(lo,hi)))))
         self.clear_ghost();self.schedule()
     def focus_arrival(self):
         cell=self.cell()
@@ -397,7 +420,7 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
         if len(self.selection_keys())>1 and o:
             self.camera.x,self.camera.y,self.camera.z=o['x'],o['y'],o['offset'];self.clear_ghost();self.schedule();return
         if o:
-            self.camera.x,self.camera.y,self.camera.z=o['x'],o['y'],o['offset'];mesh=self.app.mesh_for(o['base'],True);span=600 if not mesh else max(100,*(b-a for a,b in mesh.bounds))*o['scale'];self.camera.zoom=max(.45,min(128,EXTENT/span));self.clear_ghost();self.schedule()
+            self.camera.x,self.camera.y,self.camera.z=o['x'],o['y'],o['offset'];mesh=self.app.mesh_for(o['base'],True);span=600 if not mesh else max(100,*(b-a for a,b in mesh.bounds))*o['scale'];self.camera.zoom=max(.45,min(128*self.camera.extent/EXTENT,self.camera.extent/span));self.clear_ghost();self.schedule()
     def clear_keys(self):
         from ftt.navigation.interior_nav_brush import cancel
         cancel(self)
@@ -451,12 +474,12 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
         prev=self.motion_pos;self.motion_pos=(e.x,e.y)
         if not prev:return
         from scene_camera_gestures import geck_step
-        if geck_step(self.camera,self.held,prev,e,128):self.clear_ghost();self.schedule()
+        if geck_step(self.camera,self.held,prev,e,128*self.camera.extent/EXTENT):self.clear_ghost();self.schedule()
     def top(self):self.camera.toggle_top();self.clear_ghost();self.schedule();self.canvas.focus_set()
     def zoom(self,e):
         if self._nav_brush:return 'break'
         from scene_camera_gestures import wheel
-        wheel(self.camera,e,128);self.refresh_ghost();self.schedule();return 'break'
+        wheel(self.camera,e,128*self.camera.extent/EXTENT);self.refresh_ghost();self.schedule();return 'break'
     def start_camera(self,e,mode):
         if self._nav_brush:return 'break'
         self.canvas.focus_set();self.clear_ghost();self.drag=(mode,e.x,e.y)
@@ -477,6 +500,9 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
         except ValueError:h=180
         self.cut_height.set(f'{h+delta:g}');self.cut.set(True);self.schedule()
     def pick_object(self,x,y):
+        i=self._pick_object(x,y);c=self.cell()
+        return i if c and i is not None and 0<=i<len(c["objects"]) and layers.editable(c,c["objects"][i]) else None
+    def _pick_object(self,x,y):
         for item in reversed(self.canvas.find_overlapping(x-4,y-4,x+4,y+4)):
             tag=next((t for t in self.canvas.gettags(item) if t.startswith('door-index:')),None)
             if tag:return int(tag.split(':')[1])
@@ -518,7 +544,7 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
         return mesh.bounds if mesh and mesh.vertices else None
     def resolve_snap(self,obj,x,y,axis_lock=None):
         grid,edge=self.snap_settings();c=self.cell()
-        return snap_position(obj,x,y,c['objects'] if c else (),self.mesh_bounds,grid,capture_distance(edge,self.camera.scale),axis_lock)
+        return snap_position(obj,x,y,c['objects'] if c else (),self.mesh_bounds,grid,capture_distance(edge,self.camera.scale),axis_lock,extent=self.extent())
     def clear_snap_hint(self):
         self.snap_hint=None;self.snap_text.set('')
         if hasattr(self,'canvas'):self.canvas.delete('snap_hint')
@@ -560,7 +586,7 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
                     raw=dict(o,x=x,y=y)
                     try:
                         items=group_objects(self,raw,'interior')
-                        fitted,target=fit_assembly(raw,items,self.cell()['objects'],self.mesh_bounds,lambda b:category(self.app.game_master,b))
+                        fitted,target=fit_assembly(raw,items,self.cell()['objects'],self.mesh_bounds,lambda b:category(self.app.game_master,b),extent=self.extent())
                         if target is not None:group_objects(self,fitted,'interior');o=fitted;x,y=o['x'],o['y']
                     except ValueError:target=None
                 if target is None:x,y=snapped(x,grid),snapped(y,grid)
@@ -570,10 +596,10 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
                 fitted=None
                 if not alt and self.kit_fit.get():
                     from ftt.construction.room_kit_snap import fit_piece,category
-                    fitted,target=fit_piece(dict(o,x=x,y=y),self.cell()['objects'],self.mesh_bounds,lambda b:category(self.app.game_master,b))
+                    fitted,target=fit_piece(dict(o,x=x,y=y),self.cell()['objects'],self.mesh_bounds,lambda b:category(self.app.game_master,b),extent=self.extent())
                     if target is not None:o=fitted;x,y=o['x'],o['y']
                 if fitted is None or target is None:x,y,target=(x,y,None) if alt else self.resolve_snap(o,x,y)
-            if not (0<=x<EXTENT and 0<=y<EXTENT):return None,None
+            if not (0<=x<self.extent() and 0<=y<self.extent()):return None,None
             return dict(o,x=x,y=y),target
         except (ValueError,ZeroDivisionError,OverflowError):return None,None
     def clear_ghost(self):
@@ -602,7 +628,7 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
         if not self.drag or self.drag[0]!='scrub':return
         o=self.obj()
         if not o:return 'break'
-        _,key,start,old=self.drag;value=scrub_value(key,old.get(key,0),e.x_root-start,e.state,EXTENT)
+        _,key,start,old=self.drag;value=scrub_value(key,old.get(key,0),e.x_root-start,e.state,self.extent())
         previous=dict(o);o[key]=value if e.x_root!=start else old.get(key,0)
         try:validate(self.app.world);self.app.validate_door_transforms()
         except ValueError:o.clear();o.update(previous);return 'break'
@@ -744,7 +770,7 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
             if kind=='Z':new[key]=max(-100000,min(100000,snapped(new[key],grid)))
             elif not alt:
                 new['x'],new['y'],target=self.resolve_snap(new,new['x'],new['y'],'XY'.index(kind))
-            for k in ('x','y'):new[k]=max(0,min(EXTENT-.01,new[k]))
+            for k in ('x','y'):new[k]=max(0,min(self.extent()-.01,new[k]))
         elif kind=='Rotate':
             key=AXES[axis];new[key]=snapped(old.get(key,0)+dx*.7,0 if alt else self.rotation_step())%360
         elif kind=='Scale':new['scale']=max(.01,min(10,old['scale']*math.exp(max(-10,min(10,(dx-dy)/100)))))
@@ -762,7 +788,7 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
             segment(self,e);return 'break'
         if self.drag and self.drag[0]=='geck_camera':
             from scene_camera_gestures import geck_step
-            geck_step(self.camera,self.held,self.drag[1:],e,128);self.drag=('geck_camera',e.x,e.y);self.schedule();return
+            geck_step(self.camera,self.held,self.drag[1:],e,128*self.camera.extent/EXTENT);self.drag=('geck_camera',e.x,e.y);self.schedule();return
         if self.drag and self.drag[0]=='geck':
             if self.drag[1]['kind']!='rotate' or self.drag[1]['forced'] is not None:self.geck_transform(e)
             return
@@ -772,7 +798,7 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
         if not o:return
         x,y=self.plane_pick(e.x,e.y,o['offset']);x+=dx;y+=dy
         x,y,target=(x,y,None) if self.alt_down(e) else self.resolve_snap(o,x,y)
-        o.update(x=max(0,min(EXTENT-.01,x)),y=max(0,min(EXTENT-.01,y)));self.refresh_transform()
+        o.update(x=max(0,min(self.extent()-.01,x)),y=max(0,min(self.extent()-.01,y)));self.refresh_transform()
         if any(self.snap_settings()) and not self.alt_down(e):self.show_snap_hint(o,o['x'],o['y'],target)
         else:self.clear_snap_hint()
         self.schedule()
@@ -841,7 +867,7 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
         if len(items)==1 and edge:
             box=local_box(self.mesh_bounds(o['base']),o)
             if box:delta=box[0][1]-box[0][0] or delta
-        if max(v['x'] for v in items)+delta>=EXTENT:delta=-delta
+        if max(v['x'] for v in items)+delta>=self.extent():delta=-delta
         try:self.add_copies(1,delta,0,0)
         except ValueError as e:self.info.set(str(e))
     def history(self,redo):
@@ -894,14 +920,14 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
         from ftt.navigation.interior_nav_overlay import overlay_rows,draw_gl,software_faces
         nav_rows,nav_cache=overlay_rows(self,cell)
         cut_z=self.cut_z();sel=self.selection_anchor();selected=set(self.selection_keys());budget=14000;faces=[];r=self.app.renderer if self.app.use_gl.get() else None
-        for i,o in enumerate(cell['objects']):
+        for i,o in layers.rows(cell):
             mesh=self.app.scene_mesh_for(o['base'],o['slot']==self.obj_slot)
             if mesh:self.scene.append((mesh,(o['x'],o['y'],o['offset'],o['angle'],o['scale'],o.get('angle_x',0),o.get('angle_y',0)),i))
             elif cut_z is None or o['offset']<=cut_z:self.proxies.append((i,*cam.project(o['x'],o['y'],o['offset'])[:2]))
         from ftt.construction.assembly_preview import preview_rows,draw_gl as draw_assembly_gl,draw_overlay as draw_assembly_overlay
         anchor=self.ghost;group_active=bool(getattr(self,'reference_group',None));group_rows,group_error=preview_rows(self,anchor);ghost=None if group_active else anchor;gm=self.app.mesh_for(ghost['base'],True) if ghost else None
         from lighting import sources,configure,marker,lookup
-        lights=sources(self.app.game_master,cell['objects'],lambda o:o['offset'],ghost)
+        lights=sources(self.app.game_master,[o for _,o in layers.rows(cell)],lambda o:o['offset'],ghost)
         light_status=''
         rendered=False;self.npc_models_rendered=False;native=self.presentation.start(r)
         npc_rows=self.app.locations.npcs.prepare_models(self.app.world,(self.app.world.world_slot,self.cell_slot),cam,enabled=bool(r),cut_z=cut_z) if self.embedded else []
@@ -927,10 +953,10 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
         while step*cam.scale<12:step*=2
         # Only draw grid lines intersecting the visible region of the construction plane.
         corners=[self.plane_pick(x,y,z) for x,y in ((0,0),(cam.width,0),(0,cam.height),(cam.width,cam.height))]
-        lo=[max(0,math.floor(min(p[i] for p in corners)/step)*step) for i in (0,1)];hi=[min(EXTENT,math.ceil(max(p[i] for p in corners)/step)*step) for i in (0,1)]
+        lo=[max(0,math.floor(min(p[i] for p in corners)/step)*step) for i in (0,1)];hi=[min(self.extent(),math.ceil(max(p[i] for p in corners)/step)*step) for i in (0,1)]
         for axis in (0,1):
             for n in range(lo[axis],hi[axis]+1,step):
-                a=(n,0,z) if axis==0 else (0,n,z);b=(n,EXTENT,z) if axis==0 else (EXTENT,n,z)
+                a=(n,0,z) if axis==0 else (0,n,z);b=(n,self.extent(),z) if axis==0 else (self.extent(),n,z)
                 p=cam.project(*a);q=cam.project(*b);c.create_line(*p[:2],*q[:2],fill='#415461' if grid else '#35444e',dash=(2,5))
         if not rendered:
             old=self.scene;self.scene=[]
@@ -959,14 +985,14 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
             elif self.tool.get() in ('Rotate','Scale'):
                 col={'X':'#f17676','Y':'#79d09c','Z':'#79b7f2'}[self.rotate_axis.get()] if self.tool.get()=='Rotate' else '#ffcf80'
                 c.create_oval(x-30,y-30,x+30,y+30,outline=col,width=3,tags='interior_gizmo');c.create_text(x,y-41,text='Rotate '+self.rotate_axis.get()+' · drag' if self.tool.get()=='Rotate' else 'Scale · drag',fill=col,tags='interior_gizmo')
-        for i,o in enumerate(cell['objects']):
+        for i,o in layers.rows(cell):
             l=lookup(self.app.game_master,o['base'])
             if l and (cut_z is None or o['offset']<=cut_z):marker(c,cam,o,l,(o['x'],o['y'],o['offset']),tag=f'obj:{i}',selected=o['slot'] in selected)
         if ghost and lookup(self.app.game_master,ghost['base']):marker(c,cam,ghost,lookup(self.app.game_master,ghost['base']),(ghost['x'],ghost['y'],ghost['offset']),tag='placement_ghost',ghost=True)
         elif ghost:ghost_overlay(c,cam,gm,ghost,ghost['offset'],GREEN if self.ghost_target is not None else BLUE,software=not rendered)
         from ftt.actors.actor_placement import marker as actor_marker,is_actor_id
         entries=getattr(self.app.game_master,"entries",{})
-        for i,o in enumerate(cell["objects"]):
+        for i,o in layers.rows(cell):
             if is_actor_id(o["base"]) and (cut_z is None or o["offset"]<=cut_z):actor_marker(c,cam,entries.get(o["base"]),(o["x"],o["y"],o["offset"]),f"obj:{i}",o["slot"] in selected)
         if ghost and is_actor_id(ghost["base"]):actor_marker(c,cam,entries.get(ghost["base"]),(ghost["x"],ghost["y"],ghost["offset"]),"placement_ghost",ghost=True)
         if group_active:draw_assembly_overlay(c,cam,group_rows,group_error,software=not rendered)
@@ -975,7 +1001,7 @@ class InteriorEditorBase(LocationAssemblyUI,LocationPrefabUI):
             from multiworld import endpoint
             from ftt.travel.landing_visual import draw_marker
             linked=self.door_pairs()
-            for i,o in enumerate(cell['objects']):
+            for i,o in layers.rows(cell):
                 if not is_door(self.app.game_master,o) or (cut_z is not None and o['offset']>cut_z):continue
                 x,y=cam.project(o['x'],o['y'],o['offset'])[:2];peer=linked.get((cell['slot'],o['slot']));cross=endpoint(self.app.world,(cell['slot'],o['slot']));col='#91d9ae' if peer or cross or o.get('link') or o.get('original_home_link') else '#e8c081';tag='door-index:'+str(i)
                 if 0<x<cam.width and 0<y<cam.height:

@@ -2,8 +2,10 @@
 Format: fopdoc FalloutNV PACK; xEdit wbDefinitionsFNV (POBA/POEA/POCA).
 No runtime path simulation or compiled scripts are claimed.
 """
+from world_capacity import terrain_cell_id
 from core import P,fid,z
 from multiworld import worlds,STRIDE
+from world_allocation import local_id
 
 TYPES={'Sleep':4,'Eat':3,'Wander':5,'Travel':6,'Sandbox':12,'Work (sandbox)':12}
 DAYS={-1:'Every day',0:'Sunday',1:'Monday',2:'Tuesday',3:'Wednesday',4:'Thursday',5:'Friday',6:'Saturday',7:'Weekdays',8:'Weekends'}
@@ -14,7 +16,7 @@ def locations(w,m):
     for slot,v in sorted(worlds(w).items()):
         for c in v.interiors:result[f'{v.name} [{slot}] / {c["name"]} [{c["slot"]}]']=['interior',slot,c['slot']]
         if v.draft_anchor:continue
-        for y in range(v.size):
+        for y in range(v.height_cells):
             for x in range(v.size):result[f'{v.name} [{slot}] / Exterior cell {x}, {y}']=['exterior',slot,x,y]
     cats=catalog(m)
     included={r['cell'] for r in modified(w,m).values() if r.get('cell') is not None}
@@ -35,7 +37,7 @@ def target_valid(t,w):
     v=worlds(w).get(t[1])
     if v is None:raise ValueError('AI schedule exterior was removed')
     if typ=='interior' and not any(c['slot']==t[2] for c in v.interiors):raise ValueError('AI schedule interior was removed')
-    if typ=='exterior' and (v.draft_anchor or not all(0<=i<v.size for i in t[2:])):raise ValueError('AI schedule exterior cell is outside its world')
+    if typ=='exterior' and (v.draft_anchor or not all(0<=i<bound for i,bound in zip(t[2:],v.dimensions))):raise ValueError('AI schedule exterior cell is outside its world')
 
 def validate(d,w,s,identity=None):
     rs=rows(d)
@@ -139,8 +141,8 @@ def resolve_location(t,w,m,lookup,form):
         n=t[1]
         if n not in catalog(m) or n>>24 not in lookup:raise ValueError(f'Missing schedule target CELL {n:08X}; reload its source.')
         return 1,(lookup[n>>24]<<24)|(n&0xffffff)
-    slot=t[1];local=0x4000+t[2] if t[0]=='interior' else 0x1000+2*(t[3]*16+t[2])
-    return 1,form(local+slot*STRIDE)
+    slot=t[1];local=0x4000+t[2] if t[0]=='interior' else (terrain_cell_id(t[2],t[3])&0xffffff)
+    return 1,form(local_id(w,slot,local))
 
 def package_parts(r,w,m,lookup,form):
     from narrative import empty_script,condition

@@ -29,7 +29,7 @@ def prepare(world, include_map=False):
             active=sum(bool(authored_count(n,*map(int,k.split(',')))) for k in cells)
             if active:
                 n.update(export=True, spatial_grid=True, door_links=True); count+=active
-                rows.append(f'{w.name}: {active}/{w.size**2} exterior cells meshed; {w.size**2-active} without walkable mesh.')
+                rows.append(f'{w.name}: {active}/{(w.size*w.height_cells)} exterior cells meshed; {(w.size*w.height_cells)-active} without walkable mesh.')
                 stale,untracked=provenance(w)
                 if stale:errors.append(f'{w.name}: {len(stale)} exterior drafts are stale after scene changes; regenerate or explicitly accept a reviewed draft in the exterior editor.')
                 if untracked:rows.append(f'{w.name}: {len(untracked)} legacy/untracked drafts require manual clearance review.')

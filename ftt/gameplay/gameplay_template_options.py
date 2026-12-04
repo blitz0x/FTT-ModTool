@@ -24,6 +24,7 @@ ROWS={
  'actor':[(0,'Minimum cap threshold'),(1,'Caps to give')],
  'actor_heal':[(1,'Health threshold'),(2,'Health restored')],
  'actor_training':[(0,'Guns threshold'),(1,'Guns increase')],
+ 'skip_tutorial':[(0,'Starting caps'),(1,'Vertical landing offset')], 'new_game_start':[(1,'Starting caps'),(2,'Vertical landing offset'),(3,'Total SPECIAL points')],
  'travel_level':[(0,'Vertical landing offset')], 'travel':[(0,'Vertical landing offset')],
  'exchange':[(1,'Experience')], 'resupply':[(0,'Caps per interval')],
  'combat_exit':[(0,'Experience per transition')],
@@ -40,7 +41,7 @@ def options(example):
     for i,label in ROWS.get(example.key,[]):
         value=int(re.search(r'(-?\d+)\s*$',example.action.splitlines()[i])[1])
         minimum=-32767 if 'offset' in label else 1
-        result.append(Option('row'+str(i),label,value,minimum,32767,i))
+        result.append(Option('row'+str(i),label,value,7 if 'SPECIAL' in label else minimum,70 if 'SPECIAL' in label else 32767,i))
     return tuple(result)
 
 def configure(example,values):
@@ -59,6 +60,7 @@ def configure(example,values):
     return replace(example,amount=amount,action='\n'.join(rows))
 
 def trigger_label(e):
+    if not e.start:return 'New Game startup quest • stop intro early, travel, SPECIAL, skills, traits, controls'
     if e.mode=='once':return 'Once per saved script state'
     if e.mode=='delay':return f'After {e.amount} gameplay seconds • once'
     if e.mode=='timer':return f'Every {e.amount} gameplay seconds • repeats'
@@ -72,14 +74,18 @@ def uses_source(e):
 def preview_model(e):
     from ftt.gameplay.gameplay_graph import flow,Edge
     from ftt.gameplay.visual_gameplay import identify,token
-    rows=e.action.replace('{actor}','FTT_Npc_000000').splitlines()
+    if e.key=='new_game_start':
+        from ftt.gameplay.alternate_start import phased_body
+        _,caps,move,special=e.action.replace('{actor}','FTT_Npc_000000').splitlines()
+        rows=phased_body('FTT_Granted',caps,move,special).splitlines()
+    else:rows=e.action.replace('{actor}','FTT_Npc_000000').splitlines()
     indices,edges=flow(rows)
     nodes={'start':('trigger','WHEN',trigger_label(e)),'end':('end','END','Next gameplay pass')}
     for i in indices:
         t=token(rows[i]);form,args=identify(rows[i]);kind='condition' if t in ('if','elseif') else 'join' if t in ('else','endif') else 'action'
         title=form or {'else':'Alternative','endif':'Continue'}.get(t,'Script action')
         detail=' · '.join(args) if form else '' if kind=='join' else rows[i].strip()
-        nodes[i]=(kind,title,detail.replace('FTT_Npc_000000','Selected reference'))
+        nodes[i]=(kind,title,detail.replace('FTT_Npc_000000','Chosen destination' if e.target_command=='MoveTo' else 'Chosen character'))
     # Else/EndIf are structural source markers, not player-facing mechanics.
     # Collapse them in the gallery preview while preserving every branch.
     joins={k for k,n in nodes.items() if n[0]=='join'}

@@ -30,7 +30,7 @@ class WaterUI:
         if not hasattr(self,'water_info'):return
         w=self.world;arrival=w.water.get('0,0');warning=''
         if arrival and arrival['height']>w.height(2048,1888 if w.route else 2048)+8:warning='\nWarning: arrival marker is below water.'
-        self.water_info.set(f'{len(w.water)} / {w.size*w.size} cells have water.'+warning)
+        self.water_info.set(f'{len(w.water)} / {w.size*w.height_cells} cells have water.'+warning)
     def water_click(self,p,tool):
         cell=point_cell(self.world,p)
         if cell is None:return
@@ -61,7 +61,7 @@ class WaterUI:
         for key,data in w.water.items():
             cx,cy=map(int,key.split(','));x,y=cx*CELL,cy*CELL;h=data['height'];corners=((x,y),(x+CELL,y),(x+CELL,y+CELL),(x,y+CELL),(x,y))
             if self.mapbox:
-                x0,y0,s=self.mapbox;lim=w.size*CELL;project=lambda x,y:(x0+x/lim*s,y0+s-y/lim*s)
+                x0,y0,s=self.mapbox;lim=w.size*CELL;project=lambda x,y:(x0+x/lim*s,y0+s-y/w.extent[1]*s)
             else:project=lambda x,y:self.view.camera.project(x,y,h)[:2]
             pts=[v for a,b in corners for v in project(a,b)];c.create_line(*pts,fill='#7bd3ef',width=2,dash=(5,3),tags='water_grid');a,b=project(x+CELL/2,y+CELL/2);c.create_text(a,b,text=f'{h:g}',fill='#bceeff',tags='water_grid')
 
@@ -69,10 +69,10 @@ class WaterUI:
         c=self.canvas;c.delete('water_hover')
         if self.tool.get() not in ('Water','Dry','Sample water','Water height') or not point_cell(self.world,p):return
         w=self.world;radius=(int(self.water_radius.get())-1)//2 if self.tool.get() in ('Water','Dry') else 0
-        cx,cy=point_cell(w,p);x0=max(0,cx-radius)*CELL;y0=max(0,cy-radius)*CELL;x1=min(w.size,cx+radius+1)*CELL;y1=min(w.size,cy+radius+1)*CELL
+        cx,cy=point_cell(w,p);x0=max(0,cx-radius)*CELL;y0=max(0,cy-radius)*CELL;x1=min(w.size,cx+radius+1)*CELL;y1=min(w.height_cells,cy+radius+1)*CELL
         corners=((x0,y0),(x1,y0),(x1,y1),(x0,y1),(x0,y0))
         if self.mapbox:
-            a,b,s=self.mapbox;lim=w.size*CELL;project=lambda x,y:(a+x/lim*s,b+s-y/lim*s)
+            a,b,s=self.mapbox;lim=w.size*CELL;project=lambda x,y:(a+x/lim*s,b+s-y/w.extent[1]*s)
         else:
             def project(x,y):
                 h=w.height(x,y)

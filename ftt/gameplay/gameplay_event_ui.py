@@ -27,7 +27,7 @@ class EventDialog(EditorWindow):
     def build(self,old=None):
         for w in self.fields.winfo_children():w.destroy()
         k=self.kind.get();r=ttk.Frame(self.fields);r.pack(fill='x',pady=3)
-        ttk.Label(r,text={KINDS[0]:'Item Editor ID',KINDS[1]:'Interior',KINDS[2]:'Project quest',KINDS[3]:'Combat condition',KINDS[4]:'Equipment Editor ID',KINDS[5]:'Player level'}[k],width=18).pack(side='left')
+        ttk.Label(r,text={KINDS[0]:'Inventory item',KINDS[1]:'Interior',KINDS[2]:'Project quest',KINDS[3]:'Combat condition',KINDS[4]:'Equipment',KINDS[5]:'Player level',KINDS[6]:'Opening quest'}[k],width=18).pack(side='left')
         if k in (KINDS[0],KINDS[4]):
             self.target.set(old.target if old else 'Caps001' if k==KINDS[0] else '');ttk.Entry(r,textvariable=self.target).pack(side='left',fill='x',expand=True);ttk.Button(r,text='Browse…',command=self.pick).pack(side='left',padx=3)
             if k==KINDS[0]:
@@ -38,9 +38,13 @@ class EventDialog(EditorWindow):
             choices=list(self.locations);base=deepcopy(self.baseline);base.setdefault('visit_cells',{}).update(self.cells)
             selected=next((n for n,t in self.locations.items() if any(d['target']==t and d['edid'].casefold()==old.target.casefold() for d in base['visit_cells'].values())),None) if old else None
             self.target.set(selected or next(iter(choices),''));ttk.Combobox(r,textvariable=self.target,values=choices,state='readonly').pack(side='left',fill='x',expand=True);self.amount.set('1')
+            if not choices:ttk.Label(self.fields,text='No interiors available. Create an indoor area in World Builder or connect game data, then reopen event settings.',style='Hint.TLabel',wraplength=490).pack(anchor='w',pady=4)
         elif k==KINDS[3]:
             self.target.set('Player');self.amount.set(str(old.amount if old else 1));self.combat_choice=tk.StringVar(self,value='In combat / being hunted' if self.amount.get()=='1' else 'Out of combat');cb=ttk.Combobox(r,textvariable=self.combat_choice,values=('In combat / being hunted','Out of combat'),state='readonly');cb.pack(side='left',fill='x',expand=True);cb.bind('<<ComboboxSelected>>',lambda _:self.amount.set('1' if self.combat_choice.get().startswith('In ') else '0'))
             ttk.Label(self.fields,text='NVForever includes enemies actively searching for you. Out of combat can be true at startup; it is not a combat-ended callback.',wraplength=490,style='Hint.TLabel').pack(anchor='w')
+        elif k==KINDS[6]:
+            self.target.set('VCG01');self.amount.set('1');ttk.Label(r,text='Doc Mitchell — completed').pack(side='left')
+            ttk.Label(self.fields,text='Waits until vanilla character creation is complete. Does not force quest stages or change original records.',wraplength=490,style='Hint.TLabel').pack(anchor='w')
         elif k==KINDS[5]:
             self.target.set('Player');self.amount.set(str(old.amount if old else 2));ttk.Entry(r,textvariable=self.amount).pack(side='left',fill='x',expand=True)
         else:
@@ -50,13 +54,14 @@ class EventDialog(EditorWindow):
                 vals=[str(x['index']) for x in self.quests.get(self.target.get(),{}).get('stages',[])];self.stages.configure(values=vals);self.amount.set(vals[0] if vals else '')
             cb.bind('<<ComboboxSelected>>',stages);stages()
             if old:self.amount.set(str(old.amount))
+            if not self.quests:ttk.Label(self.fields,text='No project quests available. Create a quest first, then select its stage here.',style='Hint.TLabel',wraplength=490).pack(anchor='w',pady=4)
     def pick(self):
-        if not self.s.app.game_master:self.error.set('Connect game data to browse items.');return
         from ftt.narrative.quest_item_picker import QuestItemPicker
-        from ftt.gameplay.script_inventory import register,label,project_options
+        from ftt.gameplay.script_inventory import register,label,project_options,TYPES
+        if not self.s.app.game_master and not project_options(self.s.world,{'ARMO','WEAP'} if self.kind.get()==KINDS[4] else TYPES):self.error.set('Connect game data in Game setup or create a compatible project item first.');return
         def apply(n):
             base=deepcopy(self.baseline);base.setdefault('script_items',{}).update(self.items);register(base,n,self.s.app.game_master,self.s.world);self.items=dict(base['script_items']);self.target.set(label(base,n))
-        QuestItemPicker(self,self.s.app.game_master,apply,project=self.baseline,allowed_types={'ARMO','WEAP'} if self.kind.get()==KINDS[4] else None,registry_items=project_options(self.s.world,{'ARMO','WEAP'}) if self.kind.get()==KINDS[4] else project_options(self.s.world),app=self.s.app,registry_provider=lambda w:project_options(w,{"ARMO","WEAP"}) if self.kind.get()==KINDS[4] else project_options(w),creation_types={"ARMO","WEAP"} if self.kind.get()==KINDS[4] else __import__('ftt.gameplay.script_inventory', fromlist=["*"]).TYPES)
+        QuestItemPicker(self,self.s.app.game_master,apply,project=self.baseline,allowed_types={'ARMO','WEAP'} if self.kind.get()==KINDS[4] else None,registry_items=project_options(self.s.world,{'ARMO','WEAP'}) if self.kind.get()==KINDS[4] else project_options(self.s.world),app=self.s.app,registry_provider=lambda w:project_options(w,{"ARMO","WEAP"}) if self.kind.get()==KINDS[4] else project_options(w),creation_types={"ARMO","WEAP"} if self.kind.get()==KINDS[4] else __import__('ftt.gameplay.script_inventory', fromlist=["*"]).TYPES,context='Choose equipment to detect' if self.kind.get()==KINDS[4] else 'Choose inventory item to detect')
     def apply(self):
         try:
             if self.snapshot!=self.s.draft() or self.baseline!=self.s.baseline:raise ValueError('Draft changed; reopen event settings.')

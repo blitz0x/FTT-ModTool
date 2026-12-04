@@ -8,6 +8,7 @@ from guided_workflows import scope
 from ftt.narrative.quest_starters import STARTERS
 from ftt.narrative.quest_journeys import JOURNEYS
 from ftt.narrative.quest_branch_templates import TEMPLATES
+from ftt.narrative.quest_visuals import QuestDiagram,template_diagram,open_diagram
 
 @dataclass(frozen=True)
 class Template:
@@ -51,8 +52,9 @@ class QuestGallery(EditorWindow):
         ttk.Label(right,textvariable=self.title_text,style='Section.TLabel',wraplength=240).pack(anchor='w',fill='x')
         ttk.Label(right,textvariable=self.description,wraplength=240,justify='left').pack(anchor='w',fill='x',pady=8)
         ttk.Label(right,textvariable=self.detail,style='Hint.TLabel',wraplength=240,justify='left').pack(anchor='w',fill='x')
-        ttk.Separator(right).pack(fill='x',pady=12)
-        ttk.Label(right,text='Already started? Open the matching Basic, Multi-step or Branching editor and choose Resume draft.',style='Hint.TLabel',wraplength=240,justify='left').pack(anchor='w',fill='x')
+        ttk.Label(right,text='PLAYER JOURNEY',style='Hint.TLabel').pack(anchor='w',pady=(7,2))
+        self.preview_button=ttk.Button(right,text='View full quest flow…',command=self.preview);self.preview_button.pack(fill='x',pady=(0,4))
+        self.diagram=QuestDiagram(right,height=110,vertical=True);self.diagram.pack(fill='both',expand=True)
         for v in (self.category,self.search):v.trace_add('write',self.refresh)
         self.tree.bind('<<TreeviewSelect>>',self.select);self.tree.bind('<Return>',lambda e:self.launch());self.tree.bind('<Double-Button-1>',lambda e:self.launch() if self.tree.identify_row(e.y) else None)
         self.bind('<Escape>',lambda e:self.destroy());self.refresh();center_dialog(self,owner);self.grab_set()
@@ -70,6 +72,11 @@ class QuestGallery(EditorWindow):
         sel=self.tree.selection();row=self.entries[sel[0]] if sel else None
         self.title_text.set(row.name if row else 'No matching templates');self.description.set(row.description if row else 'Change the search or template type.');self.detail.set(row.detail if row else '')
         self.launch_button.configure(state='normal' if row else 'disabled',text='Open editor' if row and row.kind in ('custom','blank') else 'Use template')
+        self.preview_button.configure(state='normal' if row else 'disabled');self.diagram.show(template_diagram(row) if row else None,'No template selected.')
+    def preview(self):
+        sel=self.tree.selection()
+        if sel:
+            row=self.entries[sel[0]];return open_diagram(self,row.name,template_diagram(row),'Template example: assign characters, locations and items in the next editor. Scroll to see the entire journey.')
     def launch(self):
         sel=self.tree.selection()
         if not sel:return

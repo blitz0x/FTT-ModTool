@@ -1,0 +1,98 @@
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+test_brush_ui_undo_redo (test_preview96_sculpt.RouteTests.test_brush_ui_undo_redo) ... ok
+test_empty_world_builder_button_and_existing_content (test_preview96_sculpt.RouteTests.test_empty_world_builder_button_and_existing_content) ... ok
+test_home_outdoor_in_unnamed_project (test_preview96_sculpt.RouteTests.test_home_outdoor_in_unnamed_project) ... ok
+test_named_project_and_explicit_new (test_preview96_sculpt.RouteTests.test_named_project_and_explicit_new) ... ok
+test_erosion_peak_and_flat (test_preview96_sculpt.SculptTests.test_erosion_peak_and_flat) ... ok
+test_noise_deterministic_and_bounded (test_preview96_sculpt.SculptTests.test_noise_deterministic_and_bounded) ... ok
+test_paged_rectangular_export_and_sparse_history (test_preview96_sculpt.SculptTests.test_paged_rectangular_export_and_sparse_history) ... ok
+test_ramp_heading_and_anchor (test_preview96_sculpt.SculptTests.test_ramp_heading_and_anchor) ... ok
+test_terrace (test_preview96_sculpt.SculptTests.test_terrace) ... ok
+test_archive_matches_loose_plugin (test_core.Tests.test_archive_matches_loose_plugin) ... ok
+test_arrival_marker (test_core.Tests.test_arrival_marker) ... ok
+test_duplicate_slots_rejected (test_core.Tests.test_duplicate_slots_rejected) ... ok
+test_extended_and_compressed (test_core.Tests.test_extended_and_compressed) ... ok
+test_invalid_slope (test_core.Tests.test_invalid_slope) ... ok
+test_missing_arrival_marker_rejected (test_core.Tests.test_missing_arrival_marker_rejected) ... ok
+test_route_and_objects (test_core.Tests.test_route_and_objects) ... ok
+test_route_archive_uses_esp (test_core.Tests.test_route_archive_uses_esp) ... ok
+test_save_reload (test_core.Tests.test_save_reload) ... ok
+test_seams (test_core.Tests.test_seams) ... ok
+test_world_master (test_core.Tests.test_world_master) ... ok
+test_blank_identity_roundtrip_and_export (test_project_start.NamedProjectTests.test_blank_identity_roundtrip_and_export) ... ok
+test_named_ui_and_task_flow (test_project_start.NamedProjectTests.test_named_ui_and_task_flow) ... ok
+test_paths_and_default (test_project_start.NamedProjectTests.test_paths_and_default) ... ok
+test_undo_first_exterior (test_project_start.NamedProjectTests.test_undo_first_exterior) ... ok
+test_creation_error_is_inline_and_retryable (test_preview95_landscape.CreationUI.test_creation_error_is_inline_and_retryable) ... Location creation failed: Exterior 2 (Exterior)
+Traceback (most recent call last):
+  File "/tmp/ftt96/FTT_ModTool_0.9.6-preview.95/location_creation.py", line 122, in submit
+    ok=self.workspace.create_exterior(name,self.edid.get().strip(),width,int(self.seed.get()),int(self.relief.get()),texture=texture,**({'size_y':height} if width!=height else {}))
+  File "/usr/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1228, in _execute_mock_call
+    raise effect
+OSError: test storage failure
+ok
+test_home_create_default_and_paged (test_preview95_landscape.CreationUI.test_home_create_default_and_paged) ... ok
+test_integrated_apply_undo (test_preview95_landscape.CreationUI.test_integrated_apply_undo) ... ok
+test_flat_roundtrip (test_preview95_landscape.Heightmaps.test_flat_roundtrip) ... ok
+test_paged_replacement (test_preview95_landscape.Heightmaps.test_paged_replacement) ... ok
+test_presets (test_preview95_landscape.Heightmaps.test_presets) ... ok
+test_replacement_native_export (test_preview95_landscape.Heightmaps.test_replacement_native_export) ... ok
+test_replacement_preserves_scene_and_clears_stale_drafts (test_preview95_landscape.Heightmaps.test_replacement_preserves_scene_and_clears_stale_drafts) ... ok
+test_roundtrip_rectangular (test_preview95_landscape.Heightmaps.test_roundtrip_rectangular) ... ok
+test_slope_guard (test_preview95_landscape.Heightmaps.test_slope_guard) ... ok
+test_backing_is_detached_from_project_file (test_paged_terrain.PagedTerrainTests.test_backing_is_detached_from_project_file) ... ok
+test_complete_native_export_after_eviction (test_paged_terrain.PagedTerrainTests.test_complete_native_export_after_eviction) ... ok
+test_corrupt_cell_rejected_and_temp_failure_falls_back (test_paged_terrain.PagedTerrainTests.test_corrupt_cell_rejected_and_temp_failure_falls_back) ... ok
+test_expansion_and_land_normals_byte_identical (test_paged_terrain.PagedTerrainTests.test_expansion_and_land_normals_byte_identical) ... ok
+test_gui_planner_sculpt_undo_save (test_paged_terrain.PagedTerrainTests.test_gui_planner_sculpt_undo_save) ... ok
+test_large_project_open_does_not_leave_dense_saved_baselines (test_paged_terrain.PagedTerrainTests.test_large_project_open_does_not_leave_dense_saved_baselines) ... ok
+test_paged_project_incremental_save_and_recovery (test_paged_terrain.PagedTerrainTests.test_paged_project_incremental_save_and_recovery) ... ok
+test_prefetch_and_world_switch (test_paged_terrain.PagedTerrainTests.test_prefetch_and_world_switch) ... ok
+test_read_write_edges_and_eviction (test_paged_terrain.PagedTerrainTests.test_read_write_edges_and_eviction) ... ok
+test_snapshot_copy_on_write_and_sparse_undo (test_paged_terrain.PagedTerrainTests.test_snapshot_copy_on_write_and_sparse_undo) ... ok
+test_snapshot_saved_from_worker_while_live_edits_continue (test_paged_terrain.PagedTerrainTests.test_snapshot_saved_from_worker_while_live_edits_continue) ... ok
+test_camera_and_autosave (test_history.HistoryTests.test_camera_and_autosave) ... ok
+test_keyboard_and_entry_guard (test_history.HistoryTests.test_keyboard_and_entry_guard) ... ok
+test_limit_and_project_reset (test_history.HistoryTests.test_limit_and_project_reset) ... ok
+test_noop_and_branch (test_history.HistoryTests.test_noop_and_branch) ... ok
+test_stroke_undo_redo (test_history.HistoryTests.test_stroke_undo_redo) ... ok
+test_npc_drawer (test_tool_drawers.DrawerTests.test_npc_drawer) ... ok
+test_terrain_toggle_and_shortcuts (test_tool_drawers.DrawerTests.test_terrain_toggle_and_shortcuts) ... ok
+test_new_npc_shared_location_context (test_tool_drawers.OriginalDrawerTests.test_new_npc_shared_location_context) ... ok
+test_original_connections_creation_from_travel (test_tool_drawers.OriginalDrawerTests.test_original_connections_creation_from_travel) ... ok
+test_original_drawers (test_tool_drawers.OriginalDrawerTests.test_original_drawers) ... ok
+test_shared_original_placement_and_facing (test_tool_drawers.OriginalDrawerTests.test_shared_original_placement_and_facing) ... ok
+test_all_controls_unobscured_at_common_window_sizes (test_world_toolbar.WorldToolbarTests.test_all_controls_unobscured_at_common_window_sizes) ... ok
+test_tool_sizes_and_context (test_world_toolbar.WorldToolbarTests.test_tool_sizes_and_context) ... FAIL
+test_top_button_and_compact_scene_menu (test_world_toolbar.WorldToolbarTests.test_top_button_and_compact_scene_menu) ... ok
+test_view_toggles_and_diagnostics (test_world_toolbar.WorldToolbarTests.test_view_toggles_and_diagnostics) ... ok
+
+======================================================================
+FAIL: test_tool_sizes_and_context (test_world_toolbar.WorldToolbarTests.test_tool_sizes_and_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt96tests/test_world_toolbar.py", line 90, in test_tool_sizes_and_context
+    self.assertGreater(a.canvas.winfo_height(),100)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 50 not greater than 100
+
+----------------------------------------------------------------------
+Ran 71 tests in 20.285s
+
+FAILED (failures=1)

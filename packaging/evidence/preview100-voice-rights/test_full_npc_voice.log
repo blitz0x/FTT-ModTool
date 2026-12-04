@@ -1,0 +1,8 @@
+test_clone_actor_full_pack (test_full_npc_voice.FullNPCVoiceTests.test_clone_actor_full_pack) ... ok
+test_original_actor_full_pack (test_full_npc_voice.FullNPCVoiceTests.test_original_actor_full_pack) ... ok
+test_one_click_many_responses (test_full_npc_voice.FullNPCVoiceUITests.test_one_click_many_responses) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.008s
+
+OK

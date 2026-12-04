@@ -1,4 +1,6 @@
 """Stable placed-door pairs, project graph, and reciprocal teleport encoding."""
+from interiors import location_extent
+from world_capacity import exterior_reference_id, interior_reference_id
 import math
 from collections import defaultdict, deque
 
@@ -80,8 +82,8 @@ def validate(w,m=None):
             if type(side)!=bool:raise ValueError('Invalid arrival side')
             turn=l.get('turn_'+k,0)
             if type(turn) not in (int,float) or turn not in (0,180):raise ValueError('Invalid landing facing')
-            arr=link_landing(w,key,l,k);limit=w.size*4096 if key[0]==EXTERIOR else 8192
-            if not all(map(math.isfinite,arr)) or not (0<=arr[0]<limit and 0<=arr[1]<limit):raise ValueError('Arrival is outside its location; change distance or reverse that arrival side')
+            arr=link_landing(w,key,l,k);limit=w.size*4096 if key[0]==EXTERIOR else location_extent(w,key[0])
+            if not all(map(math.isfinite,arr)) or not (0<=arr[0]<limit and 0<=arr[1]<(w.extent[1] if key[0]==EXTERIOR else limit)):raise ValueError('Arrival is outside its location; change distance or reverse that arrival side')
 
 def connect(w,m,a,b,label='',distance=160,reverse_a=False,reverse_b=False,replace=False,turn_a=0,turn_b=0,landing_a=None,landing_b=None):
     a,b=tuple(a),tuple(b);before=list(w.door_links);old=[]
@@ -117,7 +119,7 @@ def disconnect(w,key):
 
 def ref_id(key):
     c,s=key
-    return 0x01003000+s if c==EXTERIOR else 0x01010000+c*1024+s
+    return exterior_reference_id(s) if c==EXTERIOR else interior_reference_id(c,s)
 
 def teleport_fields(w,m):
     from core import P

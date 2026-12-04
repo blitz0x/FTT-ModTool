@@ -5,6 +5,7 @@ from design_ui import BG,PANEL,FG,MUTED,ACC,BORDER,SELECT,FONT
 from window_policy import EditorWindow
 from dark_dialogs import messagebox
 from ftt.gameplay.gameplay_examples import EXAMPLES,build
+from ftt.gameplay.target_guidance import guidance
 from ftt.gameplay.gameplay_template_options import options,configure,trigger_label,uses_source,preview_model
 
 COLORS={'trigger':'#79b7d6','condition':'#e5c18a','action':'#93c7a5','join':'#a4b2c0','end':'#a4b2c0'}
@@ -66,7 +67,7 @@ class TemplateLibrary(EditorWindow):
         super().__init__(studio);self.studio=studio;self.title('Gameplay template library');self.geometry('1160x760');self.minsize(870,620)
         self.selected=None;self.fields={};self.cards={};self.columns=0;self.configured=None
         f=ttk.Frame(self,padding=14);f.pack(fill='both',expand=True)
-        ttk.Label(f,text='Gameplay template library',style='Title.TLabel').pack(anchor='w');ttk.Label(f,text='Choose a mechanic, customize its settings, and load an editable node graph. Nothing is added until you save.',style='Hint.TLabel',wraplength=830).pack(anchor='w',pady=(2,10))
+        ttk.Label(f,text='Gameplay template library',style='Title.TLabel').pack(anchor='w');ttk.Label(f,text='Choose a mechanic, customize its settings, and load an editable node graph. The graph stays a draft until you save it to the project.',style='Hint.TLabel',wraplength=830).pack(anchor='w',pady=(2,10))
         bar=ttk.Frame(f);bar.pack(fill='x',pady=(0,9));self.search=tk.StringVar(self);self.category=tk.StringVar(self,value='All categories');ttk.Label(bar,text='Search').pack(side='left');ttk.Entry(bar,textvariable=self.search).pack(side='left',fill='x',expand=True,padx=7);cb=ttk.Combobox(bar,textvariable=self.category,values=('All categories',*sorted({e.category for e in EXAMPLES})),state='readonly',width=24);cb.pack(side='left');self.count=tk.StringVar(self);ttk.Label(bar,textvariable=self.count,style='Hint.TLabel').pack(side='right',padx=8)
         foot=ttk.Frame(f);foot.pack(side='bottom',fill='x',pady=(9,0));self.error=tk.StringVar(self);ttk.Label(foot,textvariable=self.error,foreground='#e5a39a',wraplength=510).pack(side='left',fill='x',expand=True);ttk.Button(foot,text='Cancel',command=self.destroy).pack(side='right');self.load_button=ttk.Button(foot,text='Load editable graph',style='Accent.TButton',command=self.load);self.load_button.pack(side='right',padx=6)
         pane=ttk.Panedwindow(f,orient='horizontal');pane.pack(fill='both',expand=True);self.gallery=ScrollArea(pane);pane.add(self.gallery,weight=1);right=ttk.Frame(pane,padding=(12,0,0,0));pane.add(right,weight=2)
@@ -85,7 +86,7 @@ class TemplateLibrary(EditorWindow):
         self.cards={};self.columns=2 if self.gallery.canvas.winfo_width()>=440 else 1
         for j in range(2):self.gallery.inner.columnconfigure(j,weight=1 if j<self.columns else 0,uniform='cards' if j<self.columns else '')
         for i,e in enumerate(matches):
-            card=tk.Frame(self.gallery.inner,bg=PANEL,highlightthickness=1,highlightbackground=BORDER,cursor='hand2',takefocus=True);card.grid(row=i//self.columns,column=i%self.columns,sticky='nsew',padx=3,pady=4);color=CATEGORY.get(e.category,'#b5aedc');strip=tk.Frame(card,bg=color,height=3);strip.pack(fill='x');lab=tk.Label(card,text=e.category.upper(),fg=color,bg=PANEL,font=(FONT,8,'bold'),anchor='w');lab.pack(fill='x',padx=9,pady=(7,1));name=tk.Label(card,text=e.name,fg=FG,bg=PANEL,font=(FONT,10,'bold'),anchor='w',justify='left',wraplength=185);name.pack(fill='x',padx=9);mode=tk.Label(card,text=('Repeats' if e.recurring or e.mode=='timer' else 'Once')+'  ·  '+('NVF source' if uses_source(e) else 'Native bytecode'),fg=MUTED,bg=PANEL,font=(FONT,8),anchor='w');mode.pack(fill='x',padx=9,pady=(4,8));self.cards[e.key]=card;card.bind('<Return>',lambda ev,v=e:self.select(v));card.bind('<space>',lambda ev,v=e:self.select(v));card.bind('<FocusIn>',lambda ev,c=card:c.configure(highlightcolor=ACC))
+            card=tk.Frame(self.gallery.inner,bg=PANEL,highlightthickness=1,highlightbackground=BORDER,cursor='hand2',takefocus=True);card.grid(row=i//self.columns,column=i%self.columns,sticky='nsew',padx=3,pady=4);color=CATEGORY.get(e.category,'#b5aedc');strip=tk.Frame(card,bg=color,height=3);strip.pack(fill='x');lab=tk.Label(card,text=e.category.upper(),fg=color,bg=PANEL,font=(FONT,8,'bold'),anchor='w');lab.pack(fill='x',padx=9,pady=(7,1));name=tk.Label(card,text=e.name,fg=FG,bg=PANEL,font=(FONT,10,'bold'),anchor='w',justify='left',wraplength=185);name.pack(fill='x',padx=9);mode=tk.Label(card,text=('Repeats' if e.recurring or e.mode=='timer' else 'Runs once')+('  ·  Experimental' if uses_source(e) or not e.start else ''),fg=MUTED,bg=PANEL,font=(FONT,8),anchor='w');mode.pack(fill='x',padx=9,pady=(4,8));self.cards[e.key]=card;card.bind('<Return>',lambda ev,v=e:self.select(v));card.bind('<space>',lambda ev,v=e:self.select(v));card.bind('<FocusIn>',lambda ev,c=card:c.configure(highlightcolor=ACC))
             for widget in (card,strip,lab,name,mode):widget.bind('<Button-1>',lambda ev,v=e:self.select(v));self.gallery.bind_wheel(widget)
         if not matches:
             ttk.Label(self.gallery.inner,text='No matching templates.',style='Hint.TLabel').grid(row=0,column=0,padx=10,pady=12);self.load_button.state(['disabled']);self.configured=None;self.preview.show(None);self.error.set('No matching templates.');self.code.configure(state='normal');self.code.delete('1.0','end');self.code.configure(state='disabled')
@@ -96,26 +97,28 @@ class TemplateLibrary(EditorWindow):
         for key,card in self.cards.items():card.configure(highlightbackground=ACC if self.selected and key==self.selected.key else BORDER,highlightthickness=2 if self.selected and key==self.selected.key else 1)
     def select(self,e):
         if self.selected==e:self.mark();return
-        self.selected=e;self.mark();self.title_var.set(e.name);self.desc.set(e.description);self.meta.set(e.category+'  •  '+('NVForever source (experimental)' if uses_source(e) else 'Native bytecode')+('  •  Choose a reference on load' if '{actor}' in e.action else ''));self.test.set('Default settings: '+e.test+'\n\nIf you customize the settings, expect the corresponding changed amounts or interval.');self.fields={}
+        self.selected=e;self.mark();self.title_var.set(e.name);self.desc.set(e.description);self.meta.set(e.category+'  •  '+('Repeats' if e.recurring or e.mode=='timer' else 'Runs once')+('  •  Experimental' if uses_source(e) or not e.start else '')+('  •  '+guidance(e.target_command or 'AddItem').title if '{actor}' in e.action else '')+('  •  New Game only; enabled by this project' if not e.start else ''));self.test.set('Default settings: '+e.test+'\n\nIf you customize the settings, expect the corresponding changed amounts or interval.');self.fields={}
         for c in self.settings.winfo_children():c.destroy()
         for i,o in enumerate(options(e)):
             row,col=divmod(i,2);col*=2;ttk.Label(self.settings,text=o.label).grid(row=row,column=col,sticky='w',padx=(0,5),pady=2);v=tk.StringVar(self,value=str(o.default));self.fields[o.key]=v;ttk.Entry(self.settings,textvariable=v,width=8).grid(row=row,column=col+1,sticky='ew',padx=(0,8),pady=2);v.trace_add('write',lambda *_:self.update_preview())
         if not self.fields:ttk.Label(self.settings,text='Further settings are editable in the loaded graph.',style='Hint.TLabel').grid(row=0,column=0,columnspan=4,sticky='w')
+        if '{actor}' in e.action:
+            g=guidance(e.target_command or 'AddItem');ttk.Label(self.settings,text=g.prompt,style='Hint.TLabel',wraplength=440).grid(row=(len(self.fields)+1)//2+1,column=0,columnspan=4,sticky='w',pady=(5,0))
         self.update_preview()
     def update_preview(self):
         self.configured=None;self.load_button.state(['disabled'])
         if not self.selected or self.selected.key not in self.cards:return
         try:
             e=configure(self.selected,{k:v.get() for k,v in self.fields.items()});d,b=build(e,'FTT_Npc_000000') if '{actor}' in e.action else build(e)
-            self.configured=e;self.preview.show(e);self.code.configure(state='normal');self.code.delete('1.0','end');self.code.insert('1.0',(d+'\n\n'+b).replace('FTT_Npc_000000','<selected reference>'));self.code.configure(state='disabled');self.error.set('');self.load_button.state(['!disabled'])
+            self.configured=e;self.load_button.configure(text=('Choose destination & load' if e.target_command=='MoveTo' else 'Choose character & load') if '{actor}' in e.action else 'Load editable graph');self.preview.show(e);self.code.configure(state='normal');self.code.delete('1.0','end');self.code.insert('1.0',(d+'\n\n'+b).replace('FTT_Npc_000000','<selected reference>'));self.code.configure(state='disabled');self.error.set('');self.load_button.state(['!disabled'])
         except (ValueError,TypeError,KeyError) as exc:
             self.error.set(str(exc));self.preview.show(None);self.code.configure(state='normal');self.code.delete('1.0','end');self.code.configure(state='disabled')
     def load(self,actor=None):
         e=self.configured
         if not e:return
         if '{actor}' in e.action and actor is None:
-            from ftt.gameplay.script_reference_picker import ReferenceTargetPicker
-            ReferenceTargetPicker(self,self.studio.app,lambda target:self.after_idle(lambda:self.load(target)),command=e.target_command or 'AddItem');return
+            from ftt.gameplay.script_reference_picker import open_target_picker
+            open_target_picker(self,self.studio.app,lambda target:self.after_idle(lambda:self.load(target)),command=e.target_command or 'AddItem',context=e.name);return
         try:
             if self.studio.load_example(e,actor):self.destroy()
         except (ValueError,KeyError,TypeError) as exc:self.error.set(str(exc));messagebox.showerror('Cannot load template',str(exc),parent=self)

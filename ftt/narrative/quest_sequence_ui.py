@@ -10,6 +10,7 @@ from ftt.narrative.quest_sequence import build_sequence,MODES,VISIT,DEFEAT,AUTOM
 from ftt.actors.npc_inventory import catalog,item_label
 from ftt.narrative.quest_item_picker import QuestItemPicker
 from ftt.narrative.quest_journeys import JOURNEYS, roles, draft, missing
+from ftt.narrative.quest_visuals import Card,linear_diagram,QuestDiagram,open_diagram
 
 class SequenceWizard(EditorWindow):
     def __init__(self,owner):
@@ -39,8 +40,10 @@ class SequenceWizard(EditorWindow):
         self.item_row=ttk.Frame(f);self.item_row.grid(row=7,column=0,columnspan=2,sticky='ew');self.item_text=tk.StringVar(self,value='No item selected');ttk.Label(self.item_row,textvariable=self.item_text).pack(side='left',fill='x',expand=True);ttk.Button(self.item_row,text='Choose item…',command=self.pick_item).pack(side='right');self.qty=tk.StringVar(self,value='1');ttk.Entry(self.item_row,textvariable=self.qty,width=7).pack(side='right',padx=5);ttk.Label(self.item_row,text='Qty').pack(side='right')
         field(f,8,'destination','Visit destination','',list(self.destinations));self.task_hint=ttk.Label(f,style='Hint.TLabel',wraplength=750,justify='left');self.task_hint.grid(row=10,column=0,columnspan=2,sticky='ew',pady=(3,6));self.task_widgets=[(w,int(w.grid_info()['row'])) for w in f.grid_slaves()];self.vars['mode'].trace_add('write',lambda *a:self.show_item());self.show_item()
         self.add=ttk.Button(f,text='Add task to quest',command=self.store_task,style='Accent.TButton');self.add.grid(row=9,column=1,sticky='e',pady=6)
+        ttk.Button(f,text='Preview task order…',command=self.preview_flow).grid(row=9,column=0,sticky='w',pady=6)
         f=self.pages[2];f.columnconfigure(1,weight=1);field(f,0,'xp','Experience reward','100');field(f,1,'caps','Caps reward','0');self.reward_tree=ttk.Treeview(f,columns=('qty',),show='tree headings',height=6);self.reward_tree.heading('#0',text='Reward item');self.reward_tree.heading('qty',text='Quantity');self.reward_tree.grid(row=2,column=0,columnspan=2,sticky='ew',pady=8);r=ttk.Frame(f);r.grid(row=3,column=0,columnspan=2,sticky='ew');ttk.Button(r,text='+ Add reward',command=self.pick_reward).pack(side='left');ttk.Button(r,text='Remove',command=self.remove_reward).pack(side='left',padx=6)
         f=self.pages[3]
+        self.review_diagram=QuestDiagram(f,height=116);self.review_diagram.pack(fill='x',pady=(0,8))
         review_frame=ttk.Frame(f);review_frame.pack(fill='both',expand=True);self.review=tk.Text(review_frame,height=15,wrap='word',bg=PANEL,fg=FG,highlightthickness=0,padx=8,pady=8,state='disabled');rs=ttk.Scrollbar(review_frame,orient='vertical',command=self.review.yview);rs.pack(side='right',fill='y');self.review.configure(yscrollcommand=rs.set);self.review.pack(side='left',fill='both',expand=True);ttk.Label(f,text='All stages, conditions, scripts and objectives will be generated in one project edit. You can refine them in the advanced editors afterward.',wraplength=800,style='Hint.TLabel').pack(anchor='w',pady=10)
         from wizard_drafts import DraftControls
         self.draft_controls=DraftControls(self,top,'sequence_quest',self.capture_fields,self.restore_fields,lambda:dict(npcs=self.npcs,destinations=self.destinations))
@@ -73,9 +76,20 @@ class SequenceWizard(EditorWindow):
         self.pages[self.page].pack(fill='both',expand=True);self.canvas.yview_moveto(0)
         self.steps_ui.show(self.page)
         if self.page==3:
-            self.review.configure(state='normal');self.review.delete('1.0','end');self.review.insert('1.0',self.review_journey());self.review.configure(state='disabled')
+            self.review_diagram.show(self.flow_diagram());self.review.configure(state='normal');self.review.delete('1.0','end');self.review.insert('1.0',self.review_journey());self.review.configure(state='disabled')
+    def flow_diagram(self):
+        giver=self.baseline['npcs'].get(self.npcs.get(self.get('giver')),{}).get('name','Choose a character')
+        cards=[Card('start','Start','Accept quest',giver)]
+        for i,task in enumerate(self.steps):
+            issue=missing(task,self.baseline['npcs'],list(self.destinations.values()),self.master_data)
+            cards.append(Card(i,'Task',task.get('objective') or 'Describe task',issue or self.contact(task)))
+        if self.steps and self.steps[-1]['mode'] not in AUTOMATIC:
+            cards.append(Card('finish','Complete','Finish quest',f'{self.get("xp")} XP / {self.get("caps")} caps'))
+        return linear_diagram(cards)
+    def preview_flow(self):
+        return open_diagram(self,'Player journey',self.flow_diagram(),'Shows tasks already added to the list. Add or update the task you are editing to include it here. This is a planned journey, not a runtime simulation.')
     def review_journey(self):
-        lines=[self.get('name'),f'{len(self.steps)} objectives · {len(self.steps)+1} quest stages', '', 'ACCEPT — '+self.get('giver'), 'Player: '+self.get('offer'), 'NPC: '+self.get('reply')]
+        lines=[self.get('name'),f'{len(self.steps)} objectives (player tasks)', '', 'ACCEPT — '+self.get('giver'), 'Player: '+self.get('offer'), 'NPC: '+self.get('reply')]
         for i,s in enumerate(self.steps,1):
             lines.extend(['',f'{i:02d}  {s["objective"]}',f'{s["mode"]} — {self.contact(s)}'])
             if s['mode'] in MODES[1:3]:lines.append(f'{s["count"]} × '+item_label(s['item'],catalog(self.master_data).get(s['item'])))

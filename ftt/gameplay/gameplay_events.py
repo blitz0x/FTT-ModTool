@@ -6,7 +6,7 @@ from dataclasses import dataclass
 import re
 
 ID=r'[A-Za-z][A-Za-z0-9_]*'
-KINDS=('Inventory threshold reached','Player enters interior','Quest stage reached','Player combat state','Player equips item','Player level reached')
+KINDS=('Inventory threshold reached','Player enters interior','Quest stage reached','Player combat state','Player equips item','Player level reached','Character creation finished')
 
 @dataclass(frozen=True)
 class Event:
@@ -23,13 +23,16 @@ class Event:
     def names(self):return (self.flag,)
     @property
     def label(self):
-        labels={KINDS[0]:f'Inventory: {self.target} ≥ {self.amount}',KINDS[1]:f'Enter {self.target}',KINDS[2]:f'Quest {self.target}: stage {self.amount}',KINDS[3]:'Player in combat / hunted' if self.amount else 'Player out of combat',KINDS[4]:f'Equipped: {self.target}',KINDS[5]:f'Player level ≥ {self.amount}'}
+        labels={KINDS[0]:f'Inventory: {self.target} ≥ {self.amount}',KINDS[1]:f'Enter {self.target}',KINDS[2]:f'Quest {self.target}: stage {self.amount}',KINDS[3]:'Player in combat / hunted' if self.amount else 'Player out of combat',KINDS[4]:f'Equipped: {self.target}',KINDS[5]:f'Player level ≥ {self.amount}',KINDS[6]:'Doc Mitchell character creation completed'}
         return labels[self.kind]+(' (on each transition)' if self.recurring else ' (once)')
 
 
 def predicate(kind,target,amount):
     if kind not in KINDS or not re.fullmatch(ID,target):raise ValueError('Select a valid trigger target.')
     if type(amount) is not int:raise ValueError('Use a whole number.')
+    if kind==KINDS[6]:
+        if target.casefold()!='vcg01' or amount!=1:raise ValueError('Invalid character creation trigger.')
+        return 'GetQuestCompleted VCG01 == 1'
     if kind==KINDS[0]:
         if not 1<=amount<=2147483647:raise ValueError('Inventory threshold must be 1–2147483647.')
         return f'Player.GetItemCount {target} >= {amount}'
@@ -54,7 +57,7 @@ def detect(decl,body):
     rows=body.splitlines()
     if len(rows)<5:return None
     def plain(s):return re.sub(r'\s+',' ',s.strip().replace('(','').replace(')',''))
-    kinds=[r'If Player\.GetItemCount ('+ID+r') >= (\d+)',r'If Player\.GetInCell ('+ID+r') == (1)',r'If GetStage ('+ID+r') == (\d+)',r'If (Player)\.IsInCombat == ([01])',r'If Player\.GetEquipped ('+ID+r') == (1)',r'If (Player)\.GetLevel >= (\d+)']
+    kinds=[r'If Player\.GetItemCount ('+ID+r') >= (\d+)',r'If Player\.GetInCell ('+ID+r') == (1)',r'If GetStage ('+ID+r') == (\d+)',r'If (Player)\.IsInCombat == ([01])',r'If Player\.GetEquipped ('+ID+r') == (1)',r'If (Player)\.GetLevel >= (\d+)',r'If GetQuestCompleted (VCG01) == (1)']
     for kind,pattern in zip(KINDS,kinds):
         m=re.fullmatch(pattern,plain(rows[0]),re.I)
         if m:break

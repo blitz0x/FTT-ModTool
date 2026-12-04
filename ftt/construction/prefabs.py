@@ -1,4 +1,5 @@
 """Portable rigid object assemblies, independent of project and load order."""
+from world_capacity import MAX_EXTERIOR_OBJECTS
 import json, math, uuid
 from pathlib import Path
 from ftt.construction.construction import rotate_vertex
@@ -84,12 +85,12 @@ def positions(prefab,x,y,z,angle=0.,scale=1.):
 
 def instantiate(world,prefab,master,x,y,angle=0.,scale=1.,lift=0.):
     validate(prefab);ids=resolve(prefab,master)
-    if not all(map(math.isfinite,(x,y,lift))) or not (0<=x<world.size*4096 and 0<=y<world.size*4096):raise ValueError('Invalid placement anchor')
-    used={o['slot'] for o in world.objects};free=[i for i in range(MAX_OBJECTS) if i not in used]
+    if not all(map(math.isfinite,(x,y,lift))) or not (0<=x<world.size*4096 and 0<=y<world.height_cells*4096):raise ValueError('Invalid placement anchor')
+    used={o['slot'] for o in world.objects};free=[i for i in range(MAX_EXTERIOR_OBJECTS) if i not in used]
     if len(ids)>len(free):raise ValueError('Not enough free object slots for this prefab')
     z=world.height(x,y)+lift;result=[];lim=world.size*4096
     for i,(o,(px,py,pz)) in enumerate(zip(prefab['objects'],positions(prefab,x,y,z,angle,scale))):
-        if not 0<=px<lim or not 0<=py<lim:raise ValueError('Prefab would extend outside the world')
+        if not 0<=px<lim or not 0<=py<world.extent[1]:raise ValueError('Prefab would extend outside the world')
         s=o['scale']*scale;off=pz-world.height(px,py)
         if not .01<=s<=10 or abs(off)>1000000:raise ValueError('Prefab exceeds scale or elevation limits')
         result.append(dict(slot=free[i],base=ids[i],x=px,y=py,offset=off,angle=(o['angle']+angle)%360,angle_x=o['angle_x'],angle_y=o['angle_y'],scale=s))

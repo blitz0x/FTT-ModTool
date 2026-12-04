@@ -21,7 +21,7 @@ def asset_name(name):
     p=PurePosixPath(name)
     mesh_ok=len(p.parts)>=2 and p.parts[0] in ('meshes','textures') and p.suffix in ('.dds','.nif','.tri','.egm','.egt')
     pbr_ok=len(p.parts)>=3 and p.parts[:2]==('textures','pbr') and p.suffix=='.toml'
-    voice_ok=len(p.parts)==5 and p.parts[:2]==('sound','voice') and p.parts[2].endswith('.esp') and p.suffix in ('.wav','.lip')
+    voice_ok=len(p.parts)==5 and p.parts[:2]==('sound','voice') and (p.parts[2].endswith('.esp') or (p.parts[2]=='falloutnv.esm' and re.fullmatch(r'fttvoice_[0-9a-f]{32}',p.parts[3]))) and p.suffix in ('.wav','.lip')
     if str(p)!=name or not (mesh_ok or voice_ok or pbr_ok):
         raise ValueError('Invalid resource path: '+name)
     for part in p.parts:
@@ -64,7 +64,7 @@ def verify_assets(folder,owner,allow_missing=False):
     return verified
 
 
-def install(folder,plugin,staged,assets,owner,stage,edid,*,export_selection=None,scope=None,restoration_epochs=None,character_restorations=None,project_revision=None,activation_files=None,transition_archive=None):
+def install(folder,plugin,staged,assets,owner,stage,edid,*,export_selection=None,scope=None,restoration_epochs=None,character_restorations=None,project_revision=None,activation_files=None,transition_archive=None,startup_quest=None,track_startup=False,texture_packs=None,pack_operations=()):
     """Stage all bytes first; roll back touched files on ordinary I/O failures.
     Preserve unknown files, including MO2 metadata. Remove only tracked stale assets.
     """
@@ -92,6 +92,8 @@ def install(folder,plugin,staged,assets,owner,stage,edid,*,export_selection=None
         new[name]=hashlib.sha256(raw).hexdigest()
     marker=folder/'.nvfmt-owner.json';dest=folder/plugin
     manifest={'world':edid,'plugin':plugin,'sha256':digest(staged),'assets':new}
+    if track_startup:manifest['startup_quest']=startup_quest
+    if texture_packs is not None:manifest['texture_packs']=list(texture_packs)
     if export_selection is not None:manifest['export_selection']=export_selection
     if scope is not None:manifest['scope']=scope
     if project_revision is not None:manifest['project_revision']=project_revision
@@ -103,7 +105,7 @@ def install(folder,plugin,staged,assets,owner,stage,edid,*,export_selection=None
         if name not in changed:continue
         p=prepared/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
     marker_stage=stage/'owner.json';marker_stage.write_text(json.dumps(manifest,indent=2),encoding='utf8')
-    operations=[(checked_path(folder,name),prepared/name) for name in new if name in changed]
+    operations=list(pack_operations)+[(checked_path(folder,name),prepared/name) for name in new if name in changed]
     operations.extend((checked_path(folder,name),None) for name in old if name not in new)
     operations.extend([(dest,staged),(marker,marker_stage)])
     if transition_archive is not None:

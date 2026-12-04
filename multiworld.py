@@ -1,12 +1,14 @@
 """Multi-world project container. The active world's existing fields stay at the root.
 Inactive worlds contain only local data. Slot zero keeps legacy FormIDs.
 """
+from interiors import location_extent
+from world_capacity import MAX_WORLDS, WORLD_STRIDE
+from world_allocation import MAX_WORLD_SLOTS, ensure
 from copy import copy, deepcopy
 import math
 
-MAX_WORLDS=16
-STRIDE=400000  # decimal multiple of 100 preserves interior block/subblock labels
-META={'world_slot','other_worlds','cross_links','next_world_slot','project_characters','shared_bodies','narrative','original_areas','export_exclusions','runtime_results','pbr_materials','navi_export','auto_navigation','variant_assets','global_textures','record_registry','map_markers'}
+STRIDE=WORLD_STRIDE  # decimal multiple of 100 preserves interior block/subblock labels
+META={'world_slot','other_worlds','cross_links','next_world_slot','project_characters','shared_bodies','narrative','original_areas','export_exclusions','runtime_results','pbr_materials','navi_export','auto_navigation','variant_assets','global_textures','texture_packs','record_registry','map_markers','world_allocations'}
 
 def local_data(w):return {k:v for k,v in vars(w).items() if k not in META}
 
@@ -33,14 +35,14 @@ def switch(w,slot):
     if slot==w.world_slot:return w
     if str(slot) not in w.other_worlds:raise ValueError('Unknown exterior')
     others=dict(w.other_worlds);data=others.pop(str(slot));others[str(w.world_slot)]=local_data(w)
-    return World(**data,world_slot=slot,other_worlds=others,cross_links=w.cross_links,next_world_slot=w.next_world_slot,project_characters=w.project_characters,shared_bodies=w.shared_bodies,narrative=w.narrative,original_areas=w.original_areas,export_exclusions=w.export_exclusions,runtime_results=w.runtime_results,pbr_materials=w.pbr_materials,navi_export=w.navi_export,auto_navigation=w.auto_navigation,variant_assets=w.variant_assets,global_textures=w.global_textures,record_registry=w.record_registry,map_markers=w.map_markers)
+    return World(**data,world_slot=slot,other_worlds=others,cross_links=w.cross_links,next_world_slot=w.next_world_slot,project_characters=w.project_characters,shared_bodies=w.shared_bodies,narrative=w.narrative,original_areas=w.original_areas,export_exclusions=w.export_exclusions,runtime_results=w.runtime_results,pbr_materials=w.pbr_materials,navi_export=w.navi_export,auto_navigation=w.auto_navigation,variant_assets=w.variant_assets,global_textures=w.global_textures,texture_packs=w.texture_packs,record_registry=w.record_registry,map_markers=w.map_markers,world_allocations=w.world_allocations)
 
-def add(w,name,edid,size=1,seed=42,relief=1000,texture=0):
+def add(w,name,edid,size=1,seed=42,relief=1000,texture=0,*,size_y=None):
     from core import World
-    if w.next_world_slot>=MAX_WORLDS:raise ValueError('This project has used all 16 exterior slots')
-    slot=w.next_world_slot;new=World(name,edid,size,seed,relief,texture=texture,world_slot=slot,record_registry=w.record_registry,custom_records={k:v for k,v in w.custom_records.items() if "variant_token" in v or v.get("origin", "").startswith(w.record_registry.get("patch",{}).get("identity","never-match")+":")});new.validate_local()
+    if w.next_world_slot>=MAX_WORLD_SLOTS:raise ValueError('Extended world allocation pool exhausted.')
+    slot=w.next_world_slot;new=World(name,edid,size,seed,relief,texture=texture,size_y=size_y,world_slot=slot,record_registry=w.record_registry,custom_records={k:v for k,v in w.custom_records.items() if "variant_token" in v or v.get("origin", "").startswith(w.record_registry.get("patch",{}).get("identity","never-match")+":")});new.validate_local()
     candidate=copy(w);candidate.other_worlds={**w.other_worlds,str(slot):local_data(new)};candidate.next_world_slot=slot+1
-    validate(candidate);return switch(candidate,slot)
+    validate(candidate);ensure(candidate);return switch(candidate,slot)
 
 def resolve(w,key):
     from ftt.travel.door_network import resolve as local
@@ -66,13 +68,13 @@ def validate_cross(w,m=None):
             used.add(key)
             d=l.get('distance',160)
             if type(d) not in (int,float) or not math.isfinite(d) or not 16<=d<=2048 or type(l.get('reverse_'+side,False)) is not bool or l.get('turn_'+side,0) not in (0,180):raise ValueError('Invalid cross-world arrival settings')
-            p=link_landing(v,key[1:],l,side);limit=v.size*4096 if key[1]==-1 else 8192
-            if not all(map(math.isfinite,p)) or not(0<=p[0]<limit and 0<=p[1]<limit):raise ValueError('Cross-world arrival outside its location')
+            p=link_landing(v,key[1:],l,side);limit=v.size*4096 if key[1]==-1 else location_extent(v,key[1])
+            if not all(map(math.isfinite,p)) or not(0<=p[0]<limit and 0<=p[1]<(v.extent[1] if key[1]==-1 else location_extent(v,key[1]))):raise ValueError('Cross-world arrival outside its location')
         if keys[0][0]==keys[1][0]:raise ValueError('Choose doors in different exteriors')
 
 def validate(w):
     from core import World
-    if type(w.world_slot)!=int or not 0<=w.world_slot<MAX_WORLDS or type(w.next_world_slot)!=int or not w.world_slot<w.next_world_slot<=MAX_WORLDS:raise ValueError('Invalid exterior slot')
+    if type(w.world_slot)!=int or not 0<=w.world_slot<MAX_WORLD_SLOTS or type(w.next_world_slot)!=int or not w.world_slot<w.next_world_slot<=MAX_WORLD_SLOTS:raise ValueError('Invalid exterior slot')
     if not isinstance(w.other_worlds,dict) or any(not isinstance(k,str) or not k.isdecimal() or str(int(k))!=k or not 0<=int(k)<w.next_world_slot or int(k)==w.world_slot or not isinstance(v,dict) or META.intersection(v) for k,v in w.other_worlds.items()):raise ValueError('Invalid exterior collection')
     ws=worlds(w)
     if 0 not in ws:raise ValueError('Primary exterior is missing')
@@ -87,7 +89,7 @@ def validate(w):
             for k,move in q.get('moves',{}).items():
                 if k in moves and moves[k]!=move:raise ValueError('Conflicting original object moves between exteriors')
                 moves[k]=move
-        ids=[v.edid,v.edid+'_Arrival',v.edid+'_ArrivalMarker']+[f'{v.edid}_C{x:02}_{y:02}' for x in range(v.size) for y in range(v.size)]+[c['edid'] for c in v.interiors]+[c['edid']+'_Marker' for c in v.interiors]
+        ids=[v.edid,v.edid+'_Arrival',v.edid+'_ArrivalMarker']+[f'{v.edid}_C{x:02}_{y:02}' for x in range(v.size) for y in range(v.height_cells)]+[c['edid'] for c in v.interiors]+[c['edid']+'_Marker' for c in v.interiors]
         for n in ids:
             if n.casefold() in names:raise ValueError('Duplicate project Editor ID: '+n)
             names.add(n.casefold())

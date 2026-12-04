@@ -1,0 +1,1 @@
+60 targeted tests passed, including synthetic BSA and five companion responses. A further 13 tests passed after preferring INFO parent topic IDs. Actual game archives and in-game playback not available.

@@ -1,0 +1,10 @@
+test_conservative_bounds_no_global_scan_until_release (test_preview97_sculpt_performance.StrokePerformance.test_conservative_bounds_no_global_scan_until_release) ... ok
+test_dense_and_paged_dabs_identical (test_preview97_sculpt_performance.StrokePerformance.test_dense_and_paged_dabs_identical) ... ok
+test_paint_weights_reused_and_invalidated (test_preview97_sculpt_performance.StrokePerformance.test_paint_weights_reused_and_invalidated) ... ok
+test_preview_reduces_mesh_preserves_heights_and_restores_detail (test_preview97_sculpt_performance.StrokePerformance.test_preview_reduces_mesh_preserves_heights_and_restores_detail) ... ok
+test_preview_and_timing_in_real_editor (test_preview97_sculpt_performance.StrokeUI.test_preview_and_timing_in_real_editor) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.001s
+
+OK

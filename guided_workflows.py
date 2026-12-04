@@ -116,7 +116,7 @@ def evidence(app,key,route):
 class GuideWindow(EditorWindow):
     STEP_COLORS={'done':'#7bd88f','current':'#6ec1ff','future':'#9aa6b2'}
     def __init__(self,app,task):
-        super().__init__(app);self.app=app;self.task=task;self.scope=scope(app);self.steps=steps_for(task.key);self.timer=None;self.signature=None;self.pending=None;self.creation_editor=None;self.appearance_before={};self.catalog={};self.mapping={};self.route=None;self.page=0
+        super().__init__(app);self.app=app;self.task=task;self.scope=scope(app);self.initial_root=__import__('multiworld').project_edid(app.world);self.steps=steps_for(task.key);self.timer=None;self.signature=None;self.pending=None;self.creation_editor=None;self.appearance_before={};self.catalog={};self.mapping={};self.route=None;self.page=0
         data=read_settings(app.preferences_path).get('guided_workflows',{});saved=data.get(self.scope,{}) if isinstance(data,dict) else {};saved=saved.get(task.key,{}) if isinstance(saved,dict) else {};saved=saved if isinstance(saved,dict) else {}
         route=saved.get('route');self.route=tuple(route) if isinstance(route,list) and all(type(x) in (str,int) for x in route) else None
         page=saved.get('page');self.page=max(0,min(len(self.steps)-1,page)) if type(page) is int else 0
@@ -171,8 +171,15 @@ class GuideWindow(EditorWindow):
         if self.page==len(self.steps)-1:self.destroy();return
         if self.requires_observation() or not self.route:return
         self.go(self.page+1);self.advance_observed();self.render()
+    def same_project(self):
+        current=scope(self.app)
+        if self.scope is None:
+            if __import__('multiworld').project_edid(self.app.world)!=self.initial_root:return False
+            # The first explicit Save names the same in-memory project.
+            if current is not None:self.scope=current
+        return self.scope==current
     def persist(self):
-        if not self.scope or self.scope!=scope(self.app):return
+        if not self.same_project() or not self.scope:return
         data=read_settings(self.app.preferences_path).get('guided_workflows',{});data=data if isinstance(data,dict) else {};saved=data.pop(self.scope,{});saved=saved if isinstance(saved,dict) else {};saved[self.task.key]={'route':list(self.route) if self.route else None,'page':self.page,'tutorial_version':1};data[self.scope]=saved
         try:update_settings(self.app.preferences_path,guided_workflows=dict(list(data.items())[-50:]))
         except OSError as e:self.notice.set('Could not remember guide: '+str(e))
@@ -181,12 +188,12 @@ class GuideWindow(EditorWindow):
     def tick(self):
         self.timer=None
         if not self.winfo_exists():return
-        if self.scope!=scope(self.app):self.destroy();return
+        if not self.same_project():self.destroy();return
         self.refresh()
         if self.active_creation() is not None:self.render()
         self.timer=self.after(600,self.tick)
     def refresh(self,force=False,advance=True):
-        if self.scope!=scope(self.app):return
+        if not self.same_project():return
         a=self.app;sig=(id(a.world),getattr(a,'workspace_revision',0),id(a.game_master),getattr(a,'project_stamp',None))
         if not force and self.signature==sig:return
         self.signature=sig;self.catalog=choices(a,self.task.key)
@@ -206,7 +213,7 @@ class GuideWindow(EditorWindow):
         if advance:self.advance_observed()
         self.render()
     def choose(self,event=None):
-        if self.scope!=scope(self.app):self.destroy();return
+        if not self.same_project():self.destroy();return
         self.pending=None;self.route=self.mapping.get(self.chosen.get());self.page=0;self.observed.set(evidence(self.app,self.task.key,self.route));self.advance_observed();self.persist();self.render()
     def active_creation(self):
         editor=self.creation_editor
@@ -254,7 +261,7 @@ class GuideWindow(EditorWindow):
         self.page=max(0,min(len(self.steps)-1,page));self.render()
         if remember:self.persist()
     def open_templates(self):
-        if self.scope!=scope(self.app):self.destroy();return
+        if not self.same_project():self.destroy();return
         self.refresh(force=True);a=self.app;key=self.task.key
         if key in ('home','interior'):
             if not self.route:self.notice.set('Create or choose an empty interior first.');return
@@ -271,16 +278,16 @@ class GuideWindow(EditorWindow):
             win=studio.open_examples()
             if win is None:self.pending=None;return
             def library_closed(event):
-                if event.widget is win and self.winfo_exists() and self.scope==scope(a):
+                if event.widget is win and self.winfo_exists() and self.same_project():
                     if not studio.winfo_exists() or studio.draft()==before:self.pending=None
             def studio_closed(event):
-                if event.widget is studio and self.winfo_exists() and self.scope==scope(a):
+                if event.widget is studio and self.winfo_exists() and self.same_project():
                     self.refresh(force=True);self.pending=None
             win.bind('<Destroy>',library_closed,add='+');studio.bind('<Destroy>',studio_closed,add='+')
             self.notice.set('Choose an example, review its graph, and save it to your project.')
             return win
     def create_new(self):
-        if self.scope!=scope(self.app):self.destroy();return
+        if not self.same_project():self.destroy();return
         a=self.app;key=self.task.key
         if self.task.needs_game and not a.game_master:
             from game_setup_ui import open_setup
@@ -293,12 +300,12 @@ class GuideWindow(EditorWindow):
         elif isinstance(result,tk.Toplevel):
             self.creation_editor=result;self.render()
             def closed(event):
-                if event.widget is result and self.winfo_exists() and self.scope==scope(a):
+                if event.widget is result and self.winfo_exists() and self.same_project():
                     self.creation_editor=None;self.refresh(force=True);self.pending=None
             result.bind('<Destroy>',closed,add='+')
         return result
     def start(self):
-        if self.scope!=scope(self.app):self.destroy();return
+        if not self.same_project():self.destroy();return
         self.refresh(force=True,advance=False);a=self.app;st=self.steps[self.page];action=st.action;r=self.route
         if action=='create':return self.focus_creation()
         if action=='save':

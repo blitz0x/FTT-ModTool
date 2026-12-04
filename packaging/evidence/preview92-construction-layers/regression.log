@@ -1,0 +1,147 @@
+test_boundaries_selection_and_world_switch (test_regional_view.RegionalViewTests.test_boundaries_selection_and_world_switch) ... ok
+test_large_scene_candidate_reduction (test_regional_view.RegionalViewTests.test_large_scene_candidate_reduction) ... ok
+test_opengl_region_preserves_pick_indices (test_regional_view.RegionalViewTests.test_opengl_region_preserves_pick_indices) ... ok
+test_software_planner_isolation_and_select_all (test_regional_view.RegionalViewTests.test_software_planner_isolation_and_select_all) ... ok
+test_constructed_context_and_copy (test_world_interactions.Interactions.test_constructed_context_and_copy) ... ok
+test_original_context_and_copy (test_world_interactions.Interactions.test_original_context_and_copy) ... ok
+test_place_toolbar_and_list_keys (test_world_interactions.Interactions.test_place_toolbar_and_list_keys) ... ok
+test_group_boundary_atomic_and_rotation (test_interior_group_parity.CreatedInteriorGroup.test_group_boundary_atomic_and_rotation) ... ok
+test_group_transform_undo_and_duplicate (test_interior_group_parity.CreatedInteriorGroup.test_group_transform_undo_and_duplicate) ... ok
+test_real_key_right_drag (test_interior_group_parity.CreatedInteriorGroup.test_real_key_right_drag) ... ok
+test_single_geck_and_ctrl_click (test_interior_group_parity.CreatedInteriorGroup.test_single_geck_and_ctrl_click) ... ok
+test_tab_selection_restore (test_interior_group_parity.CreatedInteriorGroup.test_tab_selection_restore) ... ok
+test_mixed_protected_and_boundary (test_interior_group_parity.OriginalGroup.test_mixed_protected_and_boundary) ... ok
+test_original_exterior (test_interior_group_parity.OriginalGroup.test_original_exterior) ... ok
+test_original_interior (test_interior_group_parity.OriginalGroup.test_original_interior) ... ok
+test_original_tab_selection_restore (test_interior_group_parity.OriginalGroup.test_original_tab_selection_restore) ... ok
+test_default_and_required_extent (test_expandable_interiors.ExpandableInteriors.test_default_and_required_extent) ... ok
+test_expansion_is_local_and_monotonic (test_expandable_interiors.ExpandableInteriors.test_expansion_is_local_and_monotonic) ... ok
+test_generated_door_beyond_legacy_boundary (test_expandable_interiors.ExpandableInteriors.test_generated_door_beyond_legacy_boundary) ... ok
+test_saved_draft_and_native_coordinates (test_expandable_interiors.ExpandableInteriors.test_saved_draft_and_native_coordinates) ... ok
+test_travel_and_actor_placement (test_expandable_interiors.ExpandableInteriors.test_travel_and_actor_placement) ... ok
+test_actor_native_export (test_expandable_interiors.ExpandedActor.test_actor_native_export) ... ok
+test_script_arrival_creation (test_expandable_interiors.ExpandedArrival.test_script_arrival_creation) ... ok
+test_expand_undo_redo_and_place (test_expandable_interiors.ExpansionUI.test_expand_undo_redo_and_place) ... ok
+test_cross_world_roundtrip (test_multiworld.CrossPreviewTests.test_cross_world_roundtrip) ... ok
+test_project_graph_and_remove (test_multiworld.MultiWorldGraphTests.test_project_graph_and_remove) ... ok
+test_archive_name_and_validation (test_multiworld.MultiWorldTests.test_archive_name_and_validation) ... ok
+test_cross_interior_and_nav (test_multiworld.MultiWorldTests.test_cross_interior_and_nav) ... ok
+test_cross_world_teleports (test_multiworld.MultiWorldTests.test_cross_world_teleports) ... ok
+test_save_switch_and_stable_ids (test_multiworld.MultiWorldTests.test_save_switch_and_stable_ids) ... ok
+test_shared_original_cell (test_multiworld.MultiWorldTests.test_shared_original_cell) ... ok
+test_ui_switch_and_history (test_multiworld.MultiWorldTests.test_ui_switch_and_history) ... ok
+test_migration_preserves_original_and_identity (test_project_store.StoreTests.test_migration_preserves_original_and_identity) ... ok
+test_noncanonical_text_is_lossless (test_project_store.StoreTests.test_noncanonical_text_is_lossless) ... ok
+test_recovery_and_reclaim (test_project_store.StoreTests.test_recovery_and_reclaim) ... ok
+test_recovery_external_replacement_rejected (test_project_store.StoreTests.test_recovery_external_replacement_rejected) ... ok
+test_refuse_non_ftt (test_project_store.StoreTests.test_refuse_non_ftt) ... ok
+test_rollback_conflict_and_corruption (test_project_store.StoreTests.test_rollback_conflict_and_corruption) ... ok
+test_roundtrip_dedup_and_incremental (test_project_store.StoreTests.test_roundtrip_dedup_and_incremental) ... ok
+test_all_controls_unobscured_at_common_window_sizes (test_world_toolbar.WorldToolbarTests.test_all_controls_unobscured_at_common_window_sizes) ... ok
+test_tool_sizes_and_context (test_world_toolbar.WorldToolbarTests.test_tool_sizes_and_context) ... FAIL
+test_top_button_and_compact_scene_menu (test_world_toolbar.WorldToolbarTests.test_top_button_and_compact_scene_menu) ... ok
+test_view_toggles_and_diagnostics (test_world_toolbar.WorldToolbarTests.test_view_toggles_and_diagnostics) ... ok
+test_all_controls_unobscured_at_common_sizes (test_interior_toolbar.InteriorToolbarLayout.test_all_controls_unobscured_at_common_sizes) ... FAIL
+test_shared_camera_and_wireframe (test_interior_toolbar.InteriorToolbarLayout.test_shared_camera_and_wireframe) ... ok
+test_sidebar_order_matches_requested_layout (test_interior_toolbar.InteriorToolbarLayout.test_sidebar_order_matches_requested_layout) ... ok
+test_snap_status_does_not_change_viewport_geometry (test_interior_toolbar.InteriorToolbarLayout.test_snap_status_does_not_change_viewport_geometry) ... ok
+test_actual_wgl_room (test_native_interior.NativeInteriorTests.test_actual_wgl_room) ... skipped 'actual WGL requires Windows'
+test_creation_failure_and_safe_mode (test_native_interior.NativeInteriorTests.test_creation_failure_and_safe_mode) ... Interior native view failed; using readback
+Traceback (most recent call last):
+  File "/tmp/ftt92/FTT_ModTool_0.9.6-preview.91/vanilla_interior_ui.py", line 180, in switch_native
+    self.direct=DirectView(self.canvas,self.app.renderer,self.schedule)
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1228, in _execute_mock_call
+    raise effect
+RuntimeError: init failure
+ok
+test_native_opt_in_and_no_readback_with_landing (test_native_interior.NativeInteriorTests.test_native_opt_in_and_no_readback_with_landing) ... ok
+test_presentation_failure_and_close (test_native_interior.NativeInteriorTests.test_presentation_failure_and_close) ... Interior native view failed; using readback
+Traceback (most recent call last):
+  File "/tmp/ftt92/FTT_ModTool_0.9.6-preview.91/vanilla_interior_ui.py", line 597, in draw
+    try:self.direct.present(cam.width,cam.height)
+        ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt92tests/test_native_interior.py", line 16, in present
+    if self.fail:raise RuntimeError('test native failure')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: test native failure
+ok
+test_readback_failure_uses_software (test_native_interior.NativeInteriorTests.test_readback_failure_uses_software) ... Interior native view failed; using readback
+Traceback (most recent call last):
+  File "/tmp/ftt92/FTT_ModTool_0.9.6-preview.91/vanilla_interior_ui.py", line 597, in draw
+    try:self.direct.present(cam.width,cam.height)
+        ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt92tests/test_native_interior.py", line 16, in present
+    if self.fail:raise RuntimeError('test native failure')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: test native failure
+Interior readback fallback failed
+Traceback (most recent call last):
+  File "/tmp/ftt92/FTT_ModTool_0.9.6-preview.91/vanilla_interior_ui.py", line 597, in draw
+    try:self.direct.present(cam.width,cam.height)
+        ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ftt92tests/test_native_interior.py", line 16, in present
+    if self.fail:raise RuntimeError('test native failure')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: test native failure
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/ftt92/FTT_ModTool_0.9.6-preview.91/vanilla_interior_ui.py", line 600, in draw
+    try:self.readback(renderer)
+        ~~~~~~~~~~~~~^^^^^^^^^^
+  File "/tmp/ftt92/FTT_ModTool_0.9.6-preview.91/vanilla_interior_ui.py", line 610, in readback
+    c=self.canvas;cam=self.camera;data=renderer.image(cam.width,cam.height)
+                                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1228, in _execute_mock_call
+    raise effect
+RuntimeError: readback failed
+ok
+test_rectangle_proxy_overlay (test_native_interior.NativeInteriorTests.test_rectangle_proxy_overlay) ... ok
+test_constructed (test_advanced_construction.AdvancedIntegration.test_constructed) ... ok
+test_original (test_advanced_construction.AdvancedIntegration.test_original) ... ok
+test_arrays (test_advanced_construction.AdvancedMath.test_arrays) ... ok
+test_bounds (test_advanced_construction.AdvancedMath.test_bounds) ... ok
+test_pivot_mirror (test_advanced_construction.AdvancedMath.test_pivot_mirror) ... ok
+test_filter_selects_stable_exterior_slot_and_inline_transform (test_world_builder_parity.WorldBuilderParity.test_filter_selects_stable_exterior_slot_and_inline_transform) ... ok
+test_interior_library_and_scrub (test_world_builder_parity.WorldBuilderParity.test_interior_library_and_scrub) ... ok
+test_original_exterior_tools_are_shared_and_guarded (test_world_builder_parity.WorldBuilderParity.test_original_exterior_tools_are_shared_and_guarded) ... ok
+test_original_filter_duplicate_and_camera (test_world_builder_parity.WorldBuilderParity.test_original_filter_duplicate_and_camera) ... ok
+test_original_view_selector_and_tab_restore (test_world_builder_parity.WorldBuilderParity.test_original_view_selector_and_tab_restore) ... ok
+test_placement_controls_in_both_original_locations (test_world_builder_parity.WorldBuilderParity.test_placement_controls_in_both_original_locations) ... ok
+
+======================================================================
+FAIL: test_tool_sizes_and_context (test_world_toolbar.WorldToolbarTests.test_tool_sizes_and_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt92tests/test_world_toolbar.py", line 90, in test_tool_sizes_and_context
+    self.assertGreater(a.canvas.winfo_height(),100)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 81 not greater than 100
+
+======================================================================
+FAIL: test_all_controls_unobscured_at_common_sizes (test_interior_toolbar.InteriorToolbarLayout.test_all_controls_unobscured_at_common_sizes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ftt92tests/test_interior_toolbar.py", line 39, in test_all_controls_unobscured_at_common_sizes
+    self.assertGreater(d.canvas.winfo_height(),100)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 80 not greater than 100
+
+----------------------------------------------------------------------
+Ran 64 tests in 27.309s
+
+FAILED (failures=2, skipped=1)

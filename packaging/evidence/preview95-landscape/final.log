@@ -1,0 +1,28 @@
+test_creation_error_is_inline_and_retryable (test_preview95_landscape.CreationUI.test_creation_error_is_inline_and_retryable) ... Location creation failed: Exterior 2 (Exterior)
+Traceback (most recent call last):
+  File "/tmp/ftt95/FTT_ModTool_0.9.6-preview.94/location_creation.py", line 121, in submit
+    ok=self.workspace.create_exterior(name,self.edid.get().strip(),width,int(self.seed.get()),int(self.relief.get()),texture=texture,**({'size_y':height} if width!=height else {}))
+  File "/usr/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1228, in _execute_mock_call
+    raise effect
+OSError: test storage failure
+ok
+test_home_create_default_and_paged (test_preview95_landscape.CreationUI.test_home_create_default_and_paged) ... ok
+test_integrated_apply_undo (test_preview95_landscape.CreationUI.test_integrated_apply_undo) ... ok
+test_flat_roundtrip (test_preview95_landscape.Heightmaps.test_flat_roundtrip) ... ok
+test_paged_replacement (test_preview95_landscape.Heightmaps.test_paged_replacement) ... ok
+test_presets (test_preview95_landscape.Heightmaps.test_presets) ... ok
+test_replacement_native_export (test_preview95_landscape.Heightmaps.test_replacement_native_export) ... ok
+test_replacement_preserves_scene_and_clears_stale_drafts (test_preview95_landscape.Heightmaps.test_replacement_preserves_scene_and_clears_stale_drafts) ... ok
+test_roundtrip_rectangular (test_preview95_landscape.Heightmaps.test_roundtrip_rectangular) ... ok
+test_slope_guard (test_preview95_landscape.Heightmaps.test_slope_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.478s
+
+OK

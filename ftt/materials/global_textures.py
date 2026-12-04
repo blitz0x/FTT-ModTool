@@ -47,6 +47,7 @@ def catalog(library,group,modified=(),control=None):
     """Discover actual archive and loose DDS names, never invent replacement targets."""
     paths=set(modified)
     if library:
+        paths.update(getattr(library,'texture_sources',{}))
         if library.archives is None:library.index()
         for a in library.archives:
             if control:control.stage('Reading texture index: '+a.path.name)
@@ -72,5 +73,5 @@ def commit(app,path,raw,expected):
     if new==expected:return expected
     # Reject competing PBR replacements before saving, not only during export.
     if raw is not None and any(e.get('diffuse','').replace('\\','/').lower()==path and 'albedo' in e for e in app.world.pbr_materials.values()):raise ValueError('This path already has a PBR Base Color replacement. Edit or remove it in Asset Studio first.')
-    app.snapshot_fields('Edit global texture',shared=('global_textures',));app.world.global_textures=new;app.finish_edit();app.workflows.refresh()
+    app.snapshot_fields('Edit global texture',shared=('global_textures',));app.world.global_textures=new;app.finish_edit();app.ensure_mesh_library();app.request_redraw();app.workflows.refresh()
     return new

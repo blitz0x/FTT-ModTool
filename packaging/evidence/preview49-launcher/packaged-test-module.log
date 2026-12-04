@@ -1,0 +1,8 @@
+test_clean_ui_and_open_normal_without_project (test_launcher_cleanup.LauncherCleanup.test_clean_ui_and_open_normal_without_project) ... ok
+test_normal_launch_keeps_profile_files_and_clears_diagnostics (test_launcher_cleanup.LauncherCleanup.test_normal_launch_keeps_profile_files_and_clears_diagnostics) ... ok
+test_normal_launch_rejects_isolated_home_and_missing_exe (test_launcher_cleanup.LauncherCleanup.test_normal_launch_rejects_isolated_home_and_missing_exe) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.728s
+
+OK

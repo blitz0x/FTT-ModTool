@@ -40,7 +40,7 @@ class HousingDialog(EditorWindow):
         for cid,name,style,edid in self.visible:self.list.insert('end',name if counts[name]==1 else f'{name} · {edid}')
         if self.visible and not self.blank.get():
             i=next((i for i,r in enumerate(self.visible) if r[0]==old),0);self.list.selection_set(i);self.list.see(i);self.selection_changed()
-        else:self.status.set('No matching layouts. Try All original interiors or change your search.');self.update_button()
+        else:self.status.set('No original layouts available. Check Game setup and reload game data.' if not self.rows else 'No matching layouts. Try All original interiors or clear the search.');self.update_button()
     def selection_changed(self,*_):
         if self.blank.get():return
         sel=self.list.curselection()
@@ -87,6 +87,8 @@ class HousingDialog(EditorWindow):
                 from ftt.navigation.auto_interior_nav import seed
                 from processing import processing
                 draft=dict(c,objects=p.objects,spawn=p.spawn,ambient=p.ambient)
+                from interiors import expand,extent,required_extent
+                expand(draft,max(extent(c),required_extent(p.objects,p.spawn)))
                 with processing(self,'Generating editable navigation…'):nav_note=seed(draft,self.master_data,a.world)
                 def apply():c.update(draft)
                 if not ed.commit('Copy original layout',apply):return False

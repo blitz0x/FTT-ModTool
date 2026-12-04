@@ -1,4 +1,40 @@
-# FTT ModTool 0.9.6-preview.46
+> Optional AI in the packaged EXE: no manual Python installation required. See [OPTIONAL_AI_SETUP.md](OPTIONAL_AI_SETUP.md) for one-click setup, repair, uninstall and compatibility.
+
+# FTT ModTool 0.9.6-preview.100
+
+**Optional voice cloning — responsible use:** Voice cloning is optional, installed only on request. You can build, record dialogue, playtest and publish mods without AI voice support. Do not publish, upload, sell or share cloned voices or sounds unless you have all necessary permissions for that use and distribution, including applicable recording, performance and voice rights. Unauthorized distribution can violate copyright, personality/publicity rights, contracts or other laws and is not responsible use. Free mods and private sharing are not automatic exceptions. Clearly disclose AI-generated audio to recipients. Generated recordings are embedded in project files and may be included in exported mods. Do not share project files or mod packages containing audio you are not authorized to distribute. See [Voice cloning and permissions](VOICE_CLONING.md).
+
+**Preview.100:** Clear audio-rights warnings and explicit consent at registration, generation and audio-containing mod builds. No AI installation is required.
+
+**Preview.99:** Height exaggeration labeled and reset when Terrain closes.
+
+**Preview.98:** Stable full-detail terrain sculpting, optimized mesh updates; no shape switch on mouse press/release.
+
+**Preview.97:** Introduced live viewport timing diagnostics and terrain optimizations; the adaptive sculpting preview was superseded in preview.98. See [Landscape tools](LANDSCAPE_TOOLS.md).
+
+**Preview.96:** Content creation adds to the current project, including unnamed projects; only explicit New Project creates another project. Advanced sculpt brushes (erosion, noise, ramp, terrace) live in the existing Terrain toolbar. See [Landscape tools](LANDSCAPE_TOOLS.md).
+
+**Preview.95:** World Builder heightmap import/export and procedural terrain presets. Retains placed references and paint; explicitly clears incompatible saved road definitions and exterior navigation drafts when replacing the entire terrain surface. Improved inline location creation errors and diagnostic logging. See [Landscape tools](LANDSCAPE_TOOLS.md).
+
+**Preview.94:** Live terrain paging for large exteriors, with a bounded cell cache, regional prefetch, dirty-cell preservation and shared immutable history/save snapshots. Existing v3/v4 project format is unchanged. Object/paint storage remains resident. See [Terrain paging](TERRAIN_PAGING.md).
+
+**Preview.93:** Cell-addressed exterior terrain, paint and reference saves; automatic transactional conversion of earlier .ftt files. Keep a pre-upgrade backup. See [Cell storage](CELL_STORAGE.md). Full editor loading remains unchanged.
+
+**Preview.92:** Persistent construction layers for custom exterior and interior placed objects, with visibility, locking, assignment, selection and undo. See [Construction layers](CONSTRUCTION_LAYERS.md).
+
+**Preview.91:** Expand individual interiors non-destructively to 262,144 × 262,144 game units. Use World Builder → Location settings → Expand construction area. Existing FormIDs and coordinates are preserved. See [World capacity](WORLD_CAPACITY.md).
+
+**Preview.90:** Independently sized rectangular exterior worlds and non-destructive east/north expansion.
+
+**Preview.89:** Allocate overflow references from the shared persistent FormID pool; raise outdoor capacity to 100,000 references, interiors to 192 per world and indoor capacity to 4,096 references per room. Preserve all previous IDs. See [World capacity](WORLD_CAPACITY.md).
+
+**Preview.88:** Remove the 18-worldspace ceiling using persistent, on-demand FormID page allocations for new worlds; preserve legacy IDs, save reservations before publishing, and expose capacity in the Cell planner. See [World capacity](WORLD_CAPACITY.md).
+
+**Preview.87:** Isolate selected cells in the 3D exterior editor to reduce scenery rendering work without changing project data or FormIDs. See [World capacity](WORLD_CAPACITY.md).
+
+**Preview.86:** Regional 64 × 64 worldspaces, interactive Cell planner, and corrected terrain expansion with stable FormIDs. See [World capacity](WORLD_CAPACITY.md).
+
+**Preview.75:** Single-sample cloned character voices in Sound Studio, powered by optional local Qwen3-TTS. See [Voice cloning setup](VOICE_CLONING.md).
 
 **Preview.44:** Character Studio gains an edited-only viewport, expandable preview settings, grouped outfit fitting and a consolidated standalone Export menu. See `packaging/evidence/preview44-character` for tests and synthetic desktop screenshots.
 
@@ -68,3 +104,6 @@ Standalone project-first mod authoring for Fallout: New Vegas / NVForever.
 Home creation buttons open the actual creation tools directly. Optional tutorials are available from the menu beneath the Home creation buttons. The compact, floating tutorial follows the selected project content and supported wizard pages, automatically recognizing committed changes and saved project state. Review steps and in-game testing still require user judgment. Closing the tutorial does not close the editor or change the project.
 
 Use a clean application folder when upgrading from versions before preview.12 because source modules were reorganized.
+
+### Texture packs
+Use **Globals → Texture Packs…** to install loose DDS packs into a reusable library and select the source layers for the current project. See [TEXTURE_PACKS.md](TEXTURE_PACKS.md).

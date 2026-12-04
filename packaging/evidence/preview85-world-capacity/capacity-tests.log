@@ -1,0 +1,11 @@
+test_all_capacity_ids_are_unique_and_reserved (test_world_capacity.WorldCapacity.test_all_capacity_ids_are_unique_and_reserved) ... ok
+test_dense_objects_and_extended_interiors (test_world_capacity.WorldCapacity.test_dense_objects_and_extended_interiors) ... ok
+test_expand_and_export_preserves_world_and_handles_new_cells (test_world_capacity.WorldCapacity.test_expand_and_export_preserves_world_and_handles_new_cells) ... ok
+test_extended_cross_world_doors_and_world_slot (test_world_capacity.WorldCapacity.test_extended_cross_world_doors_and_world_slot) ... ok
+test_maximum_size_and_dense_export (test_world_capacity.WorldCapacity.test_maximum_size_and_dense_export) ... ok
+test_new_slots_from_scatter_and_construction (test_world_capacity.WorldCapacity.test_new_slots_from_scatter_and_construction) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.858s
+
+OK

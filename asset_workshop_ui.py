@@ -52,7 +52,7 @@ class AssetWorkshop(EditorWindow):
     def __init__(self,studio,row,project_variant=None,parent=None):
         # Validate before creating a window, so a failed source leaves no blank dialog.
         world=studio.app.world
-        library=MeshLibrary(studio.root,world.variant_assets,world.pbr_materials)
+        library=MeshLibrary.for_project(studio.root,world)
         if project_variant is None:variant=Variant(studio.index,row,library,allow_shared=True)
         self.project_variant=project_variant
         if project_variant is not None:
@@ -87,7 +87,7 @@ class AssetWorkshop(EditorWindow):
         if self.can_copy:ttk.Button(controls,text='Reset copy slot',command=self.reset).pack(side='right',padx=(4,0))
         paintbar=ttk.Frame(right);paintbar.pack(fill='x',pady=(5,0));ttk.Label(paintbar,text='Paint target').pack(side='left');ttk.Combobox(paintbar,textvariable=self.paint_role,values=am.PAINT_TARGETS,state='readonly',width=18).pack(side='left',padx=4)
         buttons=ttk.Frame(right);buttons.pack(fill='x',pady=4);ttk.Button(buttons,text='Texture Paint (3D)…',style='Accent.TButton',command=lambda:self.paint(True)).pack(side='left',fill='x',expand=True);ttk.Button(buttons,text='Texture Paint (2D)…',command=lambda:self.paint(False)).pack(side='left',fill='x',expand=True,padx=4)
-        ttk.Button(right,text='Paint with library materials…',command=self.open_material_brush).pack(fill='x',pady=2)
+        ttk.Button(right,text='Material Painting / Reflections…',command=self.open_material_brush).pack(fill='x',pady=2)
         matbar=ttk.Frame(right);matbar.pack(fill='x',pady=4);ttk.Button(matbar,text='Assign library material…',command=self.assign_material).pack(side='left',fill='x',expand=True);ttk.Button(matbar,text='Adjust material…',command=self.edit_material).pack(side='left',fill='x',expand=True,padx=4)
         ttk.Button(right,text='Remove project texture / material…',command=self.remove_project_material).pack(fill='x',pady=2)
         export_row=ttk.Frame(right);export_row.pack(fill='x',pady=(4,0));self.remaster_btn=ttk.Button(export_row,text='Remaster texture…',command=self.remaster_texture);self.remaster_btn.pack(fill='x',pady=(0,4));
@@ -133,9 +133,11 @@ class AssetWorkshop(EditorWindow):
             self.tree.insert('','end',iid=str(n),values=(label,state))
         if self.slots:self.tree.selection_set(sel[0] if sel else '0')
         if self.mode.get()=='Project textures' and not self.variant.replacements:
-            self.mesh=am.overlay(self.variant.preview(),self.project_source)
+            mesh=self.variant.preview();from ftt.materials.reflection_tools import preview_entries
+            self.mesh=am.overlay(mesh,preview_entries(mesh,self.variant.library,self.project_source),self.variant.library)
         elif self.mode.get()=='Project textures':
-            v=copy(self.variant);v.replacements={};self.mesh=am.overlay(v.preview(),self.project_source)
+            v=copy(self.variant);v.replacements={};mesh=v.preview();from ftt.materials.reflection_tools import preview_entries
+            self.mesh=am.overlay(mesh,preview_entries(mesh,self.variant.library,self.project_source),self.variant.library)
         else:self.mesh=self.variant.preview()
         cam=self.preview.camera if self.preview.mesh is not None else None;self.preview.set(self.mesh)
         if cam is not None:self.preview.camera=cam;self.preview.draw()
@@ -266,7 +268,8 @@ class AssetWorkshop(EditorWindow):
     def project_entry(self,path):
         self.check_project();entry=self.project_source.get(stem(path),am.blank(path))
         if normalize(entry['diffuse'])!=path:raise ValueError('A project material with the same texture stem has a different extension. Resolve it in Material Studio first.')
-        return entry
+        from ftt.materials.reflection_tools import pack_entry
+        return pack_entry(self.variant.library,path,entry) or entry
     def check_project(self):
         if self.variant_source is not self.studio.app.world.variant_assets or self.project_source is not self.studio.app.world.pbr_materials:raise ValueError('Project materials changed. Reopen Asset Studio before editing to avoid overwriting changes.')
         if getattr(self.studio.app,'_publish_busy',False):raise ValueError('Wait for publishing to finish.')

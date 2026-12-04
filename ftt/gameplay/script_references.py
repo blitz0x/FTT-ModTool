@@ -35,6 +35,12 @@ def index(w):
         if not key.startswith(PREFIX):raise ValueError('Invalid project object script identity')
         if key in result:raise ValueError('Duplicate placed script reference identity: '+key)
         result[key]=(slot,cell,location,o)
+    for cid,area in w.original_areas.items():
+        for n,o in area.get('objects',{}).items():
+            if not o.get('arrival_marker'):continue
+            key=token(o.get('script_uid'))
+            if not key.startswith(PREFIX) or key in result:raise ValueError('Invalid or duplicate arrival reference identity: '+key)
+            result[key]=(-1,int(cid),area['name'],dict(o,slot=int(n)))
     return result
 
 def used(s):
@@ -56,16 +62,18 @@ def validate(w,s):
             official(int(k[len(ORIG_PREFIX):],16))
     if missing:raise ValueError('Script target was removed or excluded. Re-select the placed reference in Gameplay Studio: '+', '.join(sorted(missing)))
 
-def ids(entry,form):
+def ids(entry,form,w=None):
     from ftt.travel.door_network import ref_id
-    from multiworld import STRIDE
+    from world_allocation import local_id
     slot,cell,_,o=entry
-    return form((ref_id((cell,o['slot']))&0xffffff)+slot*STRIDE),form((0x801 if cell==-1 else 0x4000+cell)+slot*STRIDE)
+    if slot==-1:return form(o['slot']),None
+    return form(local_id(w,slot,ref_id((cell,o['slot']))&0xffffff)),form(local_id(w,slot,0x801 if cell==-1 else 0x4000+cell))
 
-def promote(nodes,key,entry,form):
+def promote(nodes,key,entry,form,w=None):
     from multiworld_export import find_group,take_record,Group
-    from multiworld import STRIDE
-    n,cid=ids(entry,form);slot,cell,_,_=entry
+    from world_allocation import local_id
+    n,cid=ids(entry,form,w);slot,cell,_,_=entry
+    if slot==-1:return # Emitted by original_scenery after narrative compilation.
     raw=take_record(nodes,n)
     if raw is None:raise ValueError('Missing exported script reference: '+key)
     r=next(walk(raw))
@@ -73,7 +81,7 @@ def promote(nodes,key,entry,form):
     parts=[(t,b) for t,b in fields(r.data()) if t!='EDID'];parts.insert(0,('EDID',z(key)))
     g=find_group(nodes,6,cid)
     if g is None and cell==-1:
-        parent=find_group(nodes,1,form(0x800+slot*STRIDE))
+        parent=find_group(nodes,1,form(local_id(w,slot,0x800)))
         if parent is not None:g=Group(6,fid(cid));parent.children.insert(1,g)
     if g is None:raise ValueError('Missing script target cell group')
     per=next((a for a in g.children if isinstance(a,Group) and a.kind==8),None)
@@ -83,6 +91,7 @@ def promote(nodes,key,entry,form):
 def asset_name(w,m,slot,o):
     from multiworld import worlds
     from core import string
+    if o.get('arrival_marker'):return 'Player arrival point'
     e=getattr(m,'entries',{}).get(o['base'])
     if e:return e.name or e.edid or f'{o["base"]:08X}'
     item=worlds(w)[slot].custom_records.get(str(o['base']))
@@ -98,7 +107,9 @@ def display(w,m,key,entries=None):
         row=original_index(m).get(key);return row[0]+' — '+row[1] if row else 'Missing original target'
     entry=(index(w) if entries is None else entries).get(key)
     if entry is None:return 'Missing target'
-    slot,_,location,o=entry;return asset_name(w,m,slot,o)+f' #{o["slot"]} — '+location
+    slot,_,location,o=entry
+    if o.get('arrival_marker'):return f'Arrival · {location} ({o["x"]:.0f}, {o["y"]:.0f})'
+    return asset_name(w,m,slot,o)+f' #{o["slot"]} — '+location
 
 
 def require_not_targeted(w,objects):
@@ -109,7 +120,7 @@ def require_not_targeted(w,objects):
 
 def asset_type(w,m,slot,o):
     from multiworld import worlds
-    item=worlds(w)[slot].custom_records.get(str(o['base']))
+    item=worlds(w)[slot].custom_records.get(str(o['base'])) if slot>=0 else None
     if item:return item.get('type')
     return getattr(getattr(m,'entries',{}).get(o['base']), 'typ', None)
 
@@ -220,18 +231,18 @@ def validate_original(w,m):
         if missing:raise ValueError('Original script target missing, nonpersistent or overridden: '+', '.join(sorted(missing)))
 
 
-def promote_npc(nodes,key,d,form):
+def promote_npc(nodes,key,d,form,w=None):
     from multiworld_export import find_group,take_record,Group
-    from multiworld import STRIDE
+    from world_allocation import local_id
     p=d['placement'];slot=p['world'];cell=p['cell'];n=form(int(key[len(NPC_PREFIX):],16)+1)
     raw=take_record(nodes,n)
     if raw is None:raise ValueError('Missing exported NPC script target: '+key)
     r=next(walk(raw))
     if r.typ!='ACHR':raise ValueError('NPC target is not a placed actor')
-    cid=form((0x801 if cell==-1 else 0x4000+cell)+slot*STRIDE)
+    cid=form(local_id(w,slot,0x801 if cell==-1 else 0x4000+cell))
     g=find_group(nodes,6,cid)
     if g is None and cell==-1:
-        parent=find_group(nodes,1,form(0x800+slot*STRIDE))
+        parent=find_group(nodes,1,form(local_id(w,slot,0x800)))
         if parent is not None:g=Group(6,fid(cid));parent.children.insert(1,g)
     if g is None:raise ValueError('Missing NPC persistent cell group')
     per=next((a for a in g.children if isinstance(a,Group) and a.kind==8),None)

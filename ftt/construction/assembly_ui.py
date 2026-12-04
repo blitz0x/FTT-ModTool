@@ -1,4 +1,5 @@
 """Shared assembly controls and atomic arrays for indoor/original locations."""
+from interiors import extent
 import math
 import tkinter as tk
 from tkinter import ttk
@@ -71,7 +72,7 @@ class LocationAssemblyUI:
         if self.drag:raise ValueError('Finish the active edit first.')
         c=self.cell();used={o['slot'] for o in c['objects']};free=[i for i in range(MAX_OBJECTS) if i not in used]
         def check(o):
-            if not all(math.isfinite(o[k]) for k in KEYS) or not (0<=o['x']<EXTENT and 0<=o['y']<EXTENT and abs(o['offset'])<=100000 and .01<=o['scale']<=10):raise ValueError('Array would exceed interior bounds, elevation or scale.')
+            if not all(math.isfinite(o[k]) for k in KEYS) or not (0<=o['x']<extent(c) and 0<=o['y']<extent(c) and abs(o['offset'])<=100000 and .01<=o['scale']<=10):raise ValueError('Array would exceed interior bounds, elevation or scale.')
         new=array_shapes(items,count,dx,dy,dz,turn,check,len(free))
         new=[dict(o,slot=s) for o,s in zip(new,free)]
         def apply():c['objects'].extend(new);self.select_many(o['slot'] for o in new)

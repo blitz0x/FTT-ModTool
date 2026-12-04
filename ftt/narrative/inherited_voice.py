@@ -30,11 +30,18 @@ def responses(r):
 
 
 def topic_id(r):
-    f=r.fields();return U('<I',f['TPIC'])[0] if len(f.get('TPIC',b''))==4 else U('<I',r.path[-1][1])[0] if r.path and r.path[-1][0]==7 else 0
+    if r.path and r.path[-1][0]==7:return U('<I',r.path[-1][1])[0]
+    f=r.fields();return U('<I',f['TPIC'])[0] if len(f.get('TPIC',b''))==4 else 0
+
+
+def quest_id(r,m):
+    from ftt.narrative.voice_eligibility import form
+    t=getattr(m,'dialogue_topics',{}).get(topic_id(r))
+    return form(r.fields(),'QSTI') or (form(t.fields(),'QSTI') if t else None)
 
 
 def context(r,m):
-    q=getattr(m,'dialogue_quests',{}).get(U('<I',r.fields().get('QSTI',bytes(4)))[0]);t=getattr(m,'dialogue_topics',{}).get(topic_id(r))
+    q=getattr(m,'dialogue_quests',{}).get(quest_id(r,m));t=getattr(m,'dialogue_topics',{}).get(topic_id(r))
     if not q or not t:return None
     return string(q.fields().get('EDID',b'')),string(t.fields().get('EDID',b''))
 
@@ -49,12 +56,12 @@ def path_for(r,m,vt,num,plugin='FalloutNV.esm',info=None):
 class VoiceLibrary:
     def __init__(self,root):
         from meshes import BSA
-        self.root=Path(root);self.files={};self.errors=[]
+        self.root=Path(root);self.files={};self.errors=[];self._responses=None
         if not self.root.is_dir():return
         for archive in sorted(self.root.glob('*')):
             if archive.suffix.lower()!='.bsa' or not any(x in archive.name.lower() for x in ('voice','sound')):continue
             try:
-                a=BSA(archive,extensions=('.ogg','.wav','.mp3'))
+                a=BSA(archive,extensions=('.ogg','.wav','.mp3','.lip'))
                 for k in a.entries:
                     if k.startswith('sound/voice/falloutnv.esm/'):self.files.setdefault(k,a)
             except (OSError,ValueError,__import__('struct').error) as e:self.errors.append(str(e))
@@ -64,8 +71,35 @@ class VoiceLibrary:
             base=next((p for p in voice.iterdir() if p.name.lower()=='falloutnv.esm' and p.is_dir()),None) if voice else None
             if base:
                 for p in base.rglob('*'):
-                    if p.is_file() and p.suffix.lower() in ('.ogg','.wav','.mp3'):self.files[p.relative_to(self.root).as_posix().lower()]=p
+                    if p.is_file() and p.suffix.lower() in ('.ogg','.wav','.mp3','.lip'):self.files[p.relative_to(self.root).as_posix().lower()]=p
     def find(self,stem):return next((stem+ext for ext in ('.wav','.ogg','.mp3') if stem+ext in self.files),'')
+    def response_index(self):
+        """Real archive filenames, indexed by voice type, INFO ID and response.
+
+        The EDID prefix is not an identity: it can be truncated differently by
+        different game tools. Prefer the exact archive stem for export.
+        """
+        if self._responses is None:
+            index=defaultdict(list)
+            for path in self.files:
+                parts=path.split('/')
+                if len(parts)!=5 or parts[:3]!=['sound','voice','falloutnv.esm']:continue
+                match=re.search(r'(?:^|_)([0-9a-f]{8})_([0-9]+)\.(wav|ogg|mp3)$',parts[-1],re.I)
+                if match:index[(parts[3].casefold(),int(match[1],16),int(match[2]))].append(path)
+            self._responses=index
+        return self._responses
+    def response_path(self,voice,info,num,expected=''):
+        exact=self.find(expected) if expected else ''
+        if exact:return exact
+        matches=self.response_index().get((voice.casefold(),info,num),())
+        stems={p.rsplit('.',1)[0] for p in matches}
+        # Never guess when multiple distinct archive stems share an identity.
+        return self.find(next(iter(stems))) if len(stems)==1 else ''
+    def voice_files(self,voice):
+        prefix=f'sound/voice/falloutnv.esm/{voice.casefold()}/'
+        return (p for p in self.files if p.startswith(prefix))
+    def voice_count(self,voice):
+        return sum(not p.endswith('.lip') for p in self.voice_files(voice))
     def read(self,key):
         source=self.files[key]
         if isinstance(source,Path):
@@ -92,6 +126,17 @@ def library(m):
     if not hasattr(base,'_voice_library'):
         root=getattr(base,'data_dir',Path(getattr(base,'path','.')).parent)
         base._voice_library=VoiceLibrary(root)
+        master_dir=Path(getattr(base,'path',root)).parent
+        from preferences import read_settings,settings_path
+        extra=read_settings(settings_path()).get('voice_archive_directory')
+        roots=[master_dir]+([Path(extra)] if isinstance(extra,str) and extra else [])
+        seen={Path(root).resolve()}
+        for candidate in roots:
+            resolved=candidate.resolve()
+            if resolved in seen or not candidate.is_dir():continue
+            seen.add(resolved);alternate=VoiceLibrary(candidate)
+            base._voice_library.files={**alternate.files,**base._voice_library.files}
+            base._voice_library.errors.extend(alternate.errors)
     return base._voice_library
 
 

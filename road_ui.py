@@ -153,7 +153,7 @@ class RoadUI:
         if not selected:self.road_message.set('Select a waypoint first.');return False
         try:
             p=tuple(float(v.get()) for v in self.road_coordinate_vars)
-            if not all(math.isfinite(v) and 0<=v<=self.world.size*4096 for v in p):raise ValueError()
+            if not all(math.isfinite(v) and 0<=v<=bound for v,bound in zip(p,self.world.extent)):raise ValueError()
         except (ValueError,tk.TclError):self.road_message.set('Enter finite X and Y within this world.');return False
         self.road_points[selected[0]]=p;self.road_replace=None;self.road_refresh();self.road_message.set('Waypoint updated. Apply road to commit.');return True
 
@@ -234,7 +234,7 @@ class RoadUI:
             for offset,color,dash in ((0,'#f3d395',()),(-s.width/2,'#80cde8',()),(s.width/2,'#80cde8',()),(-s.width/2-s.shoulder,'#79909f',(4,4)),(s.width/2+s.shoulder,'#79909f',(4,4))):
                 pts=[]
                 for i,p in enumerate(line):
-                    a=line[max(0,i-1)];b=line[min(len(line)-1,i+1)];dx=b[0]-a[0];dy=b[1]-a[1];n=max(1e-9,math.hypot(dx,dy));x=max(0,min(lim,p[0]-dy/n*offset));y=max(0,min(lim,p[1]+dx/n*offset));pts.extend(project(x,y))
+                    a=line[max(0,i-1)];b=line[min(len(line)-1,i+1)];dx=b[0]-a[0];dy=b[1]-a[1];n=max(1e-9,math.hypot(dx,dy));x=max(0,min(lim,p[0]-dy/n*offset));y=max(0,min(self.world.extent[1],p[1]+dx/n*offset));pts.extend(project(x,y))
                 if len(pts)>=4:c.create_line(*pts,fill=color,width=2,dash=dash,tags='road_draft')
         selected=self.road_list.curselection()
         for i,p in enumerate(self.road_points):
@@ -265,6 +265,8 @@ class RoadUI:
             return update_saved_road(self.world,index,force=True,**args)
 
     def road_commit(self,candidate,label):
+        from paged_terrain import page_data
+        page_data(vars(candidate))
         self.snapshot_fields(label,('heights','paint','roads'));self.world.heights=candidate.heights;self.world.paint=candidate.paint;self.world.roads=candidate.roads;self.view.invalidate_terrain();self.refresh_paint_panel();self.finish_edit()
 
     def road_default_name(self):
@@ -325,7 +327,7 @@ class RoadUI:
     def road_project(self,x,y):
         if self.mode.get()=='3D terrain':return self.view.camera.project(x,y,self.world.height(x,y)+16)[:2]
         if self.mapbox:
-            x0,y0,side=self.mapbox;lim=self.world.size*4096;return x0+x/lim*side,y0+side-y/lim*side
+            x0,y0,side=self.mapbox;lim=self.world.size*4096;return x0+x/lim*side,y0+side-y/self.world.extent[1]*side
         return None
 
     def road_draw_saved(self,active):

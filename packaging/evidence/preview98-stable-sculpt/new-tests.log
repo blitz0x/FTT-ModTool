@@ -1,0 +1,14 @@
+test_client_arrays_exact_layout (test_preview98_stable_sculpt.StableSculpt.test_client_arrays_exact_layout) ... ok
+test_fast_colors_and_normals_match_scalar (test_preview98_stable_sculpt.StableSculpt.test_fast_colors_and_normals_match_scalar) ... ok
+test_material_topology_reuse_and_paint_invalidation (test_preview98_stable_sculpt.StableSculpt.test_material_topology_reuse_and_paint_invalidation) ... ok
+test_resolution_does_not_switch_when_bounds_expand (test_preview98_stable_sculpt.StableSculpt.test_resolution_does_not_switch_when_bounds_expand) ... ok
+test_same_topology_and_untouched_heights_through_stroke (test_preview98_stable_sculpt.StableSculpt.test_same_topology_and_untouched_heights_through_stroke) ... ok
+test_conservative_bounds_no_global_scan_until_release (test_preview97_sculpt_performance.StrokePerformance.test_conservative_bounds_no_global_scan_until_release) ... ok
+test_dense_and_paged_dabs_identical (test_preview97_sculpt_performance.StrokePerformance.test_dense_and_paged_dabs_identical) ... ok
+test_paint_weights_reused_and_invalidated (test_preview97_sculpt_performance.StrokePerformance.test_paint_weights_reused_and_invalidated) ... ok
+test_preview_keeps_mesh_detail_and_preserves_heights (test_preview97_sculpt_performance.StrokePerformance.test_preview_keeps_mesh_detail_and_preserves_heights) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.068s
+
+OK

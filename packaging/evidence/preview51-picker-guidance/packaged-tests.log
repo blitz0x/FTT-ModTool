@@ -1,0 +1,9 @@
+test_all_commands_and_templates (test_gameplay_picker_guidance.PickerGuidanceTests.test_all_commands_and_templates) ... ok
+test_empty_states_and_gallery (test_gameplay_picker_guidance.PickerGuidanceTests.test_empty_states_and_gallery) ... ok
+test_select_original_and_filter (test_gameplay_picker_guidance.PickerGuidanceTests.test_select_original_and_filter) ... ok
+test_shared_model_and_event_empty_states (test_gameplay_picker_guidance.PickerGuidanceTests.test_shared_model_and_event_empty_states) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.972s
+
+OK

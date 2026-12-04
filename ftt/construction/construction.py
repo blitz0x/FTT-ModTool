@@ -1,4 +1,5 @@
 """Object construction helpers. Angles in degrees, clockwise in game Z-up space."""
+from world_capacity import MAX_EXTERIOR_OBJECTS
 import math
 
 AXES={'X':'angle_x','Y':'angle_y','Z':'angle'}
@@ -17,14 +18,14 @@ def rotate_vertex(v, x=0., y=0., z=0.):
 
 def copies(world, original, count, dx,dy,dz, turn=0., follow_ground=True):
     """Build an entire linear array without mutating the project on error."""
-    if type(count) is not int or not 1<=count<=4095:raise ValueError('Copies must be 1–4095')
+    if type(count) is not int or not 1<=count<MAX_EXTERIOR_OBJECTS:raise ValueError(f'Copies must be 1–{MAX_EXTERIOR_OBJECTS-1}')
     if not all(map(math.isfinite,(dx,dy,dz,turn))):raise ValueError('Array values must be finite')
-    used={o['slot'] for o in world.objects};slots=[i for i in range(4096) if i not in used]
+    used={o['slot'] for o in world.objects};slots=[i for i in range(MAX_EXTERIOR_OBJECTS) if i not in used]
     if count>len(slots):raise ValueError('Not enough free object slots')
     limit=world.size*4096; result=[]; start_z=world.height(original['x'],original['y'])+original['offset']
     for i in range(1,count+1):
         x=original['x']+i*dx;y=original['y']+i*dy
-        if not (0<=x<limit and 0<=y<limit):raise ValueError(f'Copy {i} would be outside the world')
+        if not (0<=x<limit and 0<=y<world.extent[1]):raise ValueError(f'Copy {i} would be outside the world')
         off=original['offset']+i*dz if follow_ground else start_z+i*dz-world.height(x,y)
         if not math.isfinite(off) or abs(off)>1000000:raise ValueError(f'Copy {i} exceeds elevation limits')
         new=dict(original,slot=slots[i-1],x=x,y=y,offset=off,angle=(original['angle']+i*turn)%360);new.pop('script_uid',None);new.pop('original_home_link',None);result.append(new)
@@ -57,7 +58,7 @@ def transform_group(world, originals, center, translation=(0,0,0), rotation=(0,0
         relative=rotate_vertex(tuple((v-c)*factor for v,c in zip(pos,center)),*rotation)
         x,y,z=(c+r+d for c,r,d in zip(center,relative,translation));scale=o['scale']*factor
         off=o['offset']+translation[2] if follow_ground else z-world.height(x,y)
-        if not (0<=x<limit and 0<=y<limit and .01<=scale<=10 and abs(off)<=1000000):
+        if not (0<=x<limit and 0<=y<world.extent[1] and .01<=scale<=10 and abs(off)<=1000000):
             raise ValueError('Group transform would exceed world, elevation or scale limits')
         new=dict(o,x=x,y=y,offset=off,scale=scale)
         if any(rotation):
@@ -68,9 +69,9 @@ def transform_group(world, originals, center, translation=(0,0,0), rotation=(0,0
 
 
 def group_copies(world, originals, count, dx,dy,dz,turn=0.,follow_ground=True):
-    if type(count) is not int or not 1<=count<=4095:raise ValueError('Copies must be 1–4095')
+    if type(count) is not int or not 1<=count<MAX_EXTERIOR_OBJECTS:raise ValueError(f'Copies must be 1–{MAX_EXTERIOR_OBJECTS-1}')
     if not all(map(math.isfinite,(dx,dy,dz,turn))):raise ValueError('Array values must be finite')
-    used={o['slot'] for o in world.objects};slots=[i for i in range(4096) if i not in used]
+    used={o['slot'] for o in world.objects};slots=[i for i in range(MAX_EXTERIOR_OBJECTS) if i not in used]
     if count*len(originals)>len(slots):raise ValueError('Not enough free object slots')
     center=pivot(world,originals);result=[]
     for n in range(1,count+1):

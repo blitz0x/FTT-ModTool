@@ -1,4 +1,5 @@
 """Draft-only visual placement and sex-specific clothing browser for NPC authoring."""
+from interiors import location_extent
 import math
 import tkinter as tk
 from tkinter import ttk
@@ -38,7 +39,7 @@ def original_map(dialog):
     from mojave_map_ui import MojaveMap
     def accept(xy):
         r=dialog.app.game_master.mojave_cells[xy];dialog.visual_location((-1,r.id),dialog.original_catalog[r.id][0])
-    win=MojaveMap(dialog,dialog.app.game_master,accept,app=dialog.app);win.transient(dialog);return win
+    win=MojaveMap(dialog,dialog.app.game_master,accept,app=dialog.app,next_3d=True);win.transient(dialog);return win
 
 class RegionChoice(ChoiceWindow):
     """Select a cell for bounded full-resolution rendering in large project worlds."""
@@ -46,18 +47,18 @@ class RegionChoice(ChoiceWindow):
         super().__init__(dialog,'Choose outdoor region','530x570');self.w=w;self.accept=accept;self.selected=None
         f=ttk.Frame(self,padding=12);f.pack(fill='both',expand=True);ttk.Label(f,text='Choose a region, then click the exact spot in 3D.',wraplength=460).pack(fill='x');self.c=tk.Canvas(f,bg='#141b22',highlightthickness=0);self.c.pack(fill='both',expand=True,pady=8);self.c.bind('<Configure>',lambda e:self.draw());self.c.bind('<Button-1>',self.pick);self.c.bind('<Double-1>',lambda e:self.choose());self.status=tk.StringVar(self,value='Click a cell');ttk.Label(f,textvariable=self.status).pack(anchor='w');ttk.Button(f,text='Open region',command=self.choose,style='Accent.TButton').pack(side='right');ttk.Button(f,text='Cancel',command=self.close).pack(side='right',padx=6)
     def grid(self):
-        s=max(1,min(self.c.winfo_width(),self.c.winfo_height())/self.w.size);return s,(self.c.winfo_width()-s*self.w.size)/2,(self.c.winfo_height()-s*self.w.size)/2
+        s=max(1,min(self.c.winfo_width()/self.w.size,self.c.winfo_height()/self.w.height_cells));return s,(self.c.winfo_width()-s*self.w.size)/2,(self.c.winfo_height()-s*self.w.height_cells)/2
     def draw(self):
         c=self.c;c.delete('all');s,ox,oy=self.grid();n=self.w.size
-        for y in range(n):
+        for y in range(self.w.height_cells):
             for x in range(n):
-                px,py=ox+x*s,oy+(n-1-y)*s;h=self.w.heights[y*32+16][x*32+16];v=max(40,min(125,70+int(h/10)));color=f'#{v:02x}{min(150,v+22):02x}{v:02x}';c.create_rectangle(px,py,px+s,py+s,fill=color,outline='#efc67c' if (x,y)==self.selected else '#28343d',width=3 if (x,y)==self.selected else 1)
+                px,py=ox+x*s,oy+(self.w.height_cells-1-y)*s;h=self.w.heights[y*32+16][x*32+16];v=max(40,min(125,70+int(h/10)));color=f'#{v:02x}{min(150,v+22):02x}{v:02x}';c.create_rectangle(px,py,px+s,py+s,fill=color,outline='#efc67c' if (x,y)==self.selected else '#28343d',width=3 if (x,y)==self.selected else 1)
                 if s>24:c.create_text(px+s/2,py+s/2,text=f'{x},{y}',fill='white')
         for o in self.w.objects:
-            px,py=ox+o['x']/4096*s,oy+(n-o['y']/4096)*s;c.create_oval(px-2,py-2,px+2,py+2,fill='#d7dce5',outline='')
+            px,py=ox+o['x']/4096*s,oy+(self.w.height_cells-o['y']/4096)*s;c.create_oval(px-2,py-2,px+2,py+2,fill='#d7dce5',outline='')
     def pick(self,e):
-        s,ox,oy=self.grid();x,y=math.floor((e.x-ox)/s),self.w.size-1-math.floor((e.y-oy)/s)
-        if 0<=x<self.w.size and 0<=y<self.w.size:self.selected=(x,y);self.status.set(f'Region {x}, {y}');self.draw()
+        s,ox,oy=self.grid();x,y=math.floor((e.x-ox)/s),self.w.height_cells-1-math.floor((e.y-oy)/s)
+        if 0<=x<self.w.size and 0<=y<self.w.height_cells:self.selected=(x,y);self.status.set(f'Region {x}, {y}');self.draw()
     def choose(self):
         if self.selected is None:return
         x,y=self.selected;self.close();self.accept(((x+.5)*4096,(y+.5)*4096,0))
@@ -77,10 +78,10 @@ def placement(dialog,loc,label,pose=None):
                 if q.get('kind')!='mojave' and q['cell']==loc[1]:moves.update(q.get('moves',{}))
         initial=(*((xy[0]*4096+2048,xy[1]*4096+2048) if xy else (0,0)),0,0)
     else:
-        w=worlds(dialog.world)[loc[0]];exterior=loc[1]==-1;limit=w.size*4096 if exterior else 8192
-        if exterior and w.size>3 and pose is None:
+        w=worlds(dialog.world)[loc[0]];exterior=loc[1]==-1;limit=w.size*4096 if exterior else location_extent(w,loc[1])
+        if exterior and max(w.dimensions)>3 and pose is None:
             return RegionChoice(dialog,w,lambda p:placement(dialog,loc,label,p))
-        initial=(*(pose[:2] if pose else (limit/2,limit/2)),0,0) if exterior else tuple(next(c for c in w.interiors if c['slot']==loc[1]).get('spawn',[4096,4096,0,0]))
+        initial=(*(pose[:2] if pose else (w.extent[0]/2,w.extent[1]/2)),0,0) if exterior else tuple(next(c for c in w.interiors if c['slot']==loc[1]).get('spawn',[4096,4096,0,0]))
     if same and pose is None and (dialog.key is not None or getattr(dialog,'confirmed_visual_location',None)==loc):
         try:initial=tuple(float(dialog.get(k)) for k in ('x','y','z','angle'))
         except ValueError:pass
@@ -95,7 +96,7 @@ def placement(dialog,loc,label,pose=None):
         x,y,z,angle=d['x'],d['y'],d['offset'],d['angle']
         if original:validate_position(dialog.app.game_master,loc[1],x,y,z,angle)
         else:
-            if not all(map(math.isfinite,(x,y,z,angle))) or not (0<=x<limit and 0<=y<limit):raise ValueError('Keep the NPC inside the selected location.')
+            if not all(map(math.isfinite,(x,y,z,angle))) or not (0<=x<limit and 0<=y<(w.extent[1] if exterior else limit)):raise ValueError('Keep the NPC inside the selected location.')
             if exterior:z-=w.height(x,y)
         name=next((k for k,v in dialog.locations.items() if v==loc),None)
         if name is None:
@@ -107,7 +108,7 @@ def placement(dialog,loc,label,pose=None):
     route=SimpleNamespace(manager=dialog,app=dialog.app,npc_mode=True,npc_name=dialog.get('name') or 'New NPC',focus_initial=confirmed,require_npc_confirmation=True,npc_position_confirmed=confirmed,values=values,labels={'cell':tk.StringVar(dialog,value=label)},moves=moves,manual_landing=None,accept_position=accept)
     win=VanillaInteriorPicker(route,loc[1],None,mojave=xy,project_scene=scene);win.transient(dialog)
     if scene is not None and not exterior and not scene[0]:
-        cell=next(c for c in w.interiors if c['slot']==loc[1]);px,py,pz,_=cell.get('spawn',[4096,4096,0,0]);win.camera.x,win.camera.y,win.camera.z=px,py,pz;win.camera.extent=8192;win.mode.set('Plane');win.plane.set(str(pz));win.note.set('This room is empty. Click the guide plane to place your NPC; verify the floor height after furnishing.');win.schedule()
+        cell=next(c for c in w.interiors if c['slot']==loc[1]);px,py,pz,_=cell.get('spawn',[4096,4096,0,0]);win.camera.x,win.camera.y,win.camera.z=px,py,pz;win.camera.extent=location_extent(w,loc[1]);win.mode.set('Plane');win.plane.set(str(pz));win.note.set('This room is empty. Click the guide plane to place your NPC; verify the floor height after furnishing.');win.schedule()
     return win
 
 

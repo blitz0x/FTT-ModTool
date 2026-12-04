@@ -18,7 +18,7 @@ def validate(data,key):
     from ftt.materials.pbr_materials import validate_entry,stem
     from ftt.materials.texture_import import validate_dds
     from ftt.materials.material_brush import CHANNELS,BLEND_MODES
-    if not isinstance(data,dict) or set(data)!={'version','base','source','legacy_normal','size','layers'} or data['version']!=1:raise ValueError('Invalid material layer document.')
+    if not isinstance(data,dict) or set(data)-{'work_areas'}!={'version','base','source','legacy_normal','size','layers'} or data['version']!=1:raise ValueError('Invalid material layer document.')
     size=data['size'];layers=data['layers'];base=data['base']
     if not isinstance(size,list) or len(size)!=2 or any(type(v)!=int or not 1<=v<=8192 for v in size) or not isinstance(layers,list) or len(layers)>MAX_LAYERS:raise ValueError('Invalid material layer dimensions/count.')
     if not isinstance(base,dict) or 'paint_layers' in base:raise ValueError('Nested material layers are not allowed.')
@@ -29,8 +29,15 @@ def validate(data,key):
         if name=='legacy_normal' and v is None:continue
         if not isinstance(v,str) or len(v)>180*1024**2:raise ValueError('Invalid layer source.')
         validate_dds(base64.b64decode(v,validate=True))
+    areas=data.get('work_areas',{})
+    if not isinstance(areas,dict) or len(areas)>64:raise ValueError('Invalid saved work areas.')
+    from ftt.materials.polygon_selection import validate_recipe
+    for name,area in areas.items():
+        if not isinstance(name,str) or not name.strip() or len(name)>80:raise ValueError('Invalid saved work area.')
+        validate_recipe(area)
     for l in layers:
-        if not isinstance(l,dict) or set(l)-{'blend'}!={'name','stamp','mask','channels','scale','rotation','opacity'} or l.get('blend','Normal') not in BLEND_MODES:raise ValueError('Invalid material layer.')
+        if not isinstance(l,dict) or set(l)-{'blend','visible','locked'}!={'name','stamp','mask','channels','scale','rotation','opacity'} or l.get('blend','Normal') not in BLEND_MODES:raise ValueError('Invalid material layer.')
+        if any(type(l[k]) is not bool for k in ('visible','locked') if k in l):raise ValueError('Invalid layer flags.')
         if not isinstance(l['name'],str) or len(l['name'])>120 or not isinstance(l['channels'],list) or not set(l['channels'])<=set(CHANNELS):raise ValueError('Invalid layer name/channels.')
         for k,lo,hi in [('scale',.25,32),('rotation',-180,180),('opacity',0,100)]:
             v=l[k]

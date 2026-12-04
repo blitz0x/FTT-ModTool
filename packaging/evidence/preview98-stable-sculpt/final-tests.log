@@ -1,0 +1,11 @@
+test_client_arrays_exact_layout (test_preview98_stable_sculpt.StableSculpt.test_client_arrays_exact_layout) ... ok
+test_fast_colors_and_normals_match_scalar (test_preview98_stable_sculpt.StableSculpt.test_fast_colors_and_normals_match_scalar) ... ok
+test_material_topology_reuse_and_paint_invalidation (test_preview98_stable_sculpt.StableSculpt.test_material_topology_reuse_and_paint_invalidation) ... ok
+test_resolution_does_not_switch_when_bounds_expand (test_preview98_stable_sculpt.StableSculpt.test_resolution_does_not_switch_when_bounds_expand) ... ok
+test_same_topology_and_untouched_heights_through_stroke (test_preview98_stable_sculpt.StableSculpt.test_same_topology_and_untouched_heights_through_stroke) ... ok
+test_real_gl_stroke_and_release (test_preview98_stable_sculpt.StableViewport.test_real_gl_stroke_and_release) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.829s
+
+OK

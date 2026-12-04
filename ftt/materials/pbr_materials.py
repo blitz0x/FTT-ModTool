@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROLES={'orm':'_orm.dds','normal':'_n.dds','height':'_p.dds'}
 SCALARS={'roughness_scale':(0,2,1.),'reflectance':(0,1,.5),'metal_gain':(1,40,12.),'parallax_depth':(0,.08,.03)}
-NEW_SCALARS={"roughness_scale":1.,"reflectance":.30,"metal_gain":1.,"parallax_depth":.015}
+NEW_SCALARS={"roughness_scale":1.,"reflectance":.30,"metal_gain":12.,"parallax_depth":.015}
 # SCALARS retains engine defaults for existing sparse material files.
 MAX_BYTES=128*1024*1024
 

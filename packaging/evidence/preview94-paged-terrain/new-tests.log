@@ -1,0 +1,22 @@
+test_backing_is_detached_from_project_file (test_paged_terrain.PagedTerrainTests.test_backing_is_detached_from_project_file) ... ok
+test_complete_native_export_after_eviction (test_paged_terrain.PagedTerrainTests.test_complete_native_export_after_eviction) ... ok
+test_corrupt_cell_rejected_and_temp_failure_falls_back (test_paged_terrain.PagedTerrainTests.test_corrupt_cell_rejected_and_temp_failure_falls_back) ... ok
+test_expansion_and_land_normals_byte_identical (test_paged_terrain.PagedTerrainTests.test_expansion_and_land_normals_byte_identical) ... ok
+test_gui_planner_sculpt_undo_save (test_paged_terrain.PagedTerrainTests.test_gui_planner_sculpt_undo_save) ... /usr/lib/python3.13/tkinter/__init__.py:2060: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd2323e72e0>
+  def __init__(self, func, subst, widget):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_large_project_open_does_not_leave_dense_saved_baselines (test_paged_terrain.PagedTerrainTests.test_large_project_open_does_not_leave_dense_saved_baselines) ... ok
+test_paged_project_incremental_save_and_recovery (test_paged_terrain.PagedTerrainTests.test_paged_project_incremental_save_and_recovery) ... ok
+test_prefetch_and_world_switch (test_paged_terrain.PagedTerrainTests.test_prefetch_and_world_switch) ... ok
+test_read_write_edges_and_eviction (test_paged_terrain.PagedTerrainTests.test_read_write_edges_and_eviction) ... ok
+test_snapshot_copy_on_write_and_sparse_undo (test_paged_terrain.PagedTerrainTests.test_snapshot_copy_on_write_and_sparse_undo) ... ok
+test_snapshot_saved_from_worker_while_live_edits_continue (test_paged_terrain.PagedTerrainTests.test_snapshot_saved_from_worker_while_live_edits_continue) ... /usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd2321c98a0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.184s
+
+OK

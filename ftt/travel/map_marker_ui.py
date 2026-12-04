@@ -76,7 +76,7 @@ class MarkerDraft(EditorWindow):
         if not t:self.note.set('Create an exterior or include an original outdoor location first.');return
         slot,cid=t;w=self.app.world
         if cid is None:
-            v=worlds(w)[slot];x=y=v.size*2048;z=v.height(x,y)+8
+            v=worlds(w)[slot];x,y=v.size*2048,v.height_cells*2048;z=v.height(x,y)+8
         else:
             gx,gy=w.original_areas[str(cid)]['grid'];x=(gx+.5)*4096;y=(gy+.5)*4096;z=0
             try:

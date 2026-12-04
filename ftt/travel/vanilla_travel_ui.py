@@ -167,12 +167,14 @@ class VanillaRoute(ttk.Frame):
         w=gate_view(self.app.world,route,vals);validate(w);return w
     def draw(self):
         if self.loading:return
-        c=self.canvas;c.delete('all');w=self.app.world;cw,ch=c.winfo_width(),c.winfo_height();side=max(1,min(cw,ch)-16);x0=(cw-side)/2;y0=(ch-side)/2;self.mapbox=(x0,y0,side);n=min(48,w.n-1);lo=min(map(min,w.heights));hi=max(map(max,w.heights))
+        c=self.canvas;c.delete('all');w=self.app.world;cw,ch=c.winfo_width(),c.winfo_height();side=max(1,min(cw,ch)-16);x0=(cw-side)/2;y0=(ch-side)/2;self.mapbox=(x0,y0,side);n=min(48,max(w.n,w.ny)-1);lo,hi=__import__('paged_terrain').elevation_bounds(w.heights)
         for j in range(n):
             for i in range(n):
-                t=(w.heights[round(j*(w.n-1)/n)][round(i*(w.n-1)/n)]-lo)/max(1,hi-lo);col='#%02x%02x%02x'%(int(44+94*t),int(65+70*t),int(63+60*t));c.create_rectangle(x0+i*side/n,y0+(n-j-1)*side/n,x0+(i+1)*side/n+1,y0+(n-j)*side/n+1,fill=col,outline='')
+                t=(w.heights[round(j*(w.ny-1)/n)][round(i*(w.n-1)/n)]-lo)/max(1,hi-lo);col='#%02x%02x%02x'%(int(44+94*t),int(65+70*t),int(63+60*t));c.create_rectangle(x0+i*side/n,y0+(n-j-1)*side/n,x0+(i+1)*side/n+1,y0+(n-j)*side/n+1,fill=col,outline='')
         for i in range(w.size+1):
-            t=i*side/w.size;c.create_line(x0+t,y0,x0+t,y0+side,fill='#64766e');c.create_line(x0,y0+t,x0+side,y0+t,fill='#64766e')
+            t=i*side/w.size;c.create_line(x0+t,y0,x0+t,y0+side,fill='#64766e')
+        for i in range(w.height_cells+1):
+            t=i*side/w.height_cells;c.create_line(x0,y0+t,x0+side,y0+t,fill='#64766e')
         for o in w.objects:
             x,y=self.pos(o['x'],o['y']);c.create_oval(x-2,y-2,x+2,y+2,fill='#d1d4d3',outline='')
         for slot,q,arr in gates(w):
@@ -180,7 +182,7 @@ class VanillaRoute(ttk.Frame):
             x,y,*_=anchor(gate_view(w,q,arr));px,py=self.pos(x,y);c.create_oval(px-5,py-5,px+5,py+5,outline='#a7b2c0',width=2);c.create_text(px+8,py+8,text=f'Gate {slot+1}',anchor='w',fill='#a7b2c0')
         self.draw_markers()
     def pos(self,x,y):
-        x0,y0,s=self.mapbox;limit=self.app.world.size*4096;return x0+x*s/limit,y0+s-y*s/limit
+        x0,y0,s=self.mapbox;limit=self.app.world.size*4096;return x0+x*s/limit,y0+s-y*s/self.app.world.extent[1]
     def set_original_landing(self,p):
         self.manual_landing=copy.deepcopy(p);self.draw_back();self.status.set('Unsaved arrival — save connection to apply.')
     def set_project_landing(self,p):
@@ -233,9 +235,9 @@ class VanillaRoute(ttk.Frame):
     def pick(self,event):
         x0,y0,s=self.mapbox;limit=self.app.world.size*4096
         if x0<=event.x<x0+s and y0<event.y<=y0+s:
-            self.dest['x'].set(f'{(event.x-x0)*limit/s:.1f}');self.dest['y'].set(f'{(y0+s-event.y)*limit/s:.1f}')
+            self.dest['x'].set(f'{(event.x-x0)*limit/s:.1f}');self.dest['y'].set(f'{(y0+s-event.y)*self.app.world.extent[1]/s:.1f}')
     def use_center(self):
-        cam=self.app.view.camera;lim=self.app.world.size*4096;self.dest['x'].set(f'{max(0,min(lim-1,cam.x)):.1f}');self.dest['y'].set(f'{max(0,min(lim-1,cam.y)):.1f}')
+        cam=self.app.view.camera;lim=self.app.world.size*4096;self.dest['x'].set(f'{max(0,min(lim-1,cam.x)):.1f}');self.dest['y'].set(f'{max(0,min(self.app.world.extent[1]-1,cam.y)):.1f}')
     def reverse(self):
         if self.project_manual is not None:self.local_controls.other_side();return
         try:self.dest['distance'].set(f'{-float(self.dest["distance"].get()):g}')

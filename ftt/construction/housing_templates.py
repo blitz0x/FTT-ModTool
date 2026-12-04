@@ -6,7 +6,7 @@ import math,re
 from dataclasses import dataclass
 from dlc import NAMES,SLOTS
 from copy import copy
-from interiors import EXTENT,MAX_OBJECTS
+from interiors import EXTENT,MAX_OBJECTS,MAX_EXTENT,extent
 from asset_browser import helper
 from vanilla_interior import load_scene
 
@@ -58,8 +58,8 @@ def copy_layout(master,cid):
     if len(selected)>MAX_OBJECTS:raise ValueError(f'This interior has {len(selected)} objects; the current limit is {MAX_OBJECTS}. Choose a smaller layout.')
     xmin,xmax=min(o['x'] for o in selected),max(o['x'] for o in selected);ymin,ymax=min(o['y'] for o in selected),max(o['y'] for o in selected)
     span=(xmax-xmin,ymax-ymin)
-    if max(span)>EXTENT-256:raise ValueError('This interior is too wide for the current editable area. Choose a smaller layout.')
-    dx=EXTENT/2-(xmin+xmax)/2;dy=EXTENT/2-(ymin+ymax)/2
+    boundary=extent({'extent':max(EXTENT,math.ceil((max(span)+512)/128)*128)})
+    dx=boundary/2-(xmin+xmax)/2;dy=boundary/2-(ymin+ymax)/2
     # Use an original arrival marker if available, otherwise an approximate
     # point just inside a door. Never silently scale or rearrange the layout.
     from ftt.travel.door_network import is_door

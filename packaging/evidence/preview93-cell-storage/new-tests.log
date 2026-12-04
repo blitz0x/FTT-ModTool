@@ -1,0 +1,30 @@
+test_corruption_missing_cell_data_is_rejected (test_cell_storage.CellStorageTests.test_corruption_missing_cell_data_is_rejected) ... ok
+test_legacy_and_compressed_migration (test_cell_storage.CellStorageTests.test_legacy_and_compressed_migration) ... ok
+test_native_export_bytes_identical_after_save (test_cell_storage.CellStorageTests.test_native_export_bytes_identical_after_save) ... ok
+test_object_move_delete_reorder (test_cell_storage.CellStorageTests.test_object_move_delete_reorder) ... ok
+test_one_vertex_and_paint_save_only_changed_cell (test_cell_storage.CellStorageTests.test_one_vertex_and_paint_save_only_changed_cell) ... ok
+test_partial_reader_does_not_decode_unselected_data (test_cell_storage.CellStorageTests.test_partial_reader_does_not_decode_unselected_data) ... ok
+test_recovery_upgrade_and_incremental (test_cell_storage.CellStorageTests.test_recovery_upgrade_and_incremental) ... ok
+test_rollback_during_migration_and_cell_write (test_cell_storage.CellStorageTests.test_rollback_during_migration_and_cell_write) ... ok
+test_roundtrip_and_shared_edges (test_cell_storage.CellStorageTests.test_roundtrip_and_shared_edges) ... ok
+test_world_switch_expansion_and_removal (test_cell_storage.CellStorageTests.test_world_switch_expansion_and_removal) ... ok
+test_migration_preserves_original_and_identity (test_project_store.StoreTests.test_migration_preserves_original_and_identity) ... ok
+test_noncanonical_text_is_lossless (test_project_store.StoreTests.test_noncanonical_text_is_lossless) ... ok
+test_recovery_and_reclaim (test_project_store.StoreTests.test_recovery_and_reclaim) ... ok
+test_recovery_external_replacement_rejected (test_project_store.StoreTests.test_recovery_external_replacement_rejected) ... ok
+test_refuse_non_ftt (test_project_store.StoreTests.test_refuse_non_ftt) ... ok
+test_rollback_conflict_and_corruption (test_project_store.StoreTests.test_rollback_conflict_and_corruption) ... ok
+test_roundtrip_dedup_and_incremental (test_project_store.StoreTests.test_roundtrip_dedup_and_incremental) ... ok
+test_changed_asset_and_external_conflict (test_preview10_performance.IncrementalPerformanceTests.test_changed_asset_and_external_conflict) ... ok
+test_named_save_does_not_encode_unchanged_terrain_or_assets (test_preview10_performance.IncrementalPerformanceTests.test_named_save_does_not_encode_unchanged_terrain_or_assets) ... ok
+test_recovery_reads_only_changed_metadata (test_preview10_performance.IncrementalPerformanceTests.test_recovery_reads_only_changed_metadata) ... ok
+test_switch_and_edit_uses_disk_slot_not_current_slot (test_preview10_performance.IncrementalPerformanceTests.test_switch_and_edit_uses_disk_slot_not_current_slot) ... ok
+test_worker_uses_full_baseline_for_background_and_manual_save (test_preview10_performance.IncrementalPerformanceTests.test_worker_uses_full_baseline_for_background_and_manual_save) ... ok
+test_global_inventory_and_empty_export_confirmation (test_compressed_copy.CompressedTests.test_global_inventory_and_empty_export_confirmation) ... ok
+test_lossless_copy_incremental_and_conflicts (test_compressed_copy.CompressedTests.test_lossless_copy_incremental_and_conflicts) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.572s
+
+OK
+Synthetic lossless copy: 5,296,128 -> 1,118,208 bytes

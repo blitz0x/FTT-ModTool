@@ -52,20 +52,20 @@ class NavigationEditor(EditorWindow):
         self.inspection=None;self.door_report=None;self.app.snapshot_fields(label,('navigation',))
     def commit(self):self.app.finish_edit();self.app.dirty=True;self.sync_export();self.draw();self.app.queue_project_autosave()
     def draw_overview(self):
-        c=self.overview;c.delete('all');s=self.world.size;step=max(1,min(c.winfo_width(),c.winfo_height())-8)/s
+        c=self.overview;c.delete('all');s=self.world.size;sy=self.world.height_cells;step=max(1,min((c.winfo_width()-8)/s,(c.winfo_height()-8)/sy))
         self.overstep=step
-        for y in range(s):
+        for y in range(sy):
             for x in range(s):
-                tiles=self.cells().get(key(x,y));fill='#294c40' if tiles is not None and authored_count(self.world.navigation,x,y) else '#503438' if tiles is not None else '#29323d';a=4+x*step;b=4+(s-1-y)*step;c.create_rectangle(a,b,a+step,b+step,fill=fill,outline='#667c8b' if (x,y)==self.cell else '#171b22',width=2 if (x,y)==self.cell else 1)
+                tiles=self.cells().get(key(x,y));fill='#294c40' if tiles is not None and authored_count(self.world.navigation,x,y) else '#503438' if tiles is not None else '#29323d';a=4+x*step;b=4+(sy-1-y)*step;c.create_rectangle(a,b,a+step,b+step,fill=fill,outline='#667c8b' if (x,y)==self.cell else '#171b22',width=2 if (x,y)==self.cell else 1)
                 if s<=8:c.create_text(a+step/2,b+step/2,text=f'{x},{y}',fill='#e3e8ef',font=('Segoe UI',8))
     def choose_cell(self,e):
-        self.end();s=self.world.size;step=self.overstep;x=int((e.x-4)//step);y=s-1-int((e.y-4)//step)
-        if 0<=x<s and 0<=y<s:self.cell=(x,y);self.draw()
+        self.end();s=self.world.size;step=self.overstep;x=int((e.x-4)//step);y=self.world.height_cells-1-int((e.y-4)//step)
+        if 0<=x<s and 0<=y<self.world.height_cells:self.cell=(x,y);self.draw()
     def draw(self):
         if self.vertex_drag and self.vertex_drag[:3]!=(id(self.world),self.cell,getattr(self.app,'workspace_revision',0)):
             self.vertex_drag=None;self.manual_preview=None
         c=self.canvas;c.delete('all');cx,cy=self.cell
-        if cx>=self.world.size or cy>=self.world.size:self.cell=cx,cy=(0,0)
+        if cx>=self.world.size or cy>=self.world.height_cells:self.cell=cx,cy=(0,0)
         self.draw_overview();tiles=self.cells().get(key(cx,cy));self.detail.set(f'Cell {cx}, {cy} — '+(f'{authored_count(self.world.navigation,cx,cy)} walkable triangles' if tiles is not None else 'Not generated'))
         size=max(16,min(c.winfo_width(),c.winfo_height())-24);self.tile_size=size/N;self.origin=((c.winfo_width()-size)/2,(c.winfo_height()-size)/2);ox,oy=self.origin;d=self.tile_size;water=self.world.water.get(key(cx,cy));heights=[self.world.height(cx*4096+i*STEP+128,cy*4096+j*STEP+128) for j in range(N) for i in range(N)];lo=min(heights);hi=max(heights)
         labels=self.region_labels()
@@ -195,7 +195,7 @@ class NavigationEditor(EditorWindow):
             selected=tree.selection()
             if not selected or not self.door_report or self.door_report[:2]!=(id(self.world),getattr(self.app,'workspace_revision',0)):return
             row=rows[int(selected[0])]
-            if all(0<=v<self.world.size for v in row.cell):self.cell=row.cell;self.draw();self.lift();win.lift()
+            if all(0<=v<b for v,b in zip(row.cell,self.world.dimensions)):self.cell=row.cell;self.draw();self.lift();win.lift()
         tree.bind('<Double-1>',focus)
         ttk.Label(win,text='Double-click a row to inspect its arrival cell. Results are a snapshot, not a runtime pathfinding test.',wraplength=690).pack(fill='x',padx=8,pady=6)
     def sync_export(self):
@@ -252,7 +252,7 @@ class NavigationEditor(EditorWindow):
             dx=-1 if a[0]==b[0]==0 else 1 if a[0]==b[0]==4096 else 0
             dy=-1 if a[1]==b[1]==0 else 1 if a[1]==b[1]==4096 else 0
             nx,ny=cx+dx,cy+dy
-            if not(0<=nx<self.world.size and 0<=ny<self.world.size):continue
+            if not(0<=nx<self.world.size and 0<=ny<self.world.height_cells):continue
             if (nx,ny) not in near:
                 other=authored_cell(self.world.navigation,nx,ny);near[nx,ny]=active_boundary(other) if other is not None else None
             edges=near[nx,ny];target=tuple((p[0]-dx*4096,p[1]-dy*4096) for p in (b,a));color='#929ca6' if edges is None else '#63d9dc' if target in edges else '#e9a35f'
@@ -371,7 +371,7 @@ class NavigationEditor(EditorWindow):
         if self.active:self.active=False;self.last=None;self.last_screen=None;self.commit()
     def generate(self,all_cells,missing_only=False):
         if self.generation:return
-        self.end();self.job_kind='generation';w=self.world;targets=[(x,y) for y in range(w.size) for x in range(w.size)] if all_cells else [self.cell]
+        self.end();self.job_kind='generation';w=self.world;targets=[(x,y) for y in range(w.height_cells) for x in range(w.size)] if all_cells else [self.cell]
         if missing_only:
             targets=[p for p in targets if key(*p) not in self.cells()]
             if not targets:self.status.set('All selected cells already have drafts. Existing navigation was not changed.');return

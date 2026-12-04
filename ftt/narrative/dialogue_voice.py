@@ -48,7 +48,7 @@ def raw_lip(topic):
 def stale(topic):
     a=topic.get('voice_audio',{});return a.get('response')!=topic['response'] or a.get('speaker')!=topic['speaker']
 
-def has_audio(w):return any((d.get('role_voice') or d.get('inherited_voice')) for d in w.narrative.get('npcs',{}).values()) or any('voice_audio' in d for q in w.narrative.get('quests',{}).values() for d in q['topics'].values())
+def has_audio(w):return any((d.get('role_voice') or d.get('inherited_voice') or d.get('private_voice')) for d in w.narrative.get('npcs',{}).values()) or any('voice_audio' in d for q in w.narrative.get('quests',{}).values() for d in q['topics'].values())
 
 def voice_filename(quest,topic,info_id,response_number=1):
     # FNV xEdit dialogue exporter InfoFileName: combined EDIDs max 25 chars.
@@ -73,7 +73,7 @@ def assets(w,m,blob,plugin_name):
         tags=info.fields();speaker=U('<I',tags['ANAM'])[0];actor=by.get(speaker) or m.npc_records.get(speaker)
         if actor is None or actor.typ!='NPC_':warnings.append(label+': unresolved speaker; subtitles only');continue
         f=actor.fields();voice=U('<I',f.get('VTCK',b'\0'*4))[0]
-        vt=voices.get(voice) if not voice>>24 else None
+        vt=voices.get(voice) if not voice>>24 else string(by[voice].fields().get('EDID',b'')) if voice in by and by[voice].typ=='VTYP' else None
         if not vt or not re.fullmatch(r'[A-Za-z0-9_]+',vt):warnings.append(label+': no supported explicit base-game voice type; subtitles only');continue
         qid=U('<I',tags['QSTI'])[0];tid=U('<I',tags['TPIC'])[0]
         quest=by.get(qid) or getattr(m,'dialogue_quests',{}).get(qid);topic=by.get(tid) or getattr(m,'dialogue_topics',{}).get(tid)
@@ -92,4 +92,10 @@ def assets(w,m,blob,plugin_name):
     for path,raw in inherited_assets(w,m,plugin_name,by).items():
         if path in out:raise ValueError('Voice asset path collision: '+path)
         out[path]=raw
+    from ftt.narrative.private_voice import assets as private_assets
+    private,notes=private_assets(w,m,by)
+    for path,raw in private.items():
+        if path in out:raise ValueError('Voice asset path collision: '+path)
+        out[path]=raw
+    warnings.extend(notes)
     return out,warnings
