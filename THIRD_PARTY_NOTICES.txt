@@ -1,6 +1,6 @@
 FTT ModTool — Third-party materials notice
 
-The Community License applies only to original FTT ModTool materials for
+The GPL-3.0-or-later grant applies only to original FTT ModTool materials for
 which the Licensor can grant rights. It does not replace any third-party
 licenses, copyright notices, or independently granted rights.
 

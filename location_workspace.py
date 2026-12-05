@@ -52,6 +52,9 @@ class LocationWorkspace:
         from ftt.actors.npc_placement import NPCPlacement
         self.npcs=NPCPlacement(self)
         self.npc_button=app.button(right,'NPCs ▸',self.toggle_npc,style='Compact.TButton');self.npc_button.pack(side='left',padx=2);app.tooltips.attach(self.npc_button,'Show or hide NPC placement tools for the current location.')
+        visibility=ttk.Checkbutton(right,text='Show NPCs & enemies',variable=self.npcs.visible,command=self.npcs.toggle_visible)
+        visibility.pack(side='left',padx=2)
+        app.tooltips.attach(visibility,'Show the actors placed in this location, including residents, creatures and enemy spawns. Open NPCs to select an actor and edit its patrol.')
         self.model_toggle=self.npcs.model_toggle
         self.bar.bind('<Configure>',lambda e:self.refresh(),add='+');self.refresh()
     def open_reference(self):

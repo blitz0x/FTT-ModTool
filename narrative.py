@@ -42,7 +42,7 @@ def require_empty_location(w,slot,cell=None):
         if any(t[0] in ('interior','exterior') and t[1]==slot and (cell is None or (t[0]=='interior' and t[2]==cell)) for r in d.get('schedule',[]) if (t:=r['target'])):assigned.append(d['name']+' (schedule)')
     if assigned:raise ValueError('Move or unplace these NPCs before removing the location: '+', '.join(assigned))
 
-def populated(w):return bool(w.narrative and (w.narrative['npcs'] or w.narrative['quests'] or w.narrative.get('factions') or w.narrative.get('quest_items') or w.narrative.get('object_events')))
+def populated(w):return bool(w.narrative and (w.narrative['npcs'] or w.narrative['quests'] or w.narrative.get('factions') or w.narrative.get('quest_items') or w.narrative.get('resident_patrols') or w.narrative.get('object_events')))
 
 def validate(w):
     if not w.narrative:return
@@ -70,6 +70,11 @@ def validate(w):
         identity(k);name(d);validate_faction(k,d,s)
     from object_events import validate as validate_objects
     validate_objects(w,s,identity)
+    from ftt.actors.patrol import checked
+    for key,route in s.get('resident_patrols',{}).items():
+        loc=route['location']
+        if not key.startswith('resident:') or len(loc)!=2 or loc[0]!=-1:raise ValueError('Invalid placed actor patrol')
+        checked(w,dict(clone=True,placement=dict(world=-1,cell=loc[1])),route,identity)
     overrides=set()
     for k,d in s['npcs'].items():
         from original_npcs import override
@@ -97,6 +102,9 @@ def validate(w):
         validate_private_voice(d,identity)
         from ftt.actors.npc_schedule import validate as validate_schedule
         validate_schedule(d,w,s,identity)
+        if 'patrol' in d:
+            from ftt.actors.patrol import checked
+            checked(w,d,d['patrol'],identity)
         if 'events' in d or d.get('companion_slots'):
             if not d['clone']:raise ValueError('Companion script slots require an independent NPC')
             from ftt.actors.npc_events import compile_script
@@ -247,6 +255,11 @@ def merge_into(blob,w,m):
         packages=[]
         for row in d.get('schedule',[]):
             pname='FTT_Package_'+format(int(row['id']),'06X');add_name({'edid':pname});add('PACK',[record('PACK',form(row['id']),package_parts(row,w,m,lookup,form),0,getattr(m,'version',15))]);packages.append(('PKID',fid(form(row['id']))))
+        if 'patrol' in d:
+            from ftt.actors.patrol import emit
+            schedule=d.get('schedule',[])
+            fallback=next((i for i,row in enumerate(schedule) if row['day']==-1 and row['hour']==-1 and row['quest'] is None),len(schedule))
+            packages.insert(fallback,emit(nodes,d['patrol'],w,m,lookup,form,add,add_name))
         raw=original_parts(r,d,m) if override(d) else clone_parts(r,d,m)
         from ftt.actors.npc_roles import apply as apply_merchant
         raw=apply_merchant(raw,d)
@@ -344,6 +357,9 @@ def merge_into(blob,w,m):
     from ftt.actors.npc_companion import link_wheel_quests
     from ftt.narrative.inherited_voice import emit as emit_inherited_voice
     if any(d.get('inherited_voice') for d in s['npcs'].values()):emit_inherited_voice(s,m,form,add,{r.id for r in walk(b''.join(encode(n) for n in nodes))})
+    if s.get('resident_patrols'):
+        from ftt.actors.placed_population import publish
+        publish(nodes,w,m,lookup,form,add,add_name,s['resident_patrols'])
     link_wheel_quests(nodes)
     from ftt.narrative.private_voice import remap_conditions
     nextid=remap_conditions(nodes,s,m,form,add,add_name)

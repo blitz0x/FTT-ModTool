@@ -13,3 +13,18 @@ dist-rc/
 *.user
 .venv/
 ReleaseChecks/
+
+# Local projects, game data, profiles and distributable builds
+*.ftt
+*.esp
+*.esm
+*.bsa
+*.fos
+*.dmp
+*.log
+.env
+.env.*
+!.env.example
+ReleaseEvidence/
+packaging/evidence/
+TestSuite.zip

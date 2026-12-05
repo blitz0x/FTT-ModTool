@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from uuid import uuid4
 from preferences import settings_path
 
-VERSION = '0.9.6-preview.100'
+VERSION = '0.9.6-preview.102'
 log = logging.getLogger('FTTModTool')
 _session = None
 _last = {}

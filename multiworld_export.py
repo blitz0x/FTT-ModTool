@@ -102,6 +102,7 @@ def export_project(w,m,path):
     nodes=[];tables=[];prefixes=[];reports=[];interior_nav_reports=[];head=None;root_report=None
     for slot,v in sorted(ws.items()):
         v=copy(v);v.custom_records=combined.custom_records;v.original_areas=w.original_areas;v.record_registry=w.record_registry;v._export_npc_cells=getattr(w,"_export_npc_cells",None);v._export_script_original_ids=__import__('ftt.gameplay.script_references', fromlist=["*"]).original_ids(w);v._export_dialogue_dependencies=__import__('ftt.narrative.dialogue_conditions', fromlist=["*"]).required_refs(w);v._export_npc_items=__import__('ftt.actors.npc_inventory', fromlist=["*"]).required_ids(w);v._export_npc_factions=__import__('ftt.actors.npc_factions', fromlist=["*"]).required_ids(w);v._export_npc_classes=__import__('ftt.actors.npc_stats', fromlist=["*"]).required_ids(w);v._export_npc_styles=__import__('ftt.actors.npc_behavior', fromlist=["*"]).required_ids(w)
+        v._resident_patrols=getattr(w,'_resident_patrols',w.narrative.get('resident_patrols',{}))
         v._export_persistent_npc_cells=getattr(w,"_export_persistent_npc_cells",None)
         blob,required,report=export(v,base,path,_canonical=True)
         if slot==0:root_report=report

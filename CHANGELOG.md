@@ -1,3 +1,8 @@
+# Preview.102
+
+- World Builder resolves placed NPCs, creatures and enemy spawns from loaded game records. Patrol assignments use the selected reference identity.
+- Public source distribution includes editable regression tests. FTT-owned code in this release uses GPL-3.0-or-later.
+
 # 0.9.6-preview.100 — Optional voice cloning and responsible use
 
 - Clarify optional installation and recording/speaker permissions in Sound Studio and voice setup. Require explicit confirmation before all UI synthesis tasks, including test voice.

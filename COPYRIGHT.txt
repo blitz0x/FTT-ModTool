@@ -1,6 +1,10 @@
 FTT ModTool (formerly NVF ModTool)
-Original project and author attribution: FTT ModTool project and its original authors.
-Copyright in original protectable contributions remains with their respective rights holders.
-Licensed under the FTT ModTool Community License, version 1.0 (LICENSE.txt),
-except where separate terms apply. Preserve all existing third-party notices.
-Modified distributions must identify themselves as unofficial and retain this attribution.
+Copyright in original contributions is held by their respective rights holders.
+
+SPDX-License-Identifier: GPL-3.0-or-later
+
+FTT ModTool is free software. You can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. FTT ModTool is distributed without any warranty. See LICENSE.txt
+for the complete terms. Separate notices apply to third-party materials.

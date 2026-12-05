@@ -147,6 +147,9 @@ def dependencies(world,master,*,with_prefix=False):
     from itertools import chain
     for ctx in chain(contexts(world,master),npc_contexts(world,master)):
         prefixes.append(('original location CELL/WRLD records',ctx))
+    from ftt.actors.placed_population import contexts as patrol_contexts
+    routes=getattr(world,'_resident_patrols',world.narrative.get('resident_patrols',{}))
+    prefixes.extend(('placed actor patrol',ctx) for ctx in patrol_contexts(master,routes))
     result,pinned=combine_master_tables(master,[order],prefixes)
     return (result,pinned) if with_prefix else result
 

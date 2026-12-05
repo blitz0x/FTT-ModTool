@@ -159,7 +159,7 @@ class PublicShell:
             Action('Focus object','Center on selected objects.',lambda:self.world_action(app.focus_object),'View'),
             Action('Full screen location','Toggle full screen for the active location.',app.toggle_focus_view,'View','F11'),
             Action('Game Preview','Walk through the world in a first-person perspective; optionally edit objects.',app.open_game_preview,'View'),
-            Action('License & attribution','Read the FTT ModTool Community License and third-party notices.',lambda:show_license(app),'Help'),
+            Action('License & attribution','Read the GNU General Public License and third-party notices.',lambda:show_license(app),'Help'),
             Action('Published PBR diagnostics','Inspect or validate the last isolated PBR build.',lambda:__import__('nvforever_playtest_ui').open_diagnostics(app),'Help'),
             Action('NVForever console','Inspect the locally compiled NVForever CLI and its diagnostics.',lambda:__import__('nvforever_console').open_console(app),'Help'),
             Action('Graphics info','Inspect GPU, rendering performance and fallback diagnostics.',app.graphics_details,'Help'),

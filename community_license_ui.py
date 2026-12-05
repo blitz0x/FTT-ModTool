@@ -1,11 +1,11 @@
-"""Local, non-blocking presentation of the bundled community license."""
+"""Local, non-blocking presentation of the bundled software license."""
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk
 from window_policy import EditorWindow
 
-NOTICE = 'By using this software, you agree to the'
-LINK = 'FTT ModTool Community License.'
+NOTICE = 'Licensed under'
+LINK = 'GPL-3.0-or-later'
 DOCUMENTS = ('LICENSE.txt', 'COPYRIGHT.txt', 'THIRD_PARTY_NOTICES.txt')
 
 
@@ -25,8 +25,8 @@ def show_license(app):
     win.title('FTT ModTool — License & attribution')
     win.geometry('800x620'); win.minsize(480, 350)
     outer = ttk.Frame(win, padding=12); outer.pack(fill='both', expand=True)
-    ttk.Label(outer, text='FTT ModTool Community License', style='Title.TLabel').pack(anchor='w', pady=(0, 5))
-    ttk.Label(outer, text='Free to use and modify under the bundled terms. No activation or online checks.', wraplength=440).pack(anchor='w', pady=(0, 8))
+    ttk.Label(outer, text='GNU General Public License v3 or later', style='Title.TLabel').pack(anchor='w', pady=(0, 5))
+    ttk.Label(outer, text='FTT-owned code is available under version 3 of the GNU GPL or any later version.', wraplength=440).pack(anchor='w', pady=(0, 8))
     ttk.Button(outer, text='Close', command=win.destroy).pack(side='bottom', anchor='e', pady=(8, 0))
     tabs = ttk.Notebook(outer); tabs.pack(fill='both', expand=True)
     win.license_texts = {}

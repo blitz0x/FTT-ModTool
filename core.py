@@ -401,6 +401,7 @@ def _export_impl(w:World,m:Master,path,*,_canonical=False,_skip_scenery=False,_v
         path=Path(path)
         if path.suffix.lower()!='.esp':raise ValueError('NPC, quest and original scenery projects require ESP export')
         w.validate();base=copy(w);base.narrative={};base.navi_export=False;base._export_script_original_ids=__import__('ftt.gameplay.script_references', fromlist=["*"]).original_ids(w);base._export_dialogue_dependencies=__import__('ftt.narrative.dialogue_conditions', fromlist=["*"]).required_refs(w);base._export_npc_items=__import__('ftt.actors.npc_inventory', fromlist=["*"]).required_ids(w);base._export_npc_factions=__import__('ftt.actors.npc_factions', fromlist=["*"]).required_ids(w);base._export_npc_classes=__import__('ftt.actors.npc_stats', fromlist=["*"]).required_ids(w);base._export_npc_styles=__import__('ftt.actors.npc_behavior', fromlist=["*"]).required_ids(w);base._export_npc_cells={p["cell"] for d in w.narrative.get("npcs",{}).values() if (p:=d.get("placement")) and p["world"]==-1} | __import__('ftt.actors.npc_schedule', fromlist=["*"]).original_ids(w)
+        base._resident_patrols=w.narrative.get('resident_patrols',{})
         base._export_persistent_npc_cells=__import__("original_locations").persistent_npc_cells(w)
         with tempfile.TemporaryDirectory(prefix='.nvfmt-story-',dir=path.parent) as stage:
             staged=Path(stage)/path.name;report=_export_impl(base,m,staged,_skip_scenery=True,_voice_archive=_voice_archive,_skip_registry=True);blob=staged.read_bytes()

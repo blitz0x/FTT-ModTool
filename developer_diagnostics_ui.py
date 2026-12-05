@@ -45,7 +45,7 @@ class DeveloperDiagnostics(EditorWindow):
         except Exception:valid=False
         for b in self.buttons:b.configure(state='normal' if valid and not self.active() else 'disabled')
         self.stop.configure(state='normal' if self.active() else 'disabled');self.export.configure(state='normal' if self.path and self.report and not self.active() else 'disabled')
-        if not valid:self.status.set('Test archive missing or unreadable. Restore TestSuite.zip from the development build.')
+        if not valid:self.status.set('Test suite missing or unreadable. Restore the tests from the development build.')
     def set_details(self,text):
         self.details.configure(state='normal');self.details.delete('1.0','end');self.details.insert('1.0',text);self.details.configure(state='disabled')
     def refresh_history(self):

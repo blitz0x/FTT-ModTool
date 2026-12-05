@@ -102,6 +102,9 @@ def prepare(master, paths, report=None):
     master.location_winners=winning;master.location_master_names={slots[n]:v for n,v in names.items()};master.location_dependencies={slots[ctx[-1]]:[slots[n] for n in ctx[:-1]] for _,ctx in sources};master.location_sources=sources;master.location_stamps={path:(path.stat().st_size,path.stat().st_mtime_ns) for path,_ in sources};master.location_contexts=official_contexts;master.location_blocked=blocked;master.location_profile=any(ctx[-1] not in SLOTS for _,ctx in sources)
     master.scenery_cells=scenery_cells;master.scenery_deleted=scenery_deleted;master.scenery_world_deleted=scenery_world_deleted
     if scenery_world is not None:master.scenery_world=scenery_world
+    from ftt.actors.placed_population import build
+    if report:report("Indexing placed NPCs and creatures.")
+    master.placed_population=build(master)
     return master
 
 

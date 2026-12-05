@@ -71,6 +71,8 @@ def plan(w,m=None):
         if 'original:'+':'.join(map(str,key)) in off:
             if row.get('cell') is not None:original_off.add(row['cell'])
             gate_off.update(tuple(x) for x in row['gates'])
+    if s.get("resident_patrols"):
+        s["resident_patrols"]={k:r for k,r in s["resident_patrols"].items() if r["location"][1] not in original_off}
     v.original_areas={k:d for k,d in v.original_areas.items() if int(k) not in original_off}
     from ftt.travel.map_markers import active as active_markers
     if w.map_markers:v.map_markers={**v.map_markers,"items":dict(active_markers(w))}

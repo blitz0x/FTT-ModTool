@@ -42,7 +42,7 @@ Domain packages use explicit Python imports. Launchers, shared core and infrastr
 
 `advanced_construction`, `assembly_preview`, `assembly_ui`, `construction`, `construction_tools`, `construction_tools_ui`, `housing_templates`, `housing_templates_ui`, `interior_floor`, `interior_snap`, `player_home`, `player_home_ui`, `prefab_ui`, `prefabs`, `room_asset_preview`, `room_kit_snap`, `room_layouts`, `starter_layouts`, `starter_templates_ui`
 
-Tests remain in `TestSuite.zip`; run `python release_check.py --list` or `python release_check.py --suite foundation`. Historical evidence is distributed separately and can be extracted beside the app to recover the original `ReleaseEvidence/` paths.
+Editable regression modules live in `tests/`. Run `python release_check.py --list` or `python release_check.py --suite foundation`. The build packages the same test sources for native diagnostics.
 
 - `construction_layers.py` / `construction_layers_ui.py`: per-location organizational metadata, construction selection/visibility policies, and non-modal layer manager. See `CONSTRUCTION_LAYERS.md`.
 

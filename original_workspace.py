@@ -184,15 +184,15 @@ class OriginalWorkspace(ttk.Frame):
         from ftt.actors.npc_world_preview import scene_rows
         from ftt.actors.npc_placement import local_actors
         w=self.app.world;controller=self.workspace.npcs
-        if not controller.show_models.get():controller.models.begin_frame(());return [],{}
-        actors=[(k,d,p) for k,d,p in local_actors(w,(-1,self.cid)) if k!=self.actor]
+        if not controller.visible.get() or not controller.show_models.get():controller.models.begin_frame(());return [],{}
+        actors=[(k,d,p) for k,d,p in local_actors(w,(-1,self.cid),self.app.game_master) if k!=self.actor]
         if self.actor and door:
             d=state(w)['npcs'].get(self.actor)
             if d:actors.append((self.actor,d,dict(x=door['x'],y=door['y'],z=door['offset'],angle=door['angle'])))
         return scene_rows(controller.models,w,(-1,self.cid),cam,self.actor or (controller.key if controller.active() else None),cut_z,actors)
     def markers(self):
         from ftt.actors.npc_placement import local_actors
-        for k,d,p in local_actors(self.app.world,(-1,self.cid)):
+        for k,d,p in local_actors(self.app.world,(-1,self.cid),self.app.game_master):
             if k!=self.actor:yield d['name'],p
     def draft(self):
         if not self.scene or self.actor is None:return None

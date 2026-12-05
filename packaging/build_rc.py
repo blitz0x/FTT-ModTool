@@ -18,7 +18,7 @@ sys.path.insert(0,str(ROOT))
 from diagnostics import VERSION
 STEM = f'FTT_ModTool_{VERSION}'
 PACKAGED_TESTS = ('test_core', 'test_portable_release')
-# Tests are imported dynamically from TestSuite.zip, outside PyInstaller's
+# Tests are imported dynamically by the regression runner, outside PyInstaller's
 # analysis graph. Include their test-only dependencies explicitly.
 TEST_HIDDEN_IMPORTS = ('unittest.mock',)
 
@@ -48,10 +48,11 @@ def digest(path):
 
 def assets():
     for p in ROOT.iterdir():
-        if p.is_file() and p.suffix in ('.py','.txt','.md','.zip'):
+        if p.is_file() and (p.suffix in ('.py','.txt','.md') or p.name=='FTT_PBR_Example_Materials_v2.zip'):
             yield p, '.'
-    for name in ('ftt','examples','nvforever_reference'):
+    for name in ('ftt','tests','examples','nvforever_reference'):
         for p in (ROOT/name).rglob('*'):
+            if name=='tests' and p.suffix!='.py':continue
             if p.is_file() and '__pycache__' not in p.parts and p.suffix not in ('.pyc','.pyo'):
                 yield p, p.parent.relative_to(ROOT).as_posix()
 

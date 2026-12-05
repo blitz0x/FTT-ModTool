@@ -23,7 +23,7 @@ def main():
         from test_core import Tests
     except ModuleNotFoundError as exc:
         if exc.name != "test_core":raise
-        p.error("Test suite missing. Restore TestSuite.zip from the development package.")
+        p.error("Test suite missing. Restore the tests from the development package.")
     from app import App
     results={};sizes={};errors=[];renderers=set()
     def sample(key,fn):return measure(fn,results.setdefault(key,[]))

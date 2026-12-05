@@ -30,7 +30,17 @@ def assemble(index,root,master,world,key,shared=None):
     from ftt.projects.project_characters import restore,dec
     from ftt.characters.character_preview import load_pieces, combine, outfits, outfit_for
     from dlc import NAMES
-    k=identity(key);c=configure(Character(index,row_for(index,world,k),MeshLibrary(root),project_template=True),world,master,k)
+    actor=world.narrative['npcs'][key]
+    if actor.get('owner'):
+        if actor['kind']=='CREA' and actor.get('model'):
+            return MeshLibrary(root).load(actor['model'],character_preview=True)
+        if actor['kind']!='NPC_':raise ValueError('Spawn marker')
+        row=index.winners.get(tuple(actor['definition']))
+        if not row:raise ValueError('Actor model unavailable')
+        k=identity(key)
+        c=Character(index,row,MeshLibrary(root))
+    else:
+        k=identity(key);c=configure(Character(index,row_for(index,world,k),MeshLibrary(root),project_template=True),world,master,k)
     c.facegen_preview=True;c.facegen_basis_preview='Race + NIF';c.facegen_color_preview=False
     d=world.project_characters.get(k)
     if d:restore(c,d)
@@ -115,6 +125,7 @@ class PreviewCache:
         from ftt.projects.project_npc_characters import design, key as identity
         a=self.app;m=a.game_master
         if m is None:return None,'Game assets not loaded'
+        if d.get('kind') in ('LVLN','LVLC'):return None,'Leveled spawn'
         index_service=a.record_index_service
         # Startup already prewarms the index. Do not synchronously index on a frame.
         future=index_service.future

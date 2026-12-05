@@ -1,0 +1,18 @@
+name: Source checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  editor:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r packaging/requirements-build.txt
+      - run: python -m compileall -q .
+      - run: python release_check.py --module test_placed_population --module test_patrol_route --module test_community_license

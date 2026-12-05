@@ -690,7 +690,7 @@ class EditDialog(EditorWindow):
                     (original_parts if override(d) else clone_parts)(self.templates[base],d,self.app.game_master)
                 if open_appearance and not editable(d):raise ValueError('Linked game actors are not new project NPCs. Open the original actor in Characters to edit it.')
                 old=s['npcs'].get(key,{})
-                for field in ('events','event_script_id','companion_slots','cloned_voice'):
+                for field in ('events','event_script_id','companion_slots','cloned_voice','patrol'):
                     if field in old:d[field]=deepcopy(old[field])
                 if old.get('private_voice'):
                     if d['base']!=old['base'] or d['clone']!=old['clone']:raise ValueError('Restore original game voice in Sound Studio before changing the character template.')

@@ -346,6 +346,8 @@ class VanillaSceneMixin:
         self.selected=o['ref'];entry=self.app.game_master.entries.get(o['base']);self.selection_text.set(f'{(entry.edid if entry else "Object")} [{o["ref"]:08X}]');self.note.set('Drag colored handles to move the selected object, or drag its center to move on the XY plane.');self.refresh_fields();self.schedule()
     def click(self,e):
         self.camera_keys.cancel_coast()
+        controller=getattr(self.route,'npc_controller',None)
+        if self.preview_mode and controller is not None and controller.click(e,self,original=True):return 'break'
         if self.preview_mode:return
         self.commit_fields()
         if self.fields_dirty:return
@@ -445,6 +447,8 @@ class VanillaSceneMixin:
         if self.manual_landing is not None:self.manual_landing['angle']=(self.manual_landing['angle']+180)%360;self.refresh_fields();self.schedule()
         else:self.vars['turn'].set('0' if self.vars['turn'].get()=='180' else '180')
     def apply(self):
+        controller=getattr(self.route,'npc_controller',None)
+        if self.preview_mode and controller is not None and controller.click(e,self,original=True):return 'break'
         if self.preview_mode:return
         self.commit_fields()
         if self.fields_dirty:return
@@ -567,13 +571,14 @@ class VanillaSceneMixin:
             from ftt.actors.npc_placement import local_actors
             active_key=controller.key if controller.active() else None
             draft_key=getattr(self.route.manager,'actor',None)
-            marker_rows=((key,d['name'],p) for key,d,p in local_actors(self.app.world,(-1,self.cell_id)) if key!=draft_key)
+            marker_rows=((key,d['name'],p) for key,d,p in local_actors(self.app.world,(-1,self.cell_id),self.app.game_master) if key!=draft_key and controller.visible.get())
         else:marker_rows=((None,label,p) for label,p in getattr(self.route,'markers',lambda:())())
         for key,label,p in marker_rows:
             if p['z']>cut_z:continue
             x,y,z,aa=p['x'],p['y'],p['z'],math.radians(p['angle']);pt=cam.project(x,y,z);tip=cam.project(x+100*math.sin(aa),y+100*math.cos(aa),z)
             col='#ffd78b' if controller is not None and key==active_key else '#79b7d6';tags=('npc:'+key,) if key is not None else ()
             c.create_oval(pt[0]-6,pt[1]-6,pt[0]+6,pt[1]+6,outline=col,width=2,tags=tags);c.create_line(*pt[:2],*tip[:2],fill=col,width=2,arrow='last',tags=tags);c.create_text(pt[0]+10,pt[1]-12,text=label,fill=col,anchor='w',tags=tags)
+        if controller is not None:controller.patrol.draw(c,cam.project,self.app.world)
         if door and self.npc_mode:
             x,y,z,a=door['x'],door['y'],door['offset'],door['angle'];p=cam.project(x,y,z);aa=math.radians(a);tip=cam.project(x+100*math.sin(aa),y+100*math.cos(aa),z);c.create_oval(p[0]-7,p[1]-7,p[0]+7,p[1]+7,outline='#e8c081',width=3);c.create_line(*p[:2],*tip[:2],fill='#e8c081',width=3,arrow='last');c.create_text(p[0]+10,p[1]-15,text=self.route.npc_name+(' · preview' if draft_proxy is not None else ''),fill='#e8c081',anchor='w');self.coords.set(f'{"Model" if self.asset_mode else "Arrival" if self.arrival_mode else "NPC"}: X {x:.1f}  Y {y:.1f}\nZ {z:.1f} · {a%360:g}°'+(f' · Scale {door["scale"]:g}×' if self.asset_mode else ''))
         elif door:
